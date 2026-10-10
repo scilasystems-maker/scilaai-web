@@ -12,6 +12,7 @@
   --color-negro: #08090D;
   --color-noche: #111522;
   --color-violeta: #7865FF;
+  --color-azul: #4F6BFF; /* solo degradados y resplandores junto al violeta */
   --color-magenta: #E5336E; /* solo resplandores: nunca textos, botones ni bordes */
   --color-blanco: #F5F5F7;
   --color-gris: #8E8E9A;

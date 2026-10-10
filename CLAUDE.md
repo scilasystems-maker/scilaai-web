@@ -37,6 +37,7 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 | `negro` | `#08090D` | Fondo principal. Sobrio y cinematográfico. |
 | `noche` | `#111522` | Separar secciones sin que la web parezca una sucesión de bloques. |
 | `violeta` | `#7865FF` | Brillos, detalles interactivos, identidad tecnológica. |
+| `azul` | `#4F6BFF` | **Solo** para degradados y resplandores junto al violeta. |
 | `magenta` | `#E5336E` | **Solo** como resplandor de acento en la esquina inferior derecha de la portada y, como mucho, en un punto muy concreto de Discovery. Nunca en textos, botones ni bordes. |
 | `blanco` | `#F5F5F7` | Titulares y textos importantes. |
 | `gris` | `#8E8E9A` | Textos secundarios. |
@@ -187,3 +188,5 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - **Rendimiento:**
   - Objetivo Lighthouse ≥ 90 en móvil en todas las categorías.
   - Los efectos pesados se cargan de forma diferida y solo en la sección que los usa.
+
+@AGENTS.md
