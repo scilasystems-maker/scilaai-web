@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de diseño de Scila AI (ver CLAUDE.md). Se definen solo aquí y se
+ * usan como clases: bg-negro, bg-noche, text-blanco, text-gris,
+ * text-violeta, border-linea, font-display…
+ */
+@theme {
+  /* Paleta cerrada: se desactivan los colores por defecto de Tailwind */
+  --color-*: initial;
+
+  --color-negro: #08090D;
+  --color-noche: #111522;
+  --color-violeta: #7865FF;
+  --color-magenta: #E5336E; /* solo resplandores: nunca textos, botones ni bordes */
+  --color-blanco: #F5F5F7;
+  --color-gris: #8E8E9A;
+  --color-linea: rgba(245, 245, 247, 0.08);
+}
+
+/* Fuentes de next/font: --font-inter y --font-sora se declaran en layout.tsx */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+}

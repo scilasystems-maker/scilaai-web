@@ -1,0 +1,27 @@
+# Archivos que no entran en el contexto de la imagen Docker
+
+# Dependencias y compilaciones locales (se generan dentro de la imagen)
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# Secretos: nunca dentro de la imagen (se definen en EasyPanel)
+.env*
+
+# Git, editor y herramientas locales
+.git
+.vscode
+.claude
+.playwright-mcp
+
+# Documentación y archivos que la imagen no necesita
+docs
+README.md
+CLAUDE.md
+AGENTS.md
+Dockerfile
+.dockerignore
