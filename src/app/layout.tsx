@@ -25,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
+      data-scroll-behavior="smooth"
       className={`${sora.variable} ${inter.variable} antialiased`}
     >
       <body className="bg-negro font-sans text-blanco">{children}</body>

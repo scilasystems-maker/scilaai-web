@@ -4,8 +4,10 @@
  * Tokens de diseño de Scila AI (ver CLAUDE.md). Se definen solo aquí y se
  * usan como clases: bg-negro, bg-noche, text-blanco, text-gris,
  * text-violeta, border-linea, font-display…
+ * "static" hace que las variables (--color-violeta…) existan siempre, porque
+ * el CSS propio de algunos componentes las usa directamente.
  */
-@theme {
+@theme static {
   /* Paleta cerrada: se desactivan los colores por defecto de Tailwind */
   --color-*: initial;
 
@@ -25,8 +27,48 @@
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Movimiento y relieve compartidos */
+@theme {
+  /* Entrada corta del texto al cargar. El titular (elemento LCP) no parte de
+     opacidad 0: es visible desde el primer pintado y solo se asienta */
+  --animate-entrada: entrada 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-asentar: asentar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  /* Halo violeta del botón principal, como si lo iluminara el horizonte */
+  --shadow-halo:
+    0 0 0 1px color-mix(in oklab, var(--color-blanco) 10%, transparent),
+    0 14px 40px -16px color-mix(in oklab, var(--color-violeta) 80%, transparent);
+  --shadow-halo-intenso:
+    0 0 0 1px color-mix(in oklab, var(--color-blanco) 25%, transparent),
+    0 18px 56px -12px var(--color-violeta);
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @keyframes asentar {
+    from {
+      transform: translateY(0.5rem);
+    }
+  }
+}
+
 @layer base {
   html {
     color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violeta);
+    outline-offset: 3px;
   }
 }
