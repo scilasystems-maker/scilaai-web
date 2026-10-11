@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Flecha } from "@/components/Flecha";
 import { Logo } from "@/components/Logo";
 import { Magnetico } from "@/components/Magnetico";
@@ -36,32 +37,32 @@ export function Navegacion() {
         aria-label="Principal"
         className="contenedor flex h-16 items-center justify-between sm:h-[4.5rem]"
       >
-        <a href="#inicio" className="rounded-sm">
+        <Link href="/#inicio" className="rounded-sm">
           <Logo />
-        </a>
+        </Link>
 
         <div className="flex items-center gap-8">
           <ul className="hidden items-center gap-8 md:flex">
             <li>
-              <a href="#soluciones" className={enlace}>
+              <Link href="/#soluciones" className={enlace}>
                 Soluciones
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#contacto" className={enlace}>
+              <Link href="/#contacto" className={enlace}>
                 Contacto
-              </a>
+              </Link>
             </li>
           </ul>
 
           <Magnetico>
-            <a
-              href="#contacto"
+            <Link
+              href="/#contacto"
               className="group inline-flex h-10 items-center gap-1.5 rounded-full border border-blanco/15 bg-blanco/5 pr-3.5 pl-4 text-sm font-medium text-blanco transition-[background-color,border-color] duration-300 hover:border-blanco/30 hover:bg-blanco/10"
             >
               Hablemos
               <Flecha className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            </Link>
           </Magnetico>
         </div>
       </nav>

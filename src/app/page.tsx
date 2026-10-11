@@ -1,29 +1,21 @@
+import type { Metadata } from "next";
+import { Contacto } from "@/components/contacto/Contacto";
 import { Discovery } from "@/components/discovery/Discovery";
-import { Navegacion } from "@/components/Navegacion";
 import { Portada } from "@/components/portada/Portada";
 import { QueHacemos } from "@/components/soluciones/QueHacemos";
 
-// Las secciones 04 y 05 siguen siendo provisionales: solo un título para ver
-// la estructura de la página. Se diseñan una a una en las fases siguientes.
-const seccion =
-  "flex min-h-svh items-center justify-center border-b border-linea px-4";
-const titulo = "font-display text-3xl font-semibold";
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
+// La navegación y el pie van en el layout: los comparten las páginas legales
 export default function Home() {
   return (
-    <>
-      <Navegacion />
-      <main>
-        <Portada />
-        <QueHacemos />
-        <Discovery />
-        <section id="contacto" className={seccion}>
-          <h2 className={titulo}>04 · Contacto</h2>
-        </section>
-      </main>
-      <footer id="pie" className="flex justify-center px-4 py-24">
-        <p className={titulo}>05 · Pie</p>
-      </footer>
-    </>
+    <main>
+      <Portada />
+      <QueHacemos />
+      <Discovery />
+      <Contacto />
+    </main>
   );
 }

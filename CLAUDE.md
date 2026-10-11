@@ -151,6 +151,7 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
   - Responder en español.
 - **Límites:** máximo de turnos por sesión, limitación de peticiones por IP y `max_tokens` bajo.
 - **Registro de consumo:** cada llamada envía al panel `clientes.scilaai.com` el modelo, los tokens de entrada y salida, el coste calculado y el identificador de sesión. Va a un endpoint protegido con secreto compartido (`PANEL_INGESTA_URL`, `PANEL_INGESTA_SECRET`) y aparece en `/consumo` como módulo "Web · Discovery". Si el panel no responde, la experiencia del visitante no se interrumpe.
+- **Privacidad:** al activar la fase B hay que actualizar la política de privacidad, porque el texto libre se enviará a un proveedor de IA.
 
 ### 04 · Contacto (`#contacto`)
 
@@ -161,16 +162,17 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - Botón: «Encontrar mi solución ↗». Tras enviar, se muestra una confirmación elegante.
 - Si el visitante ha usado Discovery, el mapa y el identificador de sesión se adjuntan al lead.
 - Destino: correo + CRM del panel. Validación con Zod en servidor y protección anti-spam (campo trampa y límite por IP).
-- Debajo del formulario va el correo directo: clientes@scilaai.com
+- **Correos:** el visible en toda la web y en los textos legales es **info@scilaai.com**. Los mensajes del formulario se envían a **clientes@scilaai.com**.
+- Debajo del formulario va el correo directo: info@scilaai.com
 - Necesita casilla de aceptación de la política de privacidad.
 
 ### 05 · Pie
 
 - "Scila AI" — Inteligencia diseñada a medida.
 - © año actual, Scila AI.
-- Enlaces: Privacidad · Aviso legal · Contacto.
-- Política de cookies solo si se instalan cookies no técnicas.
-- **Los textos legales necesitan datos reales de la empresa** (razón social, CIF, domicilio). Nunca inventarlos: preguntar.
+- Enlaces: Privacidad · Aviso legal · Cookies · Contacto.
+- **Cookies:** la web no usa cookies y no lleva aviso de cookies. La analítica es Umami autoalojado y sin cookies. Si algún día se añaden cookies no técnicas, habrá que poner un aviso con Aceptar / Rechazar / Configurar, las tres con la misma visibilidad.
+- **Los textos legales necesitan datos reales de la empresa** (razón social, CIF, domicilio). Nunca inventarlos: preguntar. Viven en `docs/legal/*.md` y los datos de la empresa, en `src/lib/empresa.ts`.
 
 ---
 
