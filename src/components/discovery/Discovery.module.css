@@ -1,0 +1,504 @@
+/*
+ * Scila Discovery: núcleo con los temas alrededor, pregunta y mapa de
+ * automatización. Fondo negro: enlaza sin costura con el final de «Qué
+ * hacemos» y con el contacto.
+ */
+
+.seccion {
+  padding-block: clamp(4.5rem, 11svh, 7rem) clamp(6rem, 18svh, 11rem);
+  background: var(--color-negro);
+}
+
+.cabecera {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Hueco del escenario mientras se descarga: el resplandor del núcleo ya
+   está en su sitio */
+.reserva {
+  height: 37.5rem;
+  margin-top: clamp(1.5rem, 4svh, 3rem);
+  background: radial-gradient(
+    circle at 50% 6.5rem,
+    color-mix(in oklab, var(--color-violeta) 16%, transparent),
+    transparent 5.5rem
+  );
+}
+
+@media (width >= 60rem) {
+  .reserva {
+    height: clamp(480px, 100svh - 380px, 640px);
+    background: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in oklab, var(--color-violeta) 16%, transparent),
+      transparent 11rem
+    );
+  }
+}
+
+/* Escenario: canvas con el núcleo y las líneas, y los temas encima como
+   botones reales. La posición de cada tema la escribe el bucle de dibujo. */
+
+/* La caja cambia de alto al instante (así la página sabe dónde queda la
+   pregunta); el núcleo y los temas se desplazan suavemente dentro */
+.escenario {
+  position: relative;
+  margin-top: clamp(1.5rem, 4svh, 3rem);
+  scroll-margin-top: 5.5rem;
+}
+
+.lienzo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.temas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Un tema no es un botón de color: un punto de luz y su nombre */
+.tema {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  color: var(--color-gris);
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    opacity 0.4s;
+}
+
+.escenario:not([data-listo]) .tema {
+  opacity: 0;
+}
+
+.tema[data-lado="izquierda"] {
+  flex-direction: row-reverse;
+}
+
+.tema[data-lado="abajo"] {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tema:hover,
+.tema:focus-visible,
+.tema[data-estado="activo"] {
+  color: var(--color-blanco);
+}
+
+.tema[data-estado="atenuado"] {
+  opacity: 0.45;
+}
+
+.tema[data-estado="atenuado"]:hover,
+.tema[data-estado="atenuado"]:focus-visible {
+  opacity: 1;
+}
+
+.punto {
+  position: relative;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.punto::before,
+.punto::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.punto::before {
+  inset: 0.1875rem;
+  background: var(--color-blanco);
+  opacity: 0.85;
+}
+
+.punto::after {
+  inset: -0.1875rem;
+  border: 1px solid color-mix(in oklab, var(--color-violeta) 55%, transparent);
+  transition:
+    scale 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.tema:hover .punto::after,
+.tema:focus-visible .punto::after {
+  scale: 1.35;
+  border-color: var(--color-violeta);
+}
+
+.tema[data-estado="activo"] .punto::after {
+  scale: 1.6;
+  border-color: var(--color-violeta);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--color-violeta) 70%, transparent);
+}
+
+/* «Otro proceso», una puerta abierta: punto hueco y anillo discontinuo,
+   con el mismo nombre y tamaño que los demás */
+.tema[data-otro] .punto::before {
+  border: 1px solid color-mix(in oklab, var(--color-blanco) 70%, transparent);
+  background: none;
+}
+
+.tema[data-otro] .punto::after {
+  border-style: dashed;
+}
+
+/* Pregunta y mapa comparten columna: mismo borde izquierdo */
+
+.pregunta,
+.resultado {
+  max-width: 64rem;
+  margin-inline: auto;
+  scroll-margin-top: 5.5rem;
+}
+
+.pregunta {
+  margin-top: clamp(2.5rem, 6svh, 4rem);
+}
+
+.tituloPregunta,
+.tituloMapa {
+  max-width: 44rem;
+  margin-top: 1rem;
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--color-blanco);
+}
+
+/* Reciben el foco por código para guiar el teclado; no son interactivos */
+.tituloPregunta:focus,
+.tituloMapa:focus {
+  outline: none;
+}
+
+.opciones {
+  max-width: 44rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.opcion {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 0.25rem;
+  border-top: 1px solid var(--color-linea);
+  font-size: 1.0625rem;
+  text-align: left;
+  color: var(--color-gris);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+/* La línea se llena de luz al pasar por encima o al elegir */
+.opcion::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-violeta),
+    var(--color-azul) 55%,
+    transparent
+  );
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opcion:hover,
+.opcion:focus-visible,
+.opcion[data-estado="elegida"] {
+  color: var(--color-blanco);
+}
+
+.opcion:hover::before,
+.opcion:focus-visible::before,
+.opcion[data-estado="elegida"]::before {
+  scale: 1 1;
+}
+
+.flechaOpcion {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  opacity: 0;
+  translate: -0.25rem 0;
+  transition:
+    opacity 0.3s,
+    translate 0.3s;
+}
+
+.opcion:hover .flechaOpcion,
+.opcion:focus-visible .flechaOpcion,
+.opcion[data-estado="elegida"] .flechaOpcion {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.libre {
+  max-width: 44rem;
+  margin-top: 2rem;
+}
+
+.etiquetaLibre {
+  font-size: 0.9375rem;
+  color: var(--color-gris);
+}
+
+.campo {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-blanco) 18%, transparent);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* El foco se ve en la línea, que se vuelve violeta y más gruesa */
+.campo:focus-within {
+  border-color: var(--color-violeta);
+  box-shadow: 0 1px 0 var(--color-violeta);
+}
+
+.textoLibre {
+  flex: 1;
+  min-width: 0;
+  max-height: 8rem;
+  padding-block: 0.5rem 0.75rem;
+  resize: none;
+  field-sizing: content;
+  background: none;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-blanco);
+}
+
+.textoLibre:focus-visible {
+  outline: none;
+}
+
+.textoLibre::placeholder {
+  color: var(--color-gris);
+}
+
+.enviar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.75rem;
+  margin-bottom: 0.375rem;
+  padding-inline: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-blanco) 15%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-blanco) 5%, transparent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-blanco);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    opacity 0.3s;
+}
+
+.enviar:hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--color-blanco) 30%, transparent);
+  background: color-mix(in oklab, var(--color-blanco) 10%, transparent);
+}
+
+.enviar:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Mapa de automatización: en móvil, las etapas en vertical unidas por una
+   línea a la izquierda; en escritorio, en horizontal */
+
+.resultado {
+  margin-top: clamp(3.5rem, 9svh, 6rem);
+}
+
+.mapa {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 2.5rem;
+}
+
+.etapa {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+/* Todas las marcas ocupan la misma caja: la línea pasa por su centro */
+.marca {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+}
+
+.marca::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid var(--color-violeta);
+  border-radius: 50%;
+  background: var(--color-negro);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--color-violeta) 50%, transparent);
+}
+
+/* El sistema inteligente es el núcleo en miniatura */
+.etapa[data-tipo="sistema"] .marca::before {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-color: color-mix(in oklab, var(--color-blanco) 60%, transparent);
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--color-blanco),
+    var(--color-violeta) 45%,
+    color-mix(in oklab, var(--color-azul) 70%, transparent) 80%
+  );
+  box-shadow: 0 0 22px var(--color-violeta);
+}
+
+.conector {
+  position: absolute;
+  top: 1.5rem;
+  bottom: -2.25rem;
+  left: 0.75rem;
+  width: 1px;
+  background: linear-gradient(var(--color-violeta), var(--color-azul));
+  box-shadow: 0 0 8px color-mix(in oklab, var(--color-violeta) 60%, transparent);
+  transform-origin: top;
+}
+
+.nombreEtapa {
+  padding-top: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gris);
+}
+
+.tituloEtapa {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--color-blanco);
+}
+
+/* Canales de entrada: etiquetas finas que se reparten sin separadores */
+.canales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+}
+
+.canales li {
+  padding: 0.1875rem 0.625rem;
+  border: 1px solid color-mix(in oklab, var(--color-blanco) 12%, transparent);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--color-gris);
+}
+
+@media (width >= 60rem) {
+  .mapa {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .etapa {
+    padding-top: 2.75rem;
+    padding-left: 0;
+  }
+
+  .conector {
+    top: 0.75rem;
+    right: -2rem;
+    bottom: auto;
+    left: 1.5rem;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-violeta), var(--color-azul));
+    transform-origin: left;
+  }
+
+  .nombreEtapa {
+    padding-top: 0;
+  }
+}
+
+.nota {
+  max-width: 40rem;
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-gris);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+}
+
+/* Discreto a la vista, pero con 44 px de alto para el dedo */
+.explorarOtro {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-gris);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-gris) 45%, transparent);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.explorarOtro:hover {
+  color: var(--color-blanco);
+}

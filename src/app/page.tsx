@@ -1,9 +1,10 @@
+import { Discovery } from "@/components/discovery/Discovery";
 import { Navegacion } from "@/components/Navegacion";
 import { Portada } from "@/components/portada/Portada";
 import { QueHacemos } from "@/components/soluciones/QueHacemos";
 
-// Las secciones 03–05 siguen siendo provisionales: solo un título para ver la
-// estructura de la página. Se diseñan una a una en las fases siguientes.
+// Las secciones 04 y 05 siguen siendo provisionales: solo un título para ver
+// la estructura de la página. Se diseñan una a una en las fases siguientes.
 const seccion =
   "flex min-h-svh items-center justify-center border-b border-linea px-4";
 const titulo = "font-display text-3xl font-semibold";
@@ -15,9 +16,7 @@ export default function Home() {
       <main>
         <Portada />
         <QueHacemos />
-        <section id="discovery" className={seccion}>
-          <h2 className={titulo}>03 · Scila Discovery</h2>
-        </section>
+        <Discovery />
         <section id="contacto" className={seccion}>
           <h2 className={titulo}>04 · Contacto</h2>
         </section>
