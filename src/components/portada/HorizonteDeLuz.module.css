@@ -5,9 +5,17 @@
  */
 
 .escena {
-  --diametro: 170vw; /* diámetro del planeta */
   --cima: 84%; /* altura de la cima del horizonte, desde arriba */
-  --halo: 56px; /* grosor de la atmósfera iluminada */
+  /* Cuánto baja el arco desde la cima hasta los laterales. El porcentaje (del
+     alto) garantiza que los extremos salgan por los lados y nunca por las
+     esquinas inferiores; los vw evitan que se curve de más en pantallas
+     estrechas y altas. */
+  --caida: min(5%, 10vw);
+  /* Semieje vertical del planeta. La elipse es el doble de ancha que la
+     pantalla, así que en los laterales el arco ha bajado 1 − √3/2 ≈ 0,134
+     veces el semieje: para que baje justo la caída, mide caída / 0,134 */
+  --semieje: calc(var(--caida) * 7.464);
+  --atmosfera: 1.18; /* tamaño de la atmósfera respecto al planeta */
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -15,19 +23,28 @@
   pointer-events: none;
 }
 
+/* Las últimas filas de la portada, siempre por debajo del arco, acaban en
+   negro puro: enlaza sin costura con la sección siguiente aunque la pantalla
+   sea tan baja que el degradado del planeta no haya terminado */
+.escena::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--color-negro));
+}
+
 @media (min-width: 640px) {
   .escena {
-    --diametro: 200vw;
     --cima: 82%;
-    --halo: 80px;
+    --caida: min(8%, 8vw);
   }
 }
 
 @media (min-width: 1024px) {
   .escena {
-    --diametro: 240vw;
     --cima: 81%;
-    --halo: 110px;
+    --caida: min(9.5%, 6vw);
   }
 }
 
@@ -149,20 +166,61 @@
   }
 }
 
-/* Planeta: cuerpo oscuro que tapa la luz que nace detrás */
+/* Atmósfera: la luz que abraza el borde del planeta. Es una elipse con el
+   mismo centro que el planeta y algo mayor, dibujada detrás de él: solo asoma
+   la franja que queda por encima del horizonte. Se atenúa hacia los lados;
+   la máscara mide lo mismo que la pantalla para que sus porcentajes vayan de
+   un lateral al otro. */
+.atmosfera {
+  position: absolute;
+  top: calc(var(--cima) - (var(--atmosfera) - 1) * var(--semieje));
+  left: calc(50% - 100% * var(--atmosfera));
+  width: calc(200% * var(--atmosfera));
+  height: calc(2 * var(--semieje) * var(--atmosfera));
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-violeta) 70%, transparent)
+      calc(100% / var(--atmosfera)),
+    color-mix(in oklab, var(--color-azul) 20%, transparent)
+      calc(50% + 50% / var(--atmosfera)),
+    transparent
+  );
+  mask-size: calc(50% / var(--atmosfera)) 100%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-image: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.15),
+    rgb(0 0 0 / 0.23) 10%,
+    rgb(0 0 0 / 0.44) 20%,
+    rgb(0 0 0 / 0.71) 30%,
+    rgb(0 0 0 / 0.92) 40%,
+    #000 50%,
+    rgb(0 0 0 / 0.92) 60%,
+    rgb(0 0 0 / 0.71) 70%,
+    rgb(0 0 0 / 0.44) 80%,
+    rgb(0 0 0 / 0.23) 90%,
+    rgb(0 0 0 / 0.15)
+  );
+}
+
+/* Planeta: cuerpo oscuro que tapa la luz que nace detrás. Es una elipse el
+   doble de ancha que la pantalla, así que solo se ve su mitad central y el
+   horizonte sale por los laterales. */
 
 .planeta,
 .borde {
   position: absolute;
   top: var(--cima);
-  left: calc(50% - var(--diametro) / 2);
-  width: var(--diametro);
-  aspect-ratio: 1;
+  left: -50%;
+  width: 200%;
+  height: calc(2 * var(--semieje));
   border-radius: 50%;
 }
 
-/* El degradado termina en negro a 120 px de la cima para enlazar sin costura
-   con la sección siguiente en cualquier tamaño de pantalla */
+/* El degradado termina en negro a 120 px de la cima. Como el arco sale por
+   los laterales, el planeta ocupa todo el ancho del final de la portada y
+   enlaza sin costura con la sección siguiente. */
 .planeta {
   background: linear-gradient(
     to bottom,
@@ -171,50 +229,26 @@
   );
 }
 
-/* Horizonte: atmósfera iluminada y línea de luz, más intensas en el centro.
-   Las máscaras usan vw para atenuarse hacia los bordes de la pantalla sea
-   cual sea el tamaño del planeta. */
-
-.horizonte {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.atmosfera {
-  position: absolute;
-  top: calc(var(--cima) - var(--halo));
-  left: calc(50% - var(--diametro) / 2 - var(--halo));
-  width: calc(var(--diametro) + 2 * var(--halo));
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    transparent calc(100% - var(--halo)),
-    color-mix(in oklab, var(--color-violeta) 70%, transparent)
-      calc(100% - var(--halo)),
-    color-mix(in oklab, var(--color-azul) 20%, transparent)
-      calc(100% - var(--halo) / 2),
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.2) calc(50% - 50vw),
-    #000 50%,
-    rgb(0 0 0 / 0.2) calc(50% + 50vw)
-  );
-}
-
+/* Línea de luz del horizonte: brillante en el centro y casi invisible al
+   llegar a los lados, con una caída suave (curva coseno) y sin tramos rectos.
+   La pantalla ocupa del 25 % al 75 % del ancho de la elipse. */
 .borde {
   border-top: 1px solid
     color-mix(in oklab, var(--color-blanco) 90%, transparent);
   box-shadow: inset 0 20px 36px -24px var(--color-violeta);
   mask-image: linear-gradient(
     90deg,
-    rgb(0 0 0 / 0.15) calc(50% - 50vw),
-    #000 calc(50% - 8vw),
-    #000 calc(50% + 8vw),
-    rgb(0 0 0 / 0.15) calc(50% + 50vw)
+    rgb(0 0 0 / 0.02) 25%,
+    rgb(0 0 0 / 0.11) 30%,
+    rgb(0 0 0 / 0.36) 35%,
+    rgb(0 0 0 / 0.66) 40%,
+    rgb(0 0 0 / 0.91) 45%,
+    #000 50%,
+    rgb(0 0 0 / 0.91) 55%,
+    rgb(0 0 0 / 0.66) 60%,
+    rgb(0 0 0 / 0.36) 65%,
+    rgb(0 0 0 / 0.11) 70%,
+    rgb(0 0 0 / 0.02) 75%
   );
 }
 
@@ -261,7 +295,8 @@
     animation: encender 2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
   }
 
-  .horizonte {
+  .atmosfera,
+  .borde {
     animation: encender 1.6s ease-out 0.1s both;
   }
 

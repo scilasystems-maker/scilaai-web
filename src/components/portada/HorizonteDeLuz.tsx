@@ -78,11 +78,9 @@ export function HorizonteDeLuz() {
       </div>
       <div className={styles.nucleo} />
 
+      <div className={styles.atmosfera} />
       <div className={styles.planeta} />
-      <div className={styles.horizonte}>
-        <div className={styles.atmosfera} />
-        <div className={styles.borde} />
-      </div>
+      <div className={styles.borde} />
       <div className={styles.destello} />
     </ParalajeRaton>
   );
