@@ -1,0 +1,197 @@
+/*
+ * «Qué hacemos»: el fondo noche nace del negro en que termina la portada y
+ * vuelve al negro al final, sin costuras. El visual queda fijo mientras los
+ * pasos pasan a su lado (escritorio) o por debajo (móvil).
+ */
+
+.seccion {
+  padding-block: clamp(6rem, 18svh, 11rem) clamp(7rem, 24svh, 14rem);
+  /* Rampas suaves de 50svh: ni el principio ni el final tienen un borde */
+  background: linear-gradient(
+    to bottom,
+    var(--color-negro),
+    color-mix(in oklab, var(--color-noche) 10%, var(--color-negro)) 10svh,
+    color-mix(in oklab, var(--color-noche) 34%, var(--color-negro)) 20svh,
+    color-mix(in oklab, var(--color-noche) 66%, var(--color-negro)) 30svh,
+    color-mix(in oklab, var(--color-noche) 90%, var(--color-negro)) 40svh,
+    var(--color-noche) 50svh,
+    var(--color-noche) calc(100% - 50svh),
+    color-mix(in oklab, var(--color-noche) 90%, var(--color-negro))
+      calc(100% - 40svh),
+    color-mix(in oklab, var(--color-noche) 66%, var(--color-negro))
+      calc(100% - 30svh),
+    color-mix(in oklab, var(--color-noche) 34%, var(--color-negro))
+      calc(100% - 20svh),
+    color-mix(in oklab, var(--color-noche) 10%, var(--color-negro))
+      calc(100% - 10svh),
+    var(--color-negro)
+  );
+}
+
+.contenido {
+  display: grid;
+  row-gap: clamp(3rem, 8svh, 5rem);
+}
+
+/* Móvil y tableta: el visual se queda fijo bajo la navegación y los pasos
+   desaparecen por debajo de él */
+.lienzo {
+  position: sticky;
+  top: 4rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 34svh;
+  background: var(--color-noche);
+}
+
+.lienzo::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 2.5rem;
+  background: linear-gradient(var(--color-noche), transparent);
+  pointer-events: none;
+}
+
+/* Pasos: tipografía, números y una línea fina que se llena de luz cuando el
+   visual llega a su fase. --encendido va de 0 a 1 (1 sin JavaScript). */
+
+.paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-content: start;
+  min-height: 34svh;
+  padding-top: 1.75rem;
+}
+
+/* La lista termina justo tras el último paso: así el visual acaba su flujo
+   con ese texto todavía a la vista */
+.paso:last-child {
+  min-height: 0;
+}
+
+.paso::before,
+.paso::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+}
+
+.paso::before {
+  background: var(--color-linea);
+}
+
+.paso::after {
+  background: linear-gradient(
+    90deg,
+    var(--color-violeta),
+    var(--color-azul) 55%,
+    transparent
+  );
+  transform-origin: left;
+  scale: var(--encendido, 1) 1;
+}
+
+.numero {
+  grid-row: span 2;
+  padding-top: 0.35rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  /* Violeta aclarado: el violeta puro no llega al contraste AA a este tamaño */
+  color: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--color-violeta) 70%, var(--color-blanco))
+      calc(var(--encendido, 1) * 100%),
+    var(--color-gris)
+  );
+}
+
+.tituloPaso {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: color-mix(
+    in oklab,
+    var(--color-blanco) calc(var(--encendido, 1) * 100%),
+    var(--color-gris)
+  );
+}
+
+.textoPaso {
+  max-width: 26rem;
+  margin-top: 0.5rem;
+  color: var(--color-gris);
+  line-height: 1.6;
+}
+
+@media (width >= 40rem) {
+  .lienzo {
+    top: 4.5rem;
+  }
+}
+
+/* Escritorio: texto a la izquierda y visual a la derecha, fijo en el centro
+   de la pantalla mientras pasan los pasos */
+@media (width >= 64rem) {
+  .contenido {
+    --alto-lienzo: min(64svh, 36rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      "encabezado lienzo"
+      "pasos lienzo";
+    column-gap: clamp(3rem, 7vw, 8rem);
+    row-gap: clamp(4rem, 14svh, 9rem);
+  }
+
+  .encabezado {
+    grid-area: encabezado;
+  }
+
+  .recorrido {
+    display: contents;
+  }
+
+  .lienzo {
+    grid-area: lienzo;
+    align-self: start;
+    top: calc(50svh - var(--alto-lienzo) / 2);
+    height: var(--alto-lienzo);
+    background: none;
+  }
+
+  .lienzo::after {
+    content: none;
+  }
+
+  .pasos {
+    grid-area: pasos;
+  }
+
+  .paso:not(:last-child) {
+    min-height: 40svh;
+  }
+
+  .tituloPaso {
+    font-size: 1.5rem;
+  }
+}
+
+/* Movimiento reducido: estado final directamente, sin pasos espaciados para
+   el scroll ni visual fijo */
+@media (prefers-reduced-motion: reduce) {
+  .lienzo {
+    position: relative;
+    top: auto;
+  }
+
+  .paso,
+  .paso:not(:last-child) {
+    min-height: 0;
+    padding-bottom: 2.5rem;
+  }
+}

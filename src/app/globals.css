@@ -56,6 +56,24 @@
   }
 }
 
+/* Ancho máximo y márgenes laterales de la web. La navegación y el contenido
+   de las secciones comparten esta caja para alinearse con el logo y con
+   «Hablemos». */
+@utility contenedor {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
 @layer base {
   html {
     color-scheme: dark;

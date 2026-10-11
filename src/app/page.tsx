@@ -1,7 +1,8 @@
 import { Navegacion } from "@/components/Navegacion";
 import { Portada } from "@/components/portada/Portada";
+import { QueHacemos } from "@/components/soluciones/QueHacemos";
 
-// Las secciones 02–05 siguen siendo provisionales: solo un título para ver la
+// Las secciones 03–05 siguen siendo provisionales: solo un título para ver la
 // estructura de la página. Se diseñan una a una en las fases siguientes.
 const seccion =
   "flex min-h-svh items-center justify-center border-b border-linea px-4";
@@ -13,9 +14,7 @@ export default function Home() {
       <Navegacion />
       <main>
         <Portada />
-        <section id="soluciones" className={seccion}>
-          <h2 className={titulo}>02 · Qué hacemos</h2>
-        </section>
+        <QueHacemos />
         <section id="discovery" className={seccion}>
           <h2 className={titulo}>03 · Scila Discovery</h2>
         </section>

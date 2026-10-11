@@ -34,7 +34,7 @@ export function Navegacion() {
     >
       <nav
         aria-label="Principal"
-        className="mx-auto flex h-16 max-w-[96rem] items-center justify-between px-5 sm:h-[4.5rem] sm:px-8 lg:px-12"
+        className="contenedor flex h-16 items-center justify-between sm:h-[4.5rem]"
       >
         <a href="#inicio" className="rounded-sm">
           <Logo />
