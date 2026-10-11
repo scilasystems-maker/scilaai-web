@@ -1,7 +1,9 @@
 "use client";
 
 import * as m from "motion/react-m";
+import type { CSSProperties } from "react";
 import type { Mapa } from "./esquema";
+import { MiniNucleo } from "./MiniNucleo";
 import styles from "./Discovery.module.css";
 
 // Segundos entre la aparición de una etapa y la siguiente
@@ -43,7 +45,9 @@ export function describirMapa(mapa: Mapa) {
 }
 
 // Mapa visual de automatización: las etapas aparecen una a una y una línea
-// de luz crece de cada etapa a la siguiente. Sin movimiento, aparece entero.
+// de luz crece de cada etapa a la siguiente. Después, un pulso recorre la
+// línea sin parar, de la entrada al resultado, como datos que fluyen (cada
+// tramo lo recibe del anterior). Sin movimiento, aparece entero y sin pulso.
 export function MapaAutomatizacion({
   mapa,
   reducido,
@@ -64,7 +68,11 @@ export function MapaAutomatizacion({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * RITMO, duration: 0.6, ease: SUAVE }}
         >
-          <span className={styles.marca} aria-hidden="true" />
+          <span className={styles.marca} aria-hidden="true">
+            {etapa.tipo === "sistema" && (
+              <MiniNucleo radio={26} reducido={reducido} className={styles.miniNucleo} />
+            )}
+          </span>
           {i < etapas.length - 1 && (
             <m.span
               className={styles.conector}
@@ -76,7 +84,12 @@ export function MapaAutomatizacion({
                 duration: 0.7,
                 ease: SUAVE,
               }}
-            />
+            >
+              <span
+                className={styles.pulso}
+                style={{ "--tramo": i } as CSSProperties}
+              />
+            </m.span>
           )}
           <p className={styles.nombreEtapa}>{etapa.nombre}</p>
           <p className={`${styles.tituloEtapa} font-display`}>

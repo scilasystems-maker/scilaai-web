@@ -5,8 +5,8 @@ import type { IdTema, Tema } from "./esquema";
 import {
   crearParticulas,
   dibujarConexiones,
+  dibujarEspina,
   dibujarNucleo,
-  dibujarTronco,
   leerPaleta,
   type Punto,
 } from "./nucleo";
@@ -15,19 +15,23 @@ import styles from "./Discovery.module.css";
 type Lado = "derecha" | "izquierda" | "abajo";
 
 type Disposicion = {
-  modo: "constelacion" | "lista";
+  modo: "constelacion" | "espina";
   alto: number;
   nucleo: Punto & { radio: number };
   nodos: (Punto & { lado: Lado })[];
 };
 
 // Ángulo de cada tema alrededor del núcleo, en el orden de TEMAS (grados,
-// 0 = derecha y en el sentido de las agujas del reloj). «Otro proceso» queda
-// abajo, en el eje del núcleo.
-const ANGULOS = [200, 245, 295, 340, 25, 155, 90];
+// 0 = derecha y en el sentido de las agujas del reloj): tres a la izquierda
+// y tres a la derecha, de arriba abajo, en el mismo orden que el teclado.
+// «Otro proceso» va aparte, debajo del núcleo.
+const ANGULOS = [212, 180, 148, 328, 0, 32];
 
-// Por debajo de este ancho, los temas pasan a una lista vertical
+// Por debajo de este ancho, los temas pasan a dos columnas bajo el núcleo
 const ANCHO_CONSTELACION = 900;
+
+// Altura de un tema con la etiqueta debajo del punto («Otro proceso»)
+const ALTO_TEMA_ABAJO = 64;
 
 function calcularDisposicion(
   ancho: number,
@@ -35,56 +39,69 @@ function calcularDisposicion(
   compacto: boolean,
 ): Disposicion {
   if (ancho >= ANCHO_CONSTELACION) {
-    // Cabe en una pantalla junto a la cabecera de la sección
-    const alto = compacto
-      ? 420
-      : Math.round(Math.min(Math.max(altoPantalla - 380, 480), 640));
-    const nucleo = {
-      x: ancho / 2,
-      y: alto / 2,
-      radio: compacto ? 70 : Math.min(150, alto * 0.22),
-    };
-    // Deja sitio a cada lado para la etiqueta más larga
-    const rx = Math.min(470, ancho * 0.36, (ancho / 2 - 210) / 0.94);
-    const ry = alto * (compacto ? 0.34 : 0.4);
+    // El núcleo es el protagonista: crece con la pantalla sin quitar sitio a
+    // las etiquetas de los lados
+    const grande = Math.max(
+      140,
+      Math.min(300, altoPantalla * 0.3 - 42, ancho / 2 - 330),
+    );
+    const radio = compacto ? Math.min(120, grande) : grande;
+    const nucleo = { x: ancho / 2, y: radio + 20, radio };
+    const rx = Math.min(ancho / 2 - 220, radio + 210);
+    const ry = radio * 0.95;
+    const otro = { x: nucleo.x, y: nucleo.y + radio + 36, lado: "abajo" as const };
     return {
       modo: "constelacion",
-      alto,
+      alto: otro.y - 18 + ALTO_TEMA_ABAJO + 8,
       nucleo,
-      nodos: ANGULOS.map((grados) => {
-        const angulo = (grados * Math.PI) / 180;
-        const lado: Lado =
-          grados === 90 ? "abajo" : Math.cos(angulo) < 0 ? "izquierda" : "derecha";
-        return {
-          x: nucleo.x + rx * Math.cos(angulo),
-          y: nucleo.y + ry * Math.sin(angulo),
-          lado,
-        };
-      }),
+      nodos: [
+        ...ANGULOS.map((grados) => {
+          const angulo = (grados * Math.PI) / 180;
+          return {
+            x: nucleo.x + rx * Math.cos(angulo),
+            y: nucleo.y + ry * Math.sin(angulo),
+            lado: (Math.cos(angulo) < 0 ? "izquierda" : "derecha") as Lado,
+          };
+        }),
+        otro,
+      ],
     };
   }
 
-  // Lista: núcleo arriba y temas debajo, en una columna centrada
-  const radio = compacto ? 52 : 76;
-  const nucleo = { x: ancho / 2, y: radio + 28, radio };
-  const x = Math.max(22, ancho / 2 - 118);
-  const primero = nucleo.y + radio + 72;
-  const nodos = ANGULOS.map((_, i) => ({
-    x,
-    y: primero + i * 52,
-    lado: "derecha" as const,
-  }));
-  return { modo: "lista", alto: primero + 6 * 52 + 34, nucleo, nodos };
+  // Espina: núcleo arriba y los temas en dos columnas a ambos lados de una
+  // línea central; así caben todos en la primera pantalla del móvil
+  const radio = compacto ? 64 : Math.min(104, ancho * 0.3);
+  const nucleo = { x: ancho / 2, y: radio + 14, radio };
+  const primeraFila = nucleo.y + radio + 32;
+  const separacion = 50;
+  const otro = {
+    x: nucleo.x,
+    y: primeraFila + 3 * separacion + 4,
+    lado: "abajo" as const,
+  };
+  return {
+    modo: "espina",
+    alto: otro.y - 18 + ALTO_TEMA_ABAJO + 4,
+    nucleo,
+    nodos: [
+      ...ANGULOS.map((_, i) => ({
+        x: nucleo.x + (i % 2 === 0 ? -16 : 16),
+        y: primeraFila + Math.floor(i / 2) * separacion,
+        lado: (i % 2 === 0 ? "izquierda" : "derecha") as Lado,
+      })),
+      otro,
+    ],
+  };
 }
 
 // Coloca el botón para que su punto quede justo en el ancla: el punto está a
-// 22 px del borde (relleno más medio punto) o a 18 px del borde superior
+// 16 px del borde (relleno más medio punto) o a 18 px del borde superior
 function colocar({ x, y }: Punto, lado: Lado) {
   switch (lado) {
     case "derecha":
-      return `translate3d(${x - 22}px, ${y}px, 0) translateY(-50%)`;
+      return `translate3d(${x - 16}px, ${y}px, 0) translateY(-50%)`;
     case "izquierda":
-      return `translate3d(${x + 22}px, ${y}px, 0) translate(-100%, -50%)`;
+      return `translate3d(${x + 16}px, ${y}px, 0) translate(-100%, -50%)`;
     case "abajo":
       return `translate3d(${x}px, ${y - 18}px, 0) translateX(-50%)`;
   }
@@ -135,17 +152,20 @@ export function Escenario({
   const disposicion = medidas
     ? calcularDisposicion(medidas.ancho, medidas.altoPantalla, compacto)
     : null;
-  // El lienzo mide siempre lo que la disposición más alta: así no se estira
-  // mientras el escenario se compacta
-  const altoLienzo = medidas
-    ? calcularDisposicion(medidas.ancho, medidas.altoPantalla, false).alto
-    : 0;
+  // El lienzo mide lo que la disposición más grande y sobresale por arriba y
+  // por abajo para que el halo del núcleo no se corte en línea recta
+  const mayor = medidas
+    ? calcularDisposicion(medidas.ancho, medidas.altoPantalla, false)
+    : null;
+  const lienzoAlto = mayor?.alto ?? 0;
+  const margen = mayor ? Math.round(mayor.nucleo.radio * 0.9) : 0;
   const indiceActivo = temas.findIndex((tema) => tema.id === activo);
 
   // Lo que necesita el bucle de dibujo, sin volver a renderizar React
   const estado = useRef({
     disposicion,
-    altoLienzo,
+    lienzoAlto,
+    margen,
     indiceActivo,
     senal,
     reducido,
@@ -155,7 +175,8 @@ export function Escenario({
   useEffect(() => {
     estado.current = {
       disposicion,
-      altoLienzo,
+      lienzoAlto,
+      margen,
       indiceActivo,
       senal,
       reducido,
@@ -173,8 +194,8 @@ export function Escenario({
     const paleta = leerPaleta(contenedor);
     const particulas = crearParticulas(
       window.matchMedia(`(max-width: ${ANCHO_CONSTELACION - 1}px)`).matches
-        ? 90
-        : 150,
+        ? 130
+        : 240,
     );
     let fotograma = 0;
     let visible = false;
@@ -194,16 +215,19 @@ export function Escenario({
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const ancho = contenedor.clientWidth;
+      const alto = e.lienzoAlto + 2 * e.margen;
       if (
         canvas.width !== Math.round(ancho * dpr) ||
-        canvas.height !== Math.round(e.altoLienzo * dpr)
+        canvas.height !== Math.round(alto * dpr)
       ) {
         canvas.width = Math.round(ancho * dpr);
-        canvas.height = Math.round(e.altoLienzo * dpr);
-        canvas.style.height = `${e.altoLienzo}px`;
+        canvas.height = Math.round(alto * dpr);
+        canvas.style.height = `${alto}px`;
+        canvas.style.top = `${-e.margen}px`;
       }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, ancho, e.altoLienzo);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, e.margen * dpr);
 
       if (e.senal !== senalVista) {
         senalVista = e.senal;
@@ -216,7 +240,8 @@ export function Escenario({
 
       // Las posiciones se acercan suavemente a la disposición nueva; sin
       // movimiento (o en un dibujo suelto) saltan directamente
-      const t = e.reducido || dt === 0 || !posiciones ? 1 : 1 - Math.exp(-dt / 0.22);
+      const t =
+        e.reducido || dt === 0 || !posiciones ? 1 : 1 - Math.exp(-dt / 0.22);
       const anterior = posiciones ?? d;
       posiciones = {
         nucleo: {
@@ -230,7 +255,11 @@ export function Escenario({
         })),
       };
       const objetivoEnergia = e.indiceActivo >= 0 ? 1.3 : 1;
-      energia = mezclar(energia, objetivoEnergia, e.reducido || dt === 0 ? 1 : 1 - Math.exp(-dt / 0.5));
+      energia = mezclar(
+        energia,
+        objetivoEnergia,
+        e.reducido || dt === 0 ? 1 : 1 - Math.exp(-dt / 0.5),
+      );
       giro +=
         dt *
         0.16 *
@@ -269,7 +298,7 @@ export function Escenario({
           tiempo,
         );
       } else {
-        dibujarTronco(
+        dibujarEspina(
           ctx,
           paleta,
           { x: n.x, y: n.y + n.radio * 1.08 },

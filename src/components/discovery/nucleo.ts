@@ -132,6 +132,65 @@ function dibujarAnillos(
   }
 }
 
+// Velos de luz dentro de la esfera, como en las referencias de cristal:
+// bandas curvas que giran y respiran despacio. Se suman a la luz de debajo
+// (mezcla aditiva) y no salen de la esfera.
+const VELOS = [
+  { desfase: 0.6, velocidad: 0.07, ancho: 0.34, tono: "azul" },
+  { desfase: 3.4, velocidad: -0.05, ancho: 0.26, tono: "violeta" },
+] as const;
+
+function dibujarVelos(
+  ctx: CanvasRenderingContext2D,
+  paleta: Paleta,
+  { cx, cy, radio, tiempo, energia }: EstadoNucleo,
+) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radio * 0.985, 0, VUELTA);
+  ctx.clip();
+  ctx.globalCompositeOperation = "lighter";
+  for (const velo of VELOS) {
+    const angulo = velo.desfase + tiempo * velo.velocidad;
+    const inicio = {
+      x: cx + Math.cos(angulo) * radio,
+      y: cy + Math.sin(angulo) * radio,
+    };
+    const dx = Math.cos(angulo + 2.7) * radio + cx - inicio.x;
+    const dy = Math.sin(angulo + 2.7) * radio + cy - inicio.y;
+    const largo = Math.hypot(dx, dy) || 1;
+    const curva = Math.sin(tiempo * 0.35 + velo.desfase) * 0.3 * radio;
+    const mitad = velo.ancho * radio * 0.5;
+    // Punto a lo largo del velo (t de 0 a 1), desplazado en perpendicular
+    const punto = (t: number, desplazamiento: number) => ({
+      x: inicio.x + dx * t - (dy / largo) * desplazamiento,
+      y: inicio.y + dy * t + (dx / largo) * desplazamiento,
+    });
+    const a1 = punto(0.3, curva + mitad);
+    const a2 = punto(0.7, curva * 0.6 + mitad);
+    const b1 = punto(0.3, curva - mitad);
+    const b2 = punto(0.7, curva * 0.6 - mitad);
+    const tono = paleta[velo.tono];
+    const degradado = ctx.createLinearGradient(
+      inicio.x,
+      inicio.y,
+      inicio.x + dx,
+      inicio.y + dy,
+    );
+    degradado.addColorStop(0, color(tono, 0));
+    degradado.addColorStop(0.45, color(tono, 0.26 * energia));
+    degradado.addColorStop(0.75, color(paleta.blanco, 0.06 * energia));
+    degradado.addColorStop(1, color(tono, 0));
+    ctx.fillStyle = degradado;
+    ctx.beginPath();
+    ctx.moveTo(inicio.x, inicio.y);
+    ctx.bezierCurveTo(a1.x, a1.y, a2.x, a2.y, inicio.x + dx, inicio.y + dy);
+    ctx.bezierCurveTo(b2.x, b2.y, b1.x, b1.y, inicio.x, inicio.y);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 export function dibujarNucleo(
   ctx: CanvasRenderingContext2D,
   paleta: Paleta,
@@ -141,33 +200,33 @@ export function dibujarNucleo(
   const { cx, cy, radio, energia, tiempo, pulso } = estado;
   const { blanco, violeta, azul, magenta } = paleta;
 
-  // Halo exterior y luz difusa dentro de la esfera
-  const halo = ctx.createRadialGradient(cx, cy, radio * 0.8, cx, cy, radio * 1.8);
-  halo.addColorStop(0, color(violeta, 0.14 * energia));
-  halo.addColorStop(1, color(violeta, 0));
+  // Halo exterior: la esfera ilumina el espacio que la rodea
+  const halo = ctx.createRadialGradient(cx, cy, radio * 0.85, cx, cy, radio * 1.8);
+  halo.addColorStop(0, color(violeta, 0.22 * energia));
+  halo.addColorStop(0.45, color(azul, 0.06 * energia));
+  halo.addColorStop(1, color(azul, 0));
   ctx.fillStyle = halo;
   ctx.beginPath();
   ctx.arc(cx, cy, radio * 1.8, 0, VUELTA);
   ctx.fill();
 
-  const interior = ctx.createRadialGradient(
-    cx - radio * 0.3,
-    cy - radio * 0.35,
-    0,
-    cx,
-    cy,
-    radio,
-  );
-  interior.addColorStop(0, color(violeta, 0.2 * energia));
-  interior.addColorStop(0.65, color(azul, 0.07 * energia));
-  interior.addColorStop(1, color(azul, 0.03));
-  ctx.fillStyle = interior;
+  // Cuerpo de cristal: más luz cerca del borde que en el centro (Fresnel)
+  const cuerpo = ctx.createRadialGradient(cx, cy, 0, cx, cy, radio);
+  cuerpo.addColorStop(0, color(azul, 0.05));
+  cuerpo.addColorStop(0.6, color(violeta, 0.08 * energia));
+  cuerpo.addColorStop(0.88, color(violeta, 0.2 * energia));
+  cuerpo.addColorStop(0.98, color(blanco, 0.14 * energia));
+  cuerpo.addColorStop(1, color(violeta, 0));
+  ctx.fillStyle = cuerpo;
   ctx.beginPath();
   ctx.arc(cx, cy, radio, 0, VUELTA);
   ctx.fill();
 
+  dibujarVelos(ctx, paleta, estado);
   dibujarAnillos(ctx, paleta, estado, "detras");
 
+  // Las partículas crecen con la esfera, sin pasar de un tamaño fino
+  const tamano = Math.min(Math.max(radio / 140, 0.5), 1.5);
   for (const particula of particulas) {
     const p = proyectar(
       particula.x * 0.92,
@@ -182,35 +241,61 @@ export function dibujarNucleo(
     const alfa = (0.1 + 0.9 * cercania ** 1.6) * energia;
     ctx.fillStyle = color(tono, particula.tono === 2 ? alfa * 0.6 : alfa);
     ctx.beginPath();
-    ctx.arc(p.x, p.y, 0.45 + 1.25 * cercania, 0, VUELTA);
+    ctx.arc(p.x, p.y, (0.45 + 1.25 * cercania) * tamano, 0, VUELTA);
     ctx.fill();
   }
 
-  // Borde de cristal, más luminoso arriba a la izquierda, y un brillo que lo
-  // recorre muy despacio
+  // Borde de cristal, más luminoso arriba a la izquierda. Tres trazos de
+  // grosor y opacidad distintos le dan brillo propio sin filtros.
   const borde = ctx.createLinearGradient(
     cx - radio,
     cy - radio,
     cx + radio,
     cy + radio,
   );
-  borde.addColorStop(0, color(blanco, 0.85));
-  borde.addColorStop(0.35, color(violeta, 0.55));
-  borde.addColorStop(0.7, color(azul, 0.18));
-  borde.addColorStop(1, color(violeta, 0.4));
+  borde.addColorStop(0, color(blanco, 0.95));
+  borde.addColorStop(0.35, color(violeta, 0.7));
+  borde.addColorStop(0.7, color(azul, 0.3));
+  borde.addColorStop(1, color(violeta, 0.55));
   ctx.strokeStyle = borde;
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.arc(cx, cy, radio, 0, VUELTA);
-  ctx.stroke();
+  const grosorBorde = Math.max(radio / 120, 0.6);
+  for (const [grosor, alfa] of [
+    [9, 0.07],
+    [3.5, 0.2],
+    [1.2, 1],
+  ]) {
+    ctx.globalAlpha = alfa * Math.min(energia, 1.15);
+    ctx.lineWidth = grosor * grosorBorde;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radio, 0, VUELTA);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
 
+  // Un brillo recorre el borde muy despacio
   const inicioBrillo = -2.4 + Math.sin(tiempo * 0.12) * 0.5;
-  ctx.strokeStyle = color(blanco, 0.45 * energia);
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = color(blanco, 0.55 * energia);
+  ctx.lineWidth = 2.2 * grosorBorde;
   ctx.lineCap = "round";
   ctx.beginPath();
   ctx.arc(cx, cy, radio, inicioBrillo, inicioBrillo + 0.9);
   ctx.stroke();
+
+  // Reflejo suave arriba a la izquierda, como en una esfera de cristal
+  const reflejo = ctx.createRadialGradient(
+    cx - radio * 0.42,
+    cy - radio * 0.48,
+    0,
+    cx - radio * 0.42,
+    cy - radio * 0.48,
+    radio * 0.42,
+  );
+  reflejo.addColorStop(0, color(blanco, 0.16 * energia));
+  reflejo.addColorStop(1, color(blanco, 0));
+  ctx.fillStyle = reflejo;
+  ctx.beginPath();
+  ctx.arc(cx - radio * 0.42, cy - radio * 0.48, radio * 0.42, 0, VUELTA);
+  ctx.fill();
 
   dibujarAnillos(ctx, paleta, estado, "delante");
 
@@ -236,41 +321,53 @@ export function dibujarNucleo(
   }
 }
 
-// Versión en lista (móvil): una curva baja del núcleo al primer tema y una
-// línea vertical une los demás. El tramo hasta el tema elegido se ilumina; el
-// último, hasta «Otro proceso», es discontinuo.
-export function dibujarTronco(
+// Versión móvil: una espina de luz baja del núcleo entre las dos columnas de
+// temas y cada tema se engancha a ella con una rama corta. El tramo hasta el
+// tema elegido se ilumina; el último, hasta «Otro proceso», es discontinuo.
+export function dibujarEspina(
   ctx: CanvasRenderingContext2D,
   paleta: Paleta,
   origen: Punto,
   nodos: Punto[],
   activo: number,
 ) {
-  const hueco = 9; // separación alrededor de cada punto
-  for (const [i, hasta] of nodos.entries()) {
-    const desde = i === 0 ? origen : nodos[i - 1];
-    const iluminado = activo >= 0 && i <= activo;
-    ctx.strokeStyle = iluminado
-      ? color(paleta.violeta, 0.8)
-      : color(paleta.azul, activo >= 0 ? 0.14 : 0.3);
-    ctx.lineWidth = iluminado ? 1.3 : 1;
-    ctx.setLineDash(i === nodos.length - 1 ? [3, 6] : []);
+  const final = nodos[nodos.length - 1];
+  const ultimaFila = nodos[nodos.length - 2].y;
+  const linea = (
+    desde: Punto,
+    hasta: Punto,
+    iluminada: boolean,
+    discontinua = false,
+  ) => {
+    ctx.strokeStyle = iluminada
+      ? color(paleta.violeta, 0.85)
+      : color(paleta.azul, activo >= 0 ? 0.16 : 0.34);
+    ctx.lineWidth = iluminada ? 1.3 : 1;
+    ctx.setLineDash(discontinua ? [3, 6] : []);
     ctx.beginPath();
-    if (i === 0) {
-      ctx.moveTo(desde.x, desde.y);
-      ctx.bezierCurveTo(
-        desde.x,
-        desde.y + 36,
-        hasta.x,
-        hasta.y - 44,
-        hasta.x,
-        hasta.y - hueco,
-      );
-    } else {
-      ctx.moveTo(desde.x, desde.y + hueco);
-      ctx.lineTo(hasta.x, hasta.y - hueco);
-    }
+    ctx.moveTo(desde.x, desde.y);
+    ctx.lineTo(hasta.x, hasta.y);
     ctx.stroke();
+  };
+
+  linea(origen, { x: origen.x, y: ultimaFila }, false);
+  if (activo >= 0) {
+    const hastaY = Math.min(nodos[activo].y, ultimaFila);
+    linea(origen, { x: origen.x, y: hastaY }, true);
+  }
+  linea(
+    { x: origen.x, y: ultimaFila },
+    { x: final.x, y: final.y - 9 },
+    activo === nodos.length - 1,
+    true,
+  );
+  for (const [i, nodo] of nodos.slice(0, -1).entries()) {
+    const lado = Math.sign(nodo.x - origen.x);
+    linea(
+      { x: origen.x, y: nodo.y },
+      { x: nodo.x - lado * 9, y: nodo.y },
+      i === activo,
+    );
   }
   ctx.setLineDash([]);
 }
