@@ -25,7 +25,7 @@ type Disposicion = {
 // 0 = derecha y en el sentido de las agujas del reloj): tres a la izquierda
 // y tres a la derecha, de arriba abajo, en el mismo orden que el teclado.
 // «Otro proceso» va aparte, debajo del núcleo.
-const ANGULOS = [212, 180, 148, 328, 0, 32];
+const ANGULOS = [218, 180, 142, 322, 0, 38];
 
 // Por debajo de este ancho, los temas pasan a dos columnas bajo el núcleo
 const ANCHO_CONSTELACION = 900;
@@ -39,17 +39,28 @@ function calcularDisposicion(
   compacto: boolean,
 ): Disposicion {
   if (ancho >= ANCHO_CONSTELACION) {
-    // El núcleo es el protagonista: crece con la pantalla sin quitar sitio a
-    // las etiquetas de los lados
+    // El núcleo crece con la pantalla, pero deja espacio a las conexiones:
+    // los temas quedan lejos y las líneas se leen como un sistema de nodos
     const grande = Math.max(
-      140,
-      Math.min(300, altoPantalla * 0.3 - 42, ancho / 2 - 330),
+      120,
+      Math.min(200, altoPantalla * 0.2 - 28, ancho / 2 - 440),
     );
-    const radio = compacto ? Math.min(120, grande) : grande;
-    const nucleo = { x: ancho / 2, y: radio + 20, radio };
-    const rx = Math.min(ancho / 2 - 220, radio + 210);
-    const ry = radio * 0.95;
-    const otro = { x: nucleo.x, y: nucleo.y + radio + 36, lado: "abajo" as const };
+    const radio = compacto ? Math.min(100, grande) : grande;
+    const rx = Math.min(ancho / 2 - 230, radio + (compacto ? 250 : 290));
+    const ry = radio + (compacto ? 70 : 110);
+    // Los temas de arriba no deben salirse del escenario
+    const alturaLateral = ry * Math.sin((38 * Math.PI) / 180);
+    const nucleo = {
+      x: ancho / 2,
+      y: Math.max(radio, alturaLateral) + 26,
+      radio,
+    };
+    // «Otro proceso», bien separado bajo el núcleo
+    const otro = {
+      x: nucleo.x,
+      y: nucleo.y + radio + (compacto ? 70 : 90),
+      lado: "abajo" as const,
+    };
     return {
       modo: "constelacion",
       alto: otro.y - 18 + ALTO_TEMA_ABAJO + 8,
@@ -70,13 +81,13 @@ function calcularDisposicion(
 
   // Espina: núcleo arriba y los temas en dos columnas a ambos lados de una
   // línea central; así caben todos en la primera pantalla del móvil
-  const radio = compacto ? 64 : Math.min(104, ancho * 0.3);
+  const radio = compacto ? 64 : Math.min(96, ancho * 0.28);
   const nucleo = { x: ancho / 2, y: radio + 14, radio };
-  const primeraFila = nucleo.y + radio + 32;
+  const primeraFila = nucleo.y + radio + 46;
   const separacion = 50;
   const otro = {
     x: nucleo.x,
-    y: primeraFila + 3 * separacion + 4,
+    y: primeraFila + 2 * separacion + 66,
     lado: "abajo" as const,
   };
   return {

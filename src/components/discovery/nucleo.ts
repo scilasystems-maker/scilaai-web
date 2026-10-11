@@ -132,12 +132,23 @@ function dibujarAnillos(
   }
 }
 
-// Velos de luz dentro de la esfera, como en las referencias de cristal:
-// bandas curvas que giran y respiran despacio. Se suman a la luz de debajo
-// (mezcla aditiva) y no salen de la esfera.
+// Velos de luz dentro de la esfera, como reflejos suaves en el cristal:
+// arcos curvos que giran y respiran muy despacio. Cada uno son varios trazos
+// superpuestos, del más ancho y tenue al más fino, para que se vea difuso.
+// Se suman a la luz de debajo (mezcla aditiva) y no salen de la esfera.
+// Posición, radios y giro, relativos al radio de la esfera; arco en radianes.
 const VELOS = [
-  { desfase: 0.6, velocidad: 0.07, ancho: 0.34, tono: "azul" },
-  { desfase: 3.4, velocidad: -0.05, ancho: 0.26, tono: "violeta" },
+  { x: -0.12, y: 0.1, rx: 0.78, ry: 0.42, giro: 0.5, velocidad: 0.05, desde: 3.5, hasta: 5.7, tono: "azul" },
+  { x: 0.18, y: -0.06, rx: 0.62, ry: 0.36, giro: -0.8, velocidad: -0.04, desde: 0.3, hasta: 2.4, tono: "violeta" },
+  { x: -0.08, y: -0.28, rx: 0.5, ry: 0.26, giro: 0.15, velocidad: 0.03, desde: 3.9, hasta: 5.2, tono: "blanco" },
+] as const;
+
+// Ancho (relativo al radio) y opacidad de cada trazo de un velo
+const TRAZOS_DE_VELO = [
+  [0.34, 0.02],
+  [0.2, 0.03],
+  [0.1, 0.045],
+  [0.04, 0.055],
 ] as const;
 
 function dibujarVelos(
@@ -150,43 +161,27 @@ function dibujarVelos(
   ctx.arc(cx, cy, radio * 0.985, 0, VUELTA);
   ctx.clip();
   ctx.globalCompositeOperation = "lighter";
+  ctx.lineCap = "round";
   for (const velo of VELOS) {
-    const angulo = velo.desfase + tiempo * velo.velocidad;
-    const inicio = {
-      x: cx + Math.cos(angulo) * radio,
-      y: cy + Math.sin(angulo) * radio,
-    };
-    const dx = Math.cos(angulo + 2.7) * radio + cx - inicio.x;
-    const dy = Math.sin(angulo + 2.7) * radio + cy - inicio.y;
-    const largo = Math.hypot(dx, dy) || 1;
-    const curva = Math.sin(tiempo * 0.35 + velo.desfase) * 0.3 * radio;
-    const mitad = velo.ancho * radio * 0.5;
-    // Punto a lo largo del velo (t de 0 a 1), desplazado en perpendicular
-    const punto = (t: number, desplazamiento: number) => ({
-      x: inicio.x + dx * t - (dy / largo) * desplazamiento,
-      y: inicio.y + dy * t + (dx / largo) * desplazamiento,
-    });
-    const a1 = punto(0.3, curva + mitad);
-    const a2 = punto(0.7, curva * 0.6 + mitad);
-    const b1 = punto(0.3, curva - mitad);
-    const b2 = punto(0.7, curva * 0.6 - mitad);
-    const tono = paleta[velo.tono];
-    const degradado = ctx.createLinearGradient(
-      inicio.x,
-      inicio.y,
-      inicio.x + dx,
-      inicio.y + dy,
-    );
-    degradado.addColorStop(0, color(tono, 0));
-    degradado.addColorStop(0.45, color(tono, 0.26 * energia));
-    degradado.addColorStop(0.75, color(paleta.blanco, 0.06 * energia));
-    degradado.addColorStop(1, color(tono, 0));
-    ctx.fillStyle = degradado;
-    ctx.beginPath();
-    ctx.moveTo(inicio.x, inicio.y);
-    ctx.bezierCurveTo(a1.x, a1.y, a2.x, a2.y, inicio.x + dx, inicio.y + dy);
-    ctx.bezierCurveTo(b2.x, b2.y, b1.x, b1.y, inicio.x, inicio.y);
-    ctx.fill();
+    const respiro = Math.sin(tiempo * 0.3 + velo.giro * 3) * 0.12;
+    const rotacion = velo.giro + tiempo * velo.velocidad;
+    // El reflejo blanco, aún más tenue
+    const intensidad = energia * (velo.tono === "blanco" ? 0.6 : 1);
+    for (const [ancho, alfa] of TRAZOS_DE_VELO) {
+      ctx.strokeStyle = color(paleta[velo.tono], alfa * intensidad);
+      ctx.lineWidth = ancho * radio;
+      ctx.beginPath();
+      ctx.ellipse(
+        cx + velo.x * radio,
+        cy + velo.y * radio,
+        velo.rx * radio,
+        velo.ry * radio,
+        rotacion,
+        velo.desde - respiro,
+        velo.hasta + respiro,
+      );
+      ctx.stroke();
+    }
   }
   ctx.restore();
 }
@@ -380,38 +375,43 @@ export type Conexion = {
   activa: boolean;
 };
 
-// Líneas finas del núcleo a cada tema. La del tema elegido brilla más y por
-// ella viaja un destello.
+// Líneas del núcleo a cada tema, con un destello que viaja por ellas del
+// núcleo hacia fuera, escalonado para que el conjunto se lea como un sistema
+// conectado. La línea del tema elegido brilla más y su destello es más vivo.
 export function dibujarConexiones(
   ctx: CanvasRenderingContext2D,
   paleta: Paleta,
   conexiones: Conexion[],
   tiempo: number,
 ) {
-  for (const { desde, hasta, intensidad, discontinua, activa } of conexiones) {
+  for (const [i, conexion] of conexiones.entries()) {
+    const { desde, hasta, intensidad, discontinua, activa } = conexion;
     const degradado = ctx.createLinearGradient(desde.x, desde.y, hasta.x, hasta.y);
-    degradado.addColorStop(0, color(paleta.violeta, (activa ? 0.9 : 0.5) * intensidad));
-    degradado.addColorStop(1, color(paleta.azul, (activa ? 0.6 : 0.16) * intensidad));
+    degradado.addColorStop(0, color(paleta.violeta, (activa ? 0.95 : 0.7) * intensidad));
+    degradado.addColorStop(1, color(paleta.azul, (activa ? 0.7 : 0.38) * intensidad));
     ctx.strokeStyle = degradado;
-    ctx.lineWidth = activa ? 1.3 : 1;
-    ctx.setLineDash(discontinua ? [3, 6] : []);
+    ctx.lineWidth = activa ? 1.4 : 1.1;
+    ctx.setLineDash(discontinua ? [4, 5] : []);
     ctx.beginPath();
     ctx.moveTo(desde.x, desde.y);
     ctx.lineTo(hasta.x, hasta.y);
     ctx.stroke();
 
-    if (activa) {
-      const f = (tiempo / 2.4) % 1;
-      const x = desde.x + (hasta.x - desde.x) * f;
-      const y = desde.y + (hasta.y - desde.y) * f;
-      const destello = ctx.createRadialGradient(x, y, 0, x, y, 9);
-      destello.addColorStop(0, color(paleta.blanco, 0.9 * Math.sin(f * Math.PI)));
-      destello.addColorStop(1, color(paleta.violeta, 0));
-      ctx.fillStyle = destello;
-      ctx.beginPath();
-      ctx.arc(x, y, 9, 0, VUELTA);
-      ctx.fill();
-    }
+    const periodo = activa ? 2.4 : 5.5;
+    const f = ((tiempo + i * 0.9) / periodo) % 1;
+    const x = desde.x + (hasta.x - desde.x) * f;
+    const y = desde.y + (hasta.y - desde.y) * f;
+    const tamano = activa ? 9 : 6;
+    const destello = ctx.createRadialGradient(x, y, 0, x, y, tamano);
+    destello.addColorStop(
+      0,
+      color(paleta.blanco, (activa ? 0.9 : 0.5) * intensidad * Math.sin(f * Math.PI)),
+    );
+    destello.addColorStop(1, color(paleta.violeta, 0));
+    ctx.fillStyle = destello;
+    ctx.beginPath();
+    ctx.arc(x, y, tamano, 0, VUELTA);
+    ctx.fill();
   }
   ctx.setLineDash([]);
 }
