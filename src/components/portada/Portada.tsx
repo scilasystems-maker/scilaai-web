@@ -4,11 +4,14 @@ import { HorizonteDeLuz } from "./HorizonteDeLuz";
 
 // Portada (#inicio). El texto entra con una animación CSS corta y escalonada
 // que no depende de JavaScript. El titular se ve desde el primer pintado.
+// El hueco inferior deja sitio al horizonte; en pantallas bajas (móvil en
+// horizontal) la portada crece con el texto y necesita un mínimo fijo para
+// que el arco no toque el botón.
 export function Portada() {
   return (
     <section
       id="inicio"
-      className="relative isolate flex min-h-svh flex-col items-center justify-center px-5 pt-24 pb-[24svh] text-center sm:px-8 sm:pt-28"
+      className="relative isolate flex min-h-svh flex-col items-center justify-center px-5 pt-24 pb-[max(24svh,9rem)] text-center sm:px-8 sm:pt-28"
     >
       <HorizonteDeLuz />
 

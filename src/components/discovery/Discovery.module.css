@@ -118,12 +118,14 @@
   color: var(--color-blanco);
 }
 
-.tema[data-estado="atenuado"] {
-  opacity: 0.45;
+/* Los demás temas se apagan, pero siguen siendo botones: se atenúa el punto
+   de luz y el nombre conserva su contraste (AA) */
+.tema[data-estado="atenuado"] .punto {
+  opacity: 0.35;
 }
 
-.tema[data-estado="atenuado"]:hover,
-.tema[data-estado="atenuado"]:focus-visible {
+.tema[data-estado="atenuado"]:hover .punto,
+.tema[data-estado="atenuado"]:focus-visible .punto {
   opacity: 1;
 }
 
@@ -132,6 +134,7 @@
   flex: none;
   width: 0.75rem;
   height: 0.75rem;
+  transition: opacity 0.4s;
 }
 
 .punto::before,

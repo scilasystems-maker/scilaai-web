@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+
+// Dirección pública de la web: metadatos, sitemap, robots y datos
+// estructurados salen de aquí
+export const URL_SITIO = "https://scilaai.com";
+export const NOMBRE_SITIO = "Scila AI";
+export const TITULO_INICIO = "Scila AI — Inteligencia artificial a medida";
+export const DESCRIPCION_INICIO =
+  "Diseñamos sistemas inteligentes que transforman tareas repetitivas en procesos automatizados, adaptados a tu negocio.";
+
+// Metadatos completos de una página. Open Graph y Twitter no se heredan a
+// trozos del layout: si una página define los suyos, sustituyen a los del
+// layout, así que se repiten aquí en un solo sitio.
+export function metadatosDePagina({
+  titulo,
+  descripcion,
+  ruta,
+}: {
+  titulo?: string;
+  descripcion: string;
+  ruta: string;
+}): Metadata {
+  // Sin título propio (la portada), se usa el título de inicio
+  const tituloCompartido = titulo ? `${titulo} — ${NOMBRE_SITIO}` : TITULO_INICIO;
+  return {
+    ...(titulo && { title: titulo }),
+    description: descripcion,
+    alternates: { canonical: ruta },
+    openGraph: {
+      type: "website",
+      locale: "es_ES",
+      siteName: NOMBRE_SITIO,
+      url: ruta,
+      title: tituloCompartido,
+      description: descripcion,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: tituloCompartido,
+      description: descripcion,
+    },
+  };
+}

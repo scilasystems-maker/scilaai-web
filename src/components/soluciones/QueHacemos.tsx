@@ -34,7 +34,7 @@ export function QueHacemos() {
           </p>
           <h2
             id="soluciones-titulo"
-            className="mt-6 max-w-[20ch] font-display text-[clamp(2rem,1.25rem+2.4vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-blanco"
+            className={`mt-6 max-w-[20ch] font-display text-[clamp(2rem,1.25rem+2.4vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-blanco ${styles.titulo}`}
           >
             {/* Cada frase empieza en su propia línea */}
             No necesitas adaptarte a una herramienta.{" "}

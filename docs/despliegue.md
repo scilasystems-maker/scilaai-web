@@ -1,0 +1,261 @@
+# Guía de despliegue de scilaai.com
+
+Esta guía explica, paso a paso, cómo publicar la web en el VPS de Hostinger con EasyPanel. No hace falta saber de servidores: basta con seguir los pasos en orden.
+
+**Cómo funciona.** EasyPanel descarga el código desde GitHub, construye la web con el `Dockerfile` del repositorio y la pone en marcha. Su proxy recibe las visitas que llegan al dominio, se encarga del certificado HTTPS y se las pasa a la web por el puerto **3000** del contenedor. No hay que abrir puertos ni instalar nada más.
+
+> Los nombres de los botones de EasyPanel están en inglés y pueden cambiar un poco según la versión. Si alguno no coincide, busca el más parecido.
+
+---
+
+## Antes de empezar
+
+Ten a mano:
+
+- **Acceso a hPanel de Hostinger** (dominio y VPS).
+- **La IP del VPS.** En hPanel: *VPS* → tu servidor → en el resumen aparece la dirección IPv4 (cuatro números separados por puntos).
+- **Acceso a EasyPanel.** Desde hPanel (botón para gestionar el panel del VPS) o en `http://IP-DEL-VPS:3000`.
+- **El repositorio:** [github.com/scilasystems-maker/scilaai-web](https://github.com/scilasystems-maker/scilaai-web) (privado), rama `main`.
+- **Los datos SMTP del buzón que enviará los mensajes del formulario:** servidor, puerto, usuario y contraseña. Si el correo está en Hostinger, normalmente el servidor es `smtp.hostinger.com` y el puerto `465`.
+
+---
+
+## Paso 1 · Dar acceso a EasyPanel al repositorio privado
+
+Como el repositorio es privado, EasyPanel necesita un permiso de lectura (un *token* de GitHub).
+
+1. En GitHub, con la cuenta `scilasystems-maker`: foto de perfil → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. Rellena:
+   - **Token name:** `EasyPanel`.
+   - **Expiration:** un año, por ejemplo. Apúntate la fecha: cuando caduque habrá que crear otro.
+   - **Repository access:** *Only select repositories* → `scilaai-web`.
+   - **Permissions** → *Repository permissions* → **Contents: Read-only**.
+3. Pulsa **Generate token** y copia el token (empieza por `github_pat_`). GitHub solo lo enseña una vez.
+4. En EasyPanel: **Settings** → apartado **GitHub** → pega el token y guarda.
+
+> Si EasyPanel no consigue leer el repositorio con ese token, crea uno de tipo *classic* (en la misma pantalla de GitHub, *Tokens (classic)*) con el permiso `repo`.
+
+---
+
+## Paso 2 · Crear el proyecto y el servicio de la web
+
+1. En EasyPanel, **Create Project** → nombre: `scilaai`.
+2. Dentro del proyecto: **+ Service** → **App** → nombre: `web`.
+3. Pestaña **Source** → **GitHub**:
+   - **Owner:** `scilasystems-maker`
+   - **Repository:** `scilaai-web`
+   - **Branch:** `main`
+   - **Build path:** `/`
+   - Guarda.
+4. Pestaña **Build** → elige **Dockerfile** (archivo: `Dockerfile`) y guarda.
+
+---
+
+## Paso 3 · Variables de entorno
+
+En la pestaña **Environment** del servicio `web`, pega esto y rellena los valores:
+
+```env
+SMTP_HOST=smtp.hostinger.com
+SMTP_PORT=465
+SMTP_USER=info@scilaai.com
+SMTP_PASS=contraseña-del-buzón
+CONTACTO_DESTINO=clientes@scilaai.com
+```
+
+| Variable | Qué es |
+|---|---|
+| `SMTP_HOST` | Servidor de correo saliente de tu proveedor. |
+| `SMTP_PORT` | `465` (conexión cifrada SSL). Usa `587` solo si tu proveedor lo pide. |
+| `SMTP_USER` | Buzón que envía los mensajes del formulario. También es el remitente. |
+| `SMTP_PASS` | Contraseña de ese buzón. Solo vive en EasyPanel, nunca en el código. |
+| `CONTACTO_DESTINO` | A dónde llegan los mensajes del formulario: `clientes@scilaai.com`. |
+
+Guarda. Las variables de Umami (analítica) se añaden en el paso 8. `ANTHROPIC_API_KEY` y `PANEL_INGESTA_*` no hacen falta todavía: son para la versión de Discovery con Claude, que aún no está activada.
+
+> **Importante:** sin las variables SMTP, la web funciona pero el formulario de contacto da error al enviar. Así ningún mensaje se pierde sin que nadie se entere.
+
+---
+
+## Paso 4 · Primer despliegue
+
+1. Pulsa **Deploy** (arriba, en el servicio `web`).
+2. Abre los registros de la compilación. La primera vez tarda unos minutos: instala dependencias y compila la web.
+3. Es normal ver este aviso mientras falten los datos legales de la empresa:
+
+   ```
+   ⚠  DATOS LEGALES PENDIENTES en src/lib/empresa.ts: ...
+   ```
+
+   Es solo un aviso, no un error: la compilación sigue. Pero **no se debe publicar en scilaai.com hasta completarlos** (ver la lista de comprobación).
+4. Cuando termine, el servicio debe aparecer en verde (en marcha).
+
+---
+
+## Paso 5 · Probar en el dominio de pruebas
+
+Antes de tocar scilaai.com, comprueba que todo funciona en una dirección provisional.
+
+1. Pestaña **Domains** del servicio. EasyPanel suele crear un dominio de pruebas automático que termina en `.easypanel.host`. Si no aparece, usa un subdominio propio, por ejemplo `pruebas.scilaai.com`. Para eso, crea en Hostinger un registro **A** con nombre `pruebas` que apunte a la IP del VPS (cómo hacerlo: paso 6) y añádelo en EasyPanel como en el paso 7.
+2. Comprueba que el puerto del dominio es **3000**.
+3. Abre la dirección y revisa:
+   - [ ] La portada carga y las secciones se ven bien (también en el móvil).
+   - [ ] Scila Discovery: elige un tema y una opción y se dibuja el mapa.
+   - [ ] El formulario envía y el mensaje llega a `clientes@scilaai.com`. Mira también la carpeta de spam. Al pulsar «Responder», el correo debe ir a la dirección que escribiste en el formulario.
+   - [ ] Las páginas `/privacidad`, `/aviso-legal` y `/cookies` se abren.
+   - [ ] Una dirección inventada (por ejemplo, `/prueba`) muestra la página «Esta página no existe».
+
+> En el dominio de pruebas, los enlaces para compartir, el sitemap y la dirección «oficial» de cada página ya apuntan a `https://scilaai.com`. Es lo correcto: Google no tomará la dirección de pruebas como una copia.
+
+---
+
+## Paso 6 · Apuntar scilaai.com al VPS (DNS en Hostinger)
+
+Ahora mismo el dominio apunta a una página de aparcamiento de Hostinger. Hay que cambiarlo para que apunte al VPS.
+
+1. En hPanel: **Dominios** → `scilaai.com` → **DNS** (registros DNS / zona DNS).
+2. Busca el registro de tipo **A** con nombre **@**. Trae una IP de aparcamiento de Hostinger. **Edítalo** y pon la **IP del VPS**.
+3. Registro de **www**:
+   - Si es de tipo **A**, cámbialo también a la IP del VPS.
+   - Si es un **CNAME** que apunta a `scilaai.com`, déjalo como está.
+4. Si hay registros **AAAA** (direcciones IPv6) para `@` o `www` que apuntan al aparcamiento, **bórralos**. Si no, algunos visitantes seguirían viendo la página de aparcamiento.
+5. **No toques** los registros **MX**, ni los **TXT** (SPF, DKIM) ni los **CNAME** del correo. Son los del buzón.
+
+El cambio tarda desde unos minutos hasta unas horas en llegar a todo el mundo. Para comprobarlo, abre PowerShell y escribe:
+
+```powershell
+nslookup scilaai.com
+```
+
+Cuando la respuesta muestre la IP del VPS, pasa al paso 7.
+
+---
+
+## Paso 7 · Añadir scilaai.com en EasyPanel con HTTPS
+
+1. En el servicio `web` → **Domains** → **Add Domain**:
+   - **Host:** `scilaai.com`
+   - **HTTPS:** activado
+   - **Port:** `3000`
+   - **Certificate resolver:** escribe **`letsencrypt`** a mano. EasyPanel no lo rellena solo y, sin él, no se crea el certificado.
+2. Repite con **Host:** `www.scilaai.com` (mismos datos). La web redirige automáticamente `www.scilaai.com` a `scilaai.com`.
+3. Espera uno o dos minutos y abre `https://scilaai.com`. Debe aparecer el candado del navegador.
+4. Abre `https://www.scilaai.com`: debe llevarte a `https://scilaai.com`.
+
+> Si el certificado no aparece, casi siempre es porque el DNS aún no apunta al VPS (vuelve al paso 6) o porque falta `letsencrypt` en el certificate resolver.
+
+---
+
+## Paso 8 · Instalar Umami (analítica sin cookies) y conectarlo
+
+Umami cuenta las visitas sin cookies y sin datos personales. Por eso la web no necesita aviso de cookies.
+
+### 8.1 · Instalarlo
+
+1. En Hostinger, crea un registro **A** con nombre `analitica` que apunte a la **IP del VPS** (como en el paso 6).
+2. En EasyPanel, dentro del proyecto `scilaai`: **+ Service** → **Templates** → busca **Umami** → créalo. La plantilla instala Umami y su base de datos.
+3. En el servicio de Umami → **Domains**: añade `analitica.scilaai.com` con HTTPS activado y `letsencrypt` escrito en el certificate resolver. El puerto lo trae la plantilla; no lo cambies.
+4. Abre `https://analitica.scilaai.com`. El usuario inicial de Umami es `admin` y la contraseña, `umami`. **Cámbiala nada más entrar** (*Settings* → *Profile*).
+
+### 8.2 · Dar de alta la web en Umami
+
+1. En Umami: **Settings** → **Websites** → **Add website**.
+   - **Name:** `Scila AI`
+   - **Domain:** `scilaai.com`
+2. Guarda, entra en la web recién creada y copia su **Website ID**. Es un código largo con guiones, del tipo `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+
+### 8.3 · Conectar la web con Umami
+
+1. En EasyPanel, servicio `web` → **Environment**, añade:
+
+   ```env
+   NEXT_PUBLIC_UMAMI_URL=https://analitica.scilaai.com
+   NEXT_PUBLIC_UMAMI_WEBSITE_ID=el-website-id-copiado
+   ```
+
+2. Pulsa **Deploy**. Estas dos variables se graban en la web **al compilar**: si se añaden o se cambian, siempre hay que volver a desplegar. El `Dockerfile` las recibe como argumentos de compilación.
+3. Comprueba que ha funcionado: abre `https://scilaai.com`, botón derecho → **Ver código fuente de la página** y busca `script.js`. Debe aparecer `https://analitica.scilaai.com/script.js`.
+4. En Umami, abre la vista **Realtime** (tiempo real) y visita la web: tu visita aparece en unos segundos.
+
+> Si `script.js` no aparece en el código fuente, EasyPanel no ha pasado las variables a la compilación. Busca en la pestaña **Build** un apartado de argumentos de compilación (*build args*), añade ahí las mismas dos variables y vuelve a desplegar.
+>
+> La protección de la web (Content-Security-Policy) permite automáticamente la dirección de Umami en cuanto existen estas variables al compilar: no hay que tocar nada más.
+>
+> Algunos bloqueadores de publicidad bloquean Umami. Es normal que una parte de las visitas no se cuente.
+
+---
+
+## Lista de comprobación antes de publicar
+
+No anuncies scilaai.com hasta tener todo marcado:
+
+- [ ] **Datos legales completos** en `src/lib/empresa.ts`: titular, NIF, domicilio y datos registrales. Después, push a GitHub y **Deploy**. Para comprobarlo:
+  - El registro de compilación ya no muestra «⚠ DATOS LEGALES PENDIENTES».
+  - En `/aviso-legal` y `/privacidad` no queda ningún «[Pendiente]».
+  - Si algún dato no aplica (por ejemplo, los datos registrales si la actividad es de un autónomo), no lo dejes vacío: hay que ajustar el texto legal.
+- [ ] **Buzón `info@scilaai.com` creado.** Es la dirección que aparece en la web y en los textos legales.
+- [ ] **`clientes@scilaai.com` recibe correo** (buzón propio o alias). Es el destino del formulario.
+- [ ] **SMTP funcionando:** una prueba desde el formulario llega a `clientes@scilaai.com`, no cae en spam y «Responder» va al visitante.
+- [ ] **Fecha de los textos legales** (`fechaActualizacion` en `src/lib/empresa.ts`) correcta.
+- [ ] **HTTPS:** candado en `https://scilaai.com` y `www.scilaai.com` redirige a `scilaai.com`.
+- [ ] **Móvil:** portada, Discovery y formulario revisados en un teléfono real.
+- [ ] *(Opcional)* **Umami** cuenta las visitas.
+
+## Después de publicar
+
+- Borra el dominio de pruebas en EasyPanel (pestaña **Domains**) y, si creaste `pruebas.scilaai.com`, su registro A en Hostinger.
+- *(Opcional)* En [Google Search Console](https://search.google.com/search-console), añade la propiedad `scilaai.com` (se verifica con un registro TXT en el DNS de Hostinger) y envía el sitemap: `https://scilaai.com/sitemap.xml`.
+
+---
+
+## Actualizar la web más adelante
+
+1. Sube los cambios a la rama `main` de GitHub (push).
+2. En EasyPanel, servicio `web` → **Deploy**.
+
+Si quieres que se despliegue sola con cada push, activa el despliegue automático del servicio (*Auto Deploy*). Según la versión de EasyPanel, puede pedirte que copies una dirección de *webhook* en GitHub: repositorio → **Settings** → **Webhooks** → **Add webhook**.
+
+Mientras se compila la versión nueva, la anterior sigue en marcha. Al cambiar de una a otra puede haber unos segundos de corte.
+
+---
+
+## Si algo falla
+
+| Qué pasa | Causa probable | Qué hacer |
+|---|---|---|
+| La compilación falla al empezar | EasyPanel no puede leer el repositorio | Revisa el token de GitHub (paso 1): puede haber caducado. |
+| La compilación se corta con «heap out of memory» | Al VPS le falta memoria para compilar | Cierra servicios que no uses o amplía la memoria del VPS (o añade *swap*). |
+| «502 Bad Gateway» o «Service unavailable» | El puerto del dominio no es 3000, o la web se ha parado | Revisa el puerto en **Domains** y mira los registros (**Logs**) del servicio. |
+| Sale la página de aparcamiento de Hostinger | El DNS aún apunta al aparcamiento (o queda un AAAA) | Repite el paso 6 y espera a que `nslookup` muestre la IP del VPS. |
+| No hay candado (HTTPS) | Falta `letsencrypt` o el DNS no apuntaba aún al VPS | Paso 7: escribe `letsencrypt` y vuelve a guardar el dominio. |
+| El formulario dice que no se ha podido enviar | Variables SMTP vacías o incorrectas | Mira los **Logs**: «Falta la configuración SMTP» significa variables vacías; un error de autenticación, usuario o contraseña mal. Corrige en **Environment** y pulsa **Deploy**. |
+| Umami no cuenta visitas | Variables añadidas sin volver a desplegar, o un bloqueador | Paso 8.3: **Deploy** y comprobación de `script.js`. Prueba sin bloqueador. |
+
+---
+
+## Notas técnicas
+
+**Imagen Docker.** Node 24 en tres etapas (dependencias, compilación y ejecución). Solo contiene el servidor *standalone* de Next.js, se ejecuta con el usuario sin privilegios `node` y escucha en el puerto 3000. No usa nginx porque la web tiene rutas de servidor (el formulario). Los textos legales (`docs/legal/*.md`) entran en la imagen porque las páginas legales se generan a partir de ellos.
+
+**Cuándo se lee cada variable.**
+
+| Variables | Se leen | Si cambian |
+|---|---|---|
+| `NEXT_PUBLIC_UMAMI_URL`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Al compilar (quedan grabadas en la web) | **Deploy** obligatorio |
+| `SMTP_*`, `CONTACTO_DESTINO` | Con la web en marcha | **Deploy** (o reinicio del servicio) |
+
+**Cabeceras de seguridad.** Todas las páginas se sirven con:
+
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy`: cámara, micrófono, geolocalización, pagos, USB y *topics* desactivados
+- `X-Frame-Options: DENY` y `frame-ancestors 'none'`: nadie puede mostrar la web dentro de otra
+- `Content-Security-Policy`: solo se cargan recursos del propio dominio, más Umami si está configurado
+
+La CSP permite scripts en línea (`'unsafe-inline'`) porque Next.js los inserta en las páginas estáticas. La alternativa (un *nonce* por visita) obligaría a generar cada página en cada visita y la web perdería velocidad. Si algún día se inserta un servicio externo (un vídeo, un calendario de citas, un chat…), hay que añadir su dominio a la CSP en `next.config.ts`. Si no, el navegador lo bloqueará.
+
+**`www` → sin `www`.** Las visitas a `www.scilaai.com` se redirigen de forma permanente (308) a `scilaai.com` (en `next.config.ts`).
+
+**Límite de envíos por IP.** El formulario limita los envíos por IP. Para identificar la IP usa la cabecera `X-Real-IP` que añade el proxy de EasyPanel. El contador vive en memoria: se reinicia con cada despliegue, y es normal.
+
+**Discovery con Claude (fase B).** Aún no está activada. Cuando se active, harán falta `ANTHROPIC_API_KEY`, `PANEL_INGESTA_URL` y `PANEL_INGESTA_SECRET`. Antes de publicarla, hay que actualizar la política de privacidad.

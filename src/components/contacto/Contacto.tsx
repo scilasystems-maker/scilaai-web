@@ -9,7 +9,7 @@ export function Contacto() {
       <div className="contenedor grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <header className="lg:pt-2">
           <p className="text-xs font-medium tracking-[0.24em] text-gris uppercase sm:text-[0.8125rem]">
-            Hagamos algo inteligente
+            03 — Hagamos algo inteligente
           </p>
           <h2
             id="contacto-titulo"

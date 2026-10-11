@@ -18,8 +18,10 @@ npm-debug.log*
 .claude
 .playwright-mcp
 
-# Documentación y archivos que la imagen no necesita
+# Documentación y archivos que la imagen no necesita. Los textos legales sí:
+# las páginas /aviso-legal, /privacidad y /cookies se generan a partir de ellos
 docs
+!docs/legal
 README.md
 CLAUDE.md
 AGENTS.md

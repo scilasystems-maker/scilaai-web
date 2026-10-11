@@ -300,6 +300,7 @@ export function FormularioContacto({
               id="contacto-politica"
               href="/privacidad"
               target="_blank"
+              prefetch={false}
               className="rounded-sm text-blanco underline decoration-violeta underline-offset-[0.25em]"
             >
               Política de privacidad
@@ -441,6 +442,7 @@ function InformacionBasica({
         {email}. Más información en la{" "}
         <Link
           href="/privacidad"
+          prefetch={false}
           className="rounded-sm text-blanco/85 underline decoration-gris/60 underline-offset-[0.25em] hover:text-blanco"
         >
           Política de privacidad

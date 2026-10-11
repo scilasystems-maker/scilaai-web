@@ -148,8 +148,15 @@
     row-gap: clamp(4rem, 14svh, 9rem);
   }
 
+  /* El titular se mide con su columna, no con la pantalla: a 1024 px la
+     columna es estrecha y «La tecnología debe» tiene que caber en una línea */
   .encabezado {
     grid-area: encabezado;
+    container-type: inline-size;
+  }
+
+  .titulo {
+    font-size: min(1.25rem + 2.4vw, 3.25rem, 10.5cqi);
   }
 
   .recorrido {

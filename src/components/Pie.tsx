@@ -35,8 +35,11 @@ export async function Pie() {
           <ul className="flex flex-wrap gap-x-7 gap-y-2">
             {ENLACES.map(({ href, texto }) => (
               <li key={href}>
+                {/* Sin precarga: las páginas legales se visitan poco y la
+                    portada ya la precarga la navegación */}
                 <Link
                   href={href}
+                  prefetch={false}
                   className="inline-flex min-h-11 items-center rounded-sm text-sm text-gris transition-[color] duration-300 hover:text-blanco sm:min-h-0"
                 >
                   {texto}

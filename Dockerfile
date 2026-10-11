@@ -22,7 +22,13 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ENV NODE_ENV=production
+# Umami (analítica): sus variables públicas se graban en la web al compilar,
+# así que llegan como argumentos de compilación. Vacías = sin analítica.
+ARG NEXT_PUBLIC_UMAMI_URL=""
+ARG NEXT_PUBLIC_UMAMI_WEBSITE_ID=""
+ENV NODE_ENV=production \
+    NEXT_PUBLIC_UMAMI_URL=$NEXT_PUBLIC_UMAMI_URL \
+    NEXT_PUBLIC_UMAMI_WEBSITE_ID=$NEXT_PUBLIC_UMAMI_WEBSITE_ID
 RUN npm run build
 
 # 3 · Ejecución: solo lo imprescindible y con el usuario sin privilegios "node"

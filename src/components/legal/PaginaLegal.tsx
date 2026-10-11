@@ -40,7 +40,7 @@ function aHtml(markdown: string) {
 export async function PaginaLegal({ documento }: { documento: DocumentoLegal }) {
   const html = aHtml(await leerDocumento(documento));
   return (
-    <main className={styles.pagina}>
+    <main id="contenido" className={styles.pagina}>
       <article
         className={`contenedor ${styles.texto}`}
         dangerouslySetInnerHTML={{ __html: html }}
