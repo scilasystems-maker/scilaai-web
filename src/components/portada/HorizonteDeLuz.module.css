@@ -1,21 +1,23 @@
 /*
- * Fondo de la portada: un amanecer visto desde la órbita. La luz nace detrás
- * del horizonte de un planeta, justo bajo el titular. Todo es CSS y SVG: sin
- * imágenes y sin JavaScript para dibujarlo.
+ * Fondo de la portada: una nebulosa de luz púrpura recogida en un cuenco
+ * luminoso. La geometría viene de la portada (Portada.module.css): el pie del
+ * botón está a --bajo del final de la portada, así que todo se coloca desde
+ * abajo y queda siempre en el mismo sitio respecto al texto.
+ *
+ * La luz son nubes de degradados elípticos superpuestas. Cada nube deriva,
+ * cambia de forma y respira a su ritmo (ciclos de 20 a 40 s) animando solo
+ * transform y opacity: lo mueve la tarjeta gráfica, sin repintar.
+ *
+ * Detrás del texto solo hay púrpura saturado, nunca lavanda ni blanco: el
+ * púrpura apenas tiene luminancia y el texto blanco conserva el contraste AA.
  */
 
 .escena {
-  --cima: 84%; /* altura de la cima del horizonte, desde arriba */
-  /* Cuánto baja el arco desde la cima hasta los laterales. El porcentaje (del
-     alto) garantiza que los extremos salgan por los lados y nunca por las
-     esquinas inferiores; los vw evitan que se curve de más en pantallas
-     estrechas y altas. */
-  --caida: min(5%, 10vw);
-  /* Semieje vertical del planeta. La elipse es el doble de ancha que la
-     pantalla, así que en los laterales el arco ha bajado 1 − √3/2 ≈ 0,134
-     veces el semieje: para que baje justo la caída, mide caída / 0,134 */
-  --semieje: calc(var(--caida) * 7.464);
-  --atmosfera: 1.18; /* tamaño de la atmósfera respecto al planeta */
+  /* Alturas medidas desde el final de la portada */
+  --y-boton: calc(var(--bajo) + var(--alto-boton) / 2); /* centro del botón */
+  --y-suelo: calc(var(--bajo) - var(--hueco)); /* punto más bajo del cuenco */
+  /* Franja de neblina: entre el subtítulo y el botón */
+  --y-bruma: calc(var(--y-boton) + 2rem);
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -23,378 +25,463 @@
   pointer-events: none;
 }
 
-/* Las últimas filas de la portada, siempre por debajo del arco, acaban en
-   negro puro: enlaza sin costura con la sección siguiente aunque la pantalla
-   sea tan baja que el degradado del planeta no haya terminado */
+/* Del cuenco hacia abajo la luz se funde con el negro: el final de la
+   portada enlaza sin costura con «Qué hacemos» */
 .escena::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 40px;
-  background: linear-gradient(to bottom, transparent, var(--color-negro));
+  height: var(--y-suelo);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--color-negro) 10%, transparent) 30%,
+    color-mix(in oklab, var(--color-negro) 40%, transparent) 55%,
+    color-mix(in oklab, var(--color-negro) 78%, transparent) 78%,
+    var(--color-negro)
+  );
 }
 
-@media (min-width: 640px) {
-  .escena {
-    --cima: 82%;
-    --caida: min(8%, 8vw);
-  }
-}
-
-@media (min-width: 1024px) {
-  .escena {
-    --cima: 81%;
-    --caida: min(9.5%, 6vw);
-  }
-}
-
-/* Estrellas: se desvanecen al acercarse al horizonte */
-
+/* Estrellas: más densas arriba y apagándose al llegar a la luz. Con el ratón,
+   el cielo entero se desplaza un poco. Aparecen al terminar de dibujarse. */
 .estrellas {
   position: absolute;
-  inset: 0;
-  color: var(--color-blanco);
-  translate: calc(var(--raton-x, 0) * -8px) calc(var(--raton-y, 0) * -5px);
-  mask-image: linear-gradient(to bottom, #000 30%, transparent 78%);
+  top: -0.75rem;
+  left: -0.75rem;
+  width: calc(100% + 1.5rem);
+  height: calc(100% - var(--y-suelo));
+  translate: calc(var(--raton-x, 0) * -10px) calc(var(--raton-y, 0) * -6px);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 38%,
+    rgb(0 0 0 / 0.45) 60%,
+    transparent 84%
+  );
+  opacity: 0;
+  transition: opacity 1.8s ease-out;
 }
 
-.capaEstrellas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: currentColor;
+.estrellas[data-listo] {
+  opacity: 1;
 }
 
-@media (max-width: 767px) {
-  .soloAncho {
-    display: none;
-  }
-}
-
-/* Luz ambiental: violeta en el centro, azul hacia la izquierda y magenta en
-   la esquina inferior derecha. Nace a la altura del horizonte. */
+/* Luz: todas las nubes se mueven juntas con el ratón, un poco más que las
+   estrellas, como si estuvieran más cerca */
 
 .luz {
   position: absolute;
   inset: 0;
-  translate: calc(var(--raton-x, 0) * -22px) calc(var(--raton-y, 0) * -10px);
+  translate: calc(var(--raton-x, 0) * -16px) calc(var(--raton-y, 0) * -8px);
 }
 
-.luzVioleta,
-.luzAzul,
-.luzMagenta,
-.nucleo {
+/* Cada nube se centra en su punto (left, bottom) */
+.nube {
   position: absolute;
-  translate: -50% -50%;
+  translate: -50% 50%;
 }
 
-.luzVioleta {
-  left: 50%;
-  top: var(--cima);
-  width: 190vw;
-  height: 95%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-violeta) 55%, transparent),
-    color-mix(in oklab, var(--color-violeta) 20%, transparent) 45%,
-    transparent
-  );
-}
-
-.luzAzul {
-  left: 28%;
-  top: var(--cima);
-  width: 170vw;
-  height: 65%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-azul) 34%, transparent),
-    color-mix(in oklab, var(--color-azul) 10%, transparent) 55%,
-    transparent
-  );
-}
-
-.luzMagenta {
-  left: 98%;
-  top: 98%;
-  width: 130vw;
-  height: 70%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-magenta) 38%, transparent),
-    color-mix(in oklab, var(--color-magenta) 10%, transparent) 50%,
-    transparent
-  );
-}
-
-/* Núcleo: la luz más intensa, asomando por la cima del horizonte */
-.nucleo {
-  left: 50%;
-  top: var(--cima);
-  width: 125vw;
-  height: 24%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-blanco) 85%, transparent),
-    color-mix(in oklab, var(--color-violeta) 55%, transparent) 38%,
-    transparent
-  );
-}
-
-/* En escritorio la luz decae antes hacia arriba: el subtítulo gris mantiene
-   un contraste AA sobre el resplandor */
-@media (min-width: 1024px) {
-  .luzVioleta {
-    width: min(115vw, 1700px);
-    height: 100%;
-  }
-
-  .luzAzul {
-    width: min(95vw, 1400px);
-    height: 75%;
-  }
-
-  .luzMagenta {
-    width: min(75vw, 1100px);
-    height: 100%;
-  }
-
-  .nucleo {
-    width: min(62vw, 900px);
-    height: 28%;
-  }
-}
-
-/* Atmósfera: la luz que abraza el borde del planeta. Es una elipse con el
-   mismo centro que el planeta y algo mayor, dibujada detrás de él: solo asoma
-   la franja que queda por encima del horizonte. Se atenúa hacia los lados;
-   la máscara mide lo mismo que la pantalla para que sus porcentajes vayan de
-   un lateral al otro. */
+/* Atmósfera: el púrpura de fondo que envuelve el cuenco y rellena los huecos
+   entre nubes */
 .atmosfera {
-  position: absolute;
-  top: calc(var(--cima) - (var(--atmosfera) - 1) * var(--semieje));
-  left: calc(50% - 100% * var(--atmosfera));
-  width: calc(200% * var(--atmosfera));
-  height: calc(2 * var(--semieje) * var(--atmosfera));
+  left: 50%;
+  bottom: calc(var(--y-suelo) + 6rem);
+  width: max(125%, 44rem);
+  height: 44rem;
   background: radial-gradient(
     closest-side,
-    color-mix(in oklab, var(--color-violeta) 70%, transparent)
-      calc(100% / var(--atmosfera)),
-    color-mix(in oklab, var(--color-azul) 20%, transparent)
-      calc(50% + 50% / var(--atmosfera)),
+    color-mix(in oklab, var(--color-purpura) 40%, transparent),
+    color-mix(in oklab, var(--color-purpura) 27%, transparent) 30%,
+    color-mix(in oklab, var(--color-purpura) 12%, transparent) 58%,
+    color-mix(in oklab, var(--color-purpura) 3%, transparent) 82%,
     transparent
   );
-  mask-size: calc(50% / var(--atmosfera)) 100%;
-  mask-position: center;
-  mask-repeat: no-repeat;
+}
+
+/* Neblina que cruza la pantalla entre el subtítulo y el botón: dos bancos de
+   nubes irregulares, más intensos cerca del centro */
+.brumaIzquierda {
+  left: 25%;
+  bottom: var(--y-bruma);
+  width: max(70%, 30rem);
+  height: 15rem;
+  background:
+    radial-gradient(
+      30% 34% at 30% 55%,
+      color-mix(in oklab, var(--color-purpura) 52%, transparent),
+      color-mix(in oklab, var(--color-purpura) 33%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 14%, transparent) 58%,
+      color-mix(in oklab, var(--color-purpura) 4%, transparent) 82%,
+      transparent
+    ),
+    radial-gradient(
+      26% 32% at 66% 52%,
+      color-mix(in oklab, var(--color-purpura) 70%, transparent),
+      color-mix(in oklab, var(--color-purpura) 44%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 19%, transparent) 58%,
+      color-mix(in oklab, var(--color-purpura) 5%, transparent) 82%,
+      transparent
+    ),
+    radial-gradient(
+      18% 36% at 20% 62%,
+      color-mix(in oklab, var(--color-azul) 32%, transparent),
+      color-mix(in oklab, var(--color-azul) 20%, transparent) 30%,
+      color-mix(in oklab, var(--color-azul) 8%, transparent) 58%,
+      transparent
+    );
+}
+
+.brumaDerecha {
+  left: 75%;
+  bottom: calc(var(--y-bruma) - 0.5rem);
+  width: max(70%, 30rem);
+  height: 15rem;
+  background:
+    radial-gradient(
+      26% 32% at 36% 52%,
+      color-mix(in oklab, var(--color-purpura) 66%, transparent),
+      color-mix(in oklab, var(--color-purpura) 41%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 18%, transparent) 58%,
+      color-mix(in oklab, var(--color-purpura) 5%, transparent) 82%,
+      transparent
+    ),
+    radial-gradient(
+      28% 34% at 70% 48%,
+      color-mix(in oklab, var(--color-purpura) 56%, transparent),
+      color-mix(in oklab, var(--color-purpura) 35%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 15%, transparent) 58%,
+      color-mix(in oklab, var(--color-purpura) 4%, transparent) 82%,
+      transparent
+    ),
+    radial-gradient(
+      20% 38% at 78% 58%,
+      color-mix(in oklab, var(--color-purpura) 52%, transparent),
+      color-mix(in oklab, var(--color-purpura) 32%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 13%, transparent) 58%,
+      transparent
+    );
+}
+
+/* Púrpura eléctrico que rellena el cuenco: un cuerpo central muy intenso y
+   dos lóbulos laterales desiguales */
+.lobulos {
+  left: 50%;
+  bottom: calc(var(--y-suelo) + 7rem);
+  width: max(min(110%, 96rem), 34rem);
+  height: 26rem;
+  background:
+    radial-gradient(
+      30% 34% at 50% 52%,
+      color-mix(in oklab, var(--color-purpura) 94%, transparent),
+      color-mix(in oklab, var(--color-purpura) 82%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 42%, transparent) 62%,
+      color-mix(in oklab, var(--color-purpura) 10%, transparent) 86%,
+      transparent
+    ),
+    radial-gradient(
+      18% 30% at 30% 46%,
+      color-mix(in oklab, var(--color-purpura) 62%, transparent),
+      color-mix(in oklab, var(--color-purpura) 40%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 17%, transparent) 58%,
+      color-mix(in oklab, var(--color-purpura) 4%, transparent) 82%,
+      transparent
+    ),
+    radial-gradient(
+      18% 30% at 69% 46%,
+      color-mix(in oklab, var(--color-purpura) 84%, transparent),
+      color-mix(in oklab, var(--color-purpura) 54%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 23%, transparent) 58%,
+      color-mix(in oklab, var(--color-purpura) 6%, transparent) 82%,
+      transparent
+    ),
+    radial-gradient(
+      26% 22% at 50% 78%,
+      color-mix(in oklab, var(--color-purpura) 86%, transparent),
+      color-mix(in oklab, var(--color-purpura) 55%, transparent) 30%,
+      color-mix(in oklab, var(--color-purpura) 23%, transparent) 58%,
+      transparent
+    );
+}
+
+/* La luz que se derrama por debajo del cuenco */
+.bajoCuenco {
+  left: 50%;
+  bottom: calc(var(--y-suelo) - 2.5rem);
+  width: max(70%, 28rem);
+  height: 16rem;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-purpura) 90%, transparent),
+    color-mix(in oklab, var(--color-purpura) 62%, transparent) 30%,
+    color-mix(in oklab, var(--color-purpura) 26%, transparent) 58%,
+    color-mix(in oklab, var(--color-purpura) 5%, transparent) 82%,
+    transparent
+  );
+}
+
+/* Núcleo casi blanco justo debajo del botón, algo desplazado a la derecha:
+   tres focos desiguales sobre un halo lavanda. Los focos se funden en el halo
+   sin pasar por un púrpura oscuro, que dibujaría un anillo. */
+.nucleo {
+  left: 54%;
+  bottom: calc(var(--y-boton) - 4.25rem);
+  width: clamp(20rem, 42vw, 52rem);
+  height: clamp(13rem, 20vw, 21rem);
+  background:
+    radial-gradient(
+      33% 42% at 48% 56%,
+      var(--color-blanco),
+      color-mix(in oklab, var(--color-blanco) 95%, transparent) 44%,
+      color-mix(in oklab, var(--color-lavanda) 62%, transparent) 72%,
+      transparent
+    ),
+    radial-gradient(
+      20% 26% at 64% 40%,
+      color-mix(in oklab, var(--color-blanco) 94%, transparent),
+      color-mix(in oklab, var(--color-lavanda) 55%, transparent) 54%,
+      transparent
+    ),
+    radial-gradient(
+      22% 22% at 36% 68%,
+      color-mix(in oklab, var(--color-blanco) 86%, transparent),
+      color-mix(in oklab, var(--color-lavanda) 50%, transparent) 52%,
+      transparent
+    ),
+    radial-gradient(
+      46% 48% at 50% 54%,
+      color-mix(in oklab, var(--color-lavanda) 68%, transparent),
+      color-mix(in oklab, var(--color-lavanda) 42%, var(--color-purpura) 8%) 30%,
+      color-mix(in oklab, var(--color-purpura) 34%, transparent) 58%,
+      color-mix(in oklab, var(--color-purpura) 12%, transparent) 80%,
+      transparent
+    );
+}
+
+/* Esquina inferior derecha: un rojo intenso en el borde que se abre en
+   magenta hacia el centro. Como en todas las nubes, cada degradado acaba
+   dentro de su caja: si no, al moverse se vería el corte. */
+.fuego {
+  left: 100%;
+  bottom: calc(var(--y-suelo) + 1.5rem);
+  width: max(100%, 34rem);
+  height: 42rem;
+  background:
+    radial-gradient(
+      16% 46% at 50% 52%,
+      color-mix(in oklab, var(--color-rojo) 74%, transparent),
+      color-mix(in oklab, var(--color-rojo) 56%, transparent) 30%,
+      color-mix(in oklab, var(--color-magenta) 38%, transparent) 60%,
+      color-mix(in oklab, var(--color-magenta) 10%, transparent) 84%,
+      transparent
+    ),
+    radial-gradient(
+      26% 36% at 34% 62%,
+      color-mix(in oklab, var(--color-magenta) 64%, transparent),
+      color-mix(in oklab, var(--color-magenta) 40%, transparent) 30%,
+      color-mix(in oklab, var(--color-magenta) 17%, transparent) 58%,
+      color-mix(in oklab, var(--color-magenta) 4%, transparent) 82%,
+      transparent
+    );
+}
+
+/* Cuenco: el borde inferior de una elipse más ancha que la pantalla. Es más
+   brillante en el centro y se difumina al subir por los lados (la máscara).
+   Como el borde solo existe abajo, además se va afinando hacia los extremos. */
+
+.cuenco {
+  position: absolute;
+  inset: 0;
   mask-image: linear-gradient(
     90deg,
     rgb(0 0 0 / 0.15),
-    rgb(0 0 0 / 0.23) 10%,
-    rgb(0 0 0 / 0.44) 20%,
-    rgb(0 0 0 / 0.71) 30%,
-    rgb(0 0 0 / 0.92) 40%,
+    rgb(0 0 0 / 0.55) 14%,
+    rgb(0 0 0 / 0.9) 32%,
     #000 50%,
-    rgb(0 0 0 / 0.92) 60%,
-    rgb(0 0 0 / 0.71) 70%,
-    rgb(0 0 0 / 0.44) 80%,
-    rgb(0 0 0 / 0.23) 90%,
+    rgb(0 0 0 / 0.9) 68%,
+    rgb(0 0 0 / 0.55) 86%,
     rgb(0 0 0 / 0.15)
   );
 }
 
-/* Planeta: cuerpo oscuro que tapa la luz que nace detrás. Es una elipse el
-   doble de ancha que la pantalla, así que solo se ve su mitad central y el
-   horizonte sale por los laterales. */
-
-.planeta,
-.borde {
+/* La elipse mide --m veces el ancho de la pantalla. En los laterales el arco
+   ha subido k = 1 − √(1 − 1/m²) veces su semieje vertical: para que suba
+   justo --subida, el semieje mide --subida / k. */
+.aro {
+  --m: 1.12;
+  --k: 0.5497;
   position: absolute;
-  top: var(--cima);
-  left: -50%;
-  width: 200%;
-  height: calc(2 * var(--semieje));
-  border-radius: 50%;
-}
-
-/* El degradado termina en negro a 120 px de la cima. Como el arco sale por
-   los laterales, el planeta ocupa todo el ancho del final de la portada y
-   enlaza sin costura con la sección siguiente. */
-.planeta {
-  background: linear-gradient(
-    to bottom,
-    var(--color-noche),
-    var(--color-negro) 120px
-  );
-}
-
-/* Línea de luz del horizonte: brillante en el centro y casi invisible al
-   llegar a los lados, con una caída suave (curva coseno) y sin tramos rectos.
-   La pantalla ocupa del 25 % al 75 % del ancho de la elipse. */
-.borde {
-  border-top: 1px solid
-    color-mix(in oklab, var(--color-blanco) 90%, transparent);
-  box-shadow: inset 0 20px 36px -24px var(--color-violeta);
-  mask-image: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.02) 25%,
-    rgb(0 0 0 / 0.11) 30%,
-    rgb(0 0 0 / 0.36) 35%,
-    rgb(0 0 0 / 0.66) 40%,
-    rgb(0 0 0 / 0.91) 45%,
-    #000 50%,
-    rgb(0 0 0 / 0.91) 55%,
-    rgb(0 0 0 / 0.66) 60%,
-    rgb(0 0 0 / 0.36) 65%,
-    rgb(0 0 0 / 0.11) 70%,
-    rgb(0 0 0 / 0.02) 75%
-  );
-}
-
-/* Destello horizontal sobre la cima, como el de una lente de cine */
-.destello {
-  position: absolute;
-  top: var(--cima);
   left: 50%;
-  width: min(64vw, 920px);
-  height: 1px;
-  translate: -50% -50%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in oklab, var(--color-violeta) 35%, transparent) 25%,
-    var(--color-blanco) 50%,
-    color-mix(in oklab, var(--color-violeta) 35%, transparent) 75%,
-    transparent
-  );
+  bottom: var(--y-suelo);
+  width: calc(var(--m) * 100%);
+  height: calc(2 * var(--subida) / var(--k));
+  translate: -50% 0;
+  border-radius: 50%;
+  border-bottom: 2px solid
+    color-mix(in oklab, var(--color-blanco) 80%, var(--color-lavanda));
+  box-shadow:
+    0 0.35rem 0.9rem -0.35rem
+      color-mix(in oklab, var(--color-lavanda) 70%, transparent),
+    inset 0 -0.5rem 1.2rem -0.7rem
+      color-mix(in oklab, var(--color-lavanda) 80%, transparent),
+    inset 0 -3rem 4.5rem -3rem
+      color-mix(in oklab, var(--color-purpura) 55%, transparent);
 }
 
-.destello::after {
-  content: "";
-  position: absolute;
-  inset: -10px 25%;
+@media (width >= 40rem) {
+  .aro {
+    --m: 1.2;
+    --k: 0.4472;
+  }
+}
+
+@media (width >= 64rem) {
+  .aro {
+    --m: 1.3;
+    --k: 0.3609;
+  }
+}
+
+/* Brillo en el punto más bajo del cuenco, donde la luz es más intensa */
+.destello {
+  left: 50%;
+  bottom: var(--y-suelo);
+  width: max(min(40%, 36rem), 15rem);
+  height: 2.25rem;
   background: radial-gradient(
     closest-side,
-    color-mix(in oklab, var(--color-violeta) 45%, transparent),
+    color-mix(in oklab, var(--color-blanco) 70%, transparent),
+    color-mix(in oklab, var(--color-lavanda) 40%, transparent) 30%,
+    color-mix(in oklab, var(--color-purpura) 15%, transparent) 62%,
     transparent
   );
 }
 
-/* Movimiento. Con movimiento reducido no se anima nada: todo queda en su
-   estado final. */
+/* Movimiento. Con movimiento reducido no se anima nada: todo queda quieto en
+   su sitio. */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Al cargar, la luz amanece desde detrás del horizonte */
+  /* Al cargar, la luz se enciende desde el fondo del cuenco */
   .luz {
-    animation: amanecer 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: encender 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Después, cada nube a su ritmo. Los retrasos negativos hacen que cada
+     una empiece en un punto distinto de su ciclo. */
+  .brumaIzquierda {
+    animation:
+      derivaIzquierda 34s ease-in-out -9s infinite,
+      respirar 23s ease-in-out -4s infinite;
+  }
+
+  .brumaDerecha {
+    animation:
+      derivaDerecha 38s ease-in-out -21s infinite,
+      respirar 27s ease-in-out -13s infinite;
+  }
+
+  .lobulos {
+    animation: derivaLobulos 29s ease-in-out -7s infinite;
   }
 
   .nucleo,
   .destello {
-    animation: encender 2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    animation: latido 21s ease-in-out infinite;
   }
 
-  .atmosfera,
-  .borde {
-    animation: encender 1.6s ease-out 0.1s both;
-  }
-
-  .estrellas {
-    animation: encender 3s ease-out both;
-  }
-
-  /* Después, cada luz deriva muy despacio y algunas estrellas titilan */
-  .luzVioleta {
-    animation: derivaVioleta 26s ease-in-out infinite alternate;
-  }
-
-  .luzAzul {
-    animation: derivaAzul 34s ease-in-out infinite alternate;
-  }
-
-  .luzMagenta {
-    animation: derivaMagenta 40s ease-in-out infinite alternate;
-  }
-
-  .titileoLento {
-    animation: titilar 9s ease-in-out infinite alternate;
-  }
-
-  .titileoRapido {
-    animation: titilar 5s ease-in-out -2s infinite alternate;
+  .fuego {
+    animation: derivaFuego 40s ease-in-out -16s infinite;
   }
 }
 
-/* En pantallas táctiles, una sola deriva de todo el conjunto: menos capas
-   animadas para no cargar el móvil */
+/* En pantallas táctiles, menos capas animadas: el núcleo late y la neblina
+   de la izquierda deriva; el resto queda quieto */
 @media (prefers-reduced-motion: no-preference) and (hover: none),
   (prefers-reduced-motion: no-preference) and (pointer: coarse) {
-  .luzVioleta,
-  .luzAzul,
-  .luzMagenta,
-  .titileoLento,
-  .titileoRapido {
+  .brumaDerecha,
+  .lobulos,
+  .fuego {
     animation: none;
-  }
-
-  .luz {
-    animation:
-      amanecer 2.4s cubic-bezier(0.16, 1, 0.3, 1) both,
-      derivaConjunto 30s ease-in-out 2.4s infinite alternate;
   }
 }
 
-@keyframes amanecer {
-  from {
-    opacity: 0;
-    transform: translateY(8%);
+@media (prefers-reduced-motion: reduce) {
+  .estrellas {
+    transition: none;
   }
 }
 
 @keyframes encender {
   from {
     opacity: 0;
+    transform: translateY(4%) scale(0.94);
   }
 }
 
-@keyframes derivaVioleta {
-  from {
-    transform: translate(-3%, 2%) scale(1);
+@keyframes derivaIzquierda {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1, 1);
   }
-  to {
-    transform: translate(3%, -1%) scale(1.06);
+  35% {
+    transform: translate(4%, -7%) rotate(2deg) scale(1.08, 0.9);
   }
-}
-
-@keyframes derivaAzul {
-  from {
-    transform: translate(4%, 0) scale(1.06);
-  }
-  to {
-    transform: translate(-4%, 3%) scale(1);
+  70% {
+    transform: translate(-3%, 5%) rotate(-1.5deg) scale(0.94, 1.1);
   }
 }
 
-@keyframes derivaMagenta {
-  from {
+@keyframes derivaDerecha {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1, 1);
+  }
+  40% {
+    transform: translate(-5%, 4%) rotate(-2deg) scale(0.92, 1.08);
+  }
+  75% {
+    transform: translate(3%, -6%) rotate(1.5deg) scale(1.08, 0.94);
+  }
+}
+
+@keyframes derivaLobulos {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1, 1);
+  }
+  50% {
+    transform: rotate(-2.5deg) scale(1.06, 0.95);
+  }
+}
+
+@keyframes latido {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06, 1.03);
+    opacity: 0.82;
+  }
+}
+
+@keyframes derivaFuego {
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
-    opacity: 0.85;
+    opacity: 0.9;
   }
-  to {
-    transform: translate(-5%, -4%) scale(1.08);
+  50% {
+    transform: translate(-6%, -5%) scale(1.1);
     opacity: 1;
   }
 }
 
-@keyframes derivaConjunto {
-  to {
-    transform: translate(2%, -2%) scale(1.04);
+@keyframes respirar {
+  0%,
+  100% {
+    opacity: 1;
   }
-}
-
-@keyframes titilar {
-  to {
-    opacity: 0.4;
+  50% {
+    opacity: 0.72;
   }
 }

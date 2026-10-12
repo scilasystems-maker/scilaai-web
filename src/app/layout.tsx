@@ -3,6 +3,7 @@ import { Inter, Sora } from "next/font/google";
 import Script from "next/script";
 import { Navegacion } from "@/components/Navegacion";
 import { Pie } from "@/components/Pie";
+import { ReflejoCristal } from "@/components/ReflejoCristal";
 import {
   DESCRIPCION_INICIO,
   NOMBRE_SITIO,
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navegacion />
         {children}
         <Pie />
+        <ReflejoCristal />
         {UMAMI_URL && UMAMI_ID && (
           <Script
             src={`${UMAMI_URL}/script.js`}

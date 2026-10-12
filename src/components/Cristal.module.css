@@ -1,0 +1,194 @@
+/*
+ * Cristal líquido: el único estilo de los botones de cristal (navegación y
+ * botón principal de la portada). Translúcido, desenfoca lo que hay detrás,
+ * tiene un brillo curvo arriba como el reflejo de una gota, un borde fino que
+ * capta la luz y una sombra interior que le da volumen. El brillo sigue
+ * ligeramente al cursor (ReflejoCristal.tsx escribe --reflejo-x y
+ * --reflejo-y, de -1 a 1).
+ *
+ * Sin filtros SVG de refracción: solo funcionan bien en Chrome. Sin
+ * backdrop-filter, o con transparencia reducida, queda un fondo translúcido
+ * más denso.
+ *
+ * Uso: `${cristal.cristal} ${cristal.capsula | marcado | denso}`. El tamaño,
+ * el relleno y el texto van con clases de Tailwind en cada botón.
+ */
+
+/* Intensidad del destello que sigue al cursor: registrada para que aparezca
+   y se apague con una transición */
+@property --reflejo-alfa {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.cristal {
+  /* Cada variante ajusta estas variables */
+  --tinte: rgb(245 245 247 / 0.05);
+  --tinte-hover: rgb(245 245 247 / 0.09);
+  --tinte-denso: color-mix(in oklab, var(--color-noche) 86%, transparent);
+  --borde-luz: rgb(245 245 247 / 0.42); /* arriba, donde da la luz */
+  --borde: rgb(245 245 247 / 0.12);
+  --borde-bajo: rgb(245 245 247 / 0.2); /* la luz que atraviesa la gota */
+  --gota: rgb(245 245 247 / 0.24); /* reflejo curvo superior */
+  --volumen: rgb(245 245 247 / 0.12); /* luz que se acumula abajo, dentro */
+  --sombra: 0 0.75rem 1.75rem -1rem rgb(0 0 0 / 0.75);
+  --desenfoque: 14px;
+  --reflejo-encendido: 0.12;
+
+  position: relative;
+  isolation: isolate;
+  border-radius: 9999px;
+  background-color: var(--tinte);
+  background-image:
+    radial-gradient(
+      circle 3.5rem at calc(50% + var(--reflejo-x, 0) * 50%)
+        calc(50% + var(--reflejo-y, 0) * 50%),
+      rgb(245 245 247 / var(--reflejo-alfa)),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(245 245 247 / 0.07),
+      transparent 55%,
+      rgb(245 245 247 / 0.03)
+    );
+  box-shadow:
+    inset 0 -0.6rem 1rem -0.75rem var(--volumen),
+    var(--sombra);
+  -webkit-backdrop-filter: blur(var(--desenfoque)) saturate(1.6);
+  backdrop-filter: blur(var(--desenfoque)) saturate(1.6);
+  transition:
+    background-color 0.3s ease-out,
+    --reflejo-alfa 0.3s ease-out;
+}
+
+/* Borde fino que capta la luz: un anillo de 1 px, brillante arriba */
+.cristal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    var(--borde-luz),
+    var(--borde) 35%,
+    var(--borde) 70%,
+    var(--borde-bajo)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Reflejo curvo de la mitad superior, como el de una gota. Al pasar el ratón
+   se desplaza un poco hacia el cursor. */
+.cristal::after {
+  content: "";
+  position: absolute;
+  inset: 1px 8% 50%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(farthest-side at 50% 0%, var(--gota), transparent);
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cristal:hover {
+  --reflejo-alfa: var(--reflejo-encendido);
+  background-color: var(--tinte-hover);
+}
+
+.cristal:hover::after {
+  translate: calc(var(--reflejo-x, 0) * 7%) 0;
+}
+
+/* Cápsula de la navegación («Soluciones» y «Contacto»): la más discreta */
+.capsula {
+  --tinte: rgb(245 245 247 / 0.035);
+  --tinte-hover: rgb(245 245 247 / 0.05);
+  --borde-luz: rgb(245 245 247 / 0.3);
+  --borde: rgb(245 245 247 / 0.1);
+  --borde-bajo: rgb(245 245 247 / 0.14);
+  --gota: rgb(245 245 247 / 0.13);
+  --reflejo-encendido: 0.07;
+}
+
+/* «Hablemos»: algo más marcado, con un leve tinte púrpura */
+.marcado {
+  --tinte: color-mix(in oklab, var(--color-purpura) 16%, rgb(245 245 247 / 0.06));
+  --tinte-hover: color-mix(in oklab, var(--color-purpura) 26%, rgb(245 245 247 / 0.08));
+  --tinte-denso: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--color-purpura) 24%, var(--color-noche)) 92%,
+    transparent
+  );
+  --borde-luz: color-mix(in oklab, var(--color-lavanda) 75%, transparent);
+  --borde: rgb(245 245 247 / 0.16);
+  --borde-bajo: color-mix(in oklab, var(--color-lavanda) 30%, transparent);
+  --gota: rgb(245 245 247 / 0.28);
+  --sombra:
+    0 0.5rem 1.5rem -0.75rem
+    color-mix(in oklab, var(--color-purpura) 55%, transparent);
+}
+
+/* Botón principal de la portada: cristal violeta oscuro y más denso. Está
+   justo encima de la zona más brillante de la luz y el texto blanco tiene
+   que leerse siempre (contraste AA). */
+.denso {
+  --tinte: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--color-purpura) 34%, var(--color-negro)) 70%,
+    transparent
+  );
+  --tinte-hover: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--color-purpura) 42%, var(--color-negro)) 70%,
+    transparent
+  );
+  --tinte-denso: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--color-purpura) 30%, var(--color-negro)) 94%,
+    transparent
+  );
+  --borde-luz: color-mix(in oklab, var(--color-lavanda) 80%, transparent);
+  --borde: color-mix(in oklab, var(--color-lavanda) 22%, transparent);
+  --borde-bajo: color-mix(in oklab, var(--color-lavanda) 45%, transparent);
+  --gota: color-mix(in oklab, var(--color-lavanda) 30%, transparent);
+  --volumen: color-mix(in oklab, var(--color-lavanda) 30%, transparent);
+  --sombra:
+    0 0 0 1px rgb(0 0 0 / 0.12),
+    0 0.9rem 2.25rem -0.9rem
+    color-mix(in oklab, var(--color-purpura) 80%, transparent);
+  --desenfoque: 18px;
+  --reflejo-encendido: 0.1;
+}
+
+/* Sin desenfoque, o con transparencia reducida: el mismo cristal, más denso */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cristal,
+  .cristal:hover {
+    background-color: var(--tinte-denso);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cristal,
+  .cristal:hover {
+    background-color: var(--tinte-denso);
+  }
+}
+
+/* Alto contraste de Windows: los fondos desaparecen y el borde marca el botón */
+@media (forced-colors: active) {
+  .cristal {
+    border: 1px solid ButtonText;
+  }
+}

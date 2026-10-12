@@ -40,14 +40,18 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 | `noche` | `#111522` | Separar secciones sin que la web parezca una sucesión de bloques. |
 | `violeta` | `#7865FF` | Brillos, detalles interactivos, identidad tecnológica. |
 | `azul` | `#4F6BFF` | **Solo** para degradados y resplandores junto al violeta. |
-| `magenta` | `#E5336E` | **Solo** como resplandor de acento en la esquina inferior derecha de la portada y, como mucho, en un punto muy concreto de Discovery. Nunca en textos, botones ni bordes. |
+| `magenta` | `#E5336E` | **Solo** como resplandor de acento en la esquina inferior derecha de la portada (junto al `rojo`) y, como mucho, en un punto muy concreto de Discovery. Nunca en textos, botones ni bordes. |
+| `purpura` | `#8B3DFF` | Púrpura eléctrico de la luz de la portada. **Solo** en la luz de la portada, los botones de cristal y la imagen para redes: el resto de la web conserva su paleta. |
+| `lavanda` | `#CDBDFF` | Brillos: la línea del cuenco, el halo del núcleo de luz y los bordes de los botones de cristal. Mismas restricciones que `purpura`. |
+| `rojo` | `#FF4538` | **Solo** en el resplandor de la esquina inferior derecha de la portada (nace en el borde y se abre en `magenta`) y en la imagen para redes. Nunca en textos, botones ni bordes. |
 | `blanco` | `#F5F5F7` | Titulares y textos importantes. |
 | `gris` | `#8E8E9A` | Textos secundarios. |
 | `linea` | `rgba(245,245,247,0.08)` | Bordes y separadores sutiles. |
 
 - El violeta se funde suavemente con el azul en degradados muy oscuros.
-- No usar el típico degradado morado-azul a pantalla completa: solo aparece en puntos concretos para dar profundidad.
-- Comprobar el contraste del texto (mínimo WCAG AA).
+- No usar el típico degradado morado-azul a pantalla completa. La luz intensa es exclusiva de la portada y vive dentro del cuenco; en el resto de la web el violeta solo aparece en puntos concretos para dar profundidad.
+- Comprobar el contraste del texto (mínimo WCAG AA). Detrás de texto blanco, la luz puede ser púrpura saturado (casi no tiene luminancia), pero nunca lavanda ni blanco.
+- La imagen para redes (`src/lib/marca/imagenes.tsx`) repite los valores de los tokens: si cambian en `globals.css`, hay que cambiarlos también allí.
 
 ### Tipografía
 
@@ -73,6 +77,18 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 - Respetar siempre `prefers-reduced-motion`.
 - Las animaciones nunca pueden ralentizar la página en móvil. Si un efecto cuesta rendimiento, se simplifica.
 
+### Botones de cristal
+
+- Un único estilo, en `src/components/Cristal.module.css`: clase `cristal` más una variante. Translúcido, desenfoca lo que hay detrás (`backdrop-filter`), tiene un reflejo curvo en la parte superior como el de una gota, un borde fino que capta la luz (más brillante arriba) y una sombra interior que le da volumen.
+- Al pasar el ratón, el reflejo sigue ligeramente al cursor: `ReflejoCristal.tsx`, un solo oyente para toda la web (solo con ratón y sin movimiento reducido).
+- Variantes:
+  - `capsula`: el grupo de enlaces de la navegación. La más discreta.
+  - `marcado`: «Hablemos ↗». Algo más marcado, con tinte `purpura`.
+  - `denso`: botón principal de la portada. Violeta oscuro y más denso, para que el texto blanco se lea sobre la luz más intensa.
+- Sin filtros SVG de refracción: solo funcionan bien en Chrome. Sin `backdrop-filter`, o con transparencia reducida, queda un fondo translúcido más denso.
+- Un contenedor con desenfoque o con opacidad (también animada) impide que el cristal vea lo que tiene detrás. Por eso la franja de la navegación es un elemento aparte y la entrada del botón principal se anima en el propio botón.
+- Los demás botones de la web (formulario, Discovery, página 404) siguen siendo blancos.
+
 ### Responsive
 
 - Diseñar y verificar a **1440 px** (escritorio) y **390 px** (móvil).
@@ -86,21 +102,28 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 
 **Navegación**
 - Logo "Scila AI" a la izquierda.
-- A la derecha: «Soluciones», «Contacto» y un botón destacado «Hablemos ↗».
+- A la derecha: «Soluciones» y «Contacto» agrupados en una cápsula de cristal y, aparte, el botón de cristal «Hablemos ↗», algo más marcado (ver *Botones de cristal*).
+- Transparente arriba del todo; al hacer scroll aparece detrás una franja oscura con desenfoque.
+- En móvil solo quedan el logo y «Hablemos ↗», con el mismo estilo.
 
 **Contenido central**
 - Antetítulo: `INTELIGENCIA ARTIFICIAL A MEDIDA`
 - Titular: **Tu empresa tiene un potencial que aún no está aprovechando.**
-- Subtítulo: Diseñamos sistemas inteligentes que transforman tareas repetitivas en procesos automatizados, adaptados a tu negocio.
-- Botón único: «Descubre lo que podemos automatizar ↗». Baja hasta Scila Discovery.
+- Subtítulo: Diseñamos sistemas inteligentes que transforman tareas repetitivas en procesos automatizados, adaptados a tu negocio. Casi blanco, para que se lea sobre la neblina de luz.
+- Botón único: «Descubre lo que podemos automatizar ↗». Cristal denso y efecto magnético; sigue siendo el botón más destacado de la portada. Baja hasta Scila Discovery.
 
 **Fondo — "horizonte de luz", hecho con código, no con imagen**
-- Fondo `negro` con un resplandor violeta grande y difuso detrás y debajo del titular.
-- Un arco fino y luminoso, como el horizonte de un planeta, que cruza la parte inferior de la pantalla con brillo en el centro.
-- Partículas muy sutiles, como estrellas.
-- Resplandor `magenta` difuso en la esquina inferior derecha.
-- El conjunto se mueve muy lentamente.
-- Referencia de ambiente: `docs/referencias/portada-fondo.*`. Se toma el ambiente y la paleta; **no se copia el diseño**.
+- Un cuenco de luz (⌣): una línea fina y luminosa (blanco y `lavanda`), más brillante en el centro, que se difumina al subir por los lados. Los extremos suben hasta la altura del subtítulo y el punto más bajo queda centrado bajo el botón. En móvil el cuenco es más cerrado para que se aprecie la forma.
+- Dentro, una nebulosa de púrpura eléctrico (`purpura`) con un núcleo casi blanco justo debajo del botón, y una franja de neblina irregular que cruza la pantalla entre el subtítulo y el botón.
+- La luz son varias capas de degradados que derivan, cambian de forma y respiran, cada una a su ritmo (ciclos de 20–40 s). Solo se animan `transform` y `opacity`; en pantallas táctiles hay menos capas animadas.
+- Esquina inferior derecha: un resplandor que nace `rojo` en el borde y se abre en `magenta`.
+- Estrellas finas, más densas en la mitad superior, que titilan cada una a su ritmo y se desplazan un poco con el ratón. Es un canvas ligero que se pausa fuera de pantalla.
+- El contenido de la portada se apila desde abajo (`Portada.module.css`): así el fondo sabe dónde está el botón sin JavaScript.
+- Detrás del texto solo hay púrpura saturado: el texto blanco mantiene el contraste AA en cualquier momento de la animación.
+- El final de la portada se funde en `negro` y enlaza sin costura con «Qué hacemos».
+- Con `prefers-reduced-motion`, todo queda estático.
+- Referencia de ambiente: `docs/referencias/portada-fondo-hd.jpeg`. Se toma el ambiente y la paleta; **no se copia el diseño**: nada de barra de anuncio, franja de logos, estrella de valoración, iconos de destello en los botones ni el botón redondo con flecha del centro.
+- La imagen para redes (Open Graph y Twitter) reproduce esta portada con su titular.
 
 ### 02 · Qué hacemos (`#soluciones`)
 
