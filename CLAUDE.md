@@ -107,8 +107,8 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 ### 01 · Inicio (portada)
 
 **Navegación**
-- Logo "Scila AI" a la izquierda.
-- A la derecha: «Soluciones» y «Contacto» agrupados en una cápsula de cristal y, aparte, el botón de cristal «Hablemos ↗», algo más marcado (ver *Botones de cristal*).
+- Logo "Scila AI" a la izquierda y, a la derecha, el botón de cristal «Hablemos ↗», algo más marcado (ver *Botones de cristal*).
+- En el centro, «Soluciones» y «Contacto» agrupados en una cápsula de cristal, centrada respecto a la pantalla y no solo entre el logo y «Hablemos ↗», como en la referencia de la portada. Es una rejilla de tres columnas con las laterales iguales: la cápsula queda en el centro aunque el logo y «Hablemos ↗» midan distinto. Aparece desde 768 px y cabe centrada en todos los anchos (a 768 px quedan unos 180 px hasta el logo y 130 hasta «Hablemos ↗»).
 - Transparente arriba del todo; al hacer scroll aparece detrás una franja oscura con desenfoque.
 - En móvil solo quedan el logo y «Hablemos ↗», con el mismo estilo.
 

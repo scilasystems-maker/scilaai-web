@@ -18,10 +18,15 @@ function suscribirScroll(avisar: () => void) {
 const enlace =
   "inline-flex h-8 items-center rounded-full px-3.5 text-sm text-blanco/80 transition-[color,background-color] duration-300 hover:bg-blanco/[0.06] hover:text-blanco";
 
+// Logo a la izquierda, «Hablemos» a la derecha y, desde 768 px, la cápsula
+// centrada respecto a la pantalla: en la rejilla de tres columnas las dos
+// laterales miden lo mismo, así que la del centro queda centrada aunque el
+// logo y «Hablemos» midan distinto (y, si faltara sitio, crecerían en lugar
+// de solaparse). En móvil solo quedan el logo y «Hablemos».
 // Transparente arriba del todo; al hacer scroll aparece detrás una franja
 // oscura con desenfoque. La franja es un elemento aparte y no el fondo del
 // header: un desenfoque en un contenedor impediría que los botones de cristal
-// vieran lo que tienen detrás. En móvil solo quedan el logo y «Hablemos».
+// vieran lo que tienen detrás.
 export function Navegacion() {
   const conFondo = useSyncExternalStore(
     suscribirScroll,
@@ -39,29 +44,29 @@ export function Navegacion() {
       />
       <nav
         aria-label="Principal"
-        className="contenedor flex h-16 items-center justify-between sm:h-[4.5rem]"
+        className="contenedor grid h-16 grid-cols-[1fr_auto_1fr] items-center sm:h-[4.5rem]"
       >
-        <Link href="/#inicio" className="rounded-sm">
+        <Link href="/#inicio" className="justify-self-start rounded-sm">
           <Logo />
         </Link>
 
-        <div className="flex items-center gap-3">
-          <ul
-            data-cristal="navegacion"
-            className={`${cristal.cristal} ${cristal.capsula} hidden h-10 items-center p-1 md:flex`}
-          >
-            <li>
-              <Link href="/#soluciones" className={enlace}>
-                Soluciones
-              </Link>
-            </li>
-            <li>
-              <Link href="/#contacto" className={enlace}>
-                Contacto
-              </Link>
-            </li>
-          </ul>
+        <ul
+          data-cristal="navegacion"
+          className={`${cristal.cristal} ${cristal.capsula} col-start-2 hidden h-10 items-center p-1 md:flex`}
+        >
+          <li>
+            <Link href="/#soluciones" className={enlace}>
+              Soluciones
+            </Link>
+          </li>
+          <li>
+            <Link href="/#contacto" className={enlace}>
+              Contacto
+            </Link>
+          </li>
+        </ul>
 
+        <div className="col-start-3 justify-self-end">
           <Magnetico>
             <Link
               href="/#contacto"
