@@ -1,22 +1,38 @@
 /*
- * Cristal líquido: el único estilo de los botones de cristal (navegación y
- * botón principal de la portada). Translúcido, desenfoca lo que hay detrás,
- * tiene un brillo curvo arriba como el reflejo de una gota, un borde fino que
- * capta la luz y una sombra interior que le da volumen. El brillo sigue
- * ligeramente al cursor (ReflejoCristal.tsx escribe --reflejo-x y
- * --reflejo-y, de -1 a 1).
+ * Cristal líquido, como el Liquid Glass de Apple (docs/referencias/
+ * boton-gota.jpg): el único estilo de los botones de cristal (navegación y
+ * botón principal de la portada).
  *
- * Sin filtros SVG de refracción: solo funcionan bien en Chrome. Sin
- * backdrop-filter, o con transparencia reducida, queda un fondo translúcido
- * más denso.
+ * - Centro casi limpio: sin relleno y con muy poco desenfoque.
+ * - En el borde, el fondo se curva y se amplía como a través de una gota, con
+ *   una ligera dispersión de color. Es un filtro SVG (feDisplacementMap) que
+ *   EfectosCristal.tsx crea a medida de cada botón y aplica en Chromium
+ *   (Chrome, Edge) mediante --refraccion. Safari y Firefox no admiten filtros
+ *   SVG en backdrop-filter: ven el mismo cristal sin refracción.
+ * - Brillos especulares solo arriba a la izquierda y abajo a la derecha, y
+ *   una sombra interior suave que le da volumen.
+ * - Con el ratón encima, el brillo gira hacia el cursor (EfectosCristal.tsx
+ *   escribe --reflejo-x y --reflejo-y, de -1 a 1).
  *
- * Uso: `${cristal.cristal} ${cristal.capsula | marcado | denso}`. El tamaño,
- * el relleno y el texto van con clases de Tailwind en cada botón.
+ * Uso: `${cristal.cristal} ${cristal.capsula | marcado | denso}` y un
+ * data-cristal propio en cada botón (identifica su filtro de refracción). El
+ * tamaño, el relleno y el texto van con clases de Tailwind en cada botón.
  */
 
-/* Intensidad del destello que sigue al cursor: registrada para que aparezca
-   y se apague con una transición */
+/* Registradas para poder animarlas con una transición */
 @property --reflejo-alfa {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --giro {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+
+@property --velo {
   syntax: "<number>";
   inherits: false;
   initial-value: 0;
@@ -24,17 +40,22 @@
 
 .cristal {
   /* Cada variante ajusta estas variables */
-  --tinte: rgb(245 245 247 / 0.05);
-  --tinte-hover: rgb(245 245 247 / 0.09);
+  --tinte: rgb(245 245 247 / 0.015);
+  --tinte-hover: rgb(245 245 247 / 0.04);
   --tinte-denso: color-mix(in oklab, var(--color-noche) 86%, transparent);
-  --borde-luz: rgb(245 245 247 / 0.42); /* arriba, donde da la luz */
-  --borde: rgb(245 245 247 / 0.12);
-  --borde-bajo: rgb(245 245 247 / 0.2); /* la luz que atraviesa la gota */
-  --gota: rgb(245 245 247 / 0.24); /* reflejo curvo superior */
-  --volumen: rgb(245 245 247 / 0.12); /* luz que se acumula abajo, dentro */
-  --sombra: 0 0.75rem 1.75rem -1rem rgb(0 0 0 / 0.75);
-  --desenfoque: 14px;
-  --reflejo-encendido: 0.12;
+  /* Velo oscuro detrás del texto, solo donde hace falta (botón principal):
+     su opacidad (--velo) en la franja central y menos hacia los bordes */
+  --velo-color: var(--color-negro);
+  --especular: rgb(245 245 247 / 0.85); /* arriba a la izquierda */
+  --especular-bajo: rgb(245 245 247 / 0.4); /* abajo a la derecha */
+  --brillo-interior: 0.14;
+  --sombra: 0 0.5rem 1.25rem -0.75rem rgb(0 0 0 / 0.55);
+  --desenfoque: 1px;
+  --reflejo-encendido: 0.08;
+  /* Refracción (Chromium): anchura de la franja del borde que curva el
+     fondo y desplazamiento máximo, en px */
+  --refraccion-borde: 14;
+  --refraccion-escala: 26;
 
   position: relative;
   isolation: isolate;
@@ -42,29 +63,34 @@
   background-color: var(--tinte);
   background-image:
     radial-gradient(
-      circle 3.5rem at calc(50% + var(--reflejo-x, 0) * 50%)
+      circle 3rem at calc(50% + var(--reflejo-x, 0) * 50%)
         calc(50% + var(--reflejo-y, 0) * 50%),
       rgb(245 245 247 / var(--reflejo-alfa)),
       transparent
     ),
     linear-gradient(
       to bottom,
-      rgb(245 245 247 / 0.07),
-      transparent 55%,
-      rgb(245 245 247 / 0.03)
+      color-mix(in oklab, var(--velo-color) calc(var(--velo) * 35%), transparent),
+      color-mix(in oklab, var(--velo-color) calc(var(--velo) * 100%), transparent)
+        28% 72%,
+      color-mix(in oklab, var(--velo-color) calc(var(--velo) * 35%), transparent)
     );
   box-shadow:
-    inset 0 -0.6rem 1rem -0.75rem var(--volumen),
+    /* Volumen: por dentro, el cristal se apaga hacia abajo */
+    inset 0 -0.55rem 1rem -0.7rem rgb(0 0 0 / 0.32),
     var(--sombra);
-  -webkit-backdrop-filter: blur(var(--desenfoque)) saturate(1.6);
-  backdrop-filter: blur(var(--desenfoque)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--desenfoque)) saturate(1.35);
+  backdrop-filter: var(--refraccion,) blur(var(--desenfoque)) saturate(1.35);
   transition:
     background-color 0.3s ease-out,
-    --reflejo-alfa 0.3s ease-out;
+    --reflejo-alfa 0.3s ease-out,
+    --velo 0.3s ease-out;
 }
 
-/* Borde fino que capta la luz: un anillo de 1 px, brillante arriba */
+/* Brillos especulares: un anillo de 1 px que solo se enciende arriba a la
+   izquierda y, más suave, abajo a la derecha */
 .cristal::before {
+  --giro: 135deg;
   content: "";
   position: absolute;
   inset: 0;
@@ -72,11 +98,13 @@
   padding: 1px;
   border-radius: inherit;
   background: linear-gradient(
-    to bottom,
-    var(--borde-luz),
-    var(--borde) 35%,
-    var(--borde) 70%,
-    var(--borde-bajo)
+    var(--giro),
+    var(--especular),
+    rgb(245 245 247 / 0.3) 10%,
+    rgb(245 245 247 / 0.05) 26%,
+    rgb(245 245 247 / 0.02) 40% 60%,
+    rgb(245 245 247 / 0.05) 76%,
+    var(--especular-bajo)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -85,19 +113,33 @@
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
+  transition: --giro 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
-/* Reflejo curvo de la mitad superior, como el de una gota. Al pasar el ratón
-   se desplaza un poco hacia el cursor. */
+/* Con el ratón encima, el brillo gira hacia el cursor */
+.cristal:hover::before {
+  --giro: calc(135deg + var(--reflejo-x, 0) * 40deg);
+}
+
+/* La luz que entra en la gota, junto a los dos brillos */
 .cristal::after {
   content: "";
   position: absolute;
-  inset: 1px 8% 50%;
+  inset: 0;
   z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(farthest-side at 50% 0%, var(--gota), transparent);
-  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      38% 100% at 12% 0%,
+      rgb(245 245 247 / var(--brillo-interior)),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 90% at 90% 100%,
+      rgb(245 245 247 / calc(var(--brillo-interior) * 0.45)),
+      transparent 70%
+    );
   pointer-events: none;
 }
 
@@ -106,72 +148,69 @@
   background-color: var(--tinte-hover);
 }
 
-.cristal:hover::after {
-  translate: calc(var(--reflejo-x, 0) * 7%) 0;
-}
-
 /* Cápsula de la navegación («Soluciones» y «Contacto»): la más discreta */
 .capsula {
-  --tinte: rgb(245 245 247 / 0.035);
-  --tinte-hover: rgb(245 245 247 / 0.05);
-  --borde-luz: rgb(245 245 247 / 0.3);
-  --borde: rgb(245 245 247 / 0.1);
-  --borde-bajo: rgb(245 245 247 / 0.14);
-  --gota: rgb(245 245 247 / 0.13);
-  --reflejo-encendido: 0.07;
+  --especular: rgb(245 245 247 / 0.7);
+  --especular-bajo: rgb(245 245 247 / 0.32);
+  --brillo-interior: 0.1;
+  --reflejo-encendido: 0.06;
 }
 
-/* «Hablemos»: algo más marcado, con un leve tinte púrpura */
+/* «Hablemos»: algo más marcado, con un leve tinte púrpura y brillos lavanda */
 .marcado {
-  --tinte: color-mix(in oklab, var(--color-purpura) 16%, rgb(245 245 247 / 0.06));
-  --tinte-hover: color-mix(in oklab, var(--color-purpura) 26%, rgb(245 245 247 / 0.08));
+  --tinte: color-mix(in oklab, var(--color-purpura) 10%, transparent);
+  --tinte-hover: color-mix(in oklab, var(--color-purpura) 18%, transparent);
   --tinte-denso: color-mix(
     in oklab,
     color-mix(in oklab, var(--color-purpura) 24%, var(--color-noche)) 92%,
     transparent
   );
-  --borde-luz: color-mix(in oklab, var(--color-lavanda) 75%, transparent);
-  --borde: rgb(245 245 247 / 0.16);
-  --borde-bajo: color-mix(in oklab, var(--color-lavanda) 30%, transparent);
-  --gota: rgb(245 245 247 / 0.28);
+  --especular: color-mix(in oklab, var(--color-lavanda) 35%, var(--color-blanco));
+  --especular-bajo: color-mix(in oklab, var(--color-lavanda) 55%, transparent);
+  --brillo-interior: 0.16;
   --sombra:
     0 0.5rem 1.5rem -0.75rem
-    color-mix(in oklab, var(--color-purpura) 55%, transparent);
+    color-mix(in oklab, var(--color-purpura) 50%, transparent);
 }
 
-/* Botón principal de la portada: cristal violeta oscuro y más denso. Está
-   justo encima de la zona más brillante de la luz y el texto blanco tiene
-   que leerse siempre (contraste AA). */
+/* Botón principal de la portada: el velo violeta mínimo para que su texto
+   blanco cumpla el contraste AA sobre el punto más brillante de la luz.
+   Medido en el peor momento de la animación y con la luz desplazada por el
+   ratón: hace falta 0,26 en móvil, 0,56 a 1440 px y 0,61 a 1920 px (el
+   núcleo crece con la pantalla). */
 .denso {
-  --tinte: color-mix(
-    in oklab,
-    color-mix(in oklab, var(--color-purpura) 34%, var(--color-negro)) 70%,
-    transparent
-  );
-  --tinte-hover: color-mix(
-    in oklab,
-    color-mix(in oklab, var(--color-purpura) 42%, var(--color-negro)) 70%,
-    transparent
-  );
+  --tinte: transparent;
+  --tinte-hover: transparent;
+  --velo-color: color-mix(in oklab, var(--color-purpura) 30%, var(--color-negro));
+  --velo-base: 0.32;
+  --velo: var(--velo-base);
   --tinte-denso: color-mix(
     in oklab,
     color-mix(in oklab, var(--color-purpura) 30%, var(--color-negro)) 94%,
     transparent
   );
-  --borde-luz: color-mix(in oklab, var(--color-lavanda) 80%, transparent);
-  --borde: color-mix(in oklab, var(--color-lavanda) 22%, transparent);
-  --borde-bajo: color-mix(in oklab, var(--color-lavanda) 45%, transparent);
-  --gota: color-mix(in oklab, var(--color-lavanda) 30%, transparent);
-  --volumen: color-mix(in oklab, var(--color-lavanda) 30%, transparent);
+  --especular: color-mix(in oklab, var(--color-lavanda) 30%, var(--color-blanco));
+  --especular-bajo: color-mix(in oklab, var(--color-lavanda) 60%, transparent);
+  --brillo-interior: 0.12;
   --sombra:
-    0 0 0 1px rgb(0 0 0 / 0.12),
-    0 0.9rem 2.25rem -0.9rem
-    color-mix(in oklab, var(--color-purpura) 80%, transparent);
-  --desenfoque: 18px;
-  --reflejo-encendido: 0.1;
+    0 0.8rem 2rem -0.9rem
+    color-mix(in oklab, var(--color-purpura) 75%, transparent);
+  --reflejo-encendido: 0.07;
+  --refraccion-borde: 17;
+  --refraccion-escala: 32;
 }
 
-/* Sin desenfoque, o con transparencia reducida: el mismo cristal, más denso */
+@media (width >= 40rem) {
+  .denso {
+    --velo-base: 0.62;
+  }
+}
+
+.denso:hover {
+  --velo: calc(var(--velo-base) + 0.06);
+}
+
+/* Sin desenfoque, o con transparencia reducida: el mismo cristal, denso */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .cristal,
   .cristal:hover {

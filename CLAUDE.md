@@ -70,7 +70,7 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 ### Movimiento
 
 - Animaciones lentas y precisas:
-  - El fondo luminoso se desplaza muy despacio.
+  - El fondo luminoso fluye despacio, pero de forma perceptible (ver la portada).
   - Los elementos aparecen suavemente al hacer scroll.
   - Los botones reaccionan al cursor.
   - Los visuales responden ligeramente al movimiento del ratón.
@@ -79,14 +79,20 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 
 ### Botones de cristal
 
-- Un único estilo, en `src/components/Cristal.module.css`: clase `cristal` más una variante. Translúcido, desenfoca lo que hay detrás (`backdrop-filter`), tiene un reflejo curvo en la parte superior como el de una gota, un borde fino que capta la luz (más brillante arriba) y una sombra interior que le da volumen.
-- Al pasar el ratón, el reflejo sigue ligeramente al cursor: `ReflejoCristal.tsx`, un solo oyente para toda la web (solo con ratón y sin movimiento reducido).
+- Cristal líquido, como el Liquid Glass de Apple (referencia: `docs/referencias/boton-gota.jpg`). Un único estilo, en `src/components/Cristal.module.css`: clase `cristal` más una variante, y un `data-cristal` propio en cada botón (`navegacion`, `hablemos`, `principal`…).
+- **Centro casi limpio:** relleno prácticamente nulo y 1 px de desenfoque.
+- **Refracción en el borde:** el fondo se curva y se amplía junto al borde, como a través de una gota, con una ligera dispersión de color (cada canal se desplaza un poco distinto). Es un filtro SVG (`feDisplacementMap`) que `EfectosCristal.tsx` genera a medida de cada botón y aplica en `backdrop-filter`. Solo en Chromium (Chrome, Edge), como mejora progresiva: Safari y Firefox ven el mismo cristal sin refracción.
+- **Brillos especulares** solo arriba a la izquierda y abajo a la derecha (un anillo de 1 px con degradado), y una sombra interior suave que da volumen.
+- Con el ratón encima, el brillo gira hacia el cursor (un solo oyente para toda la web; solo con ratón y sin movimiento reducido).
 - Variantes:
   - `capsula`: el grupo de enlaces de la navegación. La más discreta.
-  - `marcado`: «Hablemos ↗». Algo más marcado, con tinte `purpura`.
-  - `denso`: botón principal de la portada. Violeta oscuro y más denso, para que el texto blanco se lea sobre la luz más intensa.
-- Sin filtros SVG de refracción: solo funcionan bien en Chrome. Sin `backdrop-filter`, o con transparencia reducida, queda un fondo translúcido más denso.
+  - `marcado`: «Hablemos ↗». Algo más marcado, con un leve tinte `purpura` y brillos `lavanda`.
+  - `denso`: botón principal de la portada. Lleva un velo violeta solo detrás del texto, con la opacidad mínima para que cumpla AA sobre el punto más brillante de la luz (medida en el peor momento de la animación y con la paralaje del ratón): 0,32 en móvil y 0,62 desde 640 px. Si cambia la luz, hay que volver a medirla.
+- Sin `backdrop-filter`, o con transparencia reducida, queda un fondo translúcido más denso.
+- Rendimiento: los mapas de refracción se generan cuando el navegador está desocupado, de uno en uno y a media resolución; así no cuentan en la carga (Lighthouse).
+- `EfectosCristal.tsx` no toca el HTML de React: escribe sus variables como reglas en una hoja de estilos propia. Cambiar atributos de los botones antes de que la página se hidrate rompería la hidratación.
 - Un contenedor con desenfoque o con opacidad (también animada) impide que el cristal vea lo que tiene detrás. Por eso la franja de la navegación es un elemento aparte y la entrada del botón principal se anima en el propio botón.
+- Al hacer scroll, la franja oscura de la navegación mantiene el contraste AA de los enlaces; sobre ella la refracción apenas se nota y el cristal se lee por los brillos.
 - Los demás botones de la web (formulario, Discovery, página 404) siguen siendo blancos.
 
 ### Responsive
@@ -115,9 +121,10 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 **Fondo — "horizonte de luz", hecho con código, no con imagen**
 - Un cuenco de luz (⌣): una línea fina y luminosa (blanco y `lavanda`), más brillante en el centro, que se difumina al subir por los lados. Los extremos suben hasta la altura del subtítulo y el punto más bajo queda centrado bajo el botón. En móvil el cuenco es más cerrado para que se aprecie la forma.
 - Dentro, una nebulosa de púrpura eléctrico (`purpura`) con un núcleo casi blanco justo debajo del botón, y una franja de neblina irregular que cruza la pantalla entre el subtítulo y el botón.
-- La luz son varias capas de degradados que derivan, cambian de forma y respiran, cada una a su ritmo (ciclos de 20–40 s). Solo se animan `transform` y `opacity`; en pantallas táctiles hay menos capas animadas.
-- Esquina inferior derecha: un resplandor que nace `rojo` en el borde y se abre en `magenta`.
-- Estrellas finas, más densas en la mitad superior, que titilan cada una a su ritmo y se desplazan un poco con el ratón. Es un canvas ligero que se pausa fuera de pantalla.
+- La luz son varias capas de degradados que fluyen de forma perceptible, como una nebulosa viva: derivan del orden de cien píxeles, cambian de forma y respiran, cada una a su ritmo (ciclos de 14–23 s), sin giros bruscos para no marear. Solo se animan `transform` y `opacity`.
+- Esquina inferior derecha: dos resplandores, `rojo` y `magenta`, que se expanden, se contraen y derivan con ciclos distintos (14 y 17 s). Al turnarse, el tono pasa del rojo al magenta y vuelve.
+- En pantallas táctiles hay menos capas animadas, pero siguen moviéndose el púrpura (atmósfera y neblina izquierda), el núcleo y los dos resplandores de la esquina.
+- Estrellas finas con ciclo de vida: cada una aparece, brilla titilando a su ritmo mientras deriva despacio en su propio rumbo, se apaga y reaparece en otro lugar (más densas arriba; al acercarse a la luz las apaga la máscara del lienzo). Duraciones y desfases distintos para cada una. El cielo entero se desplaza un poco con el ratón. Es un canvas ligero que se pausa fuera de pantalla, y su ciclo se congela mientras está pausado.
 - El contenido de la portada se apila desde abajo (`Portada.module.css`): así el fondo sabe dónde está el botón sin JavaScript.
 - Detrás del texto solo hay púrpura saturado: el texto blanco mantiene el contraste AA en cualquier momento de la animación.
 - El final de la portada se funde en `negro` y enlaza sin costura con «Qué hacemos».

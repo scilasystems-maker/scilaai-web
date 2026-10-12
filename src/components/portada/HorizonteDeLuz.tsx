@@ -17,7 +17,8 @@ export function HorizonteDeLuz() {
         <div className={`${styles.nube} ${styles.lobulos}`} />
         <div className={`${styles.nube} ${styles.bajoCuenco}`} />
         <div className={`${styles.nube} ${styles.nucleo}`} />
-        <div className={`${styles.nube} ${styles.fuego}`} />
+        <div className={`${styles.nube} ${styles.fuegoMagenta}`} />
+        <div className={`${styles.nube} ${styles.fuegoRojo}`} />
 
         <div className={styles.cuenco}>
           <div className={styles.aro} />

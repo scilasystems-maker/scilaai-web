@@ -47,6 +47,7 @@ export function Navegacion() {
 
         <div className="flex items-center gap-3">
           <ul
+            data-cristal="navegacion"
             className={`${cristal.cristal} ${cristal.capsula} hidden h-10 items-center p-1 md:flex`}
           >
             <li>
@@ -64,6 +65,7 @@ export function Navegacion() {
           <Magnetico>
             <Link
               href="/#contacto"
+              data-cristal="hablemos"
               className={`${cristal.cristal} ${cristal.marcado} group inline-flex h-10 items-center gap-1.5 pr-3.5 pl-4 text-sm font-medium text-blanco`}
             >
               Hablemos
