@@ -27,54 +27,55 @@ export const EsquemaMapa = z.strictObject({
 
 export type Mapa = z.infer<typeof EsquemaMapa>;
 
+// En el orden en que se muestran: los tres primeros a la vista y el resto
+// tras «···»
 export const ID_TEMAS = [
   "atencion-cliente",
   "gestion-citas",
+  "tareas-administrativas",
   "documentacion",
   "ventas",
-  "tareas-administrativas",
   "procesos-internos",
-  "otro-proceso",
 ] as const;
 
 export const EsquemaIdTema = z.enum(ID_TEMAS);
 export type IdTema = z.infer<typeof EsquemaIdTema>;
 
-export const EsquemaOpcion = z.strictObject({
-  texto: textoCorto(60),
-  mapa: EsquemaMapa,
-});
-
+// Cada tema tiene un único mapa de ejemplo
 export const EsquemaTema = z.strictObject({
   id: EsquemaIdTema,
   nombre: textoCorto(40),
-  pregunta: textoCorto(90),
-  // «Otro proceso» no tiene opciones: solo texto libre
-  opciones: z.array(EsquemaOpcion).max(3),
-  // Se muestra cuando el visitante describe su caso con sus palabras
-  mapaGenerico: EsquemaMapa,
+  mapa: EsquemaMapa,
 });
 
 export type Tema = z.infer<typeof EsquemaTema>;
 
 export const EsquemaTemas = z.array(EsquemaTema).length(ID_TEMAS.length);
 
-// Lo que el visitante ha explorado: se adjunta al formulario de contacto
-// (fase 4) y el servidor lo vuelve a validar con este esquema
+// Lo que el visitante eligió: un tema o su proceso contado con sus palabras
+export const EsquemaEleccion = z.discriminatedUnion("tipo", [
+  z.strictObject({
+    tipo: z.literal("tema"),
+    id: EsquemaIdTema,
+    nombre: textoCorto(40),
+  }),
+  z.strictObject({
+    tipo: z.literal("texto-libre"),
+    texto: z
+      .string()
+      .trim()
+      .min(LONGITUD_MINIMA_TEXTO_LIBRE)
+      .max(LONGITUD_MAXIMA_TEXTO_LIBRE),
+  }),
+]);
+
+export type Eleccion = z.infer<typeof EsquemaEleccion>;
+
+// Lo que el visitante ha explorado: se adjunta al formulario de contacto y
+// el servidor lo vuelve a validar con este esquema
 export const EsquemaExploracion = z.strictObject({
   sesionId: textoCorto(64),
-  tema: z.strictObject({ id: EsquemaIdTema, nombre: textoCorto(40) }),
-  eleccion: z.discriminatedUnion("tipo", [
-    z.strictObject({ tipo: z.literal("opcion"), texto: textoCorto(60) }),
-    z.strictObject({
-      tipo: z.literal("texto-libre"),
-      texto: z
-        .string()
-        .trim()
-        .min(LONGITUD_MINIMA_TEXTO_LIBRE)
-        .max(LONGITUD_MAXIMA_TEXTO_LIBRE),
-    }),
-  ]),
+  eleccion: EsquemaEleccion,
   mapa: EsquemaMapa,
   fecha: z.iso.datetime(),
 });

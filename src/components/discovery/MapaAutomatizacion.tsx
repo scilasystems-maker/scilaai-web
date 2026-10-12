@@ -1,36 +1,21 @@
-"use client";
-
-import * as m from "motion/react-m";
-import type { CSSProperties } from "react";
+import type { CSSProperties, Ref } from "react";
 import type { Mapa } from "./esquema";
-import { MiniNucleo } from "./MiniNucleo";
 import styles from "./Discovery.module.css";
 
-// Segundos entre la aparición de una etapa y la siguiente
-const RITMO = 0.45;
-const SUAVE = [0.22, 1, 0.36, 1] as const;
-
 type Etapa = {
-  tipo: "entrada" | "sistema" | "accion" | "resultado";
   nombre: string;
-  // En el sistema inteligente, los tres verbos van uno debajo de otro
   lineas: readonly string[];
-  canales?: string[];
+  canales?: readonly string[];
 };
 
 // Las cuatro etapas de un mapa en el orden en que se recorren. Sirve para
 // los ejemplos fijos y para los mapas que devuelva Claude en la fase B.
 export function etapasDelMapa(mapa: Mapa): Etapa[] {
   return [
-    {
-      tipo: "entrada",
-      nombre: "Entrada",
-      lineas: [mapa.entrada.titulo],
-      canales: mapa.entrada.canales,
-    },
-    { tipo: "sistema", nombre: "Sistema inteligente", lineas: mapa.sistema.verbos },
-    { tipo: "accion", nombre: "Acción", lineas: [mapa.accion.titulo] },
-    { tipo: "resultado", nombre: "Resultado", lineas: [mapa.resultado.titulo] },
+    { nombre: "Entrada", lineas: [mapa.entrada.titulo], canales: mapa.entrada.canales },
+    { nombre: "Sistema inteligente", lineas: mapa.sistema.verbos },
+    { nombre: "Acción", lineas: [mapa.accion.titulo] },
+    { nombre: "Resultado", lineas: [mapa.resultado.titulo] },
   ];
 }
 
@@ -44,70 +29,106 @@ export function describirMapa(mapa: Mapa) {
     .join(". ");
 }
 
-// Mapa visual de automatización: las etapas aparecen una a una y una línea
-// de luz crece de cada etapa a la siguiente. Después, un pulso recorre la
-// línea sin parar, de la entrada al resultado, como datos que fluyen (cada
-// tramo lo recibe del anterior). Sin movimiento, aparece entero y sin pulso.
+type Particula = { retraso: number; duracion: number; tamano: number; brillo: number };
+
+// Lo que llega a la esfera entra desordenado: partículas de distinto tamaño,
+// brillo y velocidad. Lo que sale ya está procesado: iguales, brillantes y a
+// un ritmo constante. Los retrasos negativos las reparten por el tramo desde
+// el primer momento.
+const PARTICULAS: Record<"entrada" | "salida", Particula[]> = {
+  entrada: [
+    { retraso: 0, duracion: 2.6, tamano: 3, brillo: 0.75 },
+    { retraso: -0.9, duracion: 2.1, tamano: 2, brillo: 0.5 },
+    { retraso: -1.7, duracion: 3.1, tamano: 3.5, brillo: 0.6 },
+    { retraso: -2.3, duracion: 2.4, tamano: 2.5, brillo: 0.85 },
+  ],
+  salida: [
+    { retraso: 0, duracion: 1.8, tamano: 3, brillo: 1 },
+    { retraso: -0.6, duracion: 1.8, tamano: 3, brillo: 1 },
+    { retraso: -1.2, duracion: 1.8, tamano: 3, brillo: 1 },
+  ],
+};
+
+// Haz de luz entre una etapa y la siguiente, con partículas que lo recorren
+function Tramo({ tipo }: { tipo: "entrada" | "salida" }) {
+  return (
+    <span className={styles.tramo} data-flujo={tipo} aria-hidden="true">
+      {PARTICULAS[tipo].map((particula, i) => (
+        <span
+          key={i}
+          className={styles.viaje}
+          style={
+            {
+              "--retraso": `${particula.retraso}s`,
+              "--duracion": `${particula.duracion}s`,
+            } as CSSProperties
+          }
+        >
+          <span
+            className={styles.particula}
+            style={
+              {
+                "--tamano": `${particula.tamano}px`,
+                "--brillo": particula.brillo,
+              } as CSSProperties
+            }
+          />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// Mapa de automatización: Entrada → Sistema inteligente → Acción →
+// Resultado. En escritorio va en horizontal; en móvil, en vertical. La
+// esfera no está aquí: este componente le deja su hueco (refHueco) y la
+// experiencia la coloca encima, con los tres verbos alrededor.
 export function MapaAutomatizacion({
   mapa,
-  reducido,
+  refHueco,
 }: {
   mapa: Mapa;
-  reducido: boolean;
+  refHueco: Ref<HTMLSpanElement>;
 }) {
-  const etapas = etapasDelMapa(mapa);
-
   return (
     <ol className={styles.mapa}>
-      {etapas.map((etapa, i) => (
-        <m.li
-          key={etapa.tipo}
-          className={styles.etapa}
-          data-tipo={etapa.tipo}
-          initial={reducido ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * RITMO, duration: 0.6, ease: SUAVE }}
-        >
-          <span className={styles.marca} aria-hidden="true">
-            {etapa.tipo === "sistema" && (
-              <MiniNucleo radio={26} reducido={reducido} className={styles.miniNucleo} />
-            )}
-          </span>
-          {i < etapas.length - 1 && (
-            <m.span
-              className={styles.conector}
-              aria-hidden="true"
-              initial={reducido ? false : { scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{
-                delay: i * RITMO + 0.3,
-                duration: 0.7,
-                ease: SUAVE,
-              }}
-            >
-              <span
-                className={styles.pulso}
-                style={{ "--tramo": i } as CSSProperties}
-              />
-            </m.span>
-          )}
-          <p className={styles.nombreEtapa}>{etapa.nombre}</p>
-          <p className={`${styles.tituloEtapa} font-display`}>
-            {etapa.lineas.map((linea) => (
-              <span key={linea} className="block">
-                {linea}
-              </span>
-            ))}
-          </p>
-          {etapa.canales && (
-            <ul className={styles.canales}>
-              {etapa.canales.map((canal) => (
-                <li key={canal}>{canal}</li>
-              ))}
-            </ul>
-          )}
-        </m.li>
-      ))}
+      <li className={styles.etapa} data-tipo="entrada">
+        <span className={styles.marca} data-marca aria-hidden="true" />
+        <p className={styles.nombreEtapa}>Entrada</p>
+        <p className={`${styles.tituloEtapa} font-display`}>{mapa.entrada.titulo}</p>
+        <ul className={styles.canales} aria-label="Canales">
+          {mapa.entrada.canales.map((canal, i) => (
+            <li key={i}>{canal}</li>
+          ))}
+        </ul>
+        <Tramo tipo="entrada" />
+      </li>
+
+      <li className={styles.etapa} data-tipo="sistema">
+        <span ref={refHueco} className={styles.huecoMapa} aria-hidden="true" />
+        <p className={styles.nombreEtapa}>Sistema inteligente</p>
+        <ul className={styles.verbos}>
+          {mapa.sistema.verbos.map((verbo, i) => (
+            <li key={i} style={{ "--i": i } as CSSProperties}>
+              {verbo}
+            </li>
+          ))}
+        </ul>
+        <Tramo tipo="salida" />
+      </li>
+
+      <li className={styles.etapa} data-tipo="accion">
+        <span className={styles.marca} data-marca aria-hidden="true" />
+        <p className={styles.nombreEtapa}>Acción</p>
+        <p className={`${styles.tituloEtapa} font-display`}>{mapa.accion.titulo}</p>
+        <Tramo tipo="salida" />
+      </li>
+
+      <li className={styles.etapa} data-tipo="resultado">
+        <span className={styles.marca} data-marca aria-hidden="true" />
+        <p className={styles.nombreEtapa}>Resultado</p>
+        <p className={`${styles.tituloEtapa} font-display`}>{mapa.resultado.titulo}</p>
+      </li>
     </ol>
   );
 }

@@ -64,9 +64,8 @@ export function componerMensaje(lead: Lead) {
   if (exploracion) {
     lineas.push(
       "— Lo que exploró en Scila Discovery —",
-      `Tema: ${exploracion.tema.nombre}`,
-      exploracion.eleccion.tipo === "opcion"
-        ? `Opción elegida: ${exploracion.eleccion.texto}`
+      exploracion.eleccion.tipo === "tema"
+        ? `Tema: ${exploracion.eleccion.nombre}`
         : `Lo contó con sus palabras: «${exploracion.eleccion.texto}»`,
       "Mapa de ejemplo que vio:",
       ...describirMapa(exploracion.mapa),

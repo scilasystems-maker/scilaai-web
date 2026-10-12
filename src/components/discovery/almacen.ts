@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from "react";
 import type { Exploracion } from "./esquema";
 
-// Almacén en memoria de lo que el visitante explora en Discovery. El
-// formulario de contacto (fase 4) lo leerá con useExploraciones() para
-// adjuntarlo al lead. No se guarda en el navegador ni se envía a ningún
-// sitio hasta que el visitante manda el formulario.
+// Almacén en memoria de lo que el visitante explora en Discovery: el tema o
+// el texto libre, el mapa que vio y la sesión. El formulario de contacto lo
+// lee con useExploraciones() para adjuntarlo al lead. No se guarda en el
+// navegador ni se envía a ningún sitio hasta que el visitante manda el
+// formulario.
 
 const SIN_EXPLORACIONES: readonly Exploracion[] = [];
 

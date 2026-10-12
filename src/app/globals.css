@@ -17,10 +17,15 @@
   --color-azul: #4F6BFF; /* solo degradados y resplandores junto al violeta */
   --color-magenta: #E5336E; /* solo resplandores: nunca textos, botones ni bordes */
   /* Solo en la luz de la portada, los botones de cristal y la imagen para
-     redes: el resto de la web conserva su paleta */
+     redes (y la lavanda, también en la esfera de Discovery y su luz): el
+     resto de la web conserva su paleta */
   --color-purpura: #8B3DFF;
   --color-lavanda: #CDBDFF; /* brillos */
   --color-rojo: #FF4538; /* solo el resplandor de la esquina de la portada, junto al magenta */
+  /* Solo en la esfera de Discovery: el índigo es su cristal; el cian, sus
+     cintas de luz y las partículas del espectáculo y del mapa */
+  --color-indigo: #12125E;
+  --color-cian: #72E1FF;
   --color-blanco: #F5F5F7;
   --color-gris: #8E8E9A;
   --color-linea: rgba(245, 245, 247, 0.08);

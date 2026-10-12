@@ -402,9 +402,8 @@ function AdjuntoDiscovery({
         <p className="text-xs font-medium tracking-[0.2em] text-gris uppercase">
           Se adjuntará lo que exploraste en Scila Discovery
         </p>
-        <p className="mt-2 text-[0.9375rem] text-blanco">
-          {exploracion.tema.nombre} ·{" "}
-          {eleccion.tipo === "texto-libre" ? `«${eleccion.texto}»` : eleccion.texto}
+        <p className="mt-2 text-[0.9375rem] break-words text-blanco">
+          {eleccion.tipo === "tema" ? eleccion.nombre : `«${eleccion.texto}»`}
         </p>
         <p className="mt-1 text-sm text-gris">
           {mapa.entrada.titulo} → {mapa.sistema.verbos.join(" · ")} →{" "}

@@ -277,17 +277,37 @@ export function EfectosCristal() {
     };
 
     const observador = new ResizeObserver((entradas) => {
-      for (const entrada of entradas) pendientes.add(entrada.target as HTMLElement);
-      cancelar ??= cuandoHayaTiempo(siguiente);
+      for (const entrada of entradas) {
+        const boton = entrada.target as HTMLElement;
+        // Un cristal que ya no está en la página deja de observarse (su
+        // filtro sigue ahí para el siguiente con la misma clave)
+        if (boton.isConnected) pendientes.add(boton);
+        else observador.unobserve(boton);
+      }
+      if (pendientes.size > 0) cancelar ??= cuandoHayaTiempo(siguiente);
     });
     document
       .querySelectorAll<HTMLElement>(SELECTOR)
       .forEach((boton) => observador.observe(boton));
 
+    // Cristales que aparecen después (el cuadro de texto de Discovery se
+    // descarga al acercarse a la sección)
+    const novedades = new MutationObserver((cambios) => {
+      for (const cambio of cambios) {
+        for (const nodo of cambio.addedNodes) {
+          if (!(nodo instanceof HTMLElement)) continue;
+          if (nodo.matches(SELECTOR)) observador.observe(nodo);
+          nodo.querySelectorAll<HTMLElement>(SELECTOR).forEach((boton) => observador.observe(boton));
+        }
+      }
+    });
+    novedades.observe(document.body, { childList: true, subtree: true });
+
     return () => {
       activo = false;
       cancelar?.();
       observador.disconnect();
+      novedades.disconnect();
       reglas.borrar();
       for (const { filtro, url } of filtros.values()) {
         filtro.remove();

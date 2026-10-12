@@ -4,12 +4,15 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import styles from "./Discovery.module.css";
 
+// Ocupa lo mismo que la esfera y los temas, con el resplandor de la esfera
+// ya en su sitio: al cargar no se mueve nada
 function Reserva() {
   return <div className={styles.reserva} aria-hidden="true" />;
 }
 
-// El núcleo y la lógica de Discovery van en un archivo aparte que solo se
-// descarga cuando la sección está a una pantalla de distancia
+// La esfera (WebGL), el espectáculo y la lógica de Discovery van en un
+// archivo aparte que solo se descarga cuando la sección está a una pantalla
+// de distancia
 const Experiencia = dynamic(() => import("./Experiencia"), {
   ssr: false,
   loading: Reserva,
