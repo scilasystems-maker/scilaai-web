@@ -4,23 +4,20 @@
  * «Qué hacemos» y con el contacto.
  *
  * La escena tiene dos capas en la misma celda (la inicial y la del mapa) y
- * una sola esfera que viaja por encima de un hueco a otro. La experiencia
- * escribe en la escena data-estado (inicio | ida | mapa | vuelta) y, durante
- * el espectáculo, data-paso (absorcion | carga | explosion | formando |
- * deshaciendo | volviendo): con ellos se animan las capas.
+ * una sola esfera que pasa de un hueco a otro. La experiencia escribe en la
+ * escena data-estado (inicio | ida | mapa | vuelta), data-particulas si hay
+ * capa de partículas (WebGL 2) y, durante el espectáculo, data-paso:
+ * - ida: carga | explosion | vuelo | ensamblaje | revelado
+ * - vuelta: deshaciendo | regreso | volviendo
+ * Con ellos se animan las capas. Las partículas y la luz del espectáculo
+ * van en una capa aparte, a pantalla completa (particulas.ts).
  */
 
-/* Registradas para poder animarlas */
+/* Registrada para poder animarla */
 @property --disolver {
   syntax: "<percentage>";
   inherits: false;
   initial-value: -40%;
-}
-
-@property --salto {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
 }
 
 .seccion {
@@ -34,7 +31,7 @@
   --suave: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   isolation: isolate;
-  /* La luz de los efectos no puede crear scroll horizontal */
+  /* El resplandor de la esfera no puede crear scroll horizontal */
   overflow-x: clip;
   /* Arriba, siempre más que la navegación fija (72 px) */
   padding-block: clamp(5.5rem, 10svh, 7rem) clamp(6rem, 18svh, 11rem);
@@ -53,7 +50,7 @@
   }
 }
 
-/* Por encima de la luz del espectáculo, que pasa por detrás del titular */
+/* Por encima del resplandor de la esfera, que pasa por detrás del titular */
 .cabecera {
   position: relative;
   z-index: 3;
@@ -84,7 +81,7 @@
   margin-top: var(--margen-escena);
 }
 
-/* Por encima de la esfera y de los efectos, que pasan por detrás del texto */
+/* Por encima de la esfera */
 .capaInicio,
 .capaMapa {
   position: relative;
@@ -94,6 +91,11 @@
   justify-items: center;
   align-content: start;
   min-width: 0;
+}
+
+/* Su ancho decide si el resto de temas cabe en una segunda columna */
+.capaInicio {
+  container: inicio / inline-size;
 }
 
 /* La esfera: siempre la misma, colocada con transform sobre su hueco */
@@ -144,18 +146,6 @@
 .imagenEsfera {
   max-width: none;
   user-select: none;
-}
-
-/* Luz del espectáculo (lo dibuja espectaculo.ts): solo mientras dura */
-.efectos {
-  position: absolute;
-  z-index: 2;
-  display: none;
-  pointer-events: none;
-}
-
-.escena:is([data-estado="ida"], [data-estado="vuelta"]) .efectos {
-  display: block;
 }
 
 /* ------------------------------------------------------------------ */
@@ -301,6 +291,61 @@
 
 .resto[data-abierto] li:nth-child(3) .tema {
   transition-delay: 0s, 0s, 120ms, 120ms;
+}
+
+/* Si caben dos columnas, el resto de temas aparece a la derecha de los tres
+   primeros, fila a fila, deslizándose uno tras otro. El bloque no cambia de
+   alto: lo de debajo no se mueve. */
+@container inicio (width >= 24rem) {
+  .menu {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+
+  .menu > .temas {
+    grid-area: 1 / 1;
+  }
+
+  .mas {
+    grid-area: 2 / 1;
+  }
+
+  .resto {
+    grid-area: 1 / 2;
+    grid-template-rows: 1fr;
+    transition: none;
+  }
+
+  .resto > .temas {
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .cuadro {
+    grid-area: 3 / 1 / auto / -1;
+  }
+
+  .tema {
+    white-space: nowrap;
+  }
+
+  .resto .tema {
+    translate: -1.25rem 0;
+    transition:
+      color 0.3s,
+      text-shadow 0.3s,
+      opacity 0.45s ease-out,
+      translate 0.6s var(--suave);
+  }
+
+  .resto[data-abierto] li:nth-child(2) .tema {
+    transition-delay: 0s, 0s, 90ms, 90ms;
+  }
+
+  .resto[data-abierto] li:nth-child(3) .tema {
+    transition-delay: 0s, 0s, 180ms, 180ms;
+  }
 }
 
 /* Cuadro de texto: una gota de cristal alargada (Cristal.module.css) con el
@@ -511,14 +556,13 @@
 
 .verbos li {
   --angulo: 0deg;
-  --r: calc(var(--radio-verbos) - var(--salto));
   position: absolute;
   top: 0;
   left: 0;
   /* En móvil, un verbo largo pasa a dos líneas sin salirse */
   width: max-content;
   max-width: calc(50vw - var(--esfera-mapa) / 2 - 2.25rem);
-  translate: calc(cos(var(--angulo)) * var(--r)) calc(sin(var(--angulo)) * var(--r));
+  translate: calc(cos(var(--angulo)) * var(--radio-verbos)) calc(sin(var(--angulo)) * var(--radio-verbos));
   /* El texto se apoya en el punto por el lado que mira a la esfera */
   transform: translate(
     calc((cos(var(--angulo)) - 1) * 50%),
@@ -815,6 +859,12 @@
   }
 }
 
+@keyframes desvanecer {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes encender {
   0% {
     opacity: 0;
@@ -846,33 +896,6 @@
   }
 }
 
-@keyframes recoger {
-  from {
-    transform: none;
-  }
-  to {
-    transform: var(--trazo);
-  }
-}
-
-@keyframes emerger {
-  from {
-    opacity: 0;
-    --salto: 1.5rem;
-  }
-  to {
-    opacity: 1;
-    --salto: 0px;
-  }
-}
-
-@keyframes hundir {
-  to {
-    opacity: 0;
-    --salto: 1.5rem;
-  }
-}
-
 @keyframes surgir {
   from {
     opacity: 0;
@@ -882,8 +905,50 @@
   }
 }
 
+/* El texto de luz se convierte en texto real: aparece con un destello que
+   se apaga */
+@keyframes revelar {
+  0% {
+    opacity: 0;
+    text-shadow:
+      0 0 0.4rem var(--color-blanco),
+      0 0 1.4rem var(--color-violeta);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 0 transparent,
+      0 0 0 transparent;
+  }
+}
+
+/* Al revés: el texto da un destello y se deshace en luz */
+@keyframes deshacer {
+  0% {
+    opacity: 1;
+    text-shadow:
+      0 0 0 transparent,
+      0 0 0 transparent;
+  }
+  40% {
+    opacity: 1;
+    text-shadow:
+      0 0 0.4rem var(--color-blanco),
+      0 0 1.4rem var(--color-violeta);
+  }
+  100% {
+    opacity: 0;
+    text-shadow:
+      0 0 0.4rem var(--color-blanco),
+      0 0 1.4rem var(--color-violeta);
+  }
+}
+
 /* El texto elegido se ilumina y se deshace en luz de izquierda a derecha
-   (las partículas las dibuja el lienzo de los efectos) */
+   (el polvo lo dibuja la capa de partículas) */
 @keyframes absorber {
   0% {
     --disolver: -40%;
@@ -949,72 +1014,81 @@
   animation: none;
 }
 
-/* Capa del mapa durante la ida: no se ve hasta que se forma */
-.escena[data-estado="ida"] .capaMapa,
-.escena[data-estado="vuelta"] .capaMapa {
-  pointer-events: none;
-}
-
-.escena[data-estado="ida"]:not([data-paso="formando"]) .capaMapa {
+/* En reposo el mapa ya está montado y maquetado, pero oculto y sin ocupar
+   sitio: al elegir no hay que crearlo ni maquetarlo de cero. En la ida
+   entra en el flujo un fotograma después del clic (data-mapa), para que el
+   del clic no cargue con su maquetación. */
+.escena[data-estado="inicio"] .capaMapa,
+.escena[data-estado="ida"]:not([data-mapa]) .capaMapa {
+  height: 0;
+  overflow: hidden;
   visibility: hidden;
 }
 
-/* Ya recogido. Transparente y no oculto: «Explorar otro proceso» conserva
-   el foco hasta que vuelven los temas. */
-.escena[data-paso="volviendo"] .capaMapa {
-  opacity: 0;
+/* Capa del mapa durante el espectáculo. En la ida es inerte y no se ve
+   hasta el revelado: hasta entonces el esquema lo dibujan las partículas.
+   En la vuelta sus botones ya no responden (solo ellos: pointer-events se
+   hereda y en toda la capa obligaría a recalcular cada elemento). */
+.escena[data-estado="vuelta"] .acciones {
+  pointer-events: none;
 }
 
-/* Formación: cada etapa se enciende cuando le llega su haz (--llegada lo
-   calcula el espectáculo) y su texto aparece justo después */
-.escena[data-paso="formando"] .tituloMapa {
-  animation: aparecer 0.6s var(--suave) both;
+.escena[data-estado="ida"]:not([data-paso="revelado"]) .capaMapa {
+  visibility: hidden;
 }
 
-.escena[data-paso="formando"] .marca {
-  animation: encender 0.5s var(--suave) var(--llegada, 0ms) both;
+/* Revelado: el texto de luz deja paso al real con un destello y, con él,
+   aparecen las marcas, los haces y su flujo de partículas */
+.escena[data-paso="revelado"] :is(.tituloMapa, .nombreEtapa, .tituloEtapa, .canales, .verbos li) {
+  animation: revelar 0.6s ease-out var(--revela, 0ms) both;
 }
 
-.escena[data-paso="formando"] .nombreEtapa {
-  animation: aparecer 0.5s var(--suave) calc(var(--llegada, 0ms) + 60ms) both;
+.escena[data-paso="revelado"] .marca {
+  animation: encender 0.5s var(--suave) var(--revela, 0ms) both;
 }
 
-.escena[data-paso="formando"] .tituloEtapa {
-  animation: aparecer 0.5s var(--suave) calc(var(--llegada, 0ms) + 120ms) both;
+.escena[data-paso="revelado"] .tramo {
+  animation: trazar 0.4s var(--suave) var(--revela, 0ms) both;
 }
 
-.escena[data-paso="formando"] .canales {
-  animation: aparecer 0.5s var(--suave) calc(var(--llegada, 0ms) + 180ms) both;
+.escena[data-paso="revelado"] .particula {
+  animation: surgir 0.6s ease-out calc(var(--revela, 0ms) + 250ms) both;
 }
 
-.escena[data-paso="formando"] .tramo {
-  animation: trazar 0.45s var(--suave) 40ms both;
+.escena[data-paso="revelado"] .nota {
+  animation: aparecer 0.5s var(--suave) 300ms both;
 }
 
-.escena[data-paso="formando"] .verbos li {
-  animation: emerger 0.6s var(--suave) calc(150ms + var(--i) * 70ms) both;
+.escena[data-paso="revelado"] .acciones {
+  animation: aparecer 0.5s var(--suave) 400ms both;
 }
 
-.escena[data-paso="formando"] .particula {
-  animation: surgir 0.6s ease-out 450ms both;
+/* Sin partículas (el navegador no tiene WebGL 2), las etapas aparecen una
+   tras otra al estallar la esfera */
+.escena:not([data-particulas]) .etapa[data-tipo="sistema"] {
+  --revela: 140ms;
 }
 
-.escena[data-paso="formando"] .nota {
-  animation: aparecer 0.5s var(--suave) 420ms both;
+.escena:not([data-particulas]) .etapa[data-tipo="accion"] {
+  --revela: 280ms;
 }
 
-.escena[data-paso="formando"] .acciones {
-  animation: aparecer 0.5s var(--suave) 520ms both;
+.escena:not([data-particulas]) .etapa[data-tipo="resultado"] {
+  --revela: 420ms;
 }
 
-/* Deshaciendo: el mapa se recoge hacia la esfera, de la última etapa a la
-   primera */
+/* Deshaciendo: el texto da un destello y se deshace en partículas, de la
+   última etapa a la primera */
 .escena[data-paso="deshaciendo"] :is(.nota, .acciones) {
   animation: desaparecer 0.3s ease-in both;
 }
 
-.escena[data-paso="deshaciendo"] .etapa :is(.nombreEtapa, .tituloEtapa, .canales) {
-  animation: desaparecer 0.3s ease-in var(--salida, 0ms) both;
+.escena[data-paso="deshaciendo"] :is(.nombreEtapa, .tituloEtapa, .canales, .verbos li) {
+  animation: deshacer 0.35s ease-in var(--salida, 0ms) both;
+}
+
+.escena[data-paso="deshaciendo"] .tituloMapa {
+  animation: deshacer 0.35s ease-in 160ms both;
 }
 
 .escena[data-paso="deshaciendo"] .marca {
@@ -1022,15 +1096,7 @@
 }
 
 .escena[data-paso="deshaciendo"] .tramo {
-  animation: recoger 0.35s ease-in var(--salida, 0ms) both;
-}
-
-.escena[data-paso="deshaciendo"] .verbos li {
-  animation: hundir 0.35s ease-in calc(120ms + (2 - var(--i)) * 50ms) both;
-}
-
-.escena[data-paso="deshaciendo"] .tituloMapa {
-  animation: desaparecer 0.3s ease-in 160ms both;
+  animation: desvanecer 0.25s ease-in var(--salida, 0ms) both;
 }
 
 .etapa[data-tipo="resultado"] {
@@ -1049,8 +1115,14 @@
   --salida: 140ms;
 }
 
-/* Las partículas solo se mueven con el mapa a la vista */
-.escena:not([data-estado="mapa"]):not([data-paso="formando"]) .viaje {
+/* Ya deshecho. Transparente y no oculto: «Explorar otro proceso» conserva
+   el foco hasta que vuelven los temas. */
+.escena:is([data-paso="regreso"], [data-paso="volviendo"]) .capaMapa {
+  opacity: 0;
+}
+
+/* Las partículas del mapa solo se mueven con el mapa a la vista */
+.escena:not([data-estado="mapa"]):not([data-paso="revelado"]) .viaje {
   animation-play-state: paused;
 }
 

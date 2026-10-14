@@ -11,8 +11,9 @@ import {
 } from "./limites";
 import styles from "./Discovery.module.css";
 
-// Lo que se deshace en luz al elegir: el elemento y la caja de su texto
-export type Absorcion = { elemento: HTMLElement; caja: DOMRect };
+// Lo que se deshace en luz al elegir: el elemento que se apaga y el que
+// tiene el texto (el del tema o el cuadro), del que sale el polvo de luz
+export type Absorcion = { elemento: HTMLElement; fuente: HTMLElement };
 
 type AlElegir = (eleccion: Eleccion, mapa: Mapa, absorcion: Absorcion) => void;
 
@@ -22,22 +23,9 @@ const VISIBLES = 3;
 // Orden de aparición al volver de un mapa
 const orden = (n: number) => ({ "--orden": n }) as CSSProperties;
 
-// Caja que ocupa el texto escrito dentro del cuadro
-function cajaDelTexto(entrada: HTMLInputElement) {
-  const caja = entrada.getBoundingClientRect();
-  const estilo = getComputedStyle(entrada);
-  const izquierda = parseFloat(estilo.paddingLeft) || 0;
-  const derecha = parseFloat(estilo.paddingRight) || 0;
-  const contexto = document.createElement("canvas").getContext("2d");
-  let ancho = caja.width - izquierda - derecha;
-  if (contexto) {
-    contexto.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
-    ancho = Math.min(ancho, contexto.measureText(entrada.value).width);
-  }
-  return new DOMRect(caja.left + izquierda, caja.top + caja.height * 0.3, ancho, caja.height * 0.4);
-}
+type PropsTema = { tema: Tema; n: number; bloqueado: boolean; onElegir: AlElegir };
 
-function BotonTema({ tema, n, onElegir }: { tema: Tema; n: number; onElegir: AlElegir }) {
+function BotonTema({ tema, n, bloqueado, onElegir }: PropsTema) {
   return (
     <li>
       <button
@@ -45,11 +33,11 @@ function BotonTema({ tema, n, onElegir }: { tema: Tema; n: number; onElegir: AlE
         className={`${styles.tema} ${styles.entra}`}
         style={orden(n)}
         onClick={(evento) => {
+          if (bloqueado) return;
           const boton = evento.currentTarget;
-          const texto = boton.firstElementChild ?? boton;
           onElegir({ tipo: "tema", id: tema.id, nombre: tema.nombre }, tema.mapa, {
             elemento: boton,
-            caja: texto.getBoundingClientRect(),
+            fuente: (boton.firstElementChild as HTMLElement | null) ?? boton,
           });
         }}
       >
@@ -59,9 +47,11 @@ function BotonTema({ tema, n, onElegir }: { tema: Tema; n: number; onElegir: AlE
   );
 }
 
+type PropsCuadro = { n: number; bloqueado: boolean; onElegir: AlElegir };
+
 // Cuadro de cristal para contar el proceso con tus palabras. Se vacía al
 // volver de un mapa (la experiencia cambia su key).
-function CuadroTexto({ n, onElegir }: { n: number; onElegir: AlElegir }) {
+function CuadroTexto({ n, bloqueado, onElegir }: PropsCuadro) {
   const id = useId();
   const entrada = useRef<HTMLInputElement>(null);
   const [texto, setTexto] = useState("");
@@ -69,10 +59,10 @@ function CuadroTexto({ n, onElegir }: { n: number; onElegir: AlElegir }) {
 
   function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    if (!valido || !entrada.current) return;
+    if (bloqueado || !valido || !entrada.current) return;
     onElegir({ tipo: "texto-libre", texto: texto.trim() }, MAPA_UNIVERSAL, {
       elemento: evento.currentTarget,
-      caja: cajaDelTexto(entrada.current),
+      fuente: entrada.current,
     });
   }
 
@@ -90,6 +80,7 @@ function CuadroTexto({ n, onElegir }: { n: number; onElegir: AlElegir }) {
         ref={entrada}
         id={id}
         value={texto}
+        readOnly={bloqueado}
         onChange={(evento) => setTexto(evento.target.value)}
         maxLength={LONGITUD_MAXIMA_TEXTO_LIBRE}
         placeholder="¿Qué te gustaría automatizar?"
@@ -104,9 +95,19 @@ function CuadroTexto({ n, onElegir }: { n: number; onElegir: AlElegir }) {
   );
 }
 
-// Debajo de la esfera: tres temas como texto, «···» para ver el resto y el
-// cuadro de texto libre
-export function Menu({ vueltas, onElegir }: { vueltas: number; onElegir: AlElegir }) {
+// Debajo de la esfera: tres temas como texto, «···» para ver el resto (en una
+// segunda columna si cabe; si no, debajo) y el cuadro de texto libre.
+// Mientras dura el espectáculo (bloqueado) no responden: ni se interrumpe ni
+// se lanza dos veces.
+export function Menu({
+  vueltas,
+  bloqueado,
+  onElegir,
+}: {
+  vueltas: number;
+  bloqueado: boolean;
+  onElegir: AlElegir;
+}) {
   const idResto = useId();
   const [abierto, setAbierto] = useState(false);
   const principales = TEMAS.slice(0, VISIBLES);
@@ -116,7 +117,7 @@ export function Menu({ vueltas, onElegir }: { vueltas: number; onElegir: AlElegi
     <div className={styles.menu}>
       <ul className={styles.temas}>
         {principales.map((tema, i) => (
-          <BotonTema key={tema.id} tema={tema} n={i} onElegir={onElegir} />
+          <BotonTema key={tema.id} tema={tema} n={i} bloqueado={bloqueado} onElegir={onElegir} />
         ))}
       </ul>
 
@@ -127,7 +128,9 @@ export function Menu({ vueltas, onElegir }: { vueltas: number; onElegir: AlElegi
         aria-expanded={abierto}
         aria-controls={idResto}
         aria-label={abierto ? "Ver menos temas" : "Ver más temas"}
-        onClick={() => setAbierto((antes) => !antes)}
+        onClick={() => {
+          if (!bloqueado) setAbierto((antes) => !antes);
+        }}
       >
         <span className={styles.puntos} aria-hidden="true">
           <span />
@@ -139,12 +142,23 @@ export function Menu({ vueltas, onElegir }: { vueltas: number; onElegir: AlElegi
       <div id={idResto} className={styles.resto} data-abierto={abierto || undefined} inert={!abierto}>
         <ul className={styles.temas}>
           {resto.map((tema, i) => (
-            <BotonTema key={tema.id} tema={tema} n={VISIBLES + 1 + i} onElegir={onElegir} />
+            <BotonTema
+              key={tema.id}
+              tema={tema}
+              n={VISIBLES + 1 + i}
+              bloqueado={bloqueado}
+              onElegir={onElegir}
+            />
           ))}
         </ul>
       </div>
 
-      <CuadroTexto key={vueltas} n={VISIBLES + 1 + resto.length} onElegir={onElegir} />
+      <CuadroTexto
+        key={vueltas}
+        n={VISIBLES + 1 + resto.length}
+        bloqueado={bloqueado}
+        onElegir={onElegir}
+      />
     </div>
   );
 }

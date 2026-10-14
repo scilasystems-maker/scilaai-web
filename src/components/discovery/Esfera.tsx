@@ -14,6 +14,7 @@ export type ControlEsfera = {
   giro: number; // velocidad de giro de la seda, en radianes por segundo
   contraccion: number; // 0–1: la esfera se encoge
   destello: number; // 0–1: fogonazo de luz
+  oculta: boolean; // estallada en partículas: no hace falta dibujarla
 };
 
 export const REPOSO: Readonly<ControlEsfera> = {
@@ -21,7 +22,12 @@ export const REPOSO: Readonly<ControlEsfera> = {
   giro: 0.12,
   contraccion: 0,
   destello: 0,
+  oculta: false,
 };
+
+// Lo que puede girar la seda en un fotograma: más allá, el barrido del
+// shader ya no lo suaviza
+const BARRIDO_MAXIMO = 0.6;
 
 // Densidad de píxel máxima: el interior es suave y no gana nada con más.
 // En móvil, menos todavía.
@@ -45,6 +51,7 @@ const OPCIONES: WebGLContextAttributes = {
 const UNIFORMS = [
   "uTiempo",
   "uGiro",
+  "uBarrido",
   "uEnergia",
   "uContraccion",
   "uDestello",
@@ -186,6 +193,12 @@ export function Esfera({
       ultimo = ahora;
       acumulado += dt;
       const c = control.current;
+      // Estallada en partículas no se ve: no se dibuja, pero el tiempo sigue
+      if (c.oculta) {
+        tiempo += acumulado * (0.5 + 1.5 * c.energia);
+        acumulado = 0;
+        return;
+      }
       const enReposo =
         c.energia <= REPOSO.energia + 0.02 &&
         c.giro <= REPOSO.giro + 0.01 &&
@@ -212,6 +225,9 @@ export function Esfera({
 
       gl.uniform1f(u.uTiempo, tiempo);
       gl.uniform1f(u.uGiro, giro);
+      // Girando muy deprisa, el shader reparte tres muestras en lo que gira
+      // en este fotograma
+      gl.uniform1f(u.uBarrido, Math.min(paso * c.giro, BARRIDO_MAXIMO));
       gl.uniform1f(u.uEnergia, c.energia);
       gl.uniform1f(u.uContraccion, c.contraccion);
       gl.uniform1f(u.uDestello, c.destello);

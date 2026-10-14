@@ -52,7 +52,7 @@ const PARTICULAS: Record<"entrada" | "salida", Particula[]> = {
 // Haz de luz entre una etapa y la siguiente, con partículas que lo recorren
 function Tramo({ tipo }: { tipo: "entrada" | "salida" }) {
   return (
-    <span className={styles.tramo} data-flujo={tipo} aria-hidden="true">
+    <span className={styles.tramo} data-flujo={tipo} data-luz="haz" aria-hidden="true">
       {PARTICULAS[tipo].map((particula, i) => (
         <span
           key={i}
@@ -83,6 +83,7 @@ function Tramo({ tipo }: { tipo: "entrada" | "salida" }) {
 // Resultado. En escritorio va en horizontal; en móvil, en vertical. La
 // esfera no está aquí: este componente le deja su hueco (refHueco) y la
 // experiencia la coloca encima, con los tres verbos alrededor.
+// data-luz marca lo que dibujan las partículas del espectáculo (destinos.ts).
 export function MapaAutomatizacion({
   mapa,
   refHueco,
@@ -93,23 +94,31 @@ export function MapaAutomatizacion({
   return (
     <ol className={styles.mapa}>
       <li className={styles.etapa} data-tipo="entrada">
-        <span className={styles.marca} data-marca aria-hidden="true" />
-        <p className={styles.nombreEtapa}>Entrada</p>
-        <p className={`${styles.tituloEtapa} font-display`}>{mapa.entrada.titulo}</p>
+        <span className={styles.marca} data-luz="marca" aria-hidden="true" />
+        <p className={styles.nombreEtapa} data-luz="texto">
+          Entrada
+        </p>
+        <p className={`${styles.tituloEtapa} font-display`} data-luz="texto">
+          {mapa.entrada.titulo}
+        </p>
         <ul className={styles.canales} aria-label="Canales">
           {mapa.entrada.canales.map((canal, i) => (
-            <li key={i}>{canal}</li>
+            <li key={i} data-luz="pildora">
+              {canal}
+            </li>
           ))}
         </ul>
         <Tramo tipo="entrada" />
       </li>
 
       <li className={styles.etapa} data-tipo="sistema">
-        <span ref={refHueco} className={styles.huecoMapa} aria-hidden="true" />
-        <p className={styles.nombreEtapa}>Sistema inteligente</p>
+        <span ref={refHueco} className={styles.huecoMapa} data-luz="hueco" aria-hidden="true" />
+        <p className={styles.nombreEtapa} data-luz="texto">
+          Sistema inteligente
+        </p>
         <ul className={styles.verbos}>
           {mapa.sistema.verbos.map((verbo, i) => (
-            <li key={i} style={{ "--i": i } as CSSProperties}>
+            <li key={i} data-luz="texto" style={{ "--i": i } as CSSProperties}>
               {verbo}
             </li>
           ))}
@@ -118,16 +127,24 @@ export function MapaAutomatizacion({
       </li>
 
       <li className={styles.etapa} data-tipo="accion">
-        <span className={styles.marca} data-marca aria-hidden="true" />
-        <p className={styles.nombreEtapa}>Acción</p>
-        <p className={`${styles.tituloEtapa} font-display`}>{mapa.accion.titulo}</p>
+        <span className={styles.marca} data-luz="marca" aria-hidden="true" />
+        <p className={styles.nombreEtapa} data-luz="texto">
+          Acción
+        </p>
+        <p className={`${styles.tituloEtapa} font-display`} data-luz="texto">
+          {mapa.accion.titulo}
+        </p>
         <Tramo tipo="salida" />
       </li>
 
       <li className={styles.etapa} data-tipo="resultado">
-        <span className={styles.marca} data-marca aria-hidden="true" />
-        <p className={styles.nombreEtapa}>Resultado</p>
-        <p className={`${styles.tituloEtapa} font-display`}>{mapa.resultado.titulo}</p>
+        <span className={styles.marca} data-luz="marca" aria-hidden="true" />
+        <p className={styles.nombreEtapa} data-luz="texto">
+          Resultado
+        </p>
+        <p className={`${styles.tituloEtapa} font-display`} data-luz="texto">
+          {mapa.resultado.titulo}
+        </p>
       </li>
     </ol>
   );

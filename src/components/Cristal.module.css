@@ -174,7 +174,9 @@
 }
 
 /* Cuadro de texto de Scila Discovery: una gota alargada, discreta como la
-   cápsula, con un filo completo muy tenue para que se lea como campo */
+   cápsula. Su filo completo, lavanda muy claro, contrasta al menos 3:1 con
+   el fondo para que se lea como campo (WCAG 1.4.11); los brillos
+   especulares se suman encima. */
 .campo {
   --tinte: rgb(245 245 247 / 0.025);
   --tinte-hover: rgb(245 245 247 / 0.04);
@@ -183,7 +185,12 @@
   --brillo-interior: 0.09;
   --reflejo-encendido: 0.05;
   --sombra:
-    inset 0 0 0 1px rgb(245 245 247 / 0.1),
+    inset 0 0 0 1px
+      color-mix(
+        in oklab,
+        color-mix(in oklab, var(--color-lavanda) 40%, var(--color-blanco)) 47%,
+        transparent
+      ),
     0 0.5rem 1.25rem -0.75rem rgb(0 0 0 / 0.55);
   --refraccion-borde: 16;
   --refraccion-escala: 24;
