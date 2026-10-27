@@ -36,7 +36,7 @@ export function Portada() {
           {/* La entrada se anima en el propio botón: una opacidad animada en
               un contenedor impediría que el cristal viera la luz de detrás */}
           <a
-            href="#discovery"
+            href="#intelligent"
             data-cristal="principal"
             className={`${cristal.cristal} ${cristal.denso} group inline-flex min-h-12 items-center gap-1.5 pr-3.5 pl-4 text-sm font-medium text-blanco motion-safe:animate-entrada motion-safe:[animation-delay:240ms] sm:min-h-13 sm:gap-2 sm:pr-6 sm:pl-7 sm:text-[0.9375rem]`}
           >

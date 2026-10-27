@@ -18,7 +18,7 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 - **Zod** para validar todo lo que entra en las rutas de API y todo lo que devuelve la IA
 - **Fuentes:** Sora e Inter mediante `next/font`, servidas desde nuestro propio dominio. Nunca se cargan fuentes desde un CDN externo (RGPD).
 - **Sin 3D (Three.js / React Three Fiber)** salvo autorización expresa. Los efectos visuales se hacen con CSS, SVG o canvas ligero.
-  - **Excepción autorizada: Three.js en Scila Intelligent** (sección 02, `#discovery`), y solo ahí. Desde npm (imports de `three/examples/jsm`: `EffectComposer`, `RenderPass`, `UnrealBloomPass`), sin React Three Fiber, con estas condiciones:
+  - **Excepción autorizada: Three.js en Scila Intelligent** (sección 02, `#intelligent`), y solo ahí. Desde npm (imports de `three/examples/jsm`: `EffectComposer`, `RenderPass`, `UnrealBloomPass`), sin React Three Fiber, con estas condiciones:
     - Carga diferida en dos archivos aparte: la experiencia (menú, mapa y escena) se descarga cuando la sección está a una pantalla; Three.js, cuando la experiencia se monta. Nada de esto entra en la carga inicial.
     - El bucle de dibujo se pausa con la sección fuera de pantalla o la pestaña oculta. Densidad de píxel limitada (1,75; 1,5 por debajo de 860 px). Los shaders se compilan con `compileAsync` antes del primer cuadro. Geometrías, materiales y posprocesado se liberan al desmontar.
     - El posprocesado se vuelve a ajustar dos cuadros después de cambiar de tamaño (si no, al encoger el escenario se deforma).
@@ -165,7 +165,7 @@ Solo en la escena de Scila Intelligent (vienen del prototipo aprobado):
   - **03. Automatizamos** — Conectamos la solución con el proceso de trabajo para que pueda funcionar de forma automatizada.
 - **Visual:** líneas luminosas que conectan puntos dispersos y se ordenan en un flujo. Se iluminan progresivamente al hacer scroll.
 
-### 03 · Scila Intelligent (`#discovery`)
+### 03 · Scila Intelligent (`#intelligent`)
 
 Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una experiencia en la que el visitante ve cómo funcionaría una automatización en su empresa. En el código se sigue llamando Discovery (`src/components/discovery/`); en los textos (la web, el formulario de contacto, el correo del lead y los textos legales), siempre «Scila Intelligent».
 
