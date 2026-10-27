@@ -258,7 +258,7 @@ export function FormularioContacto({
             onClick={() => setQuitada(null)}
             className="justify-self-start rounded-sm text-sm text-gris underline decoration-gris/45 underline-offset-[0.3em] transition-colors duration-300 hover:text-blanco"
           >
-            Volver a adjuntar lo que exploraste en Scila Discovery
+            Volver a adjuntar lo que exploraste en Scila&nbsp;Intelligent
           </button>
         )
       )}
@@ -400,7 +400,7 @@ function AdjuntoDiscovery({
     <div className={styles.adjunto}>
       <div className="min-w-0">
         <p className="text-xs font-medium tracking-[0.2em] text-gris uppercase">
-          Se adjuntará lo que exploraste en Scila Discovery
+          Se adjuntará lo que exploraste en Scila&nbsp;Intelligent
         </p>
         <p className="mt-2 text-[0.9375rem] break-words text-blanco">
           {eleccion.tipo === "tema" ? eleccion.nombre : `«${eleccion.texto}»`}

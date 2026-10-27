@@ -28,7 +28,7 @@ export const EsquemaContacto = z.strictObject({
   privacidad: z.literal(true, {
     error: "Necesitamos que aceptes la política de privacidad.",
   }),
-  // Lo explorado en Scila Discovery, si el visitante no lo ha quitado
+  // Lo explorado en Scila Intelligent, si el visitante no lo ha quitado
   exploracion: EsquemaExploracion.nullable(),
   // Anti-spam: campo trampa (las personas no lo ven) y tiempo rellenando
   sitioWeb: z.string().max(200),

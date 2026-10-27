@@ -21,7 +21,7 @@ En Scila AI tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (
 - Correo electrónico.
 - La descripción del proceso que te gustaría automatizar.
 
-**Scila Discovery.** Si antes de escribirnos has explorado Scila Discovery, junto a tu mensaje nos llega lo que elegiste: el área, la opción o el texto que escribiste con tus palabras y el mapa de ejemplo que se generó. Mientras navegas, esta información solo existe en tu navegador: no la recibimos a menos que envíes el formulario.
+**Scila Intelligent.** Si antes de escribirnos has explorado Scila Intelligent, junto a tu mensaje nos llega lo que elegiste: el área o el texto que escribiste con tus palabras y el mapa de ejemplo que se generó. Mientras navegas, esta información solo existe en tu navegador: no la recibimos a menos que envíes el formulario.
 
 **Datos técnicos.** Como cualquier sitio web, nuestro servidor registra datos técnicos básicos (como la dirección IP, el navegador o la fecha de la visita) para garantizar la seguridad y el correcto funcionamiento del servicio.
 

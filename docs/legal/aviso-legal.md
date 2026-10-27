@@ -19,7 +19,7 @@ En cumplimiento del deber de información recogido en el artículo 10 de la Ley 
 
 Este sitio web ofrece información sobre los servicios de Scila AI: el diseño y desarrollo de soluciones de inteligencia artificial y automatización de procesos a medida para empresas.
 
-La sección «Scila Discovery» muestra ejemplos orientativos de cómo podría automatizarse un proceso. Estos ejemplos no constituyen una oferta, un presupuesto ni un compromiso de resultado: la solución real depende de las herramientas y necesidades de cada empresa.
+La sección «Scila Intelligent» muestra ejemplos orientativos de cómo podría automatizarse un proceso. Estos ejemplos no constituyen una oferta, un presupuesto ni un compromiso de resultado: la solución real depende de las herramientas y necesidades de cada empresa.
 
 ## 3. Condiciones de uso
 

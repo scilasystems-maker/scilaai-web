@@ -19,9 +19,9 @@ Para saber cuántas personas visitan la web y qué secciones les interesan más,
 - No comparte información con terceros.
 - Solo nos ofrece datos agregados y anónimos (número de visitas, páginas vistas, tipo de dispositivo o país de procedencia).
 
-## 4. ¿Qué pasa con Scila Discovery?
+## 4. ¿Qué pasa con Scila Intelligent?
 
-Lo que eliges en Scila Discovery se guarda solo en la memoria de tu navegador mientras navegas y desaparece al cerrar o recargar la página. No se usan cookies para ello.
+Lo que eliges en Scila Intelligent se guarda solo en la memoria de tu navegador mientras navegas y desaparece al cerrar o recargar la página. No se usan cookies para ello.
 
 ## 5. Si esto cambia
 

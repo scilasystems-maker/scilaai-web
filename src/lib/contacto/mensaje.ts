@@ -3,7 +3,7 @@ import type { Exploracion, Mapa } from "@/components/discovery/esquema";
 import type { DatosContacto } from "./esquema";
 
 // Un lead: lo que deja el visitante en el formulario más lo que exploró en
-// Scila Discovery. Es lo que reciben todos los destinos (correo y, más
+// Scila Intelligent. Es lo que reciben todos los destinos (correo y, más
 // adelante, el CRM del panel).
 export type Lead = {
   nombre: string;
@@ -69,7 +69,7 @@ export function componerMensaje(lead: Lead) {
   const exploracion = lead.exploracion;
   if (exploracion) {
     lineas.push(
-      "— Lo que exploró en Scila Discovery —",
+      "— Lo que exploró en Scila Intelligent —",
       exploracion.eleccion.tipo === "tema"
         ? `Tema: ${exploracion.eleccion.nombre}`
         : `Lo contó con sus palabras: «${exploracion.eleccion.texto}»`,
@@ -80,7 +80,7 @@ export function componerMensaje(lead: Lead) {
       "",
     );
   } else {
-    lineas.push("No adjunta nada de Scila Discovery.", "");
+    lineas.push("No adjunta nada de Scila Intelligent.", "");
   }
 
   lineas.push(`Recibido el ${fechaEnMadrid(lead.recibido)} (hora de Madrid)`);

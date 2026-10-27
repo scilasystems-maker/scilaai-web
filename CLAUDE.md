@@ -137,7 +137,7 @@ Solo en la escena de Scila Intelligent (vienen del prototipo aprobado):
 - Antetítulo: `INTELIGENCIA ARTIFICIAL A MEDIDA`
 - Titular: **Tu empresa tiene un potencial que aún no está aprovechando.**
 - Subtítulo: Diseñamos sistemas inteligentes que transforman tareas repetitivas en procesos automatizados, adaptados a tu negocio. Casi blanco, para que se lea sobre la neblina de luz.
-- Botón único: «Descubre lo que podemos automatizar ↗». Cristal denso y efecto magnético; sigue siendo el botón más destacado de la portada. Baja hasta Scila Discovery.
+- Botón único: «Descubre lo que podemos automatizar ↗». Cristal denso y efecto magnético; sigue siendo el botón más destacado de la portada. Baja hasta Scila Intelligent.
 
 **Fondo — "horizonte de luz", hecho con código, no con imagen**
 - Un cuenco de luz (⌣): una línea fina y luminosa (blanco y `lavanda`), más brillante en el centro, que se difumina al subir por los lados. Los extremos suben hasta la altura del subtítulo y el punto más bajo queda centrado bajo el botón. En móvil el cuenco es más cerrado para que se aprecie la forma.
@@ -167,7 +167,7 @@ Solo en la escena de Scila Intelligent (vienen del prototipo aprobado):
 
 ### 03 · Scila Intelligent (`#discovery`)
 
-Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una experiencia en la que el visitante ve cómo funcionaría una automatización en su empresa. En el código se sigue llamando Discovery (`src/components/discovery/`).
+Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una experiencia en la que el visitante ve cómo funcionaría una automatización en su empresa. En el código se sigue llamando Discovery (`src/components/discovery/`); en los textos (la web, el formulario de contacto, el correo del lead y los textos legales), siempre «Scila Intelligent».
 
 - **Referencia exacta: `docs/referencias/scila-intelligent-prototipo.html`** (prototipo aprobado). Se ve y se mueve igual; ante cualquier duda, manda el prototipo. De él solo se descarta lo de pruebas (modo `#prueba`, `window.__dbg`, el aviso «Prototipo» y Three.js desde CDN).
 - Antetítulo: `02 — SCILA INTELLIGENT`
@@ -239,7 +239,7 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - Texto: Explícanos qué necesita tu empresa. Nosotros estudiaremos cómo convertirlo en una solución inteligente a medida.
 - **Campos (solo cuatro):** Nombre · Empresa (opcional) · Correo electrónico · ¿Qué proceso te gustaría automatizar?
 - Botón: «Encontrar mi solución ↗». Tras enviar, se muestra una confirmación elegante.
-- Si el visitante ha usado Discovery, el mapa y el identificador de sesión se adjuntan al lead.
+- Si el visitante ha usado Scila Intelligent, el mapa y el identificador de sesión se adjuntan al lead.
 - Destino: correo + CRM del panel. Validación con Zod en servidor y protección anti-spam (campo trampa y límite por IP).
 - **Correos:** el visible en toda la web y en los textos legales es **info@scilaai.com**. Los mensajes del formulario se envían a **clientes@scilaai.com**.
 - Debajo del formulario va el correo directo: info@scilaai.com

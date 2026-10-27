@@ -100,7 +100,7 @@ Antes de tocar scilaai.com, comprueba que todo funciona en una dirección provis
 2. Comprueba que el puerto del dominio es **3000**.
 3. Abre la dirección y revisa:
    - [ ] La portada carga y las secciones se ven bien (también en el móvil).
-   - [ ] Scila Discovery: elige un tema y una opción y se dibuja el mapa.
+   - [ ] Scila Intelligent: elige un proceso; la esfera se transforma en el mapa y la escena reproduce sus dos ejemplos.
    - [ ] El formulario envía y el mensaje llega a `clientes@scilaai.com`. Mira también la carpeta de spam. Al pulsar «Responder», el correo debe ir a la dirección que escribiste en el formulario.
    - [ ] Las páginas `/privacidad`, `/aviso-legal` y `/cookies` se abren.
    - [ ] Una dirección inventada (por ejemplo, `/prueba`) muestra la página «Esta página no existe».
