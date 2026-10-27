@@ -4,15 +4,15 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import styles from "./Discovery.module.css";
 
-// Ocupa lo mismo que la esfera y los temas, con el resplandor de la esfera
-// ya en su sitio: al cargar no se mueve nada
+// Ocupa lo mismo que la escena en reposo y el menú: al cargar no se mueve
+// nada
 function Reserva() {
   return <div className={styles.reserva} aria-hidden="true" />;
 }
 
-// La esfera (WebGL), el espectáculo y la lógica de Discovery van en un
-// archivo aparte que solo se descarga cuando la sección está a una pantalla
-// de distancia
+// La experiencia (menú, mapa y escena) va en un archivo aparte que solo se
+// descarga cuando la sección está a una pantalla de distancia; Three.js, en
+// otro que pide la propia experiencia al montarse
 const Experiencia = dynamic(() => import("./Experiencia"), {
   ssr: false,
   loading: Reserva,

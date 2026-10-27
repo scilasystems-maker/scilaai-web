@@ -1,56 +1,28 @@
 /*
- * Scila Discovery: la esfera, los temas y el mapa de automatización que se
- * forma con el espectáculo. Fondo negro: enlaza sin costura con el final de
- * «Qué hacemos» y con el contacto.
- *
- * La escena tiene dos capas en la misma celda (la inicial y la del mapa) y
- * una sola esfera que pasa de un hueco a otro. La experiencia escribe en la
- * escena data-estado (inicio | ida | mapa | vuelta), data-particulas si hay
- * capa de partículas (WebGL 2) y, durante el espectáculo, data-paso:
- * - ida: carga | explosion | vuelo | ensamblaje | revelado
- * - vuelta: deshaciendo | regreso | volviendo
- * Con ellos se animan las capas. Las partículas y la luz del espectáculo
- * van en una capa aparte, a pantalla completa (particulas.ts).
+ * Scila Intelligent (Discovery): cabecera, menú bajo la esfera y resumen
+ * final. El escenario (esfera, mapa y escena viva) tiene sus estilos en
+ * Escenario.module.css y Escena.module.css. Fondo negro: enlaza sin costura
+ * con el final de «Qué hacemos» y con el contacto.
  */
 
-/* Registrada para poder animarla */
-@property --disolver {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: -40%;
-}
-
 .seccion {
-  /* Diámetro de la esfera: en su sitio y como «Sistema inteligente» */
-  --esfera: clamp(12.5rem, 8rem + 12.5vw, 20rem);
-  --esfera-mapa: 8.5rem;
-  --margen-escena: clamp(1.75rem, 4svh, 2.75rem);
-  --separacion-menu: clamp(2rem, 5svh, 3rem);
-  /* Tres temas, «···» y el cuadro de texto */
-  --alto-menu: 15rem;
-  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Escena en reposo (la esfera) y menú: lo que ocupa antes de cargar */
+  --alto-escenario: 470px;
+  --alto-menu: 14.6875rem;
   position: relative;
   isolation: isolate;
-  /* El resplandor de la esfera no puede crear scroll horizontal */
   overflow-x: clip;
   /* Arriba, siempre más que la navegación fija (72 px) */
   padding-block: clamp(5.5rem, 10svh, 7rem) clamp(6rem, 18svh, 11rem);
   background: var(--color-negro);
 }
 
-@media (width >= 40rem) {
+@media (width >= 72.5rem) {
   .seccion {
-    --alto-menu: 15.25rem;
+    --alto-escenario: clamp(500px, 64vh, 600px);
   }
 }
 
-@media (width >= 60rem) {
-  .seccion {
-    --esfera-mapa: clamp(9.5rem, 6rem + 4.5vw, 11rem);
-  }
-}
-
-/* Por encima del resplandor de la esfera, que pasa por detrás del titular */
 .cabecera {
   position: relative;
   z-index: 3;
@@ -59,164 +31,125 @@
   text-align: center;
 }
 
-/* Hueco mientras se descarga la experiencia: lo que ocupan la esfera y los
-   temas, con el resplandor de la esfera ya en su sitio */
 .reserva {
-  height: calc(var(--esfera) + var(--separacion-menu) + var(--alto-menu));
-  margin-top: var(--margen-escena);
-  background: radial-gradient(
-    circle at 50% calc(var(--esfera) / 2),
-    color-mix(in oklab, var(--color-violeta) 16%, transparent),
-    transparent calc(var(--esfera) * 0.8)
-  );
+  height: calc(2.375rem + var(--alto-escenario) + var(--alto-menu));
 }
 
-/* ------------------------------------------------------------------ */
-/* Escena                                                              */
-/* ------------------------------------------------------------------ */
-
-.escena {
-  position: relative;
-  display: grid;
-  margin-top: var(--margen-escena);
-}
-
-/* Por encima de la esfera */
-.capaInicio,
-.capaMapa {
-  position: relative;
-  z-index: 3;
-  grid-area: 1 / 1;
+.experiencia {
   display: grid;
   justify-items: center;
-  align-content: start;
-  min-width: 0;
 }
 
-/* Su ancho decide si el resto de temas cabe en una segunda columna */
-.capaInicio {
-  container: inicio / inline-size;
-}
-
-/* La esfera: siempre la misma, colocada con transform sobre su hueco */
-.esfera {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: var(--esfera);
-  height: var(--esfera);
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* Resplandor del aire alrededor de la esfera */
-.esfera::before {
-  content: "";
-  position: absolute;
-  inset: -85%;
-  z-index: -1;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-violeta) 15%, transparent),
-    color-mix(in oklab, var(--color-azul) 6%, transparent) 48%,
-    transparent
-  );
-}
-
-/* El lienzo deja sitio alrededor para el halo: la esfera ocupa el 72 % */
-.lienzoEsfera,
-.imagenEsfera {
-  position: absolute;
-  top: calc(var(--esfera) * -0.1945);
-  left: calc(var(--esfera) * -0.1945);
-  width: calc(var(--esfera) * 1.389);
-  height: calc(var(--esfera) * 1.389);
-}
-
-.lienzoEsfera {
+/* El proceso elegido, bajo el titular, cuando el mapa ya está formado */
+.contexto {
+  min-height: 1.5rem;
+  max-width: min(60ch, calc(100% - 2rem));
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--color-lavanda);
   opacity: 0;
-  transition: opacity 0.9s ease-out;
+  transition: opacity 0.6s;
 }
 
-.lienzoEsfera[data-lista] {
+.contexto[data-ver] {
   opacity: 1;
 }
 
-.imagenEsfera {
-  max-width: none;
-  user-select: none;
-}
+/* ---------------- Menú ---------------- */
 
-/* ------------------------------------------------------------------ */
-/* Capa inicial: temas, «···» y cuadro de texto                        */
-/* ------------------------------------------------------------------ */
-
-.huecoInicio {
-  width: var(--esfera);
-  height: var(--esfera);
+.envoltorioMenu {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding-inline: 1rem;
 }
 
 /* Un bloque centrado bajo la esfera, con el contenido alineado a la
    izquierda */
 .menu {
   display: grid;
+  gap: 0.875rem;
   justify-items: start;
-  width: min(100%, 28rem);
-  margin-top: var(--separacion-menu);
+  width: min(100%, 30rem);
+  transition: opacity 0.35s;
+}
+
+.menu[data-oculto] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .temas {
   display: grid;
-  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 2.5rem;
+  width: 100%;
 }
 
-/* Un tema es texto: sin caja ni color hasta que el cursor o el foco lo
-   encienden */
+@media (width >= 53.75rem) {
+  .temas[data-abierto] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.columna {
+  display: grid;
+  gap: 2px;
+}
+
+/* Un proceso es texto: sin caja; el cursor o el foco lo encienden */
 .tema {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-inline: -0.625rem;
-  padding: 0.375rem 0.625rem;
-  border-radius: 0.625rem;
+  display: block;
+  padding-block: 0.5rem;
   font-size: 1.0625rem;
-  line-height: 1.4;
+  line-height: 1.5;
   text-align: left;
-  color: var(--color-gris);
+  color: color-mix(in oklab, var(--color-blanco) 80%, transparent);
   cursor: pointer;
   transition:
-    color 0.3s,
-    text-shadow 0.3s,
-    opacity 0.35s ease-out;
+    color 0.25s,
+    text-shadow 0.25s;
 }
 
 .tema:hover,
 .tema:focus-visible {
   color: var(--color-blanco);
-  text-shadow: 0 0 1.25rem color-mix(in oklab, var(--color-violeta) 80%, transparent);
+  text-shadow: 0 0 18px color-mix(in oklab, var(--color-cian) 70%, transparent);
 }
 
-/* El anillo de foco va por dentro: el desplegable recorta lo que sobresale */
-.tema:focus-visible {
-  outline-offset: -2px;
+.extra li {
+  animation: entrar 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* «···»: despliega el resto de temas. Abierto, los puntos se juntan en una
-   raya que separa las dos listas. */
+.extra li:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.extra li:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+/* «···»: despliega el resto de procesos. Abierto, los puntos se juntan en
+   una raya. */
 .mas {
   display: inline-flex;
   align-items: center;
   min-width: 2.75rem;
-  min-height: 2.75rem;
-  margin-left: -0.125rem;
-  padding-inline: 0.125rem;
+  min-height: 1.75rem;
   border-radius: 0.5rem;
   color: var(--color-gris);
   cursor: pointer;
-  transition:
-    color 0.3s,
-    opacity 0.35s ease-out;
+  transition: color 0.3s;
 }
 
 .mas:hover,
@@ -227,7 +160,7 @@
 .puntos {
   display: flex;
   gap: 0.3125rem;
-  transition: gap 0.45s var(--suave);
+  transition: gap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .puntos span {
@@ -236,7 +169,7 @@
   border-radius: 999px;
   background: currentColor;
   transition:
-    width 0.45s var(--suave),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     border-radius 0.45s;
 }
 
@@ -249,105 +182,6 @@
   border-radius: 0;
 }
 
-/* El resto de temas: la fila crece de 0 a su alto y los temas aparecen uno
-   tras otro */
-.resto {
-  display: grid;
-  grid-template-rows: 0fr;
-  width: 100%;
-  transition: grid-template-rows 0.5s var(--suave);
-}
-
-.resto[data-abierto] {
-  grid-template-rows: 1fr;
-}
-
-.resto > .temas {
-  min-height: 0;
-  overflow: hidden;
-  /* Sitio para el margen negativo de los temas */
-  margin-inline: -0.75rem;
-  padding-inline: 0.75rem;
-}
-
-.resto .tema {
-  opacity: 0;
-  translate: 0 -0.375rem;
-  transition:
-    color 0.3s,
-    text-shadow 0.3s,
-    opacity 0.35s ease-out,
-    translate 0.45s var(--suave);
-}
-
-.resto[data-abierto] .tema {
-  opacity: 1;
-  translate: none;
-}
-
-.resto[data-abierto] li:nth-child(2) .tema {
-  transition-delay: 0s, 0s, 60ms, 60ms;
-}
-
-.resto[data-abierto] li:nth-child(3) .tema {
-  transition-delay: 0s, 0s, 120ms, 120ms;
-}
-
-/* Si caben dos columnas, el resto de temas aparece a la derecha de los tres
-   primeros, fila a fila, deslizándose uno tras otro. El bloque no cambia de
-   alto: lo de debajo no se mueve. */
-@container inicio (width >= 24rem) {
-  .menu {
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 2.5rem;
-  }
-
-  .menu > .temas {
-    grid-area: 1 / 1;
-  }
-
-  .mas {
-    grid-area: 2 / 1;
-  }
-
-  .resto {
-    grid-area: 1 / 2;
-    grid-template-rows: 1fr;
-    transition: none;
-  }
-
-  .resto > .temas {
-    overflow: visible;
-    margin-inline: 0;
-    padding-inline: 0;
-  }
-
-  .cuadro {
-    grid-area: 3 / 1 / auto / -1;
-  }
-
-  .tema {
-    white-space: nowrap;
-  }
-
-  .resto .tema {
-    translate: -1.25rem 0;
-    transition:
-      color 0.3s,
-      text-shadow 0.3s,
-      opacity 0.45s ease-out,
-      translate 0.6s var(--suave);
-  }
-
-  .resto[data-abierto] li:nth-child(2) .tema {
-    transition-delay: 0s, 0s, 90ms, 90ms;
-  }
-
-  .resto[data-abierto] li:nth-child(3) .tema {
-    transition-delay: 0s, 0s, 180ms, 180ms;
-  }
-}
-
 /* Cuadro de texto: una gota de cristal alargada (Cristal.module.css) con el
    botón de enviar dentro */
 .cuadro {
@@ -355,26 +189,8 @@
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  height: 3.25rem;
-  margin-top: 0.75rem;
-  padding: 0.375rem 0.375rem 0.375rem 1.25rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.125rem;
   cursor: text;
-}
-
-/* Las transiciones del cristal y, además, la de opacidad para apagarse */
-.menu .cuadro {
-  transition:
-    background-color 0.3s ease-out,
-    --reflejo-alfa 0.3s ease-out,
-    --velo 0.3s ease-out,
-    opacity 0.35s ease-out;
-}
-
-@media (width >= 40rem) {
-  .cuadro {
-    height: 3.5rem;
-    padding: 0.5rem 0.5rem 0.5rem 1.375rem;
-  }
 }
 
 /* El foco se ve en la gota entera */
@@ -386,10 +202,10 @@
 .entradaTexto {
   flex: 1;
   min-width: 0;
-  height: 100%;
+  padding-block: 0.5rem;
   border: 0;
   background: transparent;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   color: var(--color-blanco);
   outline: none;
 }
@@ -403,740 +219,124 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.375rem;
+  height: 2.375rem;
   border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-blanco) 22%, transparent);
   color: var(--color-blanco);
-  background: color-mix(in oklab, var(--color-violeta) 34%, transparent);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in oklab, var(--color-violeta) 70%, transparent),
-    0 0.5rem 1.25rem -0.625rem var(--color-violeta);
   cursor: pointer;
   transition:
     background-color 0.3s,
-    box-shadow 0.3s,
-    color 0.3s;
+    opacity 0.3s;
 }
 
 .enviar:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--color-violeta) 52%, transparent);
+  background: color-mix(in oklab, var(--color-violeta) 22%, transparent);
 }
 
 .enviar:disabled {
-  color: var(--color-gris);
-  background: color-mix(in oklab, var(--color-blanco) 4%, transparent);
-  box-shadow: inset 0 0 0 1px var(--color-linea);
+  opacity: 0.35;
   cursor: default;
 }
 
-/* ------------------------------------------------------------------ */
-/* Capa del mapa                                                       */
-/* ------------------------------------------------------------------ */
+/* ---------------- Resumen final ---------------- */
 
-.capaMapa {
-  text-align: center;
-}
-
-.tituloMapa {
-  display: -webkit-box;
-  max-width: 32ch;
-  overflow: hidden;
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  color: var(--color-blanco);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-}
-
-/* Recibe el foco por código para guiar el teclado; no es interactivo */
-.tituloMapa:focus {
-  outline: none;
-}
-
-/* Móvil y tableta: las etapas en vertical, centradas, y un haz entre cada
-   una y la siguiente */
-.mapa {
-  --tramo: 2.5rem;
+.resumen {
   display: grid;
   justify-items: center;
-  gap: var(--tramo);
+  gap: 0.625rem;
   width: 100%;
-  margin-top: 1.75rem;
+  margin-top: 1.125rem;
+  padding-inline: 1rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s,
+    transform 0.6s;
 }
 
-.etapa {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 22rem;
+.resumen[data-ver] {
+  opacity: 1;
+  transform: none;
 }
 
-/* Punto de luz de cada etapa */
-.marca {
-  position: relative;
-  width: 0.625rem;
-  height: 0.625rem;
-  margin-bottom: 0.875rem;
-  border-radius: 999px;
-  background: var(--color-blanco);
-  box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--color-violeta) 35%, transparent),
-    0 0 1rem 2px color-mix(in oklab, var(--color-violeta) 75%, transparent);
-}
-
-.nombreEtapa {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-gris);
-}
-
-.tituloEtapa {
-  max-width: 18rem;
-  margin-top: 0.375rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  color: var(--color-blanco);
-}
-
-/* Canales de entrada: etiquetas finas */
-.canales {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.375rem;
-  margin-top: 0.75rem;
-}
-
-.canales li {
-  padding: 0.1875rem 0.5625rem;
-  border: 1px solid color-mix(in oklab, var(--color-blanco) 12%, transparent);
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  color: var(--color-gris);
-}
-
-/* Hueco de la esfera en el mapa */
-.huecoMapa {
-  display: block;
-  width: var(--esfera-mapa);
-  height: var(--esfera-mapa);
-}
-
-/* «Sistema inteligente» a la izquierda de la esfera y los tres verbos a la
-   derecha, siguiendo su curva */
-.etapa[data-tipo="sistema"] .nombreEtapa {
-  position: absolute;
-  top: 50%;
-  right: calc(50% + var(--esfera-mapa) / 2 + 0.875rem);
-  max-width: 5.75rem;
-  translate: 0 -50%;
-  font-size: 0.6875rem;
-  line-height: 1.5;
-  letter-spacing: 0.12em;
-  text-align: right;
-}
-
-.verbos {
-  --radio-verbos: calc(var(--esfera-mapa) / 2 + 0.875rem);
-  position: absolute;
-  top: 50%;
-  left: 50%;
-}
-
-.verbos li {
-  --angulo: 0deg;
-  position: absolute;
-  top: 0;
-  left: 0;
-  /* En móvil, un verbo largo pasa a dos líneas sin salirse */
-  width: max-content;
-  max-width: calc(50vw - var(--esfera-mapa) / 2 - 2.25rem);
-  translate: calc(cos(var(--angulo)) * var(--radio-verbos)) calc(sin(var(--angulo)) * var(--radio-verbos));
-  /* El texto se apoya en el punto por el lado que mira a la esfera */
-  transform: translate(
-    calc((cos(var(--angulo)) - 1) * 50%),
-    calc((sin(var(--angulo)) - 1) * 50%)
-  );
+.tituloResumen {
   font-family: var(--font-display);
-  font-size: 0.9375rem;
+  font-size: 1.375rem;
   font-weight: 600;
-  line-height: 1.25;
   letter-spacing: -0.01em;
-  text-align: left;
   color: var(--color-blanco);
 }
 
-.verbos li:nth-child(1) {
-  --angulo: -34deg;
-}
-
-.verbos li:nth-child(3) {
-  --angulo: 34deg;
-}
-
-/* Haz entre una etapa y la siguiente: una línea fina con partículas */
-.tramo {
-  --trazo: scaleY(0);
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  width: 1px;
-  height: var(--tramo);
-  translate: -50% 0;
-  transform-origin: top;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--color-violeta) 30%, transparent),
-    color-mix(in oklab, var(--color-violeta) 70%, transparent)
-  );
-}
-
-/* Lo que entra en la esfera nace en ella hacia atrás; lo que sale, hacia
-   delante */
-.tramo[data-flujo="entrada"] {
-  transform-origin: bottom;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--color-blanco) 12%, transparent),
-    color-mix(in oklab, var(--color-violeta) 60%, transparent)
-  );
-}
-
-.tramo[data-flujo="salida"] {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--color-cian) 55%, transparent),
-    color-mix(in oklab, var(--color-violeta) 40%, transparent)
-  );
-}
-
-/* Cada partícula viaja dentro de una caja del tamaño del tramo que se
-   desplaza todo su largo */
-.viaje {
-  position: absolute;
-  inset: 0;
-  animation: viajar-vertical var(--duracion) linear var(--retraso) infinite;
-}
-
-.particula {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: var(--tamano);
-  height: var(--tamano);
-  translate: -50% -50%;
-  border-radius: 999px;
-  opacity: var(--brillo);
-  background: var(--color-lavanda);
-  box-shadow: 0 0 6px 1px color-mix(in oklab, var(--color-lavanda) 70%, transparent);
-}
-
-/* Lo procesado sale en cian, brillante e igual */
-.tramo[data-flujo="salida"] .particula {
-  background: var(--color-cian);
-  box-shadow: 0 0 8px 2px color-mix(in oklab, var(--color-cian) 75%, transparent);
-}
-
-@keyframes viajar-vertical {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  15%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-}
-
-@keyframes viajar-horizontal {
-  0% {
-    opacity: 0;
-    transform: translateX(0);
-  }
-  15%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(100%);
-  }
+.beneficio {
+  max-width: 56ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--color-blanco) 78%, transparent);
 }
 
 .nota {
-  max-width: 34rem;
-  margin-top: clamp(2.25rem, 5svh, 3.25rem);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  text-wrap: balance;
+  max-width: 56ch;
+  font-size: 0.78125rem;
+  line-height: 1.5;
   color: var(--color-gris);
 }
 
 .acciones {
   display: flex;
   flex-wrap: wrap;
+  gap: 1.25rem;
   justify-content: center;
   align-items: center;
-  gap: 0.75rem 2rem;
-  margin-top: 1.5rem;
+  margin-top: 0.625rem;
 }
 
-.explorarOtro {
+.cta {
   display: inline-flex;
-  min-height: 2.75rem;
+  gap: 0.5rem;
   align-items: center;
-  border-radius: 0.25rem;
+  padding: 0.75rem 1.375rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-blanco);
+  background: color-mix(in oklab, var(--color-azul) 20%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-lavanda) 40%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-blanco) 35%, transparent),
+    0 10px 30px -12px var(--color-azul);
+  transition: background-color 0.3s;
+}
+
+.cta:hover {
+  background: color-mix(in oklab, var(--color-azul) 30%, transparent);
+}
+
+.otra {
+  min-height: 2.75rem;
   font-size: 0.9375rem;
   color: var(--color-gris);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--color-gris) 45%, transparent);
-  text-underline-offset: 0.3em;
+  text-underline-offset: 4px;
   cursor: pointer;
   transition: color 0.3s;
 }
 
-.explorarOtro:hover {
+.otra:hover {
   color: var(--color-blanco);
 }
 
-/* Escritorio: las etapas en horizontal, cada una centrada en su columna. Una
-   línea imaginaria pasa por el centro de todas las marcas y de la esfera:
-   el nombre de cada etapa va encima y su contenido debajo. */
-@media (width >= 60rem) {
-  .mapa {
-    /* Altura de esa línea dentro de cada etapa */
-    --linea: calc(var(--esfera-mapa) / 2 + 2.25rem);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    max-width: 76rem;
-    margin-top: 1.75rem;
-  }
-
-  .etapa {
-    max-width: none;
-    padding: calc(var(--linea) + 1.25rem) 0.5rem 0;
-  }
-
-  .marca {
-    position: absolute;
-    top: var(--linea);
-    left: 50%;
-    margin: 0;
-    translate: -50% -50%;
-  }
-
-  .nombreEtapa {
-    position: absolute;
-    top: calc(var(--linea) - 1.125rem);
-    left: 50%;
-    translate: -50% -100%;
-    white-space: nowrap;
-  }
-
-  .huecoMapa {
-    position: absolute;
-    top: var(--linea);
-    left: 50%;
-    translate: -50% -50%;
-  }
-
-  .etapa[data-tipo="sistema"] {
-    min-height: calc(var(--linea) + var(--esfera-mapa) / 2 + 3.5rem);
-  }
-
-  .etapa[data-tipo="sistema"] .nombreEtapa {
-    top: calc(var(--linea) - var(--esfera-mapa) / 2 - 0.875rem);
-    right: auto;
-    max-width: none;
-    translate: -50% -100%;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-align: center;
-  }
-
-  /* Los verbos, en arco bajo la esfera */
-  .verbos {
-    top: var(--linea);
-  }
-
-  .verbos li {
-    --angulo: 90deg;
-    max-width: none;
-    font-size: 1.0625rem;
-    white-space: nowrap;
-  }
-
-  .verbos li:nth-child(1) {
-    --angulo: 132deg;
-  }
-
-  .verbos li:nth-child(3) {
-    --angulo: 48deg;
-  }
-
-  /* Tramos horizontales, de marca a marca. Los que tocan la esfera llegan
-     hasta su borde: no pasan por encima de ella. */
-  .tramo {
-    --trazo: scaleX(0);
-    top: var(--linea);
-    right: calc(-50% + 0.875rem);
-    left: calc(50% + 0.875rem);
-    width: auto;
-    height: 1px;
-    translate: 0 -50%;
-    transform-origin: left;
-  }
-
-  .tramo[data-flujo="entrada"] {
-    right: calc(-50% + var(--esfera-mapa) / 2 + 0.5rem);
-    transform-origin: right;
-    background: linear-gradient(
-      to right,
-      color-mix(in oklab, var(--color-blanco) 12%, transparent),
-      color-mix(in oklab, var(--color-violeta) 60%, transparent)
-    );
-  }
-
-  .etapa[data-tipo="sistema"] .tramo {
-    left: calc(50% + var(--esfera-mapa) / 2 + 0.5rem);
-  }
-
-  .tramo[data-flujo="salida"] {
-    background: linear-gradient(
-      to right,
-      color-mix(in oklab, var(--color-cian) 55%, transparent),
-      color-mix(in oklab, var(--color-violeta) 40%, transparent)
-    );
-  }
-
-  .viaje {
-    animation-name: viajar-horizontal;
-  }
-
-  .particula {
-    top: 50%;
-    left: 0;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Estados y espectáculo                                               */
-/* ------------------------------------------------------------------ */
-
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes desaparecer {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(0.25rem);
-  }
-}
-
-@keyframes desvanecer {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes encender {
-  0% {
-    opacity: 0;
-    scale: 0;
-  }
-  55% {
-    opacity: 1;
-    scale: 1.6;
-  }
-  100% {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-@keyframes apagar {
-  to {
-    opacity: 0;
-    scale: 0;
-  }
-}
-
-@keyframes trazar {
-  from {
-    transform: var(--trazo);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@keyframes surgir {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: var(--brillo);
-  }
-}
-
-/* El texto de luz se convierte en texto real: aparece con un destello que
-   se apaga */
-@keyframes revelar {
-  0% {
-    opacity: 0;
-    text-shadow:
-      0 0 0.4rem var(--color-blanco),
-      0 0 1.4rem var(--color-violeta);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    text-shadow:
-      0 0 0 transparent,
-      0 0 0 transparent;
-  }
-}
-
-/* Al revés: el texto da un destello y se deshace en luz */
-@keyframes deshacer {
-  0% {
-    opacity: 1;
-    text-shadow:
-      0 0 0 transparent,
-      0 0 0 transparent;
-  }
-  40% {
-    opacity: 1;
-    text-shadow:
-      0 0 0.4rem var(--color-blanco),
-      0 0 1.4rem var(--color-violeta);
-  }
-  100% {
-    opacity: 0;
-    text-shadow:
-      0 0 0.4rem var(--color-blanco),
-      0 0 1.4rem var(--color-violeta);
-  }
-}
-
-/* El texto elegido se ilumina y se deshace en luz de izquierda a derecha
-   (el polvo lo dibuja la capa de partículas) */
-@keyframes absorber {
-  0% {
-    --disolver: -40%;
-    color: var(--color-blanco);
-    text-shadow: 0 0 0 transparent;
-  }
-  30% {
-    text-shadow: 0 0 1.25rem var(--color-violeta);
-  }
-  100% {
-    --disolver: 100%;
-    color: var(--color-blanco);
-    text-shadow: 0 0 1.25rem var(--color-violeta);
-  }
-}
-
-/* Capa inicial fuera de su estado: sus elementos se apagan. Durante la ida
-   sigue pintándose (transparente) para que el tema elegido conserve el foco
-   hasta que se forma el mapa. */
-.escena:not([data-estado="inicio"]) .capaInicio {
-  pointer-events: none;
-}
-
-.escena:not([data-estado="inicio"]) .capaInicio .entra {
-  opacity: 0;
-}
-
-.escena:is([data-estado="mapa"], [data-estado="vuelta"]) .capaInicio {
-  visibility: hidden;
-}
-
-.capaInicio .tema[data-absorbido],
-.capaInicio .cuadro[data-absorbido] .entradaTexto {
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent var(--disolver),
-    #000 calc(var(--disolver) + 40%)
-  );
-  mask-image: linear-gradient(90deg, transparent var(--disolver), #000 calc(var(--disolver) + 40%));
-  animation: absorber 0.5s cubic-bezier(0.5, 0, 0.75, 0) forwards;
-}
-
-.escena:not([data-estado="inicio"]) .capaInicio .tema[data-absorbido] {
-  opacity: 1;
-}
-
-/* La gota del texto libre se apaga algo después de su texto */
-.escena:not([data-estado="inicio"]) .capaInicio .cuadro[data-absorbido] {
-  transition: opacity 0.45s ease-out 0.25s;
-}
-
-/* Vuelta: los temas reaparecen uno tras otro */
-.escena[data-paso="volviendo"] .capaInicio {
-  visibility: visible;
-}
-
-.escena[data-paso="volviendo"] .capaInicio .entra {
-  animation: aparecer 0.55s var(--suave) calc(var(--orden) * 55ms) both;
-}
-
-/* Los temas plegados no se ven: conservan su propia transición */
-.escena[data-paso="volviendo"] .capaInicio .resto:not([data-abierto]) .entra {
-  animation: none;
-}
-
-/* En reposo el mapa ya está montado y maquetado, pero oculto y sin ocupar
-   sitio: al elegir no hay que crearlo ni maquetarlo de cero. En la ida
-   entra en el flujo un fotograma después del clic (data-mapa), para que el
-   del clic no cargue con su maquetación. */
-.escena[data-estado="inicio"] .capaMapa,
-.escena[data-estado="ida"]:not([data-mapa]) .capaMapa {
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-}
-
-/* Capa del mapa durante el espectáculo. En la ida es inerte y no se ve
-   hasta el revelado: hasta entonces el esquema lo dibujan las partículas.
-   En la vuelta sus botones ya no responden (solo ellos: pointer-events se
-   hereda y en toda la capa obligaría a recalcular cada elemento). */
-.escena[data-estado="vuelta"] .acciones {
-  pointer-events: none;
-}
-
-.escena[data-estado="ida"]:not([data-paso="revelado"]) .capaMapa {
-  visibility: hidden;
-}
-
-/* Revelado: el texto de luz deja paso al real con un destello y, con él,
-   aparecen las marcas, los haces y su flujo de partículas */
-.escena[data-paso="revelado"] :is(.tituloMapa, .nombreEtapa, .tituloEtapa, .canales, .verbos li) {
-  animation: revelar 0.6s ease-out var(--revela, 0ms) both;
-}
-
-.escena[data-paso="revelado"] .marca {
-  animation: encender 0.5s var(--suave) var(--revela, 0ms) both;
-}
-
-.escena[data-paso="revelado"] .tramo {
-  animation: trazar 0.4s var(--suave) var(--revela, 0ms) both;
-}
-
-.escena[data-paso="revelado"] .particula {
-  animation: surgir 0.6s ease-out calc(var(--revela, 0ms) + 250ms) both;
-}
-
-.escena[data-paso="revelado"] .nota {
-  animation: aparecer 0.5s var(--suave) 300ms both;
-}
-
-.escena[data-paso="revelado"] .acciones {
-  animation: aparecer 0.5s var(--suave) 400ms both;
-}
-
-/* Sin partículas (el navegador no tiene WebGL 2), las etapas aparecen una
-   tras otra al estallar la esfera */
-.escena:not([data-particulas]) .etapa[data-tipo="sistema"] {
-  --revela: 140ms;
-}
-
-.escena:not([data-particulas]) .etapa[data-tipo="accion"] {
-  --revela: 280ms;
-}
-
-.escena:not([data-particulas]) .etapa[data-tipo="resultado"] {
-  --revela: 420ms;
-}
-
-/* Deshaciendo: el texto da un destello y se deshace en partículas, de la
-   última etapa a la primera */
-.escena[data-paso="deshaciendo"] :is(.nota, .acciones) {
-  animation: desaparecer 0.3s ease-in both;
-}
-
-.escena[data-paso="deshaciendo"] :is(.nombreEtapa, .tituloEtapa, .canales, .verbos li) {
-  animation: deshacer 0.35s ease-in var(--salida, 0ms) both;
-}
-
-.escena[data-paso="deshaciendo"] .tituloMapa {
-  animation: deshacer 0.35s ease-in 160ms both;
-}
-
-.escena[data-paso="deshaciendo"] .marca {
-  animation: apagar 0.3s ease-in var(--salida, 0ms) both;
-}
-
-.escena[data-paso="deshaciendo"] .tramo {
-  animation: desvanecer 0.25s ease-in var(--salida, 0ms) both;
-}
-
-.etapa[data-tipo="resultado"] {
-  --salida: 0ms;
-}
-
-.etapa[data-tipo="accion"] {
-  --salida: 60ms;
-}
-
-.etapa[data-tipo="sistema"] {
-  --salida: 100ms;
-}
-
-.etapa[data-tipo="entrada"] {
-  --salida: 140ms;
-}
-
-/* Ya deshecho. Transparente y no oculto: «Explorar otro proceso» conserva
-   el foco hasta que vuelven los temas. */
-.escena:is([data-paso="regreso"], [data-paso="volviendo"]) .capaMapa {
-  opacity: 0;
-}
-
-/* Las partículas del mapa solo se mueven con el mapa a la vista */
-.escena:not([data-estado="mapa"]):not([data-paso="revelado"]) .viaje {
-  animation-play-state: paused;
-}
-
-/* Sin movimiento: el mapa aparece entero, sin partículas ni transiciones */
 @media (prefers-reduced-motion: reduce) {
-  .viaje {
-    display: none;
+  .contexto,
+  .menu,
+  .resumen,
+  .puntos,
+  .puntos span {
+    transition: none;
   }
 
-  .resto,
-  .resto .tema,
-  .puntos,
-  .puntos span,
-  .lienzoEsfera {
-    transition: none;
+  .extra li {
+    animation: none;
   }
 }

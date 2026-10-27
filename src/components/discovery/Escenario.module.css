@@ -1,0 +1,468 @@
+/*
+ * Escenario de Scila Intelligent: el lienzo WebGL (la esfera y las esferas
+ * pequeñas), las conexiones del mapa (SVG), los nodos y la escena viva. Sus
+ * elementos los crea escenario.ts fuera de React, con clases globales que
+ * solo valen dentro de .escenario.
+ *
+ * El escenario escribe en su raíz: lado | pila (disposición), con-webgl (el
+ * lienzo ya ha pintado), sin-esfera (la esfera se ha transformado) y en-demo.
+ */
+
+.escenario {
+  position: relative;
+  width: 100%;
+  max-width: 82rem;
+  height: 470px;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+@media (width >= 72.5rem) {
+  .escenario {
+    height: clamp(500px, 64vh, 600px);
+  }
+}
+
+.escenario > :global(.lienzo) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.escenario:global(.con-webgl) > :global(.lienzo) {
+  opacity: 1;
+}
+
+/* Imagen fija de la esfera: mientras llega WebGL, o si no hay */
+.escenario > :global(.esfera-fija) {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  transition: opacity 0.6s;
+}
+
+.escenario:is(:global(.con-webgl), :global(.sin-esfera)) > :global(.esfera-fija) {
+  opacity: 0;
+}
+
+/* ---------------- Conexiones del mapa ---------------- */
+
+.escenario :global(.conexiones) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.escenario :global(.conexiones path) {
+  fill: none;
+  stroke-linecap: round;
+  transition:
+    opacity 0.4s,
+    stroke-width 0.3s,
+    stroke-opacity 0.5s;
+}
+
+.escenario :global(.conexiones .halo) {
+  stroke-width: 6;
+  opacity: 0.35;
+}
+
+.escenario :global(.conexiones .trazo) {
+  stroke-width: 1.6;
+}
+
+.escenario :global(.conexiones.en-demo path:not(.recorrido)) {
+  stroke-opacity: 0.42;
+}
+
+.escenario :global(.conexiones .halo.recorrido) {
+  opacity: 0.65;
+}
+
+.escenario :global(.conexiones .trazo.recorrido) {
+  stroke-width: 2.2;
+}
+
+.escenario :global(.conexiones.atenuado path) {
+  opacity: 0.18;
+}
+
+.escenario :global(.conexiones.atenuado path.destacado) {
+  opacity: 1;
+}
+
+.escenario :global(.conexiones path.destacado.trazo) {
+  stroke-width: 2.4;
+}
+
+.escenario :global(.capa) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------------- Nodos ---------------- */
+
+.escenario :global(.nodo) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--d);
+  height: var(--d);
+  padding: 0;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(var(--x), var(--y)) scale(0.6);
+  filter: blur(8px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
+    filter 0.45s ease;
+}
+
+.escenario :global(.nodo.visible) {
+  opacity: 1;
+  transform: translate(var(--x), var(--y)) scale(1);
+  filter: none;
+}
+
+.escenario :global(.nodo.atenuado) {
+  opacity: 0.32;
+}
+
+.escenario :global(.nodo:focus-visible) {
+  outline: 2px solid var(--color-violeta);
+  outline-offset: 3px;
+}
+
+.escenario :global(.orbe) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--color-blanco) 22%, transparent), transparent 42%),
+    radial-gradient(circle at 50% 120%, color-mix(in oklab, var(--color-cian) 35%, transparent), transparent 60%),
+    radial-gradient(circle at 50% 50%, var(--color-vidrio), var(--color-vidrio-hondo) 72%);
+  border: 1px solid color-mix(in oklab, var(--color-lavanda) 38%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-blanco) 35%, transparent),
+    inset 0 -8px 16px -8px color-mix(in oklab, var(--color-cian) 55%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--color-negro) 60%, transparent),
+    0 10px 30px -10px color-mix(in oklab, var(--color-azul) 70%, transparent),
+    0 0 26px -6px color-mix(in oklab, var(--color-violeta) 55%, transparent);
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s,
+    border-color 0.45s;
+}
+
+.escenario :global(.orbe svg) {
+  width: 44%;
+  height: 44%;
+  color: var(--color-blanco);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--color-cian) 60%, transparent));
+  transition:
+    transform 0.35s,
+    color 0.3s;
+}
+
+.escenario :global(.orbe)::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--color-cian);
+  opacity: 0;
+}
+
+.escenario :global(.nodo.visible .orbe)::after {
+  animation: onda 0.9s ease-out;
+}
+
+@keyframes onda {
+  from {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+.escenario :global(.nodo:hover .orbe),
+.escenario :global(.nodo:focus-visible .orbe) {
+  transform: scale(1.07);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-blanco) 45%, transparent),
+    inset 0 -8px 16px -8px color-mix(in oklab, var(--color-cian) 70%, transparent),
+    0 0 36px -2px color-mix(in oklab, var(--color-cian) 65%, transparent);
+}
+
+.escenario :global(.nodo.hecho .orbe) {
+  border-color: color-mix(in oklab, var(--color-cian) 50%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-blanco) 35%, transparent),
+    inset 0 -8px 16px -8px color-mix(in oklab, var(--color-cian) 75%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--color-negro) 60%, transparent),
+    0 0 26px -4px color-mix(in oklab, var(--color-cian) 50%, transparent);
+}
+
+.escenario :global(.nodo.activo .orbe) {
+  border-color: color-mix(in oklab, var(--color-cian) 95%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-blanco) 50%, transparent),
+    inset 0 -10px 18px -8px color-mix(in oklab, var(--color-cian) 95%, transparent),
+    0 0 0 5px color-mix(in oklab, var(--color-cian) 10%, transparent),
+    0 0 50px 2px color-mix(in oklab, var(--color-cian) 65%, transparent);
+}
+
+.escenario :global(.nodo.activo .orbe)::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--color-cian) 70%, transparent);
+  animation: late 1.8s ease-out infinite;
+}
+
+@keyframes late {
+  from {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.escenario :global(.nodo.recibe .orbe svg),
+.escenario :global(.nodo.activo .orbe svg) {
+  transform: scale(1.12);
+}
+
+.escenario :global(.nodo.elegido .orbe) {
+  box-shadow:
+    0 0 0 6px color-mix(in oklab, var(--color-lavanda) 12%, transparent),
+    0 0 50px 4px color-mix(in oklab, var(--color-violeta) 80%, transparent);
+}
+
+.escenario :global(.nodo .txt) {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  display: grid;
+  gap: 1px;
+  width: var(--ancho-txt);
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+.escenario :global(.nodo .tit) {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-blanco);
+  text-shadow: 0 2px 14px color-mix(in oklab, var(--color-negro) 95%, transparent);
+  transition: color 0.4s;
+}
+
+.escenario :global(.nodo .sub) {
+  justify-self: start;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--color-gris);
+  text-shadow: 0 2px 10px color-mix(in oklab, var(--color-negro) 95%, transparent);
+}
+
+.escenario:global(.en-demo) :global(.nodo:not(.activo) .tit) {
+  color: color-mix(in oklab, var(--color-blanco) 74%, transparent);
+}
+
+.escenario:global(.pila) :global(.nodo .txt),
+.escenario:global(.pila) :global(.rama) {
+  display: none;
+}
+
+/* El camino alternativo se dibuja a la izquierda: a la derecha del mapa
+   solo queda espacio limpio */
+.escenario:global(.lado) :global(.nodo.alt .txt) {
+  right: calc(100% + 12px);
+  left: auto;
+  justify-items: end;
+  text-align: right;
+}
+
+.escenario:global(.lado) :global(.nodo.alt .tit),
+.escenario:global(.lado) :global(.nodo.alt .sub) {
+  justify-self: end;
+}
+
+/* Nombre de cada rama de una decisión */
+.escenario :global(.rama) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  color: var(--color-lavanda);
+  background: color-mix(in oklab, var(--color-negro) 86%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-lavanda) 30%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y));
+  transition: opacity 0.5s;
+}
+
+.escenario :global(.rama.der) {
+  transform: translate(-100%, -50%) translate(var(--x), var(--y));
+}
+
+.escenario :global(.rama.visible) {
+  opacity: 1;
+}
+
+/* ---------------- Explicación de un nodo ---------------- */
+
+.escenario :global(.detalle) {
+  box-sizing: content-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: min(280px, calc(100% - 32px));
+  padding: 14px 16px 15px;
+  border-radius: 18px;
+  text-align: left;
+  background: color-mix(in oklab, var(--color-tinta) 90%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-lavanda) 28%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-blanco) 20%, transparent),
+    0 20px 50px -20px color-mix(in oklab, #000 90%, transparent);
+  opacity: 0;
+  transform: translate(var(--x), var(--y)) translateY(6px);
+  transition:
+    opacity 0.25s,
+    transform 0.3s;
+}
+
+.escenario :global(.detalle.visible) {
+  opacity: 1;
+  transform: translate(var(--x), var(--y));
+}
+
+.escenario :global(.detalle small) {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-cian);
+}
+
+.escenario :global(.detalle h3) {
+  margin: 4px 28px 6px 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-blanco);
+}
+
+.escenario :global(.detalle p) {
+  font-size: 14px;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--color-blanco) 82%, transparent);
+}
+
+.escenario :global(.cerrar) {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--color-gris);
+  cursor: pointer;
+}
+
+.escenario :global(.cerrar:hover) {
+  color: var(--color-blanco);
+  background: color-mix(in oklab, var(--color-blanco) 8%, transparent);
+}
+
+/* ---------------- Rótulo inferior ---------------- */
+
+.escenario :global(.mando) {
+  position: absolute;
+  z-index: 12;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+
+.escenario :global(.mando.ver) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.escenario :global(.demo-paso) {
+  min-height: 19px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: color-mix(in oklab, var(--color-blanco) 92%, transparent);
+  transition: opacity 0.5s;
+}
+
+.escenario :global(.demo-paso b) {
+  margin-right: 10px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-cian);
+}
+
+.escenario :global(.ficticio) {
+  font-size: 11px;
+  color: var(--color-gris);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escenario :global(:is(.nodo, .detalle, .rama, .mando)) {
+    transition: none;
+  }
+
+  .escenario :global(.nodo.visible .orbe)::after,
+  .escenario :global(.nodo.activo .orbe)::before {
+    animation: none;
+  }
+}

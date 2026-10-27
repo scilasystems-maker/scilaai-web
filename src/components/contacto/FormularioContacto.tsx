@@ -406,8 +406,10 @@ function AdjuntoDiscovery({
           {eleccion.tipo === "tema" ? eleccion.nombre : `«${eleccion.texto}»`}
         </p>
         <p className="mt-1 text-sm text-gris">
-          {mapa.entrada.titulo} → {mapa.sistema.verbos.join(" · ")} →{" "}
-          {mapa.accion.titulo} → {mapa.resultado.titulo}
+          {mapa.nodos
+            .filter((nodo) => !nodo.alternativo)
+            .map((nodo) => nodo.titulo)
+            .join(" → ")}
         </p>
       </div>
       <button

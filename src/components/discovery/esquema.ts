@@ -1,30 +1,58 @@
 import { z } from "zod";
+import { NOMBRES_ICONOS } from "./iconos";
 import {
   LONGITUD_MAXIMA_TEXTO_LIBRE,
   LONGITUD_MINIMA_TEXTO_LIBRE,
 } from "./limites";
 
-// Esquemas de Scila Discovery. El mismo esquema de mapa sirve para los
-// ejemplos fijos de la fase A y para validar lo que devuelva Claude en la
-// fase B: los dos se dibujan con el mismo componente. Los límites de
-// longitud garantizan que ningún texto desborde el diseño.
+// Esquemas de Scila Intelligent. El mismo esquema de mapa sirve para los
+// procesos fijos de la fase A y para validar lo que devuelva Claude en la
+// fase B. Los límites de longitud garantizan que ningún texto desborde el
+// diseño.
 
 const textoCorto = (maximo: number) => z.string().trim().min(1).max(maximo);
 
-export const EsquemaMapa = z.strictObject({
-  entrada: z.strictObject({
-    titulo: textoCorto(34),
-    canales: z.array(textoCorto(22)).min(1).max(4),
-  }),
-  // El nombre de la etapa («Sistema inteligente») es fijo: solo cambian los
-  // tres verbos
-  sistema: z.strictObject({
-    verbos: z.tuple([textoCorto(16), textoCorto(16), textoCorto(16)]),
-  }),
-  accion: z.strictObject({ titulo: textoCorto(34) }),
-  resultado: z.strictObject({ titulo: textoCorto(34) }),
+// Un paso del proceso. Los alternativos forman el otro camino (en
+// escritorio, a la izquierda del tronco).
+export const EsquemaNodo = z.strictObject({
+  id: z.string().regex(/^[a-z]$/),
+  icono: z.enum(NOMBRES_ICONOS),
+  titulo: textoCorto(28),
+  subtitulo: textoCorto(36),
+  detalle: textoCorto(200),
+  alternativo: z.literal(true).optional(),
 });
 
+// Conexión entre dos pasos. Las que salen de una decisión llevan el nombre
+// de su rama («Consulta habitual», «Caso delicado»…).
+export const EsquemaEnlace = z.strictObject({
+  desde: z.string(),
+  hasta: z.string(),
+  rama: textoCorto(24).optional(),
+});
+
+export const EsquemaMapa = z
+  .strictObject({
+    nodos: z.array(EsquemaNodo).min(3).max(8),
+    enlaces: z.array(EsquemaEnlace).min(2).max(12),
+  })
+  .refine(({ nodos }) => new Set(nodos.map((n) => n.id)).size === nodos.length, {
+    error: "Hay pasos con el mismo identificador.",
+  })
+  .refine(
+    ({ nodos, enlaces }) => {
+      const ids = new Set(nodos.map((n) => n.id));
+      return enlaces.every((e) => ids.has(e.desde) && ids.has(e.hasta) && e.desde !== e.hasta);
+    },
+    { error: "Una conexión une pasos que no existen." },
+  )
+  .refine(
+    ({ nodos, enlaces }) => nodos.filter((n) => !enlaces.some((e) => e.hasta === n.id)).length === 1,
+    { error: "El mapa debe tener un único paso inicial." },
+  );
+
+export type Nodo = z.infer<typeof EsquemaNodo>;
+export type Enlace = z.infer<typeof EsquemaEnlace>;
 export type Mapa = z.infer<typeof EsquemaMapa>;
 
 // En el orden en que se muestran: los tres primeros a la vista y el resto
@@ -41,16 +69,18 @@ export const ID_TEMAS = [
 export const EsquemaIdTema = z.enum(ID_TEMAS);
 export type IdTema = z.infer<typeof EsquemaIdTema>;
 
-// Cada tema tiene un único mapa de ejemplo
-export const EsquemaTema = z.strictObject({
+// Cada proceso tiene dos ejemplos: el camino principal y el alternativo
+export const EsquemaProceso = z.strictObject({
   id: EsquemaIdTema,
   nombre: textoCorto(40),
+  beneficio: textoCorto(220),
+  ejemplos: z.tuple([textoCorto(24), textoCorto(24)]),
   mapa: EsquemaMapa,
 });
 
-export type Tema = z.infer<typeof EsquemaTema>;
+export type Proceso = z.infer<typeof EsquemaProceso>;
 
-export const EsquemaTemas = z.array(EsquemaTema).length(ID_TEMAS.length);
+export const EsquemaProcesos = z.array(EsquemaProceso).length(ID_TEMAS.length);
 
 // Lo que el visitante eligió: un tema o su proceso contado con sus palabras
 export const EsquemaEleccion = z.discriminatedUnion("tipo", [
@@ -71,11 +101,13 @@ export const EsquemaEleccion = z.discriminatedUnion("tipo", [
 
 export type Eleccion = z.infer<typeof EsquemaEleccion>;
 
-// Lo que el visitante ha explorado: se adjunta al formulario de contacto y
-// el servidor lo vuelve a validar con este esquema
+// Lo que el visitante ha explorado: el proceso que vio y su mapa. Se
+// adjunta al formulario de contacto y el servidor lo vuelve a validar con
+// este esquema.
 export const EsquemaExploracion = z.strictObject({
   sesionId: textoCorto(64),
   eleccion: EsquemaEleccion,
+  proceso: EsquemaIdTema,
   mapa: EsquemaMapa,
   fecha: z.iso.datetime(),
 });

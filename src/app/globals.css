@@ -22,13 +22,33 @@
   --color-purpura: #8B3DFF;
   --color-lavanda: #CDBDFF; /* brillos */
   --color-rojo: #FF4538; /* solo el resplandor de la esquina de la portada, junto al magenta */
-  /* Solo en la esfera de Discovery: el índigo es su cristal; el cian, sus
-     cintas de luz y las partículas del espectáculo y del mapa */
-  --color-indigo: #12125E;
+  /* Scila Intelligent (Discovery): luz del paso activo, lo ya procesado y
+     los detalles de la escena (ver CLAUDE.md) */
   --color-cian: #72E1FF;
   --color-blanco: #F5F5F7;
   --color-gris: #8E8E9A;
   --color-linea: rgba(245, 245, 247, 0.08);
+
+  /* Solo en la escena de Scila Intelligent (sección 02) */
+  --color-tinta: #0E1120; /* fondo de la explicación de un paso */
+  --color-panel: #161A32; /* fondo translúcido de tareas y revisiones */
+  --color-lila: #9C8CFF; /* inicio de los degradados lila → cian */
+  --color-rosa: #FF8FB1; /* avisos: falta algo, no cuadra, ocupado */
+  --color-cobalto: #3D55E0; /* sello de la cita confirmada */
+  --color-vidrio: #1A1D4A; /* cristal de los nodos del mapa */
+  --color-vidrio-hondo: #0B0D22;
+
+  /* Luz de la esfera (WebGL): sus pétalos y las esferas pequeñas que
+     construyen el mapa. Son luz que se suma, no colores de interfaz. */
+  --color-petalo-magenta: #FA2970;
+  --color-petalo-cian: #1AE6F2;
+  --color-petalo-azul: #335CFF;
+  --color-petalo-violeta: #9942FF;
+  --color-petalo-verde: #24D199;
+  --color-orbe-magenta: #F24085;
+  --color-orbe-cian: #2EDBF2;
+  --color-orbe-azul: #4D73FF;
+  --color-orbe-violeta: #9E57FF;
 }
 
 /* Fuentes de next/font: --font-inter y --font-sora se declaran en layout.tsx */

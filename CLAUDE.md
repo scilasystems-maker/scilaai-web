@@ -18,8 +18,12 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 - **Zod** para validar todo lo que entra en las rutas de API y todo lo que devuelve la IA
 - **Fuentes:** Sora e Inter mediante `next/font`, servidas desde nuestro propio dominio. Nunca se cargan fuentes desde un CDN externo (RGPD).
 - **Sin 3D (Three.js / React Three Fiber)** salvo autorización expresa. Los efectos visuales se hacen con CSS, SVG o canvas ligero.
-  - **Excepción autorizada:** la esfera de Scila Discovery es un fragment shader propio de WebGL sobre un rectángulo (sin Three.js ni librerías 3D), siempre que no haga la web lenta: carga diferida al acercarse, pausa fuera de pantalla, densidad de píxel limitada, menos resolución en móvil e imagen fija sin WebGL o con movimiento reducido. Lighthouse móvil medido con ella en producción: rendimiento 94–95. Si una mejora la baja de 90, se simplifica.
-  - El espectáculo de Discovery usa además una capa de partículas 2D en WebGL 2 (shaders propios, sin librerías) que solo está en la página mientras dura la animación (ver *Espectáculo*).
+  - **Excepción autorizada: Three.js en Scila Intelligent** (sección 02, `#discovery`), y solo ahí. Desde npm (imports de `three/examples/jsm`: `EffectComposer`, `RenderPass`, `UnrealBloomPass`), sin React Three Fiber, con estas condiciones:
+    - Carga diferida en dos archivos aparte: la experiencia (menú, mapa y escena) se descarga cuando la sección está a una pantalla; Three.js, cuando la experiencia se monta. Nada de esto entra en la carga inicial.
+    - El bucle de dibujo se pausa con la sección fuera de pantalla o la pestaña oculta. Densidad de píxel limitada (1,75; 1,5 por debajo de 860 px). Los shaders se compilan con `compileAsync` antes del primer cuadro. Geometrías, materiales y posprocesado se liberan al desmontar.
+    - El posprocesado se vuelve a ajustar dos cuadros después de cambiar de tamaño (si no, al encoger el escenario se deforma).
+    - Sin WebGL 2, o si se pierde el contexto, se ve la esfera como imagen fija (`esfera.webp`, renderizada con el shader) y el mapa aparece sin transformación. Si cambia el shader, hay que regenerarla.
+    - Lighthouse móvil medido en producción con ella: rendimiento 96. Si una mejora lo baja de 90, se simplifica.
 - **Despliegue:** VPS de Hostinger con EasyPanel. `output: "standalone"`, Dockerfile multi-etapa con Node (no nginx: la web tiene rutas de servidor). No usar Vercel.
   - Guía paso a paso: `docs/despliegue.md`.
   - `next.config.ts` define una Content-Security-Policy: cualquier servicio externo nuevo (vídeo, calendario, chat…) hay que añadirlo ahí o el navegador lo bloqueará.
@@ -42,15 +46,27 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 | `noche` | `#111522` | Separar secciones sin que la web parezca una sucesión de bloques. |
 | `violeta` | `#7865FF` | Brillos, detalles interactivos, identidad tecnológica. |
 | `azul` | `#4F6BFF` | **Solo** para degradados y resplandores junto al violeta. |
-| `magenta` | `#E5336E` | **Solo** como resplandor de acento en la esquina inferior derecha de la portada (junto al `rojo`) y en dos puntos concretos de Discovery: el tinte rosado del borde de la esfera y el de los bordes de sus cintas de luz. Nunca en textos, botones ni bordes. |
-| `purpura` | `#8B3DFF` | Púrpura eléctrico de la luz de la portada. **Solo** en la luz de la portada, los botones de cristal y la imagen para redes: el resto de la web conserva su paleta. |
-| `lavanda` | `#CDBDFF` | Brillos: la línea del cuenco, el halo del núcleo de luz y los bordes de los botones de cristal. Mismas restricciones que `purpura`, más la esfera de Discovery y su luz. |
-| `indigo` | `#12125E` | **Solo** el cristal de la esfera de Discovery. |
-| `cian` | `#72E1FF` | **Solo** las cintas de luz de la esfera de Discovery y las partículas de su espectáculo y del mapa. Nunca en textos, botones ni bordes. |
+| `magenta` | `#E5336E` | Resplandor de acento en la esquina inferior derecha de la portada (junto al `rojo`). En la escena de Scila Intelligent, lo que necesita a una persona: la burbuja del equipo, los avisos de revisión, el dato dudoso y las iniciales del contacto. Nunca en textos. |
+| `purpura` | `#8B3DFF` | Púrpura eléctrico de la luz de la portada. **Solo** en la luz de la portada, los botones de cristal, la imagen para redes y, en la escena de Scila Intelligent, los degradados de la burbuja del equipo y de las iniciales del contacto. |
+| `lavanda` | `#CDBDFF` | Brillos: la línea del cuenco, el halo del núcleo de luz y los bordes de los botones de cristal. En Scila Intelligent: el proceso elegido bajo el titular, los nombres de las ramas, los títulos de las indicaciones y los bordes de las piezas de la escena. |
+| `cian` | `#72E1FF` | La luz de Scila Intelligent: el paso activo y lo ya procesado (halo de los nodos, luz compartida entre nodo y elemento, datos detectados, rótulo del ejemplo, explicación de un nodo). Fuera de esa sección, nunca. |
 | `rojo` | `#FF4538` | **Solo** en el resplandor de la esquina inferior derecha de la portada (nace en el borde y se abre en `magenta`) y en la imagen para redes. Nunca en textos, botones ni bordes. |
 | `blanco` | `#F5F5F7` | Titulares y textos importantes. |
 | `gris` | `#8E8E9A` | Textos secundarios. |
 | `linea` | `rgba(245,245,247,0.08)` | Bordes y separadores sutiles. |
+
+Solo en la escena de Scila Intelligent (vienen del prototipo aprobado):
+
+| Token | Hex | Uso |
+|---|---|---|
+| `tinta` | `#0E1120` | Fondo de la explicación de un nodo. |
+| `panel` | `#161A32` | Fondo translúcido de tareas, solicitudes y revisiones. |
+| `lila` | `#9C8CFF` | Inicio de los degradados lila → cian (conexiones del mapa, estado «Hecha», botón elegido). |
+| `rosa` | `#FF8FB1` | Texto de los avisos: falta algo, no cuadra, ocupado. |
+| `cobalto` | `#3D55E0` | Sello de la cita confirmada. |
+| `vidrio`, `vidrio-hondo` | `#1A1D4A`, `#0B0D22` | Cristal de los nodos del mapa y de los responsables. |
+| `petalo-*` | magenta `#FA2970`, cian `#1AE6F2`, azul `#335CFF`, violeta `#9942FF`, verde `#24D199` | Luz de los pétalos de la esfera (WebGL, se suman). No son colores de interfaz. |
+| `orbe-*` | magenta `#F24085`, cian `#2EDBF2`, azul `#4D73FF`, violeta `#9E57FF` | Las esferas pequeñas que construyen el mapa y sus estelas. |
 
 - El violeta se funde suavemente con el azul en degradados muy oscuros.
 - No usar el típico degradado morado-azul a pantalla completa. La luz intensa es exclusiva de la portada y vive dentro del cuenco; en el resto de la web el violeta solo aparece en puntos concretos para dar profundidad.
@@ -98,7 +114,7 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 - `EfectosCristal.tsx` no toca el HTML de React: escribe sus variables como reglas en una hoja de estilos propia. Cambiar atributos de los botones antes de que la página se hidrate rompería la hidratación. También recoge los cristales que aparecen después (el cuadro de Discovery se descarga al acercarse a la sección).
 - Un contenedor con desenfoque o con opacidad (también animada) impide que el cristal vea lo que tiene detrás. Por eso la franja de la navegación es un elemento aparte y la entrada del botón principal se anima en el propio botón.
 - Al hacer scroll, la franja oscura de la navegación mantiene el contraste AA de los enlaces; sobre ella la refracción apenas se nota y el cristal se lee por los brillos.
-- Los demás botones de la web (formulario, «Hablemos de tu caso» de Discovery, página 404) siguen siendo blancos.
+- Los demás botones de la web (formulario, página 404) siguen siendo blancos. «Estudiar esta automatización ↗», en el resumen de Scila Intelligent, es una píldora azul translúcida, como en el prototipo.
 
 ### Responsive
 
@@ -149,58 +165,64 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
   - **03. Automatizamos** — Conectamos la solución con el proceso de trabajo para que pueda funcionar de forma automatizada.
 - **Visual:** líneas luminosas que conectan puntos dispersos y se ordenan en un flujo. Se iluminan progresivamente al hacer scroll.
 
-### 03 · Scila Discovery (`#discovery`)
+### 03 · Scila Intelligent (`#discovery`)
 
-Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una experiencia en la que el visitante explora cómo podría transformarse su empresa.
+Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una experiencia en la que el visitante ve cómo funcionaría una automatización en su empresa. En el código se sigue llamando Discovery (`src/components/discovery/`).
 
+- **Referencia exacta: `docs/referencias/scila-intelligent-prototipo.html`** (prototipo aprobado). Se ve y se mueve igual; ante cualquier duda, manda el prototipo. De él solo se descarta lo de pruebas (modo `#prueba`, `window.__dbg`, el aviso «Prototipo» y Three.js desde CDN).
 - Antetítulo: `02 — SCILA INTELLIGENT`
-- Titular: **Explora cómo podría transformarse tu empresa.** Sin subtítulo.
+- Titular: **Explora cómo podría transformarse tu empresa.** Sin subtítulo. Con el mapa formado, debajo aparece en `lavanda` el proceso elegido («Atención al cliente» o «Tu idea: «…»»).
 - Fondo `negro`: enlaza sin costura con «Qué hacemos» y con el contacto.
-- Composición de referencia: `docs/referencias/boceto-discovery.png`.
 
-**La esfera** (referencia: `docs/referencias/esfera-discovery.jpeg`)
-- Centrada bajo el titular (≈300 px a 1440, 200 px en móvil): cristal `indigo` profundo, que predomina, con cintas finas de seda luminosa dentro (ocupan bastante menos de la mitad de la esfera) y el borde iluminado en violeta rosado (efecto Fresnel), lila claro arriba a la izquierda y rosado abajo a la derecha. Reflejo de cristal arriba a la izquierda: una franja curva junto al borde y un brillo pequeño.
-- Las cintas son translúcidas y suman su luz (mezcla aditiva): se ve el cristal a través de ellas y brillan más donde se cruzan. Cada una se retuerce sobre sí misma; donde se pone de canto se estrecha y concentra la luz (los pliegues). Centro `cian`, bordes lila rosados (`lavanda` con un toque de `magenta`), suaves y luminosos con un ligero resplandor. Un mapeo de tonos lleva a blanco solo lo muy brillante (pliegues y cruces): nunca hay zonas grandes de blanco (medido: menos del 1 % de la esfera).
-- Capas: dos cintas delante (más brillantes y nítidas) y dos detrás (más tenues, difusas y azuladas), que se desplazan distinto con el ratón. Se mueven siempre, lentas y fluidas, como seda plegándose.
-- Es un fragment shader propio de WebGL 1 (`sombreadorEsfera.ts`, `Esfera.tsx`): la excepción autorizada a la regla de «sin 3D». Los colores salen de los tokens.
-- El espectáculo la controla con cinco valores por fotograma, sin volver a renderizar React: energía, velocidad de giro, contracción, destello y si está oculta (estallada en partículas: no se dibuja). Girando muy deprisa, el shader reparte tres muestras en lo que gira la seda en un fotograma (se ve el barrido en lugar de saltos).
-- Rendimiento: llega con la experiencia cuando la sección está a una pantalla; el shader se compila en otro hilo (`KHR_parallel_shader_compile`); solo dibuja en pantalla y con la pestaña visible, a 30 fps en reposo y con la densidad de píxel limitada (1,5; 1,25 en táctil). Sin aceleración gráfica no arranca (`failIfMajorPerformanceCaveat`).
-- Sin WebGL, si se pierde el contexto gráfico o con `prefers-reduced-motion`: la misma esfera como imagen fija (`esfera.webp`, 720 px, renderizada con el shader en reposo, con transparencia). Si cambia el shader, hay que regenerarla.
+**La esfera (estilo Siri)**
+- Centrada en el escenario en reposo (radio 150 px a 1440, ≈117 px a 390): cristal oscuro con pétalos de luz translúcidos (`petalo-*`: magenta, cian, azul, violeta y verde) que giran a distinta velocidad, se pliegan y se suman en un núcleo blanco. Borde con brillo de Fresnel lila → cian, un reflejo pequeño y un halo suave detrás. Respira despacio.
+- Shader propio (`sombreadores.ts`) sobre una esfera de Three.js (`escena3d.ts`), con resplandor (bloom) suave y constante: `UnrealBloomPass` (0,5; 0,6; 0,55) con la mezcla ponderada por alfa, como en el prototipo (la mezcla por defecto de Three.js actual lo sobreilumina).
 
-**Temas y texto libre**
-- Bajo la esfera, en un bloque centrado con el contenido alineado a la izquierda: «Atención al cliente», «Gestión de citas» y «Tareas administrativas» como texto (botones reales, sin caja: se encienden con el cursor o el foco).
-- Debajo, «···» (con `aria-expanded`) despliega Documentación, Ventas y Procesos internos en una segunda columna a la derecha de los tres primeros, alineados fila a fila, deslizándose uno tras otro; el bloque no cambia de alto. Donde no caben dos columnas (la capa de los temas mide menos de 24 rem: container query), se despliegan debajo. Abierto, sus puntos se juntan en una raya.
-- Debajo, el cuadro de texto de cristal (`campo`), muy redondeado, con «¿Qué te gustaría automatizar?» y el botón de enviar dentro (mínimo 3 caracteres). No hay tema «Otro proceso».
+**Menú**
+- Bajo la esfera, un bloque centrado con el contenido alineado a la izquierda: «Atención al cliente», «Gestión de citas» y «Tareas administrativas» como texto (botones reales, sin caja; se encienden con el cursor o el foco).
+- «···» (con `aria-expanded`) despliega Documentación, Ventas y Procesos internos en una segunda columna desde 860 px; por debajo, debajo de los tres primeros. Abierto, sus puntos se juntan en una raya.
+- El cuadro de texto de cristal (`campo`) con «¿Qué te gustaría automatizar?» y el botón de enviar dentro (de 3 a 80 caracteres).
 
-**Espectáculo** (~4,3 s; empieza con el clic y no se puede saltar)
-1. Carga (0,8 s): la esfera se contrae, la seda gira a toda velocidad y la esfera tiembla; chispas de luz llegan desde los bordes de la pantalla y la esfera las absorbe, con un resplandor violeta y anillos que se cierran sobre ella. El texto elegido se ilumina y se deshace en polvo de luz de izquierda a derecha.
-2. Explosión: destello blanco, dos ondas expansivas que salen de la pantalla y la esfera estalla en miles de partículas con estelas por toda la pantalla (no solo la sección).
-3. Vuelo (≈1,2 s): las partículas frenan y forman tres bandadas que giran sobre sí mismas y cruzan la pantalla en arcos hasta el mapa.
-4. Ensamblaje (≈1,5 s): las partículas van a su sitio y construyen el esquema: el haz que une las etapas, el círculo de cada etapa (y el de la esfera) y los textos, escritos con puntos de luz (los píxeles del texto real, pintado aparte palabra a palabra). Llegan con un pequeño rebote, etapa a etapa: de izquierda a derecha en escritorio y de arriba abajo en móvil. Si el esquema no se ve entero, la página se desplaza mientras vuelan. Las partículas que sobran se apagan.
-5. Revelado: el texto de luz da un destello y deja paso al texto real; en el centro, las partículas se aprietan en una bola de la que renace la esfera pequeña como «Sistema inteligente». Después, el flujo continuo entre etapas: un haz con partículas que entran a la esfera desordenadas y salen procesadas (iguales, brillantes, en `cian`).
-- El mapa: en escritorio, en horizontal Entrada (título y canales) → esfera → Acción → Resultado; en móvil, en vertical. Los tres verbos rodean la esfera. Con texto libre, el encabezado es «Tu proceso: «…»». Debajo, solo la nota («El mapa representa un ejemplo de flujo. La solución real depende de las herramientas y necesidades de cada empresa.») y dos botones: «Hablemos de tu caso ↗» (va al contacto) y «Explorar otro proceso».
-- «Explorar otro proceso» (≈2,2 s): el esquema da un destello y se deshace en partículas (de la última etapa a la primera), la esfera pequeña estalla, todo vuelve volando a la esfera, que se recompone con un destello, y reaparecen los temas.
-- Mientras dura, los temas, el «···» y el cuadro de texto no responden: ni se interrumpe ni se lanza dos veces.
-- Técnica: una capa WebGL 2 a pantalla completa, transparente y sin capturar el ratón (`particulas.ts`), que solo está en la página mientras dura la animación. Mezcla aditiva y estelas. Cada partícula calcula su trayectoria entera en la GPU (`sombreadorParticulas.ts`): el procesador solo actualiza el tiempo y unas pocas posiciones por fotograma. Partículas: 4.400 (más 400 chispas) en escritorio, 3.000 en tableta y 1.800 (más 200) en pantallas táctiles o pequeñas.
-- Los sitios del esquema (`destinos.ts`) se miden en el mapa ya maquetado: cada elemento lleva `data-luz` (texto, píldora, marca, hueco o haz).
-- Fluidez medida con la CPU ×4 en producción: ningún fotograma largo en la ida ni en la vuelta. Para conseguirlo: la capa se prepara (contexto, shaders y partículas en la GPU) en tiempo ocioso en cuanto los temas están a la vista o el visitante se acerca a ellos; el mapa se monta antes, oculto y sin ocupar sitio; el fotograma del clic solo arranca el espectáculo y lo demás se reparte en los siguientes (la medida del esquema, por partes); lo explorado se guarda cuando el mapa ya está formado. Si algo de esto cambia, hay que volver a medirlo.
-- Sin WebGL 2: sin partículas; la esfera estalla con su destello y el mapa aparece etapa a etapa.
-- Con `prefers-reduced-motion`: sin espectáculo ni partículas; el mapa aparece directamente.
-- `espectaculo.ts` define la línea de tiempo y calcula, para cada instante, la esfera y la luz de fondo; el CSS anima la capa del mapa y los temas según `data-estado` y `data-paso` de la escena.
+**Transformación** (≈6–7 s; no se puede saltar)
+- La esfera inspira y se recoge con un temblor líquido; brotan de su superficie esferas pequeñas (`orbe-*`) con estela de luz, viajan en curvas amplias, dibujan las conexiones del mapa y se funden formando los nodos (el inicial al llegar su esfera; los demás, cuando su conexión termina de dibujarse). Una última esfera viaja a la zona de la escena y la abre.
+- `coreografia.ts`; la vuelta («Probar otra idea», 2,5 s): la escena se funde, cada nodo regresa como una esfera pequeña, las conexiones se recogen y la esfera renace con un leve rebote.
+- Al empezar (y al volver), si el escenario no se ve entero, la página se desplaza para enseñarlo.
+
+**Mapa** (`disposicion.ts`, `mapa.ts`)
+- Escritorio (escenario ≥ 1160 px): mapa vertical a la izquierda; el camino alternativo, a la izquierda del tronco, con el nombre de cada rama. A su derecha, la columna de indicaciones y la zona de la escena.
+- Móvil y tableta (< 1160 px): franja horizontal compacta arriba (solo iconos; los extremos a 16 px del borde) y la escena debajo.
+- Nodos: botones de cristal (`vidrio`) con icono; el activo con halo `cian` y un latido, lo recorrido en `cian` tenue; una señal de luz recorre la conexión al pasar de un paso a otro.
+- Pulsar un nodo salta a ese momento (cambiando de ejemplo si hace falta) y muestra su explicación junto al nodo; se cierra con la ×, Escape o un clic fuera, y el foco vuelve al nodo.
+
+**Escena viva** (`motor.ts`, `acciones.ts`)
+- **Sin cajas ni paneles, sin líneas ni cometas**: los elementos (burbujas, calendario, ficha, documento, tareas, responsables) aparecen en el espacio; los mensajes, como un popup con un pequeño rebote y una onda de luz.
+- La conexión entre un nodo y su elemento se muestra solo con **luz compartida**: los dos destellan a la vez y lo del paso activo mantiene un halo `cian`. Al cambiar de paso, la indicación del anterior se desvanece y lo ya ocurrido se atenúa.
+- **Bucle automático sin controles**: en cada proceso, el ejemplo del camino principal, pausa de ≈3 s, fundido, el del camino alternativo, y vuelta a empezar. Rótulo inferior (`aria-live`): «Ejemplo X de 2 · <rama> — Paso N de M · <nodo>» y la nota de datos ficticios.
+- El motor tiene su propio reloj (solo avanza con la escena en pantalla). Saltar a un paso reconstruye la escena al instante aplicando los pasos anteriores.
+- Dentro de la escena las medidas usan `box-sizing: content-box`, como el prototipo: sus anchos (burbujas, tareas…) dependen de ello.
+
+**Los seis procesos** (`datos.ts`) y **sus doce ejemplos** (`escenarios/`)
+- Cada proceso: nombre, beneficio, los nombres de sus dos ejemplos y el mapa (nodos y enlaces, `EsquemaMapa`). Se validan con Zod al compilar.
+- Los ejemplos son **datos tipados** (`escenarios/tipos.ts`): pasos con sus acciones y su segundo de inicio. El contenido (mensajes, nombres, horas, datos ficticios) vive ahí; la forma y el movimiento de cada pieza, en `acciones.ts`. Textos y datos, tal cual el prototipo.
+- Texto libre: se elige la demostración más parecida por palabras clave (al principio de palabra: «inventario» no es una venta); si ninguna encaja, las tareas administrativas con el texto del visitante como tarea.
+
+**Resumen final**
+- «Así podría funcionar tu automatización», el beneficio del proceso, la nota de datos ficticios, «Estudiar esta automatización ↗» (va al contacto) y «Probar otra idea» (vuelve a la esfera; el foco pasa al primer tema).
 
 **Accesibilidad**
-- Todo funciona con teclado y con el foco `violeta` visible. Al elegir y al formarse el mapa hay un aviso `aria-live`; el foco pasa al título del mapa y, al volver, al primer tema.
+- Todo funciona con teclado y con el foco `violeta` visible. Avisos `aria-live` al elegir, al formarse el mapa y al cambiar de ejemplo; la escena es decorativa (`aria-hidden`) y lo importante está en el rótulo y en las explicaciones de los nodos.
+- Con `prefers-reduced-motion`: sin transformación ni animaciones; el mapa y cada paso aparecen ya en su estado final y el bucle sigue, sin movimiento. La esfera se dibuja quieta.
 
 **Fase A — sin IA**
-- Cada tema tiene un único mapa de ejemplo (`datos.ts`); el texto libre usa el mapa universal. Se presentan como ejemplos, nunca como resultados reales.
+- Los procesos y sus ejemplos son fijos. Se presentan como ejemplos con datos ficticios, nunca como resultados reales.
 - El esquema del mapa (`esquema.ts`) es el mismo para la fase A y la B.
-- El almacén guarda lo explorado (tema o texto libre, mapa y sesión) cuando el mapa ya está formado, y el formulario de contacto lo adjunta al lead; el texto libre rellena «¿Qué proceso te gustaría automatizar?».
+- El almacén guarda lo explorado (tema o texto libre, proceso, mapa y sesión) cuando el mapa ya está formado, y el formulario de contacto lo adjunta al lead; el texto libre rellena «¿Qué proceso te gustaría automatizar?».
 - Coste cero.
 
 **Fase B — con Claude (solo cuando se autorice)**
 - Los temas y sus mapas siguen siendo fijos (no gastan tokens). Claude solo interviene con el texto libre, para generar el mapa.
 - Ruta de servidor `/api/discovery`. La clave `ANTHROPIC_API_KEY` vive solo en el servidor, nunca en el cliente.
-- Claude devuelve JSON estructurado (nodos y conexiones del mapa, más una propuesta preliminar breve), validado con Zod antes de dibujarse.
+- Claude devuelve JSON estructurado (nodos y enlaces del mapa, con el mismo `EsquemaMapa`, más una propuesta preliminar breve), validado con Zod antes de dibujarse. Su escena usaría el panel de tareas, como el texto libre de la fase A.
 - **Instrucciones del sistema:**
   - Hacer preguntas útiles sobre el proceso.
   - No prometer ahorros, porcentajes ni plazos concretos.

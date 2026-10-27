@@ -1,3 +1,4 @@
+import { procesoPorId } from "@/components/discovery/datos";
 import type { Exploracion, Mapa } from "@/components/discovery/esquema";
 import type { DatosContacto } from "./esquema";
 
@@ -31,12 +32,17 @@ const fechaEnMadrid = (fecha: Date) =>
     timeZone: "Europe/Madrid",
   }).format(fecha);
 
+// Los pasos del mapa y las ramas de cada decisión
 function describirMapa(mapa: Mapa) {
+  const titulo = (id: string) => mapa.nodos.find((nodo) => nodo.id === id)?.titulo ?? id;
   return [
-    `  Entrada: ${mapa.entrada.titulo} (${mapa.entrada.canales.join(", ")})`,
-    `  Sistema inteligente: ${mapa.sistema.verbos.join(" · ")}`,
-    `  Acción: ${mapa.accion.titulo}`,
-    `  Resultado: ${mapa.resultado.titulo}`,
+    ...mapa.nodos.map(
+      (nodo) =>
+        `  - ${nodo.titulo}: ${nodo.subtitulo}${nodo.alternativo ? " (camino alternativo)" : ""}`,
+    ),
+    ...mapa.enlaces
+      .filter((enlace) => enlace.rama)
+      .map((enlace) => `  Si «${enlace.rama}»: ${titulo(enlace.desde)} → ${titulo(enlace.hasta)}`),
   ];
 }
 
@@ -67,7 +73,7 @@ export function componerMensaje(lead: Lead) {
       exploracion.eleccion.tipo === "tema"
         ? `Tema: ${exploracion.eleccion.nombre}`
         : `Lo contó con sus palabras: «${exploracion.eleccion.texto}»`,
-      "Mapa de ejemplo que vio:",
+      `Mapa de ejemplo que vio (${procesoPorId(exploracion.proceso).nombre}):`,
       ...describirMapa(exploracion.mapa),
       `Sesión: ${exploracion.sesionId}`,
       `Explorado el ${fechaEnMadrid(new Date(exploracion.fecha))}`,

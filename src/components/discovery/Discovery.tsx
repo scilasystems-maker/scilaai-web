@@ -1,21 +1,16 @@
 import { CargadorDiscovery } from "./CargadorDiscovery";
-import { MAPA_UNIVERSAL, TEMAS } from "./datos";
-import { EsquemaMapa, EsquemaTemas } from "./esquema";
+import { PROCESOS } from "./datos";
+import { EsquemaProcesos } from "./esquema";
 import styles from "./Discovery.module.css";
 
-// Los datos se validan al compilar la página: un tema o un mapa mal formado
-// rompe la compilación en vez de llegar a la web
-EsquemaTemas.parse(TEMAS);
-EsquemaMapa.parse(MAPA_UNIVERSAL);
+// Los datos se validan al compilar la página: un proceso o un mapa mal
+// formado rompe la compilación en vez de llegar a la web
+EsquemaProcesos.parse(PROCESOS);
 
-// 03 · Scila Discovery (#discovery)
+// 03 · Scila Intelligent (#discovery)
 export function Discovery() {
   return (
-    <section
-      id="discovery"
-      aria-labelledby="discovery-titulo"
-      className={styles.seccion}
-    >
+    <section id="discovery" aria-labelledby="discovery-titulo" className={styles.seccion}>
       <div className="contenedor">
         <header className={styles.cabecera}>
           <p className="text-xs font-medium tracking-[0.24em] text-gris uppercase sm:text-[0.8125rem]">
@@ -23,14 +18,14 @@ export function Discovery() {
           </p>
           <h2
             id="discovery-titulo"
-            className="mt-5 font-display text-[clamp(2rem,1.25rem+2.4vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-blanco"
+            className="mx-auto mt-4 max-w-[18ch] font-display text-[clamp(1.875rem,4.4vw,3.375rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-blanco"
           >
             Explora cómo podría transformarse tu empresa.
           </h2>
         </header>
-
-        <CargadorDiscovery />
       </div>
+
+      <CargadorDiscovery />
     </section>
   );
 }
