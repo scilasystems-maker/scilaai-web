@@ -14,21 +14,26 @@ export const ANCHO_LADO = 1160;
 
 export type Medidas = {
   modo: Modo;
-  // Alto en reposo (la esfera y nada más) y con el mapa
+  // Alto en reposo (el eclipse y nada más) y con el mapa
   reposo: number;
   conMapa: number;
-  // Radio de la esfera; su centro es el del escenario en reposo
+  // Radio de la bola del eclipse (su centro es el del escenario en reposo)
+  // y partículas de tinta. Como en la referencia: en móvil (menos de
+  // 620 px), bola de 74 px y la mitad de partículas.
   radio: number;
+  particulas: number;
 };
 
 export function medir(ancho: number, altoVentana: number): Medidas {
   const modo: Modo = ancho < ANCHO_LADO ? "pila" : "lado";
   const reposo = modo === "pila" ? 470 : Math.round(Math.max(500, Math.min(600, altoVentana * 0.64)));
+  const movil = ancho < 620;
   return {
     modo,
     reposo,
     conMapa: modo === "pila" ? 800 : 690,
-    radio: modo === "pila" ? Math.min(ancho * 0.3, 130) : Math.min(150, ancho * 0.12, reposo * 0.27),
+    radio: movil ? 74 : Math.min(112, Math.max(92, reposo * 0.2)),
+    particulas: movil ? 28000 : 55000,
   };
 }
 

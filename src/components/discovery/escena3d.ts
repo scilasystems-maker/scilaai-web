@@ -2,86 +2,109 @@ import {
   AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
+  CircleGeometry,
   Color,
   LinearSRGBColorSpace,
+  MathUtils,
   Mesh,
-  OrthographicCamera,
+  MeshBasicMaterial,
+  PerspectiveCamera,
   PlaneGeometry,
   Points,
   Scene,
   ShaderMaterial,
-  SphereGeometry,
   UnsignedByteType,
   Vector2,
-  Vector3,
+  Vector4,
   WebGLRenderTarget,
   WebGLRenderer,
 } from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { leerTokens, type Rgb } from "./colores";
+import type { EstadoEscena } from "./coreografia";
+import type { Punto } from "./disposicion";
+import type { DatosParticulas } from "./particulas";
 import {
-  FRAGMENTOS_ESFERA,
-  FRAGMENTOS_ESTELA,
-  FRAGMENTOS_HALO,
-  FRAGMENTOS_ORBE,
-  VERTICES_ESFERA,
-  VERTICES_ESTELA,
-  VERTICES_SIMPLES,
+  FRAGMENTOS_ECLIPSE,
+  FRAGMENTOS_PARTICULAS,
+  FRAGMENTOS_PELICULA,
+  VERTICES_PARTICULAS,
+  VERTICES_PLANO,
 } from "./sombreadores";
 
-// Escena WebGL de Scila Intelligent (Three.js): la esfera, su halo, las
-// esferas pequeñas que construyen el mapa y sus estelas, con un resplandor
-// (bloom) suave y constante. Trabaja en píxeles del escenario: (0, 0) es su
-// esquina superior izquierda.
+// Escena WebGL de Scila Intelligent (Three.js): el eclipse (una corona de
+// luz que se suma y un disco oscuro que escribe profundidad, para tapar la
+// tinta que pasa por detrás) y las partículas de tinta, con resplandor
+// (bloom) y un pase final de película. Cámara en perspectiva cuyo eje pasa
+// por el centro del eclipse (el origen): de frente, el plano z = 0 coincide
+// con los píxeles del escenario.
 
-const BLOOM = 0.5;
-export const HALO = 0.2;
-// Estelas: puntos por esfera y segundos que dura el rastro
-const PUNTOS_ESTELA = 40;
-const MAX_ESTELA = 48 * PUNTOS_ESTELA;
-const VIDA_ESTELA = 0.5;
+const FOV = 35;
+// La corona llega a 2,4 radios de la bola
+const KE = 2.4;
+// El negro de la web; sin gestión de color: se pinta tal cual
+const FONDO = new Color(8 / 255, 9 / 255, 13 / 255);
 
-export type Orbe = {
-  malla: Mesh<SphereGeometry, ShaderMaterial>;
+// Margen (en px) en que la luz se apaga antes de cada borde del lienzo
+export type Bordes = { izquierda: number; derecha: number; arriba: number; abajo: number };
+
+export type Ajuste = {
+  // Escenario, en px
+  ancho: number;
+  alto: number;
+  // Lo que el lienzo sobresale por encima del escenario
+  extra: number;
+  // Centro del eclipse, en píxeles del escenario
+  centro: Punto;
   radio: number;
-  // Rastro: [x, y, escala, segundo]
-  estela: [number, number, number, number][];
+  bordes: Bordes;
 };
 
-const vector = ([r, g, b]: Rgb) => new Vector3(r / 255, g / 255, b / 255);
-const color = ([r, g, b]: Rgb) => new Color(r / 255, g / 255, b / 255);
+const densidad = () => Math.min(window.devicePixelRatio || 1, window.innerWidth < 860 ? 1.5 : 1.75);
 
 export class Escena3d {
   readonly lienzo: HTMLCanvasElement;
   private renderer: WebGLRenderer;
   private escena = new Scene();
-  private camara = new OrthographicCamera(-1, 1, 1, -1, -2000, 2000);
+  private camara = new PerspectiveCamera(FOV, 1, 1, 8000);
   private compositor: EffectComposer;
   private bloom: UnrealBloomPass;
-  private esfera: Mesh<SphereGeometry, ShaderMaterial>;
-  private halo: Mesh<PlaneGeometry, ShaderMaterial>;
-  private geoOrbe = new SphereGeometry(1, 32, 20);
-  private coloresOrbe: Color[];
-  private estelas: Points<BufferGeometry, ShaderMaterial>;
-  private posEstela = new Float32Array(MAX_ESTELA * 3);
-  private colEstela = new Float32Array(MAX_ESTELA * 3);
-  private datEstela = new Float32Array(MAX_ESTELA * 2);
+  private pelicula: ShaderPass;
+  private corona: Mesh<PlaneGeometry, ShaderMaterial>;
+  private disco: Mesh<CircleGeometry, MeshBasicMaterial>;
+  private tinta: Points<BufferGeometry, ShaderMaterial>;
+  private particulas = 0;
+  // Centro del mapa (coordenadas del mundo): los destinos de la tinta se
+  // miden desde él
+  private centroMapa: Punto = { x: 0, y: 0 };
+  // Distancia de la cámara al plano z = 0
+  private dz = 1000;
+  private radio = 100;
   private ancho = 1;
   private alto = 1;
   // El posprocesado se vuelve a ajustar dos cuadros después de cambiar de
   // tamaño: si no, al encoger el escenario se deforma
   private reajuste = 0;
-  readonly orbes: Orbe[] = [];
 
-  // Lanza un error si no hay WebGL 2 con aceleración gráfica
+  // Lanza un error si no hay WebGL 2 con aceleración gráfica (el contexto se
+  // pide antes: así Three.js no llega a escribir el fallo en la consola)
   constructor(alPerderContexto: () => void) {
-    this.renderer = new WebGLRenderer({ antialias: true, failIfMajorPerformanceCaveat: true });
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("webgl2", {
+      alpha: false,
+      antialias: false,
+      depth: true,
+      stencil: false,
+      failIfMajorPerformanceCaveat: true,
+    });
+    if (!context) throw new Error("Sin WebGL 2");
+    this.renderer = new WebGLRenderer({ canvas, context });
     // Sin gestión de color: los shaders ya trabajan en el espacio de salida
     this.renderer.outputColorSpace = LinearSRGBColorSpace;
-    this.renderer.setClearColor(new Color(8 / 255, 9 / 255, 13 / 255), 1);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 860 ? 1.5 : 1.75));
+    this.renderer.setClearColor(FONDO, 1);
+    this.renderer.setPixelRatio(densidad());
     this.lienzo = this.renderer.domElement;
     this.lienzo.setAttribute("aria-hidden", "true");
     this.lienzo.addEventListener("webglcontextlost", (evento) => {
@@ -89,83 +112,71 @@ export class Escena3d {
       alPerderContexto();
     });
 
-    this.camara.position.z = 1000;
+    // 8 bits por canal, como en la referencia: la luz que se suma se satura
+    // en el blanco
     this.compositor = new EffectComposer(
       this.renderer,
       new WebGLRenderTarget(1, 1, { type: UnsignedByteType }),
     );
     this.compositor.addPass(new RenderPass(this.escena, this.camara));
-    this.bloom = new UnrealBloomPass(new Vector2(256, 256), BLOOM, 0.6, 0.55);
-    // El resplandor se suma ponderado por su alfa: suave, sin sobreiluminar
-    this.bloom.blendMaterial.premultipliedAlpha = false;
+    // Resplandor de la referencia: 0,9; 0,55; 0,09. Desde la r128 de la
+    // referencia, Three.js multiplica por 3 la intensidad del bloom al
+    // componerlo (y ya no la pondera por su alfa): se divide entre 3 para
+    // que sume lo mismo.
+    this.bloom = new UnrealBloomPass(new Vector2(256, 256), 0.9 / 3, 0.55, 0.09);
     this.compositor.addPass(this.bloom);
+    this.pelicula = new ShaderPass({
+      uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uBorde: { value: new Vector4() } },
+      vertexShader: VERTICES_PLANO,
+      fragmentShader: FRAGMENTOS_PELICULA,
+    });
+    this.compositor.addPass(this.pelicula);
 
-    const t = leerTokens([
-      "petalo-magenta",
-      "petalo-cian",
-      "petalo-azul",
-      "petalo-violeta",
-      "petalo-verde",
-      "orbe-magenta",
-      "orbe-cian",
-      "orbe-azul",
-      "orbe-violeta",
-    ] as const);
-    this.coloresOrbe = [t["orbe-magenta"], t["orbe-cian"], t["orbe-azul"], t["orbe-violeta"]].map(color);
-
-    this.esfera = new Mesh(
-      new SphereGeometry(1, 128, 96),
+    // Eclipse: el disco tapa (se dibuja el primero y escribe profundidad) y
+    // la corona se suma encima de todo
+    this.disco = new Mesh(new CircleGeometry(1, 96), new MeshBasicMaterial({ color: FONDO }));
+    this.disco.renderOrder = -1;
+    this.escena.add(this.disco);
+    this.corona = new Mesh(
+      new PlaneGeometry(2, 2),
       new ShaderMaterial({
-        vertexShader: VERTICES_ESFERA,
-        fragmentShader: FRAGMENTOS_ESFERA,
+        uniforms: { uT: { value: 0 }, uE: { value: 0 }, uCorona: { value: 1 }, uDisco: { value: 1 } },
+        vertexShader: VERTICES_PLANO,
+        fragmentShader: FRAGMENTOS_ECLIPSE,
+        transparent: true,
+        depthWrite: false,
+        depthTest: false,
+        blending: AdditiveBlending,
+      }),
+    );
+    this.corona.renderOrder = 2;
+    this.escena.add(this.corona);
+
+    // La tinta: sin datos hasta que se elige un proceso (sus destinos son el
+    // mapa), pero ya en la escena para que su shader se compile antes
+    this.tinta = new Points(
+      new BufferGeometry(),
+      new ShaderMaterial({
         uniforms: {
           uT: { value: 0 },
-          uE: { value: 0 },
-          uC: { value: 0 },
-          uAmp: { value: 0.008 },
-          uMag: { value: vector(t["petalo-magenta"]) },
-          uCia: { value: vector(t["petalo-cian"]) },
-          uAzu: { value: vector(t["petalo-azul"]) },
-          uVio: { value: vector(t["petalo-violeta"]) },
-          uVer: { value: vector(t["petalo-verde"]) },
+          uPx: { value: 1 },
+          uDz: { value: 1000 },
+          uR: { value: 100 },
+          uTilt: { value: 1.2 },
+          uRoll: { value: -0.32 },
+          uFade: { value: 0 },
         },
-      }),
-    );
-    this.escena.add(this.esfera);
-
-    this.halo = new Mesh(
-      new PlaneGeometry(1, 1),
-      new ShaderMaterial({
-        vertexShader: VERTICES_SIMPLES,
-        fragmentShader: FRAGMENTOS_HALO,
-        uniforms: { uA: { value: HALO } },
+        vertexShader: VERTICES_PARTICULAS,
+        fragmentShader: FRAGMENTOS_PARTICULAS,
         transparent: true,
         depthWrite: false,
+        depthTest: true,
         blending: AdditiveBlending,
       }),
     );
-    this.halo.position.z = -400;
-    this.escena.add(this.halo);
-
-    const geoEstela = new BufferGeometry();
-    geoEstela.setAttribute("position", new BufferAttribute(this.posEstela, 3));
-    geoEstela.setAttribute("aColor", new BufferAttribute(this.colEstela, 3));
-    geoEstela.setAttribute("aDat", new BufferAttribute(this.datEstela, 2));
-    geoEstela.setDrawRange(0, 0);
-    this.estelas = new Points(
-      geoEstela,
-      new ShaderMaterial({
-        vertexShader: VERTICES_ESTELA,
-        fragmentShader: FRAGMENTOS_ESTELA,
-        uniforms: { uPR: { value: this.renderer.getPixelRatio() } },
-        transparent: true,
-        depthWrite: false,
-        blending: AdditiveBlending,
-      }),
-    );
-    this.estelas.frustumCulled = false;
-    this.estelas.position.z = 150;
-    this.escena.add(this.estelas);
+    this.tinta.frustumCulled = false;
+    this.tinta.visible = false;
+    this.escena.add(this.tinta);
   }
 
   // Compila los shaders de la escena sin bloquear la página (en otro hilo
@@ -174,150 +185,99 @@ export class Escena3d {
     await this.renderer.compileAsync(this.escena, this.camara);
   }
 
-  get uniformes() {
-    return this.esfera.material.uniforms as Record<"uT" | "uE" | "uC" | "uAmp", { value: number }>;
-  }
-
-  set brilloHalo(valor: number) {
-    this.halo.material.uniforms.uA.value = valor;
-  }
-
-  ajustar(ancho: number, alto: number) {
+  ajustar({ ancho, alto, extra, centro, radio, bordes }: Ajuste) {
+    const altoLienzo = alto + extra;
     this.ancho = ancho;
-    this.alto = alto;
-    this.renderer.setSize(ancho, alto, false);
-    this.compositor.setSize(ancho, alto);
+    this.alto = altoLienzo;
+    this.radio = radio;
+    const d = densidad();
+    if (d !== this.renderer.getPixelRatio()) {
+      this.renderer.setPixelRatio(d);
+      this.compositor.setPixelRatio(d);
+    }
+    this.renderer.setSize(ancho, altoLienzo, false);
+    this.compositor.setSize(ancho, altoLienzo);
     this.reajuste = 2;
-    Object.assign(this.camara, { left: -ancho / 2, right: ancho / 2, top: alto / 2, bottom: -alto / 2 });
-    this.camara.updateProjectionMatrix();
-  }
-
-  // De píxeles del escenario a coordenadas de la escena
-  private mundo(x: number, y: number): [number, number] {
-    return [x - this.ancho / 2, this.alto / 2 - y];
-  }
-
-  colocarEsfera(x: number, y: number, radio: number) {
-    const [mx, my] = this.mundo(x, y);
-    this.esfera.position.set(mx, my, 0);
-    this.halo.position.set(mx, my, -400);
-    this.halo.scale.setScalar(radio * 4.4);
-  }
-
-  escalarEsfera(x: number, y = x, z = x) {
-    this.esfera.scale.set(x, y, z);
-  }
-
-  set esferaVisible(visible: boolean) {
-    this.esfera.visible = visible;
-  }
-
-  nuevoOrbe(radio: number, i: number): Orbe {
-    const malla = new Mesh(
-      this.geoOrbe,
-      new ShaderMaterial({
-        vertexShader: VERTICES_SIMPLES,
-        fragmentShader: FRAGMENTOS_ORBE,
-        uniforms: {
-          uColor: { value: this.coloresOrbe[i % this.coloresOrbe.length] },
-          uBrillo: { value: 1.2 },
-        },
-      }),
+    // DZ = (H/2)/tan(fov/2), con H el alto del escenario: así, de frente,
+    // un píxel del plano z = 0 mide un píxel. El eje de la cámara pasa por
+    // el centro del eclipse aunque no sea el del lienzo (desplazamiento de
+    // la vista).
+    this.dz = alto / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
+    this.camara.near = 1;
+    this.camara.far = this.dz * 6;
+    this.camara.setViewOffset(ancho, alto, ancho / 2 - centro.x, alto / 2 - centro.y - extra, ancho, altoLienzo);
+    const u = this.tinta.material.uniforms;
+    u.uDz.value = this.dz;
+    u.uR.value = radio;
+    u.uPx.value = d;
+    (this.pelicula.uniforms.uBorde.value as Vector4).set(
+      Math.max(1e-4, bordes.izquierda / ancho),
+      Math.max(1e-4, bordes.derecha / ancho),
+      Math.max(1e-4, bordes.arriba / altoLienzo),
+      Math.max(1e-4, bordes.abajo / altoLienzo),
     );
-    malla.scale.setScalar(0.001);
-    malla.position.z = 200;
-    malla.visible = false;
-    this.escena.add(malla);
-    const orbe: Orbe = { malla, radio, estela: [] };
-    this.orbes.push(orbe);
-    return orbe;
   }
 
-  moverOrbe(orbe: Orbe, x: number, y: number, escala: number, brillo = 0.95) {
-    const [mx, my] = this.mundo(x, y);
-    orbe.malla.visible = true;
-    orbe.malla.position.set(mx, my, 200);
-    orbe.malla.scale.setScalar(Math.max(0.001, escala));
-    orbe.malla.material.uniforms.uBrillo.value = brillo;
-  }
-
-  borrarOrbes() {
-    for (const orbe of this.orbes) {
-      this.escena.remove(orbe.malla);
-      orbe.malla.material.dispose();
+  // La tinta del proceso elegido (null: ninguna). centroMapa: el origen de
+  // sus destinos, en coordenadas del mundo.
+  ponerParticulas(datos: DatosParticulas | null, centroMapa: Punto = { x: 0, y: 0 }) {
+    this.centroMapa = centroMapa;
+    this.tinta.geometry.dispose();
+    const geometria = new BufferGeometry();
+    if (datos) {
+      const destino = new BufferAttribute(datos.aTgt, 3);
+      // La posición la calcula el shader: position solo da el número de
+      // puntos (comparte los datos de aTgt, no ocupa más)
+      geometria.setAttribute("position", destino);
+      geometria.setAttribute("aTgt", destino);
+      geometria.setAttribute("aS", new BufferAttribute(datos.aS, 4));
+      geometria.setAttribute("aG", new BufferAttribute(datos.aG, 2));
     }
-    this.orbes.length = 0;
+    this.tinta.geometry = geometria;
+    this.particulas = datos?.cantidad ?? 0;
   }
 
-  // Cada esfera pequeña deja un rastro que se apaga en medio segundo
-  private actualizarEstelas(ahora: number) {
-    let n = 0;
-    for (const orbe of this.orbes) {
-      const rastro = orbe.estela;
-      const { x, y } = orbe.malla.position;
-      const escala = orbe.malla.scale.x;
-      if (orbe.malla.visible && escala > 0.6) {
-        const ultimo = rastro[0];
-        if (!ultimo) rastro.unshift([x, y, escala, ahora]);
-        else {
-          const distancia = Math.hypot(x - ultimo[0], y - ultimo[1]);
-          // Rellena los huecos para que el rastro sea continuo aunque baje
-          // la tasa de cuadros
-          if (distancia > 2) {
-            const pasos = Math.min(12, Math.ceil(distancia / 4));
-            for (let i = 1; i <= pasos; i++) {
-              const k = i / pasos;
-              rastro.unshift([
-                ultimo[0] + (x - ultimo[0]) * k,
-                ultimo[1] + (y - ultimo[1]) * k,
-                escala,
-                ultimo[3] + (ahora - ultimo[3]) * k,
-              ]);
-            }
-          }
-        }
-      }
-      while (rastro.length && (ahora - rastro[rastro.length - 1][3] > VIDA_ESTELA || rastro.length > PUNTOS_ESTELA)) {
-        rastro.pop();
-      }
-      const c = orbe.malla.material.uniforms.uColor.value as Color;
-      for (let k = 0; k < rastro.length && n < MAX_ESTELA; k++, n++) {
-        const [px, py, escalaPunto, nacido] = rastro[k];
-        const vida = 1 - (ahora - nacido) / VIDA_ESTELA;
-        this.posEstela[n * 3] = px;
-        this.posEstela[n * 3 + 1] = py;
-        this.posEstela[n * 3 + 2] = 0;
-        this.colEstela[n * 3] = c.r;
-        this.colEstela[n * 3 + 1] = c.g;
-        this.colEstela[n * 3 + 2] = c.b;
-        this.datEstela[n * 2] = escalaPunto * 2.2 * (0.35 + 0.65 * vida);
-        this.datEstela[n * 2 + 1] = 0.32 * vida * vida;
-      }
-    }
-    const geo = this.estelas.geometry;
-    geo.setDrawRange(0, n);
-    geo.attributes.position.needsUpdate = true;
-    geo.attributes.aColor.needsUpdate = true;
-    geo.attributes.aDat.needsUpdate = true;
+  fijar(e: EstadoEscena) {
+    const p = this.tinta.material.uniforms;
+    p.uT.value = e.t;
+    p.uFade.value = e.tinta;
+    p.uTilt.value = e.inclinacion;
+    p.uRoll.value = e.giro;
+    this.tinta.position.set(this.centroMapa.x * e.viaje, this.centroMapa.y * e.viaje, 0);
+    this.tinta.visible = this.particulas > 0 && e.tinta > 0.001;
+
+    const c = this.corona.material.uniforms;
+    c.uT.value = e.reloj;
+    c.uE.value = e.energia;
+    c.uCorona.value = e.corona;
+    c.uDisco.value = e.corona;
+    this.corona.scale.setScalar(this.radio * KE * e.escala);
+    this.corona.visible = e.corona > 0.003;
+    this.disco.scale.setScalar(Math.max(0.001, this.radio * 0.99 * e.disco));
+    this.disco.visible = e.disco > 0.01;
+
+    // Un leve giro y acercamiento; con camara = 0, exactamente de frente
+    const ay = 0.2 * e.camara;
+    const ax = -0.14 * e.camara;
+    const dz = this.dz * (1 - 0.07 * e.camara);
+    this.camara.position.set(Math.sin(ay) * dz, Math.sin(ax) * dz, Math.cos(ay) * Math.cos(ax) * dz);
+    this.camara.lookAt(0, 0, 0);
   }
 
-  // dt: segundos desde el cuadro anterior (0 con la esfera congelada)
-  pintar(dt: number, ahora: number) {
-    const u = this.uniformes;
-    u.uT.value += dt * (0.8 + u.uE.value * 2.5);
-    this.actualizarEstelas(ahora);
+  // segundos: reloj del grano de la película
+  pintar(segundos: number) {
+    this.pelicula.uniforms.uT.value = segundos;
     this.compositor.render();
     if (this.reajuste && --this.reajuste === 0) this.compositor.setSize(this.ancho, this.alto);
   }
 
   destruir() {
-    this.borrarOrbes();
-    this.geoOrbe.dispose();
-    for (const malla of [this.esfera, this.halo, this.estelas]) {
+    for (const malla of [this.disco, this.corona, this.tinta]) {
       malla.geometry.dispose();
       malla.material.dispose();
     }
     this.bloom.dispose();
+    this.pelicula.dispose();
     this.compositor.dispose();
     this.renderer.dispose();
     this.lienzo.remove();

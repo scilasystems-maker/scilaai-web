@@ -24,7 +24,7 @@ function Tema({ id, nombre, onElegir }: { id: (typeof PROCESOS)[number]["id"]; n
 }
 
 // Cuadro de cristal para contar el proceso con tus palabras. Se vacía al
-// volver a la esfera (la experiencia cambia su key).
+// volver al eclipse (la experiencia cambia su key).
 function CuadroTexto({ onElegir }: { onElegir: AlElegir }) {
   const id = useId();
   const entrada = useRef<HTMLInputElement>(null);
@@ -63,9 +63,9 @@ function CuadroTexto({ onElegir }: { onElegir: AlElegir }) {
   );
 }
 
-// Bajo la esfera: tres procesos como texto, «···» para ver los otros tres
+// Bajo el eclipse: tres procesos como texto, «···» para ver los otros tres
 // (en una segunda columna si cabe; si no, debajo) y el cuadro de texto
-// libre. Mientras la esfera se transforma no responde (inert).
+// libre. Mientras el eclipse se transforma no responde (inert).
 export function Menu({ vueltas, oculto, onElegir }: { vueltas: number; oculto: boolean; onElegir: AlElegir }) {
   const idResto = useId();
   const [abierto, setAbierto] = useState(false);

@@ -18,12 +18,12 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 - **Zod** para validar todo lo que entra en las rutas de API y todo lo que devuelve la IA
 - **Fuentes:** Sora e Inter mediante `next/font`, servidas desde nuestro propio dominio. Nunca se cargan fuentes desde un CDN externo (RGPD).
 - **Sin 3D (Three.js / React Three Fiber)** salvo autorización expresa. Los efectos visuales se hacen con CSS, SVG o canvas ligero.
-  - **Excepción autorizada: Three.js en Scila Intelligent** (sección 02, `#intelligent`), y solo ahí. Desde npm (imports de `three/examples/jsm`: `EffectComposer`, `RenderPass`, `UnrealBloomPass`), sin React Three Fiber, con estas condiciones:
+  - **Excepción autorizada: Three.js en Scila Intelligent** (sección 02, `#intelligent`), y solo ahí. Desde npm (imports de `three/examples/jsm`: `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `ShaderPass`), sin React Three Fiber, con estas condiciones:
     - Carga diferida en dos archivos aparte: la experiencia (menú, mapa y escena) se descarga cuando la sección está a una pantalla; Three.js, cuando la experiencia se monta. Nada de esto entra en la carga inicial.
-    - El bucle de dibujo se pausa con la sección fuera de pantalla o la pestaña oculta. Densidad de píxel limitada (1,75; 1,5 por debajo de 860 px). Los shaders se compilan con `compileAsync` antes del primer cuadro. Geometrías, materiales y posprocesado se liberan al desmontar.
+    - El bucle de dibujo se pausa con la sección fuera de pantalla o la pestaña oculta; con el mapa formado, el lienzo se repinta a 30 cuadros por segundo. Densidad de píxel limitada (1,75; 1,5 por debajo de 860 px). Los shaders (también el de la tinta) se compilan con `compileAsync` antes del primer cuadro. Geometrías, materiales y posprocesado se liberan al desmontar; las partículas, también al volver al eclipse.
     - El posprocesado se vuelve a ajustar dos cuadros después de cambiar de tamaño (si no, al encoger el escenario se deforma).
-    - Sin WebGL 2, o si se pierde el contexto, se ve la esfera como imagen fija (`esfera.webp`, renderizada con el shader) y el mapa aparece sin transformación. Si cambia el shader, hay que regenerarla.
-    - Lighthouse móvil medido en producción con ella: rendimiento 96. Si una mejora lo baja de 90, se simplifica.
+    - El contexto WebGL 2 se pide antes de crear Three.js: sin él, o si se pierde, se ve el eclipse como imagen fija (`eclipse.webp`, renderizada con el shader) y el mapa aparece sin transformación. Si cambia el shader, hay que regenerarla: el eclipse en reposo con el reloj de su luz en 0, sin el pase de película (sin grano), cubriendo ±2,4 radios, a 800 × 800 px.
+    - Lighthouse móvil medido en producción con el eclipse: rendimiento 96. Si una mejora lo baja de 90, se simplifica.
 - **Despliegue:** VPS de Hostinger con EasyPanel. `output: "standalone"`, Dockerfile multi-etapa con Node (no nginx: la web tiene rutas de servidor). No usar Vercel.
   - Guía paso a paso: `docs/despliegue.md`.
   - `next.config.ts` define una Content-Security-Policy: cualquier servicio externo nuevo (vídeo, calendario, chat…) hay que añadirlo ahí o el navegador lo bloqueará.
@@ -46,10 +46,10 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 | `noche` | `#111522` | Separar secciones sin que la web parezca una sucesión de bloques. |
 | `violeta` | `#7865FF` | Brillos, detalles interactivos, identidad tecnológica. |
 | `azul` | `#4F6BFF` | **Solo** para degradados y resplandores junto al violeta. |
-| `magenta` | `#E5336E` | Resplandor de acento en la esquina inferior derecha de la portada (junto al `rojo`). En la escena de Scila Intelligent, lo que necesita a una persona: la burbuja del equipo, los avisos de revisión, el dato dudoso y las iniciales del contacto. Nunca en textos. |
+| `magenta` | `#E5336E` | Resplandor de acento en la esquina inferior derecha de la portada (junto al `rojo`). En la escena de Scila Intelligent, lo que necesita a una persona: la burbuja del equipo, los avisos de revisión, el dato dudoso y las iniciales del contacto; y unas pocas partículas de la tinta (3,5 %). Nunca en textos. |
 | `purpura` | `#8B3DFF` | Púrpura eléctrico de la luz de la portada. **Solo** en la luz de la portada, los botones de cristal, la imagen para redes y, en la escena de Scila Intelligent, los degradados de la burbuja del equipo y de las iniciales del contacto. |
-| `lavanda` | `#CDBDFF` | Brillos: la línea del cuenco, el halo del núcleo de luz y los bordes de los botones de cristal. En Scila Intelligent: el proceso elegido bajo el titular, los nombres de las ramas, los títulos de las indicaciones y los bordes de las piezas de la escena. |
-| `cian` | `#72E1FF` | La luz de Scila Intelligent: el paso activo y lo ya procesado (halo de los nodos, luz compartida entre nodo y elemento, datos detectados, rótulo del ejemplo, explicación de un nodo). Fuera de esa sección, nunca. |
+| `lavanda` | `#CDBDFF` | Brillos: la línea del cuenco, el halo del núcleo de luz y los bordes de los botones de cristal. En Scila Intelligent: el proceso elegido bajo el titular, los nombres de las ramas, los títulos de las indicaciones, los bordes de las piezas de la escena y parte de la tinta. |
+| `cian` | `#72E1FF` | La luz de Scila Intelligent: el paso activo y lo ya procesado (halo de los nodos, luz compartida entre nodo y elemento, datos detectados, rótulo del ejemplo, explicación de un nodo), la corona del eclipse junto al violeta y el azul, y parte de la tinta. Fuera de esa sección, nunca. |
 | `rojo` | `#FF4538` | **Solo** en el resplandor de la esquina inferior derecha de la portada (nace en el borde y se abre en `magenta`) y en la imagen para redes. Nunca en textos, botones ni bordes. |
 | `blanco` | `#F5F5F7` | Titulares y textos importantes. |
 | `gris` | `#8E8E9A` | Textos secundarios. |
@@ -65,8 +65,8 @@ Solo en la escena de Scila Intelligent (vienen del prototipo aprobado):
 | `rosa` | `#FF8FB1` | Texto de los avisos: falta algo, no cuadra, ocupado. |
 | `cobalto` | `#3D55E0` | Sello de la cita confirmada. |
 | `vidrio`, `vidrio-hondo` | `#1A1D4A`, `#0B0D22` | Cristal de los nodos del mapa y de los responsables. |
-| `petalo-*` | magenta `#FA2970`, cian `#1AE6F2`, azul `#335CFF`, violeta `#9942FF`, verde `#24D199` | Luz de los pétalos de la esfera (WebGL, se suman). No son colores de interfaz. |
-| `orbe-*` | magenta `#F24085`, cian `#2EDBF2`, azul `#4D73FF`, violeta `#9E57FF` | Las esferas pequeñas que construyen el mapa y sus estelas. |
+
+Los shaders del eclipse y de la tinta (`sombreadores.ts`, copiados de la referencia) llevan sus colores escritos: violeta, azul, lavanda, magenta y el cian de la referencia (`#6FE3FF`, casi el nuestro). Si cambian esos tokens, hay que cambiarlos también allí.
 
 - El violeta se funde suavemente con el azul en degradados muy oscuros.
 - No usar el típico degradado morado-azul a pantalla completa. La luz intensa es exclusiva de la portada y vive dentro del cuenco; en el resto de la web el violeta solo aparece en puntos concretos para dar profundidad.
@@ -169,23 +169,33 @@ Solo en la escena de Scila Intelligent (vienen del prototipo aprobado):
 
 Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una experiencia en la que el visitante ve cómo funcionaría una automatización en su empresa. En el código se sigue llamando Discovery (`src/components/discovery/`); en los textos (la web, el formulario de contacto, el correo del lead y los textos legales), siempre «Scila Intelligent».
 
-- **Referencia exacta: `docs/referencias/scila-intelligent-prototipo.html`** (prototipo aprobado). Se ve y se mueve igual; ante cualquier duda, manda el prototipo. De él solo se descarta lo de pruebas (modo `#prueba`, `window.__dbg`, el aviso «Prototipo» y Three.js desde CDN).
+- **Referencias exactas** (aprobadas). Se ve y se mueve igual; ante cualquier duda, mandan ellas:
+  - El eclipse, la transformación y la vuelta: **`docs/referencias/giro-tinta.html`** (Three.js r128 desde CDN y un mapa de ejemplo; aquí, Three.js de npm y el mapa real de cada proceso).
+  - Todo lo demás (menú, mapa, escena viva, bucle, resumen): **`docs/referencias/scila-intelligent-prototipo.html`**. De él solo se descarta lo de pruebas (modo `#prueba`, `window.__dbg`, el aviso «Prototipo» y Three.js desde CDN).
 - Antetítulo: `02 — SCILA INTELLIGENT`
 - Titular: **Explora cómo podría transformarse tu empresa.** Sin subtítulo. Con el mapa formado, debajo aparece en `lavanda` el proceso elegido («Atención al cliente» o «Tu idea: «…»»).
 - Fondo `negro`: enlaza sin costura con «Qué hacemos» y con el contacto.
 
-**La esfera (estilo Siri)**
-- Centrada en el escenario en reposo (radio 150 px a 1440, ≈117 px a 390): cristal oscuro con pétalos de luz translúcidos (`petalo-*`: magenta, cian, azul, violeta y verde) que giran a distinta velocidad, se pliegan y se suman en un núcleo blanco. Borde con brillo de Fresnel lila → cian, un reflejo pequeño y un halo suave detrás. Respira despacio.
-- Shader propio (`sombreadores.ts`) sobre una esfera de Three.js (`escena3d.ts`), con resplandor (bloom) suave y constante: `UnrealBloomPass` (0,5; 0,6; 0,55) con la mezcla ponderada por alfa, como en el prototipo (la mezcla por defecto de Three.js actual lo sobreilumina).
+**El eclipse** (`escena3d.ts`, `sombreadores.ts`)
+- Centrado en el escenario en reposo. Bola de radio 112 px a 1440 (el 20 % del alto en reposo, entre 92 y 112) y 74 px por debajo de 620 px. Es un disco oscuro que escribe profundidad (tapa la tinta que pasa por detrás) bajo un plano con la corona (`FRAGMENTOS_ECLIPSE`, el `FS_ECL` de la referencia), que se suma: anillo nítido violeta → cian → azul, un brillo blanco que gira despacio, resplandor suave alrededor y un reflejo horizontal debajo. Respira.
+- Resplandor `UnrealBloomPass` (0,9; 0,55; 0,09) de la referencia, con la intensidad dividida entre 3: desde la r128 de la referencia, Three.js la multiplica por 3 al componer el bloom (y ya no la pondera por su alfa); así suma lo mismo. Composición con 8 bits por canal, como allí.
+- Pase final de película: grano, viñeta y una ligera aberración. Allí el escenario es una caja; aquí se funde con la sección, así que el fondo `negro` no cambia (la viñeta y el grano solo tocan la luz) y la luz se apaga en los 48 px anteriores a los bordes del lienzo que no coinciden con los de la pantalla: sin rectángulo ni costura (medido: 0 niveles).
+- Cámara en perspectiva (FOV 35°) a DZ = (H/2)/tan(fov/2), con H el alto del escenario: de frente, el plano z = 0 coincide con los píxeles. Su eje pasa por el centro del eclipse aunque no sea el del lienzo (`setViewOffset`).
 
 **Menú**
-- Bajo la esfera, un bloque centrado con el contenido alineado a la izquierda: «Atención al cliente», «Gestión de citas» y «Tareas administrativas» como texto (botones reales, sin caja; se encienden con el cursor o el foco).
+- Bajo el eclipse, un bloque centrado con el contenido alineado a la izquierda: «Atención al cliente», «Gestión de citas» y «Tareas administrativas» como texto (botones reales, sin caja; se encienden con el cursor o el foco).
 - «···» (con `aria-expanded`) despliega Documentación, Ventas y Procesos internos en una segunda columna desde 860 px; por debajo, debajo de los tres primeros. Abierto, sus puntos se juntan en una raya.
 - El cuadro de texto de cristal (`campo`) con «¿Qué te gustaría automatizar?» y el botón de enviar dentro (de 3 a 80 caracteres).
 
-**Transformación** (≈6–7 s; no se puede saltar)
-- La esfera inspira y se recoge con un temblor líquido; brotan de su superficie esferas pequeñas (`orbe-*`) con estela de luz, viajan en curvas amplias, dibujan las conexiones del mapa y se funden formando los nodos (el inicial al llegar su esfera; los demás, cuando su conexión termina de dibujarse). Una última esfera viaja a la zona de la escena y la abre.
-- `coreografia.ts`; la vuelta («Probar otra idea», 2,5 s): la escena se funde, cada nodo regresa como una esfera pequeña, las conexiones se recogen y la esfera renace con un leve rebote.
+**Transformación** (9,6 s; no se puede saltar; `coreografia.ts`, `particulas.ts`)
+- Tinta: 55.000 partículas (28.000 por debajo de 620 px), un `THREE.Points` con `ShaderMaterial` (`VERTICES_PARTICULAS` y `FRAGMENTOS_PARTICULAS`: el `V_PART` y el `F_PART` de la referencia, sin cambios). La posición de cada una se calcula entera en el shader como función del tiempo `uT`, sin integrar cuadros: se puede saltar o rebobinar a cualquier instante.
+- Salen del borde de la luz del eclipse y forman un disco de tinta inclinado que gira alrededor de la bola mientras esta se encoge (`bola(t)`: la misma cuenta en el shader y en JavaScript). A los 3,4 s el disco se endereza y se abre en órbitas, y cada partícula aterriza en su sitio del mapa real.
+- Destinos reales: un anillo alrededor del orbe de cada nodo y puntos sobre la curva de cada conexión (`getPointAtLength` del trazado SVG, muestreado en 64 tramos). Aterrizan por el nivel de su nodo en el flujo (0,3 s por nivel, `tNodo()`); entonces aparece el nodo HTML y, con sus dos nodos ya a la vista, la conexión se dibuja con su animación de siempre. Un 20 % son de ambiente: se alejan y se apagan.
+- En la referencia el mapa rodea al eclipse; aquí está a un lado (a la izquierda en escritorio, arriba en móvil). Por eso los destinos se miden desde el centro del mapa y el disco viaja del eclipse a ese centro mientras se abre (con la misma curva): el disco sale completo, como allí, y las órbitas caben en el escenario. Sin esto salía una media luna y la tinta se iba fuera.
+- Durante la transformación el lienzo sobresale 96 px por encima del escenario (por detrás del titular) para que las órbitas no se corten; al terminar vuelve a su tamaño en el mismo cuadro.
+- La cámara gira y se acerca un poco y a los 6 s queda exactamente de frente (si no, la tinta no cuadra con los nodos). El eclipse se apaga entre los 5 y los 6,6 s; la escena viva se abre a los 8,6 s.
+- Con el mapa formado, la tinta posada se queda debajo, tenue (22 %).
+- La vuelta («Probar otra idea», 2,6 s): la tinta que queda se apaga, el mapa se funde y el eclipse reaparece (escala de 0,86 a 1).
 - Al empezar (y al volver), si el escenario no se ve entero, la página se desplaza para enseñarlo.
 
 **Mapa** (`disposicion.ts`, `mapa.ts`)
@@ -207,11 +217,11 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - Texto libre: se elige la demostración más parecida por palabras clave (al principio de palabra: «inventario» no es una venta); si ninguna encaja, las tareas administrativas con el texto del visitante como tarea.
 
 **Resumen final**
-- «Así podría funcionar tu automatización», el beneficio del proceso, la nota de datos ficticios, «Estudiar esta automatización ↗» (va al contacto) y «Probar otra idea» (vuelve a la esfera; el foco pasa al primer tema).
+- «Así podría funcionar tu automatización», el beneficio del proceso, la nota de datos ficticios, «Estudiar esta automatización ↗» (va al contacto) y «Probar otra idea» (vuelve al eclipse; el foco pasa al primer tema).
 
 **Accesibilidad**
 - Todo funciona con teclado y con el foco `violeta` visible. Avisos `aria-live` al elegir, al formarse el mapa y al cambiar de ejemplo; la escena es decorativa (`aria-hidden`) y lo importante está en el rótulo y en las explicaciones de los nodos.
-- Con `prefers-reduced-motion`: sin transformación ni animaciones; el mapa y cada paso aparecen ya en su estado final y el bucle sigue, sin movimiento. La esfera se dibuja quieta.
+- Con `prefers-reduced-motion`: sin partículas ni transformación; un fundido sencillo del eclipse al mapa (1 s, y al revés al volver). Cada paso aparece ya en su estado final y el bucle sigue, sin movimiento. El eclipse se dibuja quieto.
 
 **Fase A — sin IA**
 - Los procesos y sus ejemplos son fijos. Se presentan como ejemplos con datos ficticios, nunca como resultados reales.

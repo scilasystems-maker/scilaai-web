@@ -1,0 +1,594 @@
+<title>Galaxia de tinta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<style>
+/* Prueba cinematográfica: un solo escenario grande con partículas 3D (Three.js) y el mapa dibujado encima. */
+:root {
+  --negro: #08090d;
+  --violeta: #7865ff;
+  --lavanda: #cdbdff;
+  --cian: #6fe3ff;
+  --blanco: #f5f5f7;
+  --gris: #9a9aa8;
+  --linea: rgba(245, 245, 247, 0.1);
+  --f-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --f-texto: "Inter", ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { background: var(--negro); color: var(--blanco); }
+body {
+  font-family: var(--f-texto); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 56px;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+:focus-visible { outline: 2px solid var(--violeta); outline-offset: 3px; border-radius: 8px; }
+.cab, .visor { max-width: 1280px; margin-inline: auto; }
+.cab { padding-block: 28px 20px; display: grid; gap: 8px; }
+.ante { margin: 0; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gris); }
+h1 { margin: 0; font-family: var(--f-display); font-weight: 600; letter-spacing: -.025em; line-height: 1.12; font-size: clamp(26px, 3.2vw, 38px); text-wrap: balance; }
+.cab p { margin: 0; color: var(--gris); max-width: 68ch; }
+.visor { display: grid; gap: 14px; }
+.escenario { position: relative; height: clamp(600px, 78vh, 760px); border-radius: 22px; overflow: hidden; background: var(--negro); box-shadow: inset 0 0 0 1px var(--linea); }
+.escenario canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.aviso-gl { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--gris); }
+.fases { display: grid; grid-template-columns: var(--c1, 2fr) var(--c2, 10fr) var(--c3, 6fr); gap: 4px; }
+.fase { display: grid; gap: 6px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); min-width: 0; }
+.fase i { display: block; height: 3px; border-radius: 3px; background: rgba(245, 245, 247, .1); overflow: hidden; }
+.fase i b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--violeta), var(--cian)); }
+.fase.activa { color: var(--blanco); }
+.pie { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: start; }
+.pie p { margin: 0; color: var(--gris); max-width: 64ch; }
+.boton { padding: 9px 16px; border-radius: 999px; font-size: 14px; background: rgba(120, 101, 255, .2); box-shadow: inset 0 0 0 1px rgba(205, 189, 255, .35); }
+.boton:hover { background: rgba(120, 101, 255, .3); }
+.mandos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 620px) { .escenario { height: 640px; border-radius: 18px; } }
+</style>
+
+<header class="cab">
+  <p class="ante">Scila Intelligent · Laboratorio</p>
+  <h1>Galaxia de tinta</h1>
+  <p>Prueba con partículas en 3D: la luz del eclipse se convierte en un disco de tinta y después en el esquema.</p>
+</header>
+<section class="visor">
+  <div class="escenario" id="escenario">
+    <canvas id="gl" aria-label="Animación del eclipse transformándose en el mapa"></canvas>
+    <canvas id="mapa" aria-hidden="true"></canvas>
+  </div>
+  <div class="fases" id="fases">
+    <div class="fase">Eclipse<i><b></b></i></div>
+    <div class="fase">Transformación<i><b></b></i></div>
+    <div class="fase">Mapa<i><b></b></i></div>
+  </div>
+  <div class="pie">
+    <p>De la luz del eclipse salen partículas que forman un disco de tinta girando a su alrededor mientras la bola se hace pequeña. Después el disco se abre y cada partícula sale girando hasta su sitio en el esquema.</p>
+    <button class="boton" id="rep" type="button">Repetir</button>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+(() => {
+'use strict';
+const TAU = Math.PI * 2, KE = 2.4, BG = '#08090d';
+const COL = { vio: '#7865ff', lav: '#cdbdff', cia: '#6fe3ff', azu: '#4f6bff', mag: '#e5336e', pur: '#8b3dff', bla: '#f5f5f7', lil: '#9c8cff' };
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const sS = (a, b, t) => { const x = seg(t, a, b); return x * x * (3 - 2 * x); };
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const ei = (x) => x * x * x;
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eoBack = (x) => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const fract = (x) => x - Math.floor(x);
+const hash = (n) => fract(Math.sin(n * 91.345 + 7.13) * 43758.5453);
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function rgba(h, a) { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${a})`; }
+function mezcla(h1, h2, k, a = 1) { const A = rgb(h1), B = rgb(h2); return `rgba(${Math.round(lerp(A[0], B[0], k))},${Math.round(lerp(A[1], B[1], k))},${Math.round(lerp(A[2], B[2], k))},${a})`; }
+
+function lienzo() { const c = document.createElement('canvas'); return [c, c.getContext('2d')]; }
+const esc = document.getElementById('escenario');
+const cvMapa = document.getElementById('mapa');
+const ctx = cvMapa.getContext('2d'), lctx = ctx;
+let W = 0, H = 0, DPR = 1, R = 100, MOVIL = false;
+const C = { x: 0, y: 0 };
+let G = {};
+// Destellos: sprites de luz suaves por color
+const sprites = {};
+function sprite(col) {
+  if (sprites[col]) return sprites[col];
+  const [c, x] = lienzo(); c.width = c.height = 64;
+  const [r, g, b] = rgb(col);
+  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, `rgba(${r},${g},${b},1)`); gr.addColorStop(0.22, `rgba(${r},${g},${b},.6)`);
+  gr.addColorStop(0.55, `rgba(${r},${g},${b},.14)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  return (sprites[col] = c);
+}
+function punto(x, y, r, col, a, L = lctx) {
+  if (a <= 0.003 || r <= 0.1) return;
+  L.globalAlpha = Math.min(1, a); L.drawImage(sprite(col), x - r, y - r, 2 * r, 2 * r); L.globalAlpha = 1;
+}
+// ================= mapa de ejemplo =================
+const ICONOS = {
+  mensaje: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/>',
+  cerebro: '<path d="M9.5 3.5a2.5 2.5 0 0 0-2.5 2.5v.3A2.7 2.7 0 0 0 4.6 9a2.8 2.8 0 0 0 .8 2.4 2.9 2.9 0 0 0 .9 4.3A2.7 2.7 0 0 0 9 19.6a2 2 0 0 0 3 .4V5a2.3 2.3 0 0 0-2.5-1.5Z"/><path d="M14.5 3.5A2.5 2.5 0 0 1 17 6v.3A2.7 2.7 0 0 1 19.4 9a2.8 2.8 0 0 1-.8 2.4 2.9 2.9 0 0 1-.9 4.3 2.7 2.7 0 0 1-2.7 3.9 2 2 0 0 1-3 .4"/><path d="M8.5 9.5h1.5M14 9.5h1.5M8.5 14h1.5M14 14h1.5"/>',
+  carpeta: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 14h8"/>',
+  campana: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  enviar: '<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/>',
+  reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+};
+function iconoPath(svg) {
+  const P = new Path2D();
+  svg.replace(/<(\w+)([^>]*)\/>/g, (_, tag, attrs) => {
+    const A = {}; attrs.replace(/([\w-]+)="([^"]*)"/g, (__, k, v) => { A[k] = v; });
+    if (tag === 'path') P.addPath(new Path2D(A.d));
+    else if (tag === 'circle') { P.moveTo(+A.cx + +A.r, +A.cy); P.arc(+A.cx, +A.cy, +A.r, 0, TAU); }
+    else if (tag === 'rect') { const x = +A.x, y = +A.y, w = +A.width, h = +A.height, r = +(A.rx || 0); P.moveTo(x + r, y); P.arcTo(x + w, y, x + w, y + h, r); P.arcTo(x + w, y + h, x, y + h, r); P.arcTo(x, y + h, x, y, r); P.arcTo(x, y, x + w, y, r); P.closePath(); }
+    return '';
+  });
+  return P;
+}
+const PATHS = {}; Object.keys(ICONOS).forEach((k) => (PATHS[k] = iconoPath(ICONOS[k])));
+
+// Orden de aparición: 0 n0, 1 n1, 2 n2, 3 a0, 4 n3, 5 a1, 6 n4
+const NODOS = [
+  { lane: 0, nivel: 0, tit: 'Llega un lead', sub: 'Formulario de la web', ic: 'mensaje' },
+  { lane: 0, nivel: 1, tit: 'Scila lo analiza', sub: 'Intención y urgencia', ic: 'cerebro' },
+  { lane: 0, nivel: 2, tit: 'Ficha en el CRM', sub: 'Datos ordenados', ic: 'carpeta' },
+  { lane: 1, nivel: 2, tit: 'Lead urgente', sub: 'Aviso al comercial', ic: 'campana' },
+  { lane: 0, nivel: 3, tit: 'Email a medida', sub: 'Respuesta en 1 minuto', ic: 'enviar' },
+  { lane: 1, nivel: 3, tit: 'Llamada', sub: 'En menos de 5 minutos', ic: 'reloj' },
+  { lane: 0, nivel: 4, tit: 'Cita en la agenda', sub: 'Confirmada', ic: 'calendario' },
+];
+const ENLACES = [[0, 1], [1, 2], [1, 3, 'urgente'], [2, 4], [3, 5], [4, 6], [5, 6]];
+let ENL = [];
+
+function disponer() {
+  MOVIL = W < 620;
+  const d = MOVIL ? 44 : 56, alt = MOVIL ? 96 : 130, tw = MOVIL ? 0 : 150;
+  const esp = MOVIL ? Math.min(104, (H - 190) / 4) : Math.min(108, (H - 160) / 4);
+  const top = (H - 4 * esp) / 2;
+  const mid = Math.round(W / 2);
+  const c = mid + alt / 2;
+  NODOS.forEach((n) => { n.x = c - (n.lane ? alt : 0); n.y = top + n.nivel * esp; });
+  C.x = mid; C.y = H / 2;
+  R = MOVIL ? 74 : cl(H * 0.165, 92, 112);
+  G = { d, alt, tw, esp, top, c, mid, bottom: top + 4 * esp };
+  G.mitadAncho = MOVIL ? alt / 2 + d / 2 + 22 : alt / 2 + d / 2 + 12 + tw + 14;
+  G.cubre = Math.hypot(Math.max(C.x, W - C.x), Math.max(C.y, H - C.y));
+  ENL = ENLACES.map(([a, b, et]) => {
+    const A = NODOS[a], B = NODOS[b], dy = (B.y - A.y) * 0.55;
+    const pts = [];
+    for (let i = 0; i <= 48; i++) {
+      const u = i / 48, v = 1 - u;
+      pts.push([v * v * v * A.x + 3 * v * v * u * A.x + 3 * v * u * u * B.x + u * u * u * B.x,
+        v * v * v * A.y + 3 * v * v * u * (A.y + dy) + 3 * v * u * u * (B.y - dy) + u * u * u * B.y]);
+    }
+    const acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    return { a, b, et, pts, acc, len: acc[acc.length - 1] };
+  });
+}
+function enPunto(e, k) {
+  const d = e.len * cl(k); let j = 0;
+  while (j < e.acc.length - 2 && e.acc[j + 1] < d) j++;
+  const f = e.acc[j + 1] - e.acc[j] > 0 ? (d - e.acc[j]) / (e.acc[j + 1] - e.acc[j]) : 0;
+  return [lerp(e.pts[j][0], e.pts[j + 1][0], f), lerp(e.pts[j][1], e.pts[j + 1][1], f)];
+}
+function trazoParcial(L, e, k0, k1) {
+  L.beginPath();
+  const a = enPunto(e, k0); L.moveTo(a[0], a[1]);
+  for (let i = 1; i < e.pts.length; i++) { const k = e.acc[i] / e.len; if (k > k0 && k < k1) L.lineTo(e.pts[i][0], e.pts[i][1]); }
+  const b = enPunto(e, k1); L.lineTo(b[0], b[1]);
+}
+function gradEnlace(L, e) {
+  const A = NODOS[e.a], B = NODOS[e.b];
+  const g = L.createLinearGradient(A.x, A.y, B.x, B.y); g.addColorStop(0, COL.lil); g.addColorStop(1, COL.cia); return g;
+}
+function dibujarEnlace(j, st, X = ctx, L = lctx) {
+  if (st.doble) {
+    if (st.p >= 0.999) { dibujarEnlace(j, { p: 1, a: st.a, g: st.g }, X, L); return; }
+    dibujarEnlace(j, { p: st.p / 2, a: st.a, g: st.g }, X, L); dibujarEnlace(j, { p0: 1 - st.p / 2, p: 1, a: st.a, g: st.g }, X, L); return;
+  }
+  const e = ENL[j], p0 = st.p0 || 0, p1 = st.p;
+  if (st.a <= 0.003 || p1 - p0 <= 0.001) return;
+  trazoParcial(X, e, p0, p1);
+  X.save(); X.globalAlpha = cl(st.a); X.strokeStyle = gradEnlace(X, e); X.lineWidth = 1.6; X.lineCap = 'round'; X.stroke(); X.restore();
+  trazoParcial(L, e, p0, p1);
+  L.save(); L.globalCompositeOperation = 'lighter'; L.globalAlpha = 0.3 * cl(st.a) * (1 + (st.g || 0)); L.strokeStyle = gradEnlace(L, e); L.lineWidth = 6; L.lineCap = 'round'; L.stroke(); L.restore();
+}
+function dibujarOrbe(n, st, X = ctx, L = lctx) {
+  const a = cl(st.a); if (a <= 0.003) return;
+  const x = n.x + (st.dx || 0), y = n.y + (st.dy || 0), r = (G.d / 2) * (st.s ?? 1);
+  if (r <= 0.5) return;
+  L.save(); L.globalCompositeOperation = 'lighter';
+  punto(x, y + r * 0.35, r * 2.0, COL.azu, 0.2 * a, L);
+  punto(x, y, r * 1.7, COL.vio, 0.16 * a, L);
+  if (st.g > 0.003) { punto(x, y, r * 2.8, COL.cia, 0.32 * st.g, L); punto(x, y, r * 1.2, COL.bla, 0.1 * st.g, L); }
+  if (st.w >= 0 && st.w < 1) { L.strokeStyle = rgba(COL.cia, 0.85 * (1 - st.w) * a); L.lineWidth = 1; L.beginPath(); L.arc(x, y, r * (0.95 + 1.05 * st.w) + 4, 0, TAU); L.stroke(); }
+  L.restore();
+  X.save(); X.globalAlpha = a;
+  X.beginPath(); X.arc(x, y, r, 0, TAU);
+  let g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, '#1a1d4a'); g.addColorStop(0.72, '#0b0d22'); g.addColorStop(1, '#0b0d22');
+  X.fillStyle = g; X.fill();
+  g = X.createRadialGradient(x, y + r * 1.4, 0, x, y + r * 1.4, r * 1.25); g.addColorStop(0, 'rgba(111,227,255,.38)'); g.addColorStop(1, 'rgba(111,227,255,0)');
+  X.fillStyle = g; X.fill();
+  g = X.createRadialGradient(x - r * 0.36, y - r * 0.44, 0, x - r * 0.36, y - r * 0.44, r * 0.86); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  X.fillStyle = g; X.fill();
+  X.lineWidth = 1; X.strokeStyle = 'rgba(205,189,255,.42)'; X.stroke();
+  const s = (r * 2 * 0.44) / 24;
+  X.translate(x - 12 * s, y - 12 * s); X.scale(s, s);
+  X.lineWidth = 1.6; X.strokeStyle = '#f5f5f7'; X.lineCap = 'round'; X.lineJoin = 'round';
+  X.shadowColor = 'rgba(111,227,255,.6)'; X.shadowBlur = 6 * DPR;
+  X.stroke(PATHS[n.ic]);
+  X.restore();
+}
+function dibujarTexto(n, st, X = ctx) {
+  if (MOVIL) return;
+  const a = cl(st.ta ?? st.a); if (a <= 0.003) return;
+  let tit = n.tit, sub = n.sub;
+  if (st.tt !== undefined) { tit = tit.slice(0, Math.round(tit.length * cl(st.tt * 1.8))); sub = sub.slice(0, Math.round(sub.length * cl(st.tt * 1.8 - 0.8))); }
+  const r = G.d / 2, izq = n.lane === 1;
+  const x = n.x + (st.dx || 0) + (izq ? -(r + 12) : r + 12), y = n.y + (st.dy || 0);
+  X.save(); X.globalAlpha = a; X.textAlign = izq ? 'right' : 'left'; X.textBaseline = 'alphabetic';
+  X.shadowColor = 'rgba(8,9,13,.95)'; X.shadowBlur = 10 * DPR;
+  X.font = '600 14.5px Sora, ui-sans-serif, system-ui, sans-serif'; X.fillStyle = '#f5f5f7'; X.fillText(tit, x, y - 2);
+  X.font = '12.5px Inter, ui-sans-serif, system-ui, sans-serif'; X.fillStyle = '#9a9aa8'; X.fillText(sub, x, y + 16);
+  X.restore();
+}
+function dibujarRotulo(j, st, X = ctx) {
+  const e = ENL[j]; if (!e.et || MOVIL) return;
+  const a = cl(st.a) * sS(0.55, 0.8, st.p); if (a <= 0.003) return;
+  const [px, py] = enPunto(e, 0.6);
+  X.save(); X.globalAlpha = a; X.font = '11.5px Inter, ui-sans-serif, system-ui, sans-serif';
+  const w = X.measureText(e.et).width + 20, x1 = px - 10, x0 = x1 - w;
+  X.fillStyle = 'rgba(8,9,13,.86)'; X.strokeStyle = 'rgba(205,189,255,.3)'; X.lineWidth = 1;
+  X.beginPath(); X.roundRect ? X.roundRect(x0, py - 10, w, 20, 10) : X.rect(x0, py - 10, w, 20); X.fill(); X.stroke();
+  X.fillStyle = '#cdbdff'; X.textBaseline = 'middle'; X.fillText(e.et, x0 + 10, py + 0.5);
+  X.restore();
+}
+function vacio() { return { n: NODOS.map(() => ({ a: 0, s: 1, g: 0, w: -1 })), e: ENL.map(() => ({ p: 0, p0: 0, a: 1 })) }; }
+function lleno() { return { n: NODOS.map(() => ({ a: 1, s: 1, g: 0, w: -1 })), e: ENL.map(() => ({ p: 1, p0: 0, a: 1 })) }; }
+function aparece(st, k) {
+  if (k <= 0) { st.a = 0; return st; }
+  st.a = sS(0, 0.45, k); st.s = 0.6 + 0.4 * eoBack(cl(k / 0.75));
+  st.g = Math.max(st.g || 0, sS(0, 0.2, k) * (1 - sS(0.3, 1, k)));
+  st.w = k < 0.8 ? k / 0.8 : -1;
+  return st;
+}
+function enlacesTras(M, tiempos, t, dur = 1.0, retraso = 0.15) {
+  ENL.forEach((e, j) => { const t0 = Math.max(tiempos[e.a], tiempos[e.b]) + retraso; M.e[j].p = eio(seg(t, t0, t0 + dur)); });
+}
+function dibujarMapa(M, X = ctx, L = lctx) {
+  M.e.forEach((st, j) => dibujarEnlace(j, st, X, L));
+  NODOS.forEach((n, i) => dibujarOrbe(n, M.n[i], X, L));
+  NODOS.forEach((n, i) => dibujarTexto(n, M.n[i], X));
+  M.e.forEach((st, j) => dibujarRotulo(j, st, X));
+}
+// Pulsos de luz que recorren el mapa cuando ya está formado
+function pulsos(t, a) {
+  if (a <= 0.003) return;
+  ENL.forEach((e, j) => {
+    const k = fract(t * 0.32 + j * 0.23);
+    const [x, y] = enPunto(e, k);
+    punto(x, y, 9, COL.cia, 0.55 * a * Math.sin(Math.PI * k));
+  });
+}
+
+// ================= escena 3D =================
+if (!window.THREE) { esc.insertAdjacentHTML('beforeend', '<p class="aviso-gl">No se ha podido cargar la librería 3D. Recarga la página.</p>'); return; }
+const cvGl = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: cvGl, antialias: false, powerPreference: 'high-performance' }); }
+catch (e) { esc.insertAdjacentHTML('beforeend', '<p class="aviso-gl">Tu navegador no permite gráficos 3D en esta página.</p>'); return; }
+renderer.setClearColor(0x08090d, 1);
+const scene = new THREE.Scene();
+const FOV = 35;
+const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 8000);
+let DZ = 1000;
+
+const NOISE = `
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1./6.,1./3.); const vec4 D=vec4(0.,.5,1.,2.);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+  float n_=.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.+1.; vec4 s1=floor(b1)*2.+1.; vec4 sh=-step(h,vec4(0.));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.); m=m*m;
+  return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+
+const V_PART = NOISE + `
+uniform float uT, uPx, uDz, uR, uTilt, uRoll, uFade;
+attribute vec4 aS;
+attribute vec3 aStart;
+attribute vec3 aTgt;
+attribute vec2 aG;
+varying vec3 vCol; varying float vA; varying float vBlur;
+const float PI = 3.14159265;
+float e3(float x){ return x < 0.5 ? 4.*x*x*x : 1. - pow(-2.*x + 2., 3.)/2.; }
+float sg(float a, float b, float x){ return clamp((x - a)/(b - a), 0., 1.); }
+// Tamaño de la bola: se encoge durante el efecto (la misma cuenta que en JavaScript)
+float bola(float t){ return uR*(1. - 0.7*e3(sg(0.8, 6.0, t))); }
+void main(){
+  float t = uT;
+  bool amb = aG.y > 0.5;
+  float rD = bola(t)*1.16 + uR*1.6*pow(aS.y, 1.05);   // reparto más uniforme: menos acumulación junto a la bola
+  float rF = amb ? rD*1.7 : length(aTgt.xy);
+  float thT = amb ? aS.x*6.2831853 : atan(aTgt.y, aTgt.x);
+  float kRad = e3(sg(3.4, 5.4, t));
+  float r = mix(rD, rF, kRad);
+  float w0 = 0.85*pow(uR*1.2/rD, 1.5);
+  float tr = aG.x, tl = tr + 1.9;
+  float A = w0*(tl - tr)*0.5;
+  float D = t < tr ? A + w0*(tr - t) : A*pow(1. - sg(tr, tl, t), 2.);
+  if (amb) D = A + w0*(tr - t);
+  float th = thT - D;
+  float land = amb ? 0. : sg(tr, tl, t);
+  float turb = 1. - smoothstep(0., 1., land);
+  vec2 p2 = vec2(cos(th), sin(th))*r;
+  vec3 q = vec3(p2*0.0065, t*0.12 + aS.z*0.3);
+  vec2 off = vec2(snoise(q), snoise(q + vec3(5.2, 1.3, 2.7)))*24.*turb;
+  float h = ((aS.z - 0.5)*6. + snoise(q*1.7 + 9.)*6.)*turb;
+  vec3 lp = vec3(p2 + off, h);
+  float c = cos(uTilt), s = sin(uTilt);
+  vec3 dp = vec3(lp.x, lp.y*c - lp.z*s, lp.y*s + lp.z*c);
+  float cr = cos(uRoll), sr = sin(uRoll);
+  dp = vec3(dp.x*cr - dp.y*sr, dp.x*sr + dp.y*cr, dp.z);
+  // Cada partícula sale del borde de la luz de la bola y entra en el disco de tinta
+  float te = aS.w*1.6;
+  vec3 borde = vec3(normalize(dp.xy + 0.001)*bola(t), 0.);
+  float k1 = e3(sg(te, te + 1.5, t));
+  vec3 d = dp - borde;
+  vec3 pos = mix(borde, dp, k1) + vec3(-d.y, d.x, 0.)*sin(PI*k1)*0.35;
+  if (amb) { float ka = e3(sg(tr, tr + 2.6, t)); pos = mix(pos, aTgt, ka); }
+  vec4 mv = modelViewMatrix*vec4(pos, 1.);
+  float dz = -mv.z;
+  float blur = clamp(abs(dz - uDz)/340., 0., 3.);
+  float sz = (0.9 + 1.7*pow(aS.x, 3.))*(1. + blur*2.2);
+  gl_PointSize = min(64., sz*uPx*uDz/max(dz, 1.));
+  gl_Position = projectionMatrix*mv;
+  float ink = 0.7 + 0.6*smoothstep(-0.25, 0.55, snoise(vec3(p2*0.009, t*0.08 + 7.)));
+  float dop = 1. + 0.3*sin(th + uRoll + 0.6)*(1. - kRad)*k1;
+  float a = ink*dop*1.35*smoothstep(te, te + 0.2, t)*(1. + 0.8*(1. - k1));
+  a /= (1. + blur*1.4)*(1. + blur*1.4);
+  a *= mix(1., 0.22, smoothstep(tl, tl + 1.4, t));
+  if (amb) a *= 1. - sg(tr, tr + 2.2, t);
+  vA = a*0.22*uFade;
+  vBlur = blur;
+  vec3 VIO = vec3(.47, .40, 1.), AZU = vec3(.31, .42, 1.), CIA = vec3(.44, .89, 1.), LAV = vec3(.80, .74, 1.), MAG = vec3(.9, .2, .43);
+  vec3 col = aS.z < 0.35 ? VIO : aS.z < 0.55 ? AZU : aS.z < 0.8 ? CIA : LAV;
+  if (aS.w > 0.965) col = MAG;
+  float heat = (1. - smoothstep(bola(t)*1.15, bola(t)*1.9, r))*(1. - kRad)*k1;
+  col = mix(col, vec3(1.), heat*0.25);
+  col = mix(col, vec3(1.), (1. - k1)*0.5);
+  vCol = col;
+}`;
+const F_PART = `
+varying vec3 vCol; varying float vA; varying float vBlur;
+void main(){
+  vec2 c = gl_PointCoord - 0.5; float d2 = dot(c, c)*4.;
+  if (d2 > 1.) discard;
+  float core = exp(-d2*6.), soft = exp(-d2*2.2)*(1. - d2);
+  float f = mix(core, soft, clamp(vBlur, 0., 1.));
+  gl_FragColor = vec4(vCol*vA*f, 1.);
+}`;
+const uPart = { uT: { value: 0 }, uPx: { value: 1 }, uDz: { value: 1000 }, uR: { value: 100 }, uTilt: { value: 1.2 }, uRoll: { value: -0.32 }, uFade: { value: 0 } };
+const matPart = new THREE.ShaderMaterial({ uniforms: uPart, vertexShader: V_PART, fragmentShader: F_PART, transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
+let geoPart = new THREE.BufferGeometry();
+const puntos = new THREE.Points(geoPart, matPart);
+puntos.frustumCulled = false;
+scene.add(puntos);
+
+
+// Eclipse: disco que tapa (escribe profundidad) + corona aditiva
+const FS_ECL = `precision highp float;
+uniform float uT, uE, uCorona, uDisco;
+varying vec2 vUv;
+const float KE = 2.4;
+const vec3 VIO = vec3(0.47, 0.40, 1.0), AZU = vec3(0.31, 0.42, 1.0), CIA = vec3(0.44, 0.89, 1.0);
+void main(){
+  vec2 p = (vUv - 0.5)*2.0*KE; float r = length(p); float t = uT;
+  float ang = atan(p.y, p.x);
+  vec3 tinte = mix(VIO, CIA, 0.5 + 0.5*sin(ang + t*0.12));
+  tinte = mix(tinte, AZU, 0.25 + 0.2*sin(ang*2.0 - t*0.17));
+  float dir = 0.5 + 0.5*cos(ang - (-0.9 + 0.35*sin(t*0.18)));
+  float brillo = pow(0.5 + 0.5*cos(ang - t*0.45), 48.0 - 26.0*uE);
+  float resp = 0.86 + 0.14*sin(t*0.7);
+  float fuerza = 1.0 + 0.45*uE;
+  float k = uCorona, ks = uCorona;
+  float d = r - 1.0;
+  vec3 col = vec3(0.0);
+  if (d >= 0.0) {
+    float nitida = exp(-d*20.0/resp)*0.95, suave = exp(-d*5.0/resp)*0.26 + exp(-d*1.7)*0.06;
+    col += tinte*(nitida*k + suave*ks)*(0.3 + 0.95*dir)*fuerza + vec3(1.0)*exp(-d*34.0)*brillo*(0.7 + 0.5*uE)*k;
+  } else {
+    float z = sqrt(max(0.0, 1.0 - r*r));
+    col = tinte*pow(1.0 - z, 6.0)*0.4*(0.35 + 0.85*dir)*ks;
+    col += VIO*0.035*smoothstep(0.55, 1.0, r)*(0.5 + 0.5*sin(ang*3.0 + t*0.25))*uDisco;
+    col += tinte*exp(d*70.0)*(0.55 + 0.95*dir)*fuerza*k + vec3(1.0)*exp(d*110.0)*brillo*0.85*k;
+  }
+  vec2 f = vec2(p.x/1.3, (p.y + 1.24)/0.09);
+  col += mix(VIO, CIA, 0.4)*exp(-dot(f, f))*0.2*uDisco;
+  col *= smoothstep(KE, KE*0.8, r);
+  gl_FragColor = vec4(col, 1.0);
+}`;
+const uEcl = { uT: { value: 0 }, uE: { value: 0 }, uCorona: { value: 1 }, uDisco: { value: 1 } };
+const matEcl = new THREE.ShaderMaterial({ uniforms: uEcl, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: FS_ECL, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
+const corona = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), matEcl);
+corona.renderOrder = 2; scene.add(corona);
+const disco = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshBasicMaterial({ color: 0x08090d }));
+disco.renderOrder = -1; scene.add(disco);
+
+// Postproceso: brillo real, grano de película, viñeta y una ligera aberración en los bordes
+const composer = new THREE.EffectComposer(renderer);
+composer.addPass(new THREE.RenderPass(scene, camera));
+const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.9, 0.55, 0.09);
+composer.addPass(bloom);
+const pelicula = new THREE.ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uT: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uT; varying vec2 vUv;
+  float rnd(vec2 c){ return fract(sin(dot(c, vec2(12.9898, 78.233)))*43758.5453); }
+  void main(){
+    vec2 d = vUv - 0.5; float k = dot(d, d);
+    vec3 c = vec3(texture2D(tDiffuse, vUv + d*k*0.012).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - d*k*0.012).b);
+    c *= 1. - 0.32*smoothstep(0.12, 0.62, k*1.6);
+    c += (rnd(vUv*731.3 + fract(uT*7.13)) - 0.5)*0.03;
+    gl_FragColor = vec4(c, 1.);
+  }`,
+});
+composer.addPass(pelicula);
+
+// ================= partículas =================
+function aMundo(x, y) { return [x - W / 2, H / 2 - y]; }
+const ORDEN = [0, 1, 2, 3, 4, 5, 6];
+function construirParticulas() {
+  const N = MOVIL ? 28000 : 55000, r = rng(77);
+  const aS = new Float32Array(N * 4), aStart = new Float32Array(N * 3), aTgt = new Float32Array(N * 3), aG = new Float32Array(N * 2);
+  for (let i = 0; i < N; i++) {
+    for (let k = 0; k < 4; k++) aS[i * 4 + k] = r();
+    let x, y, z;
+    do { x = (r() * 2 - 1) * W * 0.78; y = (r() * 2 - 1) * H * 0.78; } while (Math.max(Math.abs(x) / (W / 2), Math.abs(y) / (H / 2)) < 0.55);
+    z = -520 + r() * 760;
+    aStart.set([x, y, z], i * 3);
+    const jit = r() * 0.35, tipo = r();
+    if (tipo < 0.2) {
+      const a = r() * TAU, rr = Math.max(W, H) * (1.1 + r() * 0.9);
+      aTgt.set([Math.cos(a) * rr, Math.sin(a) * rr, -200 + r() * 400], i * 3); aG.set([4.2 + r() * 1.6, 1], i * 2);
+    } else if (tipo < 0.52) {
+      const ni = (r() * 7) | 0, n = NODOS[ni], a = r() * TAU, rr = (G.d / 2) * (0.55 + r() * 0.75);
+      const [wx, wy] = aMundo(n.x + Math.cos(a) * rr, n.y + Math.sin(a) * rr);
+      aTgt.set([wx, wy, 0], i * 3); aG.set([4.6 + ORDEN[ni] * 0.3 + jit, 0], i * 2);
+    } else {
+      const e = ENL[(r() * ENL.length) | 0], [px, py] = enPunto(e, r());
+      const [wx, wy] = aMundo(px + (r() - 0.5) * 3, py + (r() - 0.5) * 3);
+      aTgt.set([wx, wy, 0], i * 3); aG.set([4.8 + Math.max(ORDEN[e.a], ORDEN[e.b]) * 0.3 + jit, 0], i * 2);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+  g.setAttribute('aS', new THREE.BufferAttribute(aS, 4));
+  g.setAttribute('aStart', new THREE.BufferAttribute(aStart, 3));
+  g.setAttribute('aTgt', new THREE.BufferAttribute(aTgt, 3));
+  g.setAttribute('aG', new THREE.BufferAttribute(aG, 2));
+  puntos.geometry.dispose(); puntos.geometry = g;
+}
+const tNodo = (i) => 4.6 + ORDEN[i] * 0.3 + 0.35 + 1.9;
+
+// ================= ciclo =================
+const REPOSO = 2.2, MAPA = 4.0, VUELTA = 2.6;
+const PRE = () => 0;
+const TRANS = () => 9.6 + PRE();
+const TOTAL = () => REPOSO + TRANS() + MAPA + VUELTA;
+let tc = 0, reloj = 0, pausado = false, visible = true, prev = null;
+
+function render() {
+  if (!W) return;
+  let t = tc, fase = 0, k = 0;
+  let tt = -1;                 // tiempo de transformación (partículas)
+  let fadeP = 0, eE = 0, eS = 1, eA = 1, cam = 0, vuelta = -1;
+  const TR = TRANS(), pre = PRE();
+  if (t < REPOSO) { fase = 0; k = t / REPOSO; }
+  else if ((t -= REPOSO) < TR) { fase = 1; k = t / TR; tt = t; }
+  else if ((t -= TR) < MAPA) { fase = 2; k = t / (MAPA + VUELTA); tt = TR + t; }
+  else { fase = 2; t -= MAPA; k = (MAPA + t) / (MAPA + VUELTA); tt = TR + MAPA + t; vuelta = t; }
+  const tEm = tt;                 // reloj de la salida del polvo
+  if (tt >= 0) tt -= pre;         // a partir de aquí, la transformación de siempre
+  if (tEm >= 0) {
+    fadeP = vuelta >= 0 ? 1 - sS(0, 1.2, vuelta) : 1;
+    eE = 0.3 + 0.7 * sS(0.6, 3.0, tt) * (1 - sS(4.4, 5.8, tt));
+    eS = (1 - 0.7 * eio(seg(tt, 0.8, 6.0))) * (1 - 0.5 * eio(seg(tt, 5.6, 6.6)));
+    eA = 1 - sS(5.0, 6.4, tt);
+    cam = sS(0.5, 3.0, tt) * (1 - sS(4.0, 6.0, tt));
+    if (vuelta >= 0) { const v = sS(0.8, 2.4, vuelta); eA = v; eS = 0.86 + 0.14 * eo(seg(vuelta, 0.8, 2.4)); eE = 0; }
+  }
+  // cámara: un leve giro y acercamiento que vuelve a quedar de frente
+  const ay = 0.2 * cam, ax = -0.14 * cam, dz = DZ * (1 - 0.07 * cam);
+  camera.position.set(Math.sin(ay) * dz, Math.sin(ax) * dz, Math.cos(ay) * Math.cos(ax) * dz);
+  camera.lookAt(0, 0, 0);
+  uPart.uT.value = Math.max(0, tt); uPart.uFade.value = tEm >= 0 ? fadeP : 0;
+  uPart.uTilt.value = 1.2 * (1 - eio(seg(tt, 3.4, 5.4))); uPart.uRoll.value = -0.32 * (1 - eio(seg(tt, 3.4, 5.4)));
+  uEcl.uT.value = tc * 0.9 + 3 * sS(0.6, 6, tt); uEcl.uE.value = eE; uEcl.uCorona.value = eA; uEcl.uDisco.value = eA;
+  corona.scale.setScalar(R * KE * eS); corona.visible = eA > 0.003;
+  const ds = eS * (vuelta >= 0 ? sS(0.8, 1.6, vuelta) : 1 - sS(6.0, 6.6, tt));
+  disco.scale.setScalar(Math.max(0.001, R * 0.99 * ds)); disco.visible = ds > 0.01;
+  pelicula.uniforms.uT.value = tc;
+  composer.render();
+  // mapa encima
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cvMapa.width, cvMapa.height); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (tt >= 0) {
+    const fm = vuelta >= 0 ? 1 - sS(0, 1.4, vuelta) : 1;
+    const M = vacio(), ti = NODOS.map((n, i) => tNodo(i) - 0.25);
+    NODOS.forEach((n, i) => { aparece(M.n[i], seg(tt, ti[i], ti[i] + 1.0)); M.n[i].a *= fm; M.n[i].g = (M.n[i].g || 0) * 0.5; if (M.n[i].ta === undefined) M.n[i].ta = M.n[i].a; });
+    enlacesTras(M, ti, tt, 1.1, 0.15);
+    M.e.forEach((e) => (e.a = fm));
+    dibujarMapa(M);
+    if (tt > 9.6) pulsos(tt - 9.6, fm * sS(9.6, 10.6, tt));
+  }
+  barra(fase, k);
+}
+function barra(f, k) {
+  document.querySelectorAll('.fase').forEach((el, i) => {
+    el.classList.toggle('activa', i === f);
+    el.querySelector('b').style.width = `${i < f ? 100 : i === f ? cl(k) * 100 : 0}%`;
+  });
+}
+const ajustarFases = () => { document.getElementById('fases').style.cssText = `--c1:${REPOSO}fr;--c2:${TRANS()}fr;--c3:${MAPA + VUELTA}fr`; };
+ajustarFases();
+
+function medir() {
+  const rr = esc.getBoundingClientRect();
+  W = Math.round(rr.width); H = Math.round(rr.height);
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  cvMapa.width = Math.round(W * DPR); cvMapa.height = Math.round(H * DPR);
+  disponer();
+  renderer.setPixelRatio(DPR); renderer.setSize(W, H, false); composer.setPixelRatio(DPR); composer.setSize(W, H);
+  bloom.resolution.set(W * DPR, H * DPR);
+  camera.aspect = W / H; DZ = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2)); camera.near = 1; camera.far = DZ * 6; camera.updateProjectionMatrix();
+  uPart.uDz.value = DZ; uPart.uR.value = R; uPart.uPx.value = DPR;
+  construirParticulas();
+  render();
+}
+document.getElementById('rep').addEventListener('click', () => { tc = 0; });
+function cuadro(now) {
+  requestAnimationFrame(cuadro);
+  if (prev == null) prev = now;
+  const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+  if (pausado || !visible || document.hidden) return;
+  tc = (tc + dt) % TOTAL();
+  render();
+}
+new ResizeObserver(() => medir()).observe(esc);
+if ('IntersectionObserver' in window) new IntersectionObserver((en) => { visible = en[0].isIntersecting; }, { threshold: 0.05 }).observe(esc);
+if (document.fonts) document.fonts.ready.then(() => { if (W) render(); });
+requestAnimationFrame(cuadro);
+window.__lab = { fijar(t) { pausado = true; tc = t; render(); }, TOTAL, REPOSO, TRANS };
+})();
+</script>

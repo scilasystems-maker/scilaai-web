@@ -131,13 +131,31 @@ export class MapaVivo {
     }
   }
 
-  // Dibuja la conexión hasta k (de 0 a 1) y devuelve el punto al que llega
-  avance(enlace: EnlaceVivo, k: number): Punto {
+  // Dibuja la conexión hasta k (de 0 a 1)
+  avance(enlace: EnlaceVivo, k: number) {
+    if (enlace.prog === k) return;
     enlace.prog = k;
     const resto = `${enlace.largo * (1 - k)}`;
     enlace.halo.style.strokeDashoffset = resto;
     enlace.trazo.style.strokeDashoffset = resto;
-    return enlace.trazo.getPointAtLength(enlace.largo * k);
+  }
+
+  // Puntos de la curva real de la conexión, a intervalos iguales de su
+  // longitud (n tramos)
+  recorrido(enlace: EnlaceVivo, n: number): Punto[] {
+    const puntos: Punto[] = [];
+    for (let i = 0; i <= n; i++) {
+      const { x, y } = enlace.trazo.getPointAtLength((enlace.largo * i) / n);
+      puntos.push({ x, y });
+    }
+    return puntos;
+  }
+
+  // El mapa entero se funde (1: a la vista)
+  opacidad(valor: number) {
+    const opacidad = valor >= 1 ? "" : `${valor}`;
+    this.svg.style.opacity = opacidad;
+    this.capa.style.opacity = opacidad;
   }
 
   mostrarRama(enlace: EnlaceVivo, visible: boolean) {
@@ -210,5 +228,6 @@ export class MapaVivo {
     this.capa.parentElement?.classList.remove("en-demo");
     this.svg.remove();
     this.capa.replaceChildren();
+    this.capa.style.opacity = "";
   }
 }

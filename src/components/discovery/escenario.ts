@@ -1,15 +1,26 @@
 import { interpretar } from "./acciones";
-import { Transformacion, Vuelta, type Escenario3d } from "./coreografia";
-import { disponer, medir, type Disposicion, type Medidas } from "./disposicion";
+import {
+  Fundido,
+  Transformacion,
+  Vuelta,
+  escenaQuieta,
+  escenaReposo,
+  escenaTransformacion,
+  relojExtra,
+  type Animacion,
+  type EstadoEscena,
+} from "./coreografia";
+import { disponer, medir, type Disposicion, type Medidas, type Punto } from "./disposicion";
 import { ESCENARIOS } from "./escenarios";
-import type { Escena3d } from "./escena3d";
+import type { Bordes, Escena3d } from "./escena3d";
 import type { Proceso } from "./esquema";
 import { MapaVivo } from "./mapa";
 import { Motor, elemento } from "./motor";
+import { construirParticulas } from "./particulas";
 
-// Escenario de Scila Intelligent: la esfera (WebGL), el mapa y la escena
-// viva. React solo pinta el contenedor; todo lo de dentro se gestiona aquí,
-// fuera de React, porque cambia en cada cuadro.
+// Escenario de Scila Intelligent: el eclipse y la tinta (WebGL), el mapa y
+// la escena viva. React solo pinta el contenedor; todo lo de dentro se
+// gestiona aquí, fuera de React, porque cambia en cada cuadro.
 //
 // reposo → transformando → mapa (los dos ejemplos en bucle) → volviendo → reposo
 
@@ -17,14 +28,22 @@ export type Fase = "reposo" | "transformando" | "mapa" | "volviendo";
 
 export type Opciones = {
   reducido: boolean;
-  // Imagen fija de la esfera: mientras carga WebGL o si no hay
-  imagenEsfera: string;
+  // Imagen fija del eclipse: mientras carga WebGL o si no hay
+  imagenEclipse: string;
   alCambiarFase: (fase: Fase) => void;
   anunciar: (texto: string) => void;
 };
 
 // Lo que tapa la navegación fija
 const NAVEGACION = 88;
+// Margen en que la luz se apaga antes de un borde del lienzo
+const BORDE = 48;
+// Durante la transformación el lienzo sobresale por encima del escenario:
+// las órbitas de la tinta suben más allá de él (sobre todo en móvil, con el
+// mapa en una franja arriba)
+const EXTRA = 96;
+// Tramos en que se muestrea la curva de cada conexión
+const MUESTRAS = 64;
 const ICONO_CERRAR =
   '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
 
@@ -45,14 +64,25 @@ export class Escenario {
   private disposicion: Disposicion | null = null;
   private proceso: Proceso | null = null;
   private motor: Motor;
-  private transformacion: Transformacion | null = null;
-  private vuelta: Vuelta | null = null;
-  private t0 = 0;
+  // La transformación, la vuelta o un fundido, y su segundo. Los relojes
+  // solo avanzan con la escena en pantalla.
+  private animacion: Animacion | null = null;
+  private t = 0;
+  // Segundos desde que empezó la transformación: el tiempo de la tinta
+  private tt = 0;
+  // Reloj de la luz del eclipse (quieto con movimiento reducido)
+  private relojEclipse = 0;
+  // La tinta se rehace en el cuadro siguiente si cambian el mapa o el
+  // escenario
+  private tintaPendiente = false;
+  private claveTinta = "";
   private ultimo = 0;
+  private pintado = 0;
   private fotograma = 0;
   private visible = false;
-  // Con movimiento reducido solo se pinta cuando algo cambia (varios cuadros:
-  // el posprocesado se reajusta al segundo)
+  // Cuadros que hay que pintar sí o sí tras un cambio (varios: el
+  // posprocesado se reajusta al segundo). Con movimiento reducido solo se
+  // pinta entonces.
   private porPintar = 3;
   private detalle: HTMLElement | null = null;
   private elegido: string | null = null;
@@ -65,8 +95,8 @@ export class Escenario {
     private opciones: Opciones,
   ) {
     this.imagen = document.createElement("img");
-    this.imagen.className = "esfera-fija";
-    this.imagen.src = opciones.imagenEsfera;
+    this.imagen.className = "eclipse-fijo";
+    this.imagen.src = opciones.imagenEclipse;
     this.imagen.alt = "";
     this.imagen.decoding = "async";
     this.imagen.draggable = false;
@@ -124,10 +154,7 @@ export class Escenario {
       .catch(() => null)
       .then((escena) => {
         this.escena3d = escena;
-        if (escena) {
-          this.medir();
-          escena.escalarEsfera(this.medidas.radio);
-        }
+        if (escena) this.medir();
         this.arrancar();
         return escena;
       });
@@ -148,19 +175,14 @@ export class Escenario {
     if (Math.abs(this.raiz.clientHeight - this.alto) > 0.5) this.raiz.style.height = `${this.alto}px`;
     this.raiz.classList.toggle("pila", modo === "pila");
     this.raiz.classList.toggle("lado", modo === "lado");
-    const centro = { x: this.ancho / 2, y: reposo / 2 };
+    // La imagen cubre la corona entera (2,4 radios)
+    const centro = this.centro;
     Object.assign(this.imagen.style, {
-      width: `${radio * 3.2}px`,
-      height: `${radio * 3.2}px`,
-      left: `${centro.x - radio * 1.6}px`,
-      top: `${centro.y - radio * 1.6}px`,
+      width: `${radio * 4.8}px`,
+      height: `${radio * 4.8}px`,
+      left: `${centro.x - radio * 2.4}px`,
+      top: `${centro.y - radio * 2.4}px`,
     });
-    const escena = this.escena3d;
-    if (escena) {
-      escena.ajustar(this.ancho, this.alto);
-      escena.colocarEsfera(centro.x, centro.y, radio);
-      if (this.fase === "reposo") escena.escalarEsfera(radio);
-    }
     this.porPintar = 3;
     if (this.mapa) {
       this.disposicion = disponer(this.mapa.mapa, this.ancho, this.alto, modo);
@@ -175,19 +197,74 @@ export class Escenario {
         this.motor.ir(this.motor.i);
         this.motor.jugando = jugando;
       }
+      // Si el mapa se ha movido, la tinta cambia de destino
+      const clave = `${this.ancho}|${this.alto}|${centro.y}|${this.medidas.particulas}`;
+      if (clave !== this.claveTinta) {
+        this.claveTinta = clave;
+        this.tintaPendiente = true;
+      }
     }
+    const extra = this.fase === "transformando" && !this.opciones.reducido ? EXTRA : 0;
+    this.raiz.style.setProperty("--extra", `${extra}px`);
+    this.escena3d?.ajustar({ ancho: this.ancho, alto: this.alto, extra, centro, radio, bordes: this.bordes(extra) });
     this.anchoAnterior = this.ancho;
   };
 
-  private get geometria(): Escenario3d {
-    return {
-      escena: this.escena3d!,
-      mapa: this.mapa!,
-      modo: this.medidas.modo,
-      centro: { x: this.ancho / 2, y: this.medidas.reposo / 2 },
-      radio: this.medidas.radio,
-      zona: this.disposicion!.zona,
-    };
+  // Centro del eclipse: el del escenario en reposo (no se mueve al crecer
+  // el escenario con el mapa)
+  private get centro(): Punto {
+    return { x: this.ancho / 2, y: this.medidas.reposo / 2 };
+  }
+
+  // La luz se apaga antes de los bordes del lienzo que no coinciden con los
+  // de la pantalla: así no se ve dónde termina. Arriba, sin llegar a la
+  // tinta del primer nodo (su anillo llega a 1,3 radios).
+  private bordes(extra: number): Bordes {
+    const caja = this.raiz.getBoundingClientRect();
+    const lateral = caja.left > 0.5 || caja.right < document.documentElement.clientWidth - 0.5 ? BORDE : 0;
+    let arriba = BORDE;
+    if (this.disposicion) {
+      const primero = Math.min(...Object.values(this.disposicion.nodos).map((n) => n.y));
+      arriba = Math.max(8, Math.min(BORDE, extra + primero - this.disposicion.d * 0.65 - 4));
+    }
+    return { izquierda: lateral, derecha: lateral, arriba, abajo: BORDE };
+  }
+
+  // La tinta del mapa real: un anillo alrededor del orbe de cada nodo y la
+  // curva de cada conexión. Sus destinos se miden desde el centro del mapa
+  // (la y hacia arriba), adonde viaja el disco al abrirse.
+  private rehacerTinta() {
+    const escena = this.escena3d;
+    const mapa = this.mapa;
+    const disposicion = this.disposicion;
+    if (!escena || !mapa || !disposicion || this.opciones.reducido) return;
+    const posiciones = Object.values(disposicion.nodos);
+    const xs = posiciones.map((n) => n.x);
+    const ys = posiciones.map((n) => n.y);
+    const m = { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
+    const nodos = mapa.mapa.nodos.map(({ id }) => {
+      const n = disposicion.nodos[id];
+      return { x: n.x - m.x, y: m.y - n.y, nivel: n.nivel };
+    });
+    const enlaces = mapa.enlaces.map((enlace) => {
+      const muestras = mapa.recorrido(enlace, MUESTRAS);
+      const puntos = new Float32Array(muestras.length * 2);
+      muestras.forEach(({ x, y }, i) => {
+        puntos[i * 2] = x - m.x;
+        puntos[i * 2 + 1] = m.y - y;
+      });
+      const nivel = Math.max(disposicion.nodos[enlace.desde].nivel, disposicion.nodos[enlace.hasta].nivel);
+      return { puntos, nivel };
+    });
+    const c = this.centro;
+    escena.ponerParticulas(
+      construirParticulas(
+        { nodos, radioNodo: disposicion.d / 2, enlaces, alcance: Math.max(this.ancho, this.alto) },
+        this.medidas.particulas,
+      ),
+      // El centro del mapa en coordenadas del mundo (origen en el eclipse)
+      { x: m.x - c.x, y: c.y - m.y },
+    );
   }
 
   // ---------------- Bucle ----------------
@@ -209,28 +286,51 @@ export class Escenario {
     this.fotograma = requestAnimationFrame(this.cuadro);
     const dt = Math.min(0.05, (ahora - this.ultimo) / 1000);
     this.ultimo = ahora;
-    const t = (ahora - this.t0) / 1000;
-    const escena = this.escena3d;
     const reducido = this.opciones.reducido;
 
-    if (this.fase === "reposo") {
-      // La esfera respira
-      if (escena && !reducido) escena.escalarEsfera(this.medidas.radio * (1 + Math.sin(ahora / 1700) * 0.008));
-    } else if (this.fase === "transformando" && this.transformacion) {
-      if (this.transformacion.actualizar(t)) this.terminar();
-    } else if (this.fase === "volviendo" && this.vuelta) {
-      if (this.vuelta.actualizar(t)) this.reiniciar();
+    if (this.fase !== "reposo") this.tt += dt;
+    if (this.animacion) {
+      this.t += dt;
+      if (this.animacion.actualizar(this.t)) {
+        if (this.fase === "transformando") this.terminar();
+        else this.reiniciar();
+      }
     } else if (this.fase === "mapa") this.motor.tick(dt);
 
+    const escena = this.escena3d;
     if (!escena) return;
+    if (this.tintaPendiente) {
+      this.tintaPendiente = false;
+      this.rehacerTinta();
+    }
     if (reducido) {
+      // Solo se pinta mientras algo cambia
+      if (this.animacion) this.porPintar = 3;
       if (this.porPintar <= 0) return;
       this.porPintar--;
-      escena.pintar(0, ahora / 1000);
-    } else escena.pintar(dt, ahora / 1000);
+    } else {
+      this.relojEclipse += dt * 0.9;
+      // Con el mapa formado solo cambian el grano y el brillo de la tinta
+      // posada: basta con 30 cuadros por segundo
+      if (this.fase === "mapa" && this.porPintar <= 0 && ahora - this.pintado < 30) return;
+      this.porPintar = Math.max(0, this.porPintar - 1);
+    }
+    this.pintado = ahora;
+    escena.fijar(this.estadoEscena());
+    escena.pintar(reducido ? 0 : ahora / 1000);
     // El lienzo sustituye a la imagen fija en cuanto ha pintado
     if (!this.raiz.classList.contains("con-webgl")) this.raiz.classList.add("con-webgl");
   };
+
+  private estadoEscena(): EstadoEscena {
+    const reloj = this.relojEclipse;
+    if (this.animacion) return this.animacion.escena(this.t, reloj);
+    // Con el mapa formado, la tinta posada sigue ahí, tenue
+    if (this.fase === "mapa") {
+      return this.opciones.reducido ? escenaQuieta(1, reloj) : escenaTransformacion(this.tt, reloj);
+    }
+    return escenaReposo(reloj);
+  }
 
   private perderWebgl() {
     const escena = this.escena3d;
@@ -257,13 +357,16 @@ export class Escenario {
     this.mostrarEscenario();
     // Si Three.js aún está llegando, se espera
     const escena = this.escena3d === undefined ? await this.cargando : this.escena3d;
-    if (this.destruido || this.fase !== "transformando") return;
-    if (this.opciones.reducido || !escena) {
+    if (this.destruido || this.fase !== "transformando" || !this.mapa) return;
+    if (!escena) {
       this.mostrarFinal();
       return;
     }
-    this.transformacion = new Transformacion(this.geometria, () => this.abrirEscena());
-    this.t0 = performance.now();
+    this.animacion = this.opciones.reducido
+      ? new Fundido(this.mapa, true)
+      : new Transformacion(this.mapa, () => this.abrirEscena());
+    this.t = 0;
+    this.tt = 0;
   }
 
   // Si el escenario no se ve entero, la página se desplaza para enseñarlo
@@ -285,14 +388,9 @@ export class Escenario {
     this.mando.classList.add("ver");
   }
 
+  // Sin WebGL (o si se pierde a mitad), el mapa aparece ya formado
   private mostrarFinal() {
-    const escena = this.escena3d;
-    if (escena) {
-      escena.borrarOrbes();
-      escena.esferaVisible = false;
-      escena.brilloHalo = 0;
-    }
-    this.raiz.classList.add("sin-esfera");
+    this.raiz.classList.add("sin-eclipse");
     const mapa = this.mapa!;
     for (const enlace of mapa.enlaces) {
       enlace.prog = 1;
@@ -300,15 +398,17 @@ export class Escenario {
     }
     mapa.recolocar(this.disposicion!, true);
     for (const nodo of mapa.mapa.nodos) mapa.formar(nodo.id);
+    mapa.opacidad(1);
     this.abrirEscena();
     this.terminar();
   }
 
   private terminar() {
-    this.transformacion = null;
+    this.animacion = null;
     this.fase = "mapa";
-    this.raiz.classList.add("sin-esfera");
-    this.porPintar = 3;
+    this.raiz.classList.add("sin-eclipse");
+    // El lienzo deja de sobresalir (en este mismo cuadro)
+    this.medir();
     this.opciones.alCambiarFase("mapa");
     const titulos = this.mapa!.mapa.nodos.map((n) => n.titulo).join(", ");
     this.opciones.anunciar(
@@ -317,7 +417,7 @@ export class Escenario {
     this.motor.empezar(0.7);
   }
 
-  // ---------------- Vuelta a la esfera ----------------
+  // ---------------- Vuelta al eclipse ----------------
 
   deshacer() {
     if (this.fase !== "mapa") return;
@@ -329,34 +429,30 @@ export class Escenario {
     this.fase = "volviendo";
     this.opciones.alCambiarFase("volviendo");
     this.mostrarEscenario();
-    if (this.opciones.reducido || !this.escena3d) {
+    if (!this.escena3d || !this.mapa) {
       this.reiniciar();
       return;
     }
-    this.raiz.classList.remove("sin-esfera");
-    this.vuelta = new Vuelta(this.geometria);
-    this.t0 = performance.now();
+    this.raiz.classList.remove("sin-eclipse");
+    this.animacion = this.opciones.reducido ? new Fundido(this.mapa, false) : new Vuelta(this.mapa, this.tt);
+    this.t = 0;
   }
 
   private reiniciar() {
     this.fase = "reposo";
-    this.vuelta = null;
+    this.animacion = null;
     this.proceso = null;
     this.motor.detener();
     this.motor.limpiarEscena();
     this.mando.classList.remove("ver");
     this.escenaEl.classList.remove("saliendo");
-    this.raiz.classList.remove("sin-esfera", "en-demo");
-    const escena = this.escena3d;
-    if (escena) {
-      escena.borrarOrbes();
-      escena.esferaVisible = true;
-      const u = escena.uniformes;
-      u.uE.value = 0;
-      u.uC.value = 0;
-      u.uAmp.value = 0.008;
-      escena.brilloHalo = 0.2;
-    }
+    this.raiz.classList.remove("sin-eclipse", "en-demo");
+    // La luz del eclipse sigue donde estaba (giró más deprisa durante la
+    // transformación)
+    if (!this.opciones.reducido) this.relojEclipse += relojExtra(this.tt);
+    this.tt = 0;
+    this.escena3d?.ponerParticulas(null);
+    this.claveTinta = "";
     this.mapa?.destruir();
     this.mapa = null;
     this.motor.entorno.mapa = null;
@@ -465,7 +561,7 @@ export class Escenario {
     this.raiz.removeAttribute("style");
     this.raiz.className = this.raiz.className
       .split(" ")
-      .filter((c) => !["pila", "lado", "con-webgl", "sin-esfera", "en-demo"].includes(c))
+      .filter((c) => !["pila", "lado", "con-webgl", "sin-eclipse", "en-demo"].includes(c))
       .join(" ");
   }
 }

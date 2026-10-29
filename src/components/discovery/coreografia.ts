@@ -1,274 +1,199 @@
-import { bezier, entraSale, sale, sat, suave } from "./curvas";
-import type { Caja, Modo, Punto } from "./disposicion";
-import { HALO, type Escena3d, type Orbe } from "./escena3d";
-import type { EnlaceVivo, MapaVivo } from "./mapa";
+import { entraSale, sale, suave, tramo } from "./curvas";
+import type { MapaVivo } from "./mapa";
+import { tNodo } from "./particulas";
 
-// Coreografía de la transformación (≈ 6–7 s, no se puede saltar): la esfera
-// inspira y se recoge, brotan esferas pequeñas con estela que viajan en
-// curvas, dibujan las conexiones y forman los nodos; una última esfera abre
-// la escena. Y la vuelta: los nodos regresan a la esfera, que renace.
+// Coreografía de Scila Intelligent, como en la referencia
+// (docs/referencias/giro-tinta.html). La escena 3D es una función del
+// tiempo: se puede calcular en cualquier instante.
+// - Transformación (9,6 s, no se puede saltar): de la luz del eclipse salen
+//   partículas que forman un disco de tinta inclinado que gira a su
+//   alrededor mientras la bola se encoge; el disco se endereza, se abre en
+//   órbitas (y viaja al centro del mapa, que aquí no rodea al eclipse) y
+//   cada partícula aterriza en su sitio del mapa. Al posarse la tinta de un
+//   nodo aparece su botón y después se dibujan sus conexiones.
+// - Vuelta (2,6 s): la tinta que queda se apaga, el mapa se funde y el
+//   eclipse reaparece.
+// - Con movimiento reducido: un fundido sencillo entre el eclipse y el mapa.
 
-// Tiempos en segundos
-const T_COMP = 1.5;
-const T_LIB = 1.5;
-const T_BROTE = 0.45;
-const T_VUELO = 1.05;
-const T_ENLACE = 0.62;
-const T_FUSION = 0.5;
-export const DURACION_VUELTA = 2.5;
+export const DURACION_TRANSFORMACION = 9.6;
+export const DURACION_VUELTA = 2.6;
+const DURACION_FUNDIDO = 1;
+// La escena viva se abre cuando el mapa ya casi está formado
+const ABRE_ESCENA = 8.6;
 
-export type Escenario3d = {
-  escena: Escena3d;
-  mapa: MapaVivo;
-  modo: Modo;
-  centro: Punto;
-  radio: number;
-  zona: Caja;
+// Lo que necesita escena3d.ts para dibujar un cuadro
+export type EstadoEscena = {
+  // Partículas: su tiempo, su brillo (0: no se dibujan), la inclinación y
+  // el giro del disco de tinta y cuánto ha viajado su centro del eclipse al
+  // del mapa (de 0 a 1)
+  t: number;
+  tinta: number;
+  inclinacion: number;
+  giro: number;
+  viaje: number;
+  // Cámara: 0, de frente; 1, algo girada y más cerca
+  camara: number;
+  // Eclipse: reloj de su luz, energía, brillo de la corona y escalas de la
+  // corona y del disco oscuro
+  reloj: number;
+  energia: number;
+  corona: number;
+  escala: number;
+  disco: number;
 };
 
-type Viajero = {
-  orbe: Orbe;
-  tipo: "raiz" | "enlace" | "satelite" | "panel";
-  lanza: number;
-  dir: Punto;
-  destino: Punto;
-  orbita: { r: number; w: number; f: number };
-  nodo?: string;
-  enlace?: { vivo: EnlaceVivo; parte: number; llega: number };
-};
+export interface Animacion {
+  // Actualiza el mapa (HTML) en el segundo t de la animación; true al terminar
+  actualizar(t: number): boolean;
+  escena(t: number, reloj: number): EstadoEscena;
+}
 
-export class Transformacion {
-  private viajeros: Viajero[] = [];
-  private forma: Record<string, number> = {};
-  private abre = 0;
-  private fin = 0;
-  private abierta = false;
+// Tamaño de la bola, de 1 a 0,3: se encoge durante el efecto (la misma
+// cuenta que en el shader de las partículas)
+const bola = (t: number) => 1 - 0.7 * entraSale(tramo(0.8, 6.0, t));
+
+// Durante la transformación la luz del eclipse gira más deprisa: su reloj
+// avanza 3 unidades más
+export const relojExtra = (t: number) => 3 * suave(0.6, 6, t);
+
+export function escenaReposo(reloj: number): EstadoEscena {
+  return {
+    t: 0,
+    tinta: 0,
+    inclinacion: 1.2,
+    giro: -0.32,
+    viaje: 0,
+    camara: 0,
+    reloj,
+    energia: 0,
+    corona: 1,
+    escala: 1,
+    disco: 1,
+  };
+}
+
+// t: segundos desde que empezó la transformación (siguen contando con el
+// mapa formado: la tinta posada se queda, tenue)
+export function escenaTransformacion(t: number, reloj: number): EstadoEscena {
+  // El disco se endereza y se abre en órbitas (como el radio en el shader)
+  const abre = entraSale(tramo(3.4, 5.4, t));
+  const escala = bola(t) * (1 - 0.5 * entraSale(tramo(5.6, 6.6, t)));
+  return {
+    t,
+    tinta: 1,
+    inclinacion: 1.2 * (1 - abre),
+    giro: -0.32 * (1 - abre),
+    // Mientras se abre, el disco viaja del eclipse al centro del mapa: en la
+    // referencia el mapa rodea al eclipse; aquí está a un lado
+    viaje: abre,
+    // Un leve giro y acercamiento que vuelve a quedar de frente a los 6 s
+    camara: suave(0.5, 3.0, t) * (1 - suave(4.0, 6.0, t)),
+    reloj: reloj + relojExtra(t),
+    energia: 0.3 + 0.7 * suave(0.6, 3.0, t) * (1 - suave(4.4, 5.8, t)),
+    corona: 1 - suave(5.0, 6.4, t),
+    escala,
+    disco: escala * (1 - suave(6.0, 6.6, t)),
+  };
+}
+
+// v: segundos de vuelta; t: tiempo de las partículas
+export function escenaVuelta(v: number, t: number, reloj: number): EstadoEscena {
+  const escala = 0.86 + 0.14 * sale(tramo(0.8, 2.4, v));
+  return {
+    ...escenaTransformacion(t, reloj),
+    tinta: 1 - suave(0, 1.2, v),
+    energia: 0,
+    corona: suave(0.8, 2.4, v),
+    escala,
+    disco: escala * suave(0.8, 1.6, v),
+  };
+}
+
+// Con movimiento reducido el eclipse no se mueve: k = 0, entero; k = 1,
+// apagado (el mapa a la vista)
+export function escenaQuieta(k: number, reloj: number): EstadoEscena {
+  return { ...escenaReposo(reloj), corona: 1 - k, disco: 1 - k };
+}
+
+export class Transformacion implements Animacion {
+  // Segundo en que aparece cada nodo: cuando su tinta termina de posarse
+  private aparece: Record<string, number> = {};
   private formados = new Set<string>();
+  private abierta = false;
 
   constructor(
-    private e: Escenario3d,
+    private mapa: MapaVivo,
     private abrirEscena: () => void,
   ) {
-    const { escena, mapa, modo, centro } = e;
-    const pila = modo === "pila";
     const nodos = mapa.disposicion!.nodos;
-    escena.borrarOrbes();
-
-    // Cuándo se forma cada nodo: el inicial, al llegar su esfera; los demás,
-    // cuando la conexión que los alcanza termina de dibujarse
-    const raiz = mapa.mapa.nodos.find((n) => !mapa.mapa.enlaces.some((e) => e.hasta === n.id))!;
-    this.forma[raiz.id] = T_LIB + T_BROTE + T_VUELO + 0.1;
-    const orden = mapa.enlaces
-      .map((vivo, i) => ({ vivo, i }))
-      .sort((a, b) => nodos[a.vivo.desde].nivel - nodos[b.vivo.desde].nivel);
-    const salidas: Record<string, number> = {};
-    const tiempos: { parte: number; llega: number }[] = [];
-    for (const { vivo, i } of orden) {
-      const hermano = (salidas[vivo.desde] = (salidas[vivo.desde] ?? 0) + 1) - 1;
-      const parte = this.forma[vivo.desde] + hermano * 0.12;
-      const llega = parte + T_ENLACE;
-      tiempos[i] = { parte, llega };
-      this.forma[vivo.hasta] = Math.min(this.forma[vivo.hasta] ?? Infinity, llega);
-    }
-    const ultimo = Math.max(...Object.values(this.forma));
-    this.abre = ultimo - 0.2;
-    this.fin = ultimo + 0.9;
-
-    let k = 0;
-    const lanzar = (destino: Punto, radio: number, tipo: Viajero["tipo"], extra: Partial<Viajero> = {}) => {
-      const angulo = Math.atan2(destino.y - centro.y, destino.x - centro.x) + (Math.random() - 0.5) * 0.7;
-      const viajero: Viajero = {
-        orbe: escena.nuevoOrbe(radio, k),
-        tipo,
-        lanza: T_LIB + k * 0.085,
-        dir: { x: Math.cos(angulo), y: Math.sin(angulo) },
-        destino,
-        orbita: {
-          r: 16 + Math.random() * 18,
-          w: (Math.random() < 0.5 ? -1 : 1) * (1 + Math.random() * 1.2),
-          f: Math.random() * 6.28,
-        },
-        ...extra,
-      };
-      k++;
-      this.viajeros.push(viajero);
-      return viajero;
-    };
-
-    lanzar(mapa.punto(raiz.id), pila ? 11 : 15, "raiz", { nodo: raiz.id });
-    mapa.enlaces.forEach((vivo, i) => {
-      lanzar(mapa.punto(vivo.desde), (pila ? 6 : 9) + Math.random() * 4, "enlace", {
-        enlace: { vivo, ...tiempos[i] },
-      });
-    });
-    const satelites = pila ? 5 : 8;
-    for (let s = 0; s < satelites; s++) {
-      const nodo = mapa.mapa.nodos[s % mapa.mapa.nodos.length];
-      lanzar(mapa.punto(nodo.id), 3 + Math.random() * 3.5, "satelite", { nodo: nodo.id });
-    }
-    // Una esfera viaja al lugar de la escena y la abre
-    const { zona } = e;
-    const panel = lanzar({ x: zona.x + zona.w / 2, y: zona.y + zona.h / 2 }, pila ? 14 : 19, "panel");
-    panel.orbita.r = 7;
+    for (const { id } of mapa.mapa.nodos) this.aparece[id] = tNodo(nodos[id].nivel) - 0.25;
   }
 
-  private formar(id: string) {
-    if (this.formados.has(id)) return;
-    this.formados.add(id);
-    this.e.mapa.formar(id);
-  }
-
-  // Devuelve true al terminar
   actualizar(t: number) {
-    const { escena, mapa, centro: c, radio: R } = this.e;
-    const u = escena.uniformes;
-
-    // 1 · La esfera «inspira»: se recoge con un temblor líquido lento y los
-    // pétalos se enroscan hacia el centro
-    const comp = suave(0, T_COMP, t);
-    const temblor = Math.sin(t * 6.5) * 0.035 * comp * (1 - suave(T_COMP, T_COMP + 0.9, t));
-    const encoge = 1 - 0.18 * entraSale(sat(t / T_COMP)) - 0.82 * suave(T_LIB, T_LIB + 1.5, t);
-    escena.esferaVisible = encoge > 0.01;
-    escena.escalarEsfera(R * encoge * (1 + temblor), R * encoge * (1 - temblor), R * encoge);
-    u.uE.value = 0.6 * comp;
-    u.uC.value = comp;
-    u.uAmp.value = 0.008 + 0.04 * comp;
-    escena.brilloHalo = HALO + 0.06 * comp - (HALO + 0.06) * suave(T_LIB + 0.3, T_LIB + 1.5, t);
-
-    for (const v of this.viajeros) {
-      const tl = t - v.lanza;
-      if (tl < 0) {
-        v.orbe.malla.visible = false;
-        continue;
-      }
-      const base = { x: c.x + v.dir.x * R * encoge * 0.85, y: c.y + v.dir.y * R * encoge * 0.85 };
-      const { r, w, f } = v.orbita;
-      const anclaje = {
-        x: v.destino.x + Math.cos(f + t * w) * r,
-        y: v.destino.y + Math.sin(f + t * w) * r * 0.7,
-      };
-      let p: Punto;
-      let escala = v.orbe.radio;
-      // 2 · Brota de la superficie y 3 · viaja en una curva amplia
-      if (tl < T_BROTE) {
-        const k = sale(tl / T_BROTE);
-        p = { x: base.x + v.dir.x * R * 0.25 * k, y: base.y + v.dir.y * R * 0.25 * k };
-        escala = v.orbe.radio * k;
-      } else if (tl < T_BROTE + T_VUELO) {
-        const k = entraSale((tl - T_BROTE) / T_VUELO);
-        const p0 = { x: base.x + v.dir.x * R * 0.25, y: base.y + v.dir.y * R * 0.25 };
-        const control = {
-          x: p0.x + v.dir.x * R * 1.1 - v.dir.y * R * 0.35,
-          y: p0.y + v.dir.y * R * 1.1 + v.dir.x * R * 0.35,
-        };
-        p = bezier(p0, control, anclaje, k);
-      } else p = anclaje;
-
-      // 4 · Construye: recorre su conexión dibujándola y se funde en el nodo
-      if (v.tipo === "enlace" && v.enlace && t >= v.enlace.parte) {
-        const { vivo, parte, llega } = v.enlace;
-        const k = sat((t - parte) / T_ENLACE);
-        if (k < 1) {
-          const desde = sat((t - parte) / 0.25);
-          const punta = mapa.avance(vivo, entraSale(k));
-          p = { x: anclaje.x + (punta.x - anclaje.x) * desde, y: anclaje.y + (punta.y - anclaje.y) * desde };
-        } else {
-          mapa.avance(vivo, 1);
-          this.formar(vivo.hasta);
-          mapa.mostrarRama(vivo, true);
-          const kf = sat((t - llega) / T_FUSION);
-          p = mapa.punto(vivo.hasta);
-          escala = v.orbe.radio * (1 + 0.4 * Math.sin(kf * Math.PI)) * (1 - kf);
-        }
-      } else if ((v.tipo === "raiz" || v.tipo === "satelite") && v.nodo && t >= this.forma[v.nodo]) {
-        const kf = sat((t - this.forma[v.nodo]) / T_FUSION);
-        const n = mapa.punto(v.nodo);
-        p = { x: p.x + (n.x - p.x) * sale(kf), y: p.y + (n.y - p.y) * sale(kf) };
-        escala = v.orbe.radio * (1 + 0.35 * Math.sin(kf * Math.PI)) * (1 - kf);
-        if (v.tipo === "raiz" && kf > 0.4) this.formar(v.nodo);
-      } else if (v.tipo === "panel" && t >= this.abre) {
-        // Se expande despacio y abre la escena
-        const kf = sat((t - this.abre) / 0.9);
-        p = v.destino;
-        escala = v.orbe.radio * (1 + 2.2 * sale(kf)) * (1 - kf);
-        if (!this.abierta) {
-          this.abierta = true;
-          this.abrirEscena();
-        }
-      }
-      escena.moverOrbe(v.orbe, p.x, p.y, escala);
+    const mapa = this.mapa;
+    for (const [id, cuando] of Object.entries(this.aparece)) {
+      if (t < cuando || this.formados.has(id)) continue;
+      this.formados.add(id);
+      mapa.formar(id);
     }
-
-    if (t <= this.fin) return false;
-    escena.borrarOrbes();
-    escena.esferaVisible = false;
-    for (const vivo of mapa.enlaces) {
-      mapa.avance(vivo, 1);
-      mapa.mostrarRama(vivo, true);
+    // Cada conexión se dibuja cuando ya están sus dos nodos
+    for (const enlace of mapa.enlaces) {
+      const t0 = Math.max(this.aparece[enlace.desde], this.aparece[enlace.hasta]) + 0.15;
+      const k = entraSale(tramo(t0, t0 + 1.1, t));
+      mapa.avance(enlace, k);
+      if (k > 0.6) mapa.mostrarRama(enlace, true);
     }
-    for (const nodo of mapa.mapa.nodos) this.formar(nodo.id);
-    if (!this.abierta) {
+    if (t >= ABRE_ESCENA && !this.abierta) {
       this.abierta = true;
       this.abrirEscena();
     }
-    return true;
+    return t >= DURACION_TRANSFORMACION;
+  }
+
+  escena(t: number, reloj: number) {
+    return escenaTransformacion(t, reloj);
   }
 }
 
-type Regreso = { orbe: Orbe; desde: Punto; retraso: number; nodo?: string };
+export class Vuelta implements Animacion {
+  // desde: tiempo de las partículas al empezar la vuelta
+  constructor(
+    private mapa: MapaVivo,
+    private desde: number,
+  ) {}
 
-// Vuelta a la esfera: cada nodo sale como una esfera pequeña hacia el
-// centro, las conexiones se recogen y la esfera renace con un leve rebote
-export class Vuelta {
-  private regresos: Regreso[] = [];
-
-  constructor(private e: Escenario3d) {
-    const { escena, mapa, modo, zona } = e;
-    const pila = modo === "pila";
-    const nodos = mapa.disposicion!.nodos;
-    escena.borrarOrbes();
-    const maxNivel = mapa.disposicion!.maxNivel;
-    mapa.mapa.nodos.forEach((n, i) => {
-      this.regresos.push({
-        orbe: escena.nuevoOrbe(pila ? 9 : 13, i),
-        desde: mapa.punto(n.id),
-        retraso: (maxNivel - nodos[n.id].nivel) * 0.12,
-        nodo: n.id,
-      });
-    });
-    this.regresos.push({
-      orbe: escena.nuevoOrbe(pila ? 13 : 18, 1),
-      desde: { x: zona.x + zona.w / 2, y: zona.y + zona.h / 2 },
-      retraso: 0.2,
-    });
+  actualizar(v: number) {
+    this.mapa.opacidad(1 - suave(0, 1.4, v));
+    return v >= DURACION_VUELTA;
   }
 
-  // Devuelve true al terminar
+  escena(v: number, reloj: number) {
+    return escenaVuelta(v, this.desde + v, reloj);
+  }
+}
+
+// Movimiento reducido: el mapa aparece (o se va) con un fundido sencillo
+// mientras el eclipse se apaga (o vuelve), sin partículas ni movimiento
+export class Fundido implements Animacion {
+  constructor(
+    private mapa: MapaVivo,
+    private haciaMapa: boolean,
+  ) {
+    if (!haciaMapa) return;
+    for (const enlace of mapa.enlaces) {
+      mapa.avance(enlace, 1);
+      mapa.mostrarRama(enlace, true);
+    }
+    for (const nodo of mapa.mapa.nodos) mapa.formar(nodo.id);
+    mapa.opacidad(0);
+  }
+
   actualizar(t: number) {
-    const { escena, mapa, centro: c, radio: R } = this.e;
-    for (const r of this.regresos) {
-      const k = sat((t - r.retraso) / 1.15);
-      if (r.nodo && k > 0) mapa.formar(r.nodo, false);
-      const control = {
-        x: (r.desde.x + c.x) / 2 + (r.desde.y - c.y) * 0.3,
-        y: (r.desde.y + c.y) / 2 - (r.desde.x - c.x) * 0.15,
-      };
-      const p = bezier(r.desde, control, c, entraSale(k));
-      escena.moverOrbe(r.orbe, p.x, p.y, r.orbe.radio * Math.min(1, k * 4) * (1 - suave(0.85, 1, k)));
-    }
-    for (const vivo of mapa.enlaces) {
-      mapa.avance(vivo, 1 - suave(0, 0.9, t));
-      mapa.mostrarRama(vivo, false);
-    }
-    const crece = suave(0.85, 2.0, t);
-    escena.esferaVisible = crece > 0.01;
-    const bote = Math.sin(sat((t - 0.85) / 1.3) * Math.PI * 2.5) * 0.04 * (1 - suave(1.6, 2.3, t));
-    escena.escalarEsfera(R * crece * (1 + bote), R * crece * (1 - bote), R * crece);
-    const u = escena.uniformes;
-    u.uE.value = 0.5 * (1 - suave(1.5, 2.4, t));
-    u.uC.value = 1 - suave(1.0, 2.4, t);
-    u.uAmp.value = 0.008 + 0.03 * (1 - suave(1.5, 2.4, t));
-    escena.brilloHalo = HALO * crece;
-    return t > DURACION_VUELTA;
+    this.mapa.opacidad(this.haciaMapa ? suave(0.3, 1, t) : 1 - suave(0, 0.6, t));
+    return t >= DURACION_FUNDIDO;
+  }
+
+  escena(t: number, reloj: number) {
+    return escenaQuieta(this.haciaMapa ? suave(0, 0.6, t) : 1 - suave(0.4, 1, t), reloj);
   }
 }

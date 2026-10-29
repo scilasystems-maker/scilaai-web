@@ -5,8 +5,8 @@ import { Flecha } from "@/components/Flecha";
 import { Magnetico } from "@/components/Magnetico";
 import { guardarExploracion } from "./almacen";
 import { procesoParaTexto, procesoPorId } from "./datos";
+import imagenEclipse from "./eclipse.webp";
 import { Escenario, type Fase } from "./escenario";
-import imagenEsfera from "./esfera.webp";
 import type { Eleccion, Proceso } from "./esquema";
 import { Menu } from "./Menu";
 import styles from "./Discovery.module.css";
@@ -37,7 +37,7 @@ export default function Experiencia() {
   const menu = useRef<HTMLDivElement>(null);
   const [fase, setFase] = useState<Fase>("reposo");
   const [seleccion, setSeleccion] = useState<Seleccion | null>(null);
-  // Cambia cada vez que se vuelve a la esfera: vacía el cuadro de texto
+  // Cambia cada vez que se vuelve al eclipse: vacía el cuadro de texto
   const [vueltas, setVueltas] = useState(0);
   const [anuncio, setAnuncio] = useState("");
   const [resumenVisible, setResumenVisible] = useState(false);
@@ -50,7 +50,7 @@ export default function Experiencia() {
     let fotograma = 0;
     // Cada cambio de fase del escenario: con el mapa formado se guarda lo
     // explorado (el formulario de contacto lo adjunta) y aparece el resumen;
-    // al volver a la esfera, el cuadro de texto se vacía
+    // al volver al eclipse, el cuadro de texto se vacía
     const alCambiarFase = (nueva: Fase) => {
       setFase(nueva);
       cancelAnimationFrame(fotograma);
@@ -69,7 +69,7 @@ export default function Experiencia() {
     };
     const instancia = new Escenario(elemento, {
       reducido,
-      imagenEsfera: imagenEsfera.src,
+      imagenEclipse: imagenEclipse.src,
       alCambiarFase,
       anunciar: setAnuncio,
     });

@@ -1,12 +1,12 @@
 /*
- * Scila Intelligent (Discovery): cabecera, menú bajo la esfera y resumen
- * final. El escenario (esfera, mapa y escena viva) tiene sus estilos en
+ * Scila Intelligent (Discovery): cabecera, menú bajo el eclipse y resumen
+ * final. El escenario (eclipse, mapa y escena viva) tiene sus estilos en
  * Escenario.module.css y Escena.module.css. Fondo negro: enlaza sin costura
  * con el final de «Qué hacemos» y con el contacto.
  */
 
 .seccion {
-  /* Escena en reposo (la esfera) y menú: lo que ocupa antes de cargar */
+  /* Escena en reposo (el eclipse) y menú: lo que ocupa antes de cargar */
   --alto-escenario: 470px;
   --alto-menu: 14.6875rem;
   position: relative;
@@ -67,7 +67,7 @@
   padding-inline: 1rem;
 }
 
-/* Un bloque centrado bajo la esfera, con el contenido alineado a la
+/* Un bloque centrado bajo el eclipse, con el contenido alineado a la
    izquierda */
 .menu {
   display: grid;
