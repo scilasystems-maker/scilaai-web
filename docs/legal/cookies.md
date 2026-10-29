@@ -1,6 +1,6 @@
 # Política de cookies
 
-En esta página te explicamos qué son las cookies y cómo las usa —o, mejor dicho, cómo no las usa— este sitio web.
+En esta página te explicamos qué son las cookies y por qué este sitio web no las usa.
 
 ## 1. ¿Qué son las cookies?
 
@@ -8,24 +8,21 @@ Las cookies son pequeños archivos que un sitio web guarda en tu dispositivo cua
 
 ## 2. ¿Usa cookies este sitio web?
 
-No. Este sitio web no instala cookies propias ni de terceros con fines analíticos, publicitarios ni de seguimiento. Por eso no te mostramos ningún aviso para aceptarlas o rechazarlas: no hay nada que aceptar.
+No. Este sitio web no instala ninguna cookie en tu dispositivo, ni propia ni de terceros. Por eso no te mostramos ningún aviso para aceptarlas o rechazarlas: no hay nada que aceptar.
 
-## 3. ¿Cómo medimos las visitas?
+## 3. ¿Se miden las visitas?
 
-Para saber cuántas personas visitan la web y qué secciones les interesan más, utilizamos Umami, una herramienta de analítica alojada en nuestros propios servidores que:
+No. Hoy no usamos ninguna herramienta de analítica ni de estadísticas: no medimos las visitas ni seguimos cómo navegas por la web.
 
-- No utiliza cookies.
-- No identifica a los usuarios ni crea perfiles.
-- No comparte información con terceros.
-- Solo nos ofrece datos agregados y anónimos (número de visitas, páginas vistas, tipo de dispositivo o país de procedencia).
+Tampoco incluimos contenidos de terceros que puedan instalar sus propias cookies, como vídeos, mapas, botones de redes sociales o tipografías externas: todo se sirve desde nuestro propio servidor.
 
 ## 4. ¿Qué pasa con Scila Intelligent?
 
-Lo que eliges en Scila Intelligent se guarda solo en la memoria de tu navegador mientras navegas y desaparece al cerrar o recargar la página. No se usan cookies para ello.
+Lo que eliges o escribes en Scila Intelligent se guarda solo en la memoria de tu navegador mientras tienes la página abierta, y desaparece al cerrarla o recargarla. No se usan cookies ni ningún otro almacenamiento en tu dispositivo. Solo nos llega si envías el formulario de contacto, como te explicamos en la [Política de privacidad](/privacidad).
 
 ## 5. Si esto cambia
 
-Si en el futuro incorporamos algún servicio que utilice cookies no necesarias, actualizaremos esta política y te pediremos tu consentimiento antes de instalarlas, con la opción de rechazarlas tan fácilmente como aceptarlas.
+Si en el futuro incorporamos alguna herramienta para medir las visitas o algún servicio que use cookies, actualizaremos esta política. Y si alguna de esas cookies no fuera estrictamente necesaria, te pediríamos tu consentimiento antes de instalarla, con la opción de rechazarla tan fácilmente como aceptarla.
 
 ## 6. Cómo gestionar las cookies en tu navegador
 

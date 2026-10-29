@@ -5,7 +5,7 @@ import { metadatosDePagina } from "@/lib/sitio";
 export const metadata: Metadata = metadatosDePagina({
   titulo: "Política de cookies",
   descripcion:
-    "scilaai.com no usa cookies. Te explicamos cómo medimos las visitas sin ellas.",
+    "scilaai.com no usa cookies ni herramientas de analítica: no hay nada que aceptar.",
   ruta: "/cookies",
 });
 

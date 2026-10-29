@@ -7,9 +7,10 @@ En cumplimiento del deber de información recogido en el artículo 10 de la Ley 
 | | |
 |---|---|
 | Titular | {{TITULAR}} |
-| Nombre comercial | Scila AI |
+| Denominación completa | {{DENOMINACION}} |
+| Nombre comercial | {{NOMBRE_COMERCIAL}} |
 | NIF / CIF | {{NIF}} |
-| Domicilio | {{DOMICILIO}} |
+| Domicilio social | {{DOMICILIO}} |
 | Correo electrónico | {{EMAIL}} |
 | Teléfono | {{TELEFONO}} |
 | Sitio web | scilaai.com |

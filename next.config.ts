@@ -1,6 +1,4 @@
 import type { NextConfig } from "next";
-import { PHASE_PRODUCTION_BUILD } from "next/constants";
-import { datosPendientes } from "./src/lib/empresa";
 import { URL_SITIO } from "./src/lib/sitio";
 
 // Origen de Umami (si está configurado), para permitirlo en la CSP
@@ -98,26 +96,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-// Al compilar para producción, aviso (no error) si faltan datos legales de la
-// empresa: no se debe publicar sin completarlos. La variable de entorno evita
-// repetirlo en cada proceso que carga esta configuración.
-export default function configuracion(fase: string): NextConfig {
-  const pendientes = datosPendientes();
-  if (
-    fase === PHASE_PRODUCTION_BUILD &&
-    pendientes.length > 0 &&
-    !process.env.AVISO_DATOS_LEGALES
-  ) {
-    process.env.AVISO_DATOS_LEGALES = "mostrado";
-    console.warn(
-      [
-        "",
-        "⚠  DATOS LEGALES PENDIENTES en src/lib/empresa.ts:",
-        `   ${pendientes.join(", ")}.`,
-        "   Las páginas legales muestran «[Pendiente]». No publiques la web hasta completarlos.",
-        "",
-      ].join("\n"),
-    );
-  }
-  return nextConfig;
-}
+export default nextConfig;

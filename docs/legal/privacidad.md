@@ -7,10 +7,11 @@ En Scila AI tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (
 | | |
 |---|---|
 | Titular | {{TITULAR}} |
-| Nombre comercial | Scila AI |
+| Nombre comercial | {{NOMBRE_COMERCIAL}} |
 | NIF / CIF | {{NIF}} |
-| Domicilio | {{DOMICILIO}} |
+| Domicilio social | {{DOMICILIO}} |
 | Correo electrónico | {{EMAIL}} |
+| Teléfono | {{TELEFONO}} |
 
 ## 2. Qué datos tratamos
 
@@ -21,11 +22,17 @@ En Scila AI tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (
 - Correo electrónico.
 - La descripción del proceso que te gustaría automatizar.
 
-**Scila Intelligent.** Si antes de escribirnos has explorado Scila Intelligent, junto a tu mensaje nos llega lo que elegiste: el área o el texto que escribiste con tus palabras y el mapa de ejemplo que se generó. Mientras navegas, esta información solo existe en tu navegador: no la recibimos a menos que envíes el formulario.
+**Scila Intelligent.** Lo que eliges o escribes en Scila Intelligent se queda en tu navegador: mientras exploras, no nos llega nada. Si después envías el formulario de contacto, se adjunta a tu mensaje, salvo que lo quites antes con el botón «Quitar»:
 
-**Datos técnicos.** Como cualquier sitio web, nuestro servidor registra datos técnicos básicos (como la dirección IP, el navegador o la fecha de la visita) para garantizar la seguridad y el correcto funcionamiento del servicio.
+- El área que elegiste o el texto que escribiste en «¿Qué te gustaría automatizar?».
+- El mapa de ejemplo que viste y la fecha en que lo exploraste.
+- Un identificador aleatorio de la visita, que no sirve para identificarte.
 
-**Estadísticas de visitas.** Utilizamos una herramienta de analítica que no usa cookies ni identifica a los usuarios: solo obtenemos datos agregados, como el número de visitas o las páginas más consultadas.
+Si escribiste tu idea con tus palabras, ese texto rellena además el campo «¿Qué proceso te gustaría automatizar?» del formulario, que puedes cambiar antes de enviarlo.
+
+**Datos técnicos.** Como en cualquier sitio web, el servidor recibe datos técnicos de tu conexión, como la dirección IP o el navegador que usas, para poder mostrarte las páginas. Cuando envías el formulario, usamos tu dirección IP solo para limitar los envíos repetidos y frenar el spam: se guarda temporalmente en la memoria del servidor y no se guarda junto a tu mensaje.
+
+No usamos cookies ni herramientas de analítica. Te lo explicamos en la [Política de cookies](/cookies).
 
 No te pediremos datos especialmente protegidos ni tomaremos decisiones automatizadas con efectos jurídicos sobre ti.
 
@@ -33,28 +40,30 @@ No te pediremos datos especialmente protegidos ni tomaremos decisiones automatiz
 
 - Responder a tu consulta y estudiar cómo podríamos ayudarte.
 - Enviarte la información o la propuesta que nos pidas.
-- Mantener la seguridad del sitio web y prevenir abusos.
-- Conocer de forma agregada cómo se usa la web para mejorarla.
+- Mantener la seguridad del sitio web y evitar el spam.
 
 No usaremos tus datos para enviarte comunicaciones comerciales que no hayas solicitado.
 
 ## 4. Base legal
 
-- **Tu consentimiento**, que nos das al enviar el formulario y aceptar esta política. Puedes retirarlo en cualquier momento.
-- **La aplicación de medidas precontractuales**, si nos pides una propuesta o un presupuesto.
-- **Nuestro interés legítimo** en mantener la seguridad del sitio web y en conocer de forma agregada y anónima su uso.
+- **Tu consentimiento**, que nos das al marcar la casilla y enviar el formulario. Puedes retirarlo en cualquier momento.
+- **Nuestro interés legítimo** en mantener la seguridad del sitio web y evitar el spam.
+- Si llegas a ser cliente, **la relación contractual** y el cumplimiento de nuestras **obligaciones legales**.
 
 ## 5. Cuánto tiempo los conservamos
 
-- Si nos escribes y no llegamos a iniciar una relación comercial, conservaremos tus datos un máximo de 12 meses desde tu último contacto y después los eliminaremos.
-- Si iniciamos una relación comercial, los conservaremos mientras dure y, después, durante los plazos que exija la ley.
-- Los registros técnicos del servidor se conservan durante el tiempo imprescindible para garantizar la seguridad.
+- Los datos del formulario, el tiempo necesario para responder a tu consulta. Si no llegas a ser cliente, como máximo un año desde tu último contacto con nosotros; después los eliminamos.
+- Si llegas a ser cliente, mientras dure la relación comercial y, después, durante los plazos que exija la ley.
+- Los datos técnicos de la conexión, solo el tiempo imprescindible para la seguridad del sitio web.
 
 ## 6. Quién puede acceder a tus datos
 
 No cedemos tus datos a terceros, salvo obligación legal.
 
-Para prestar el servicio contamos con proveedores que actúan como encargados del tratamiento, con los que tenemos los contratos que exige el RGPD: el proveedor de alojamiento web y el proveedor de correo electrónico.
+Los mensajes del formulario llegan a nuestro correo, {{EMAIL}}. Para ello contamos con dos proveedores que tratan los datos por cuenta nuestra, como encargados del tratamiento, con los contratos que exige el RGPD:
+
+- **Hostinger**, donde está alojada la web: su servidor recibe el formulario y nos lo envía por correo.
+- **IONOS**, nuestro proveedor de correo electrónico: en sus servidores están nuestro buzón y los mensajes que recibimos.
 
 No realizamos transferencias internacionales de datos. Si en el futuro alguno de nuestros proveedores las implicara, solo trabajaríamos con aquellos que ofrezcan las garantías adecuadas previstas en el RGPD, y lo indicaríamos en esta política.
 
@@ -65,8 +74,8 @@ Puedes ejercer en cualquier momento tus derechos de:
 - Acceso a tus datos.
 - Rectificación de los datos inexactos.
 - Supresión de tus datos.
-- Limitación del tratamiento.
 - Oposición al tratamiento.
+- Limitación del tratamiento.
 - Portabilidad de tus datos.
 - Retirada del consentimiento, sin que ello afecte a la licitud del tratamiento anterior.
 

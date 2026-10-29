@@ -1,4 +1,4 @@
-import { EMPRESA, dato } from "@/lib/empresa";
+import { EMPRESA } from "@/lib/empresa";
 import { FormularioContacto } from "./FormularioContacto";
 import styles from "./Contacto.module.css";
 
@@ -23,7 +23,7 @@ export function Contacto() {
           </p>
         </header>
 
-        <FormularioContacto responsable={dato(EMPRESA.titular)} email={EMPRESA.email} />
+        <FormularioContacto responsable={EMPRESA.titular} email={EMPRESA.email} />
       </div>
     </section>
   );

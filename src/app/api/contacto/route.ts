@@ -5,6 +5,7 @@ import { entregarLead, smtpConfigurado } from "@/lib/contacto/destinos";
 import { EsquemaContacto, type RespuestaContacto } from "@/lib/contacto/esquema";
 import { SEGUNDOS_MINIMOS } from "@/lib/contacto/limites";
 import { crearLead } from "@/lib/contacto/mensaje";
+import { EMPRESA } from "@/lib/empresa";
 
 const TAMANO_MAXIMO = 20_000; // bytes
 const enDesarrollo = process.env.NODE_ENV !== "production";
@@ -79,8 +80,7 @@ export async function POST(peticion: Request) {
     return responder(
       {
         ok: false,
-        error:
-          "No hemos podido enviar tu mensaje. Inténtalo de nuevo o escríbenos a info@scilaai.com.",
+        error: `No hemos podido enviar tu mensaje. Inténtalo de nuevo o escríbenos a ${EMPRESA.email}.`,
       },
       502,
     );

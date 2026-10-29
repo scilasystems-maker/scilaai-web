@@ -26,6 +26,7 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
     - Lighthouse móvil medido en producción con el eclipse: rendimiento 96. Si una mejora lo baja de 90, se simplifica.
 - **Despliegue:** VPS de Hostinger con EasyPanel. `output: "standalone"`, Dockerfile multi-etapa con Node (no nginx: la web tiene rutas de servidor). No usar Vercel.
   - Guía paso a paso: `docs/despliegue.md`.
+  - El dominio (sus DNS) y el correo están en **IONOS**, no en Hostinger (comprobado en sus registros DNS el 29-10-2026). El formulario envía por el SMTP de IONOS (`smtp.ionos.es`).
   - `next.config.ts` define una Content-Security-Policy: cualquier servicio externo nuevo (vídeo, calendario, chat…) hay que añadirlo ahí o el navegador lo bloqueará.
 
 ## Entorno de desarrollo
@@ -251,8 +252,8 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - Botón: «Encontrar mi solución ↗». Tras enviar, se muestra una confirmación elegante.
 - Si el visitante ha usado Scila Intelligent, el mapa y el identificador de sesión se adjuntan al lead.
 - Destino: correo + CRM del panel. Validación con Zod en servidor y protección anti-spam (campo trampa y límite por IP).
-- **Correos:** el visible en toda la web y en los textos legales es **info@scilaai.com**. Los mensajes del formulario se envían a **clientes@scilaai.com**.
-- Debajo del formulario va el correo directo: info@scilaai.com
+- **Correo:** el único es **clientes@scilaai.com**. Es el visible en toda la web y en los textos legales, el del ejercicio de derechos y el que envía y recibe los mensajes del formulario. info@scilaai.com no existe: no usarlo nunca.
+- Debajo del formulario va el correo directo: clientes@scilaai.com
 - Necesita casilla de aceptación de la política de privacidad.
 
 ### 05 · Pie
@@ -260,8 +261,12 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - "Scila AI" — Inteligencia diseñada a medida.
 - © año actual, Scila AI.
 - Enlaces: Privacidad · Aviso legal · Cookies · Contacto.
-- **Cookies:** la web no usa cookies y no lleva aviso de cookies. La analítica es Umami autoalojado y sin cookies. Si algún día se añaden cookies no técnicas, habrá que poner un aviso con Aceptar / Rechazar / Configurar, las tres con la misma visibilidad.
-- **Los textos legales necesitan datos reales de la empresa** (razón social, CIF, domicilio). Nunca inventarlos: preguntar. Viven en `docs/legal/*.md` y los datos de la empresa, en `src/lib/empresa.ts`.
+- **Cookies y analítica:** la web no usa cookies ni analítica, y no lleva aviso de cookies. El código está preparado para Umami autoalojado y sin cookies (se activa con dos variables al compilar: paso 8 de `docs/despliegue.md`), pero antes de activarlo hay que actualizar la política de privacidad y la de cookies, que hoy dicen que no se miden las visitas. Si algún día se añaden cookies no técnicas, habrá que poner un aviso con Aceptar / Rechazar / Configurar, las tres con la misma visibilidad.
+- **Textos legales:** viven en `docs/legal/*.md` y toman los datos de la empresa de `src/lib/empresa.ts` con marcas como `{{TITULAR}}` (una marca desconocida rompe la compilación). Nunca inventar datos: preguntar.
+  - Los datos legales ya están: titular (SCILA ARTIFICIAL INTELLIGENCE, S.L.), denominación completa, nombre comercial, CIF, domicilio social, correo y teléfono. El nombre comercial figura como «ScilaAI», sin espacio, tal como lo dio la empresa: solo en ese campo de los textos legales; la marca en la web sigue siendo «Scila AI».
+  - **La inscripción en el Registro Mercantil sigue en trámite.** Hoy pone «En trámite de inscripción en el Registro Mercantil de Murcia» (`datosRegistrales`). Cuando se tenga, sustituirlo por tomo, folio, hoja e inscripción, y actualizar `fechaActualizacion`.
+  - El teléfono (641 42 97 38) solo aparece en el aviso legal y en la política de privacidad. No añadirlo en ninguna otra parte de la web sin preguntar.
+  - La política de privacidad nombra como encargados del tratamiento a Hostinger (alojamiento) y a IONOS (correo). Hay que actualizarla si cambia alguno, si se conecta el CRM del panel, si se activa la analítica o si se activa la fase B de Scila Intelligent.
 
 ---
 

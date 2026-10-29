@@ -108,11 +108,6 @@
   color: var(--color-blanco);
 }
 
-.texto [data-pendiente] {
-  border-bottom: 1px dashed var(--color-gris);
-  color: var(--color-blanco);
-}
-
 @media (width < 40rem) {
   .texto table,
   .texto tbody,

@@ -16,7 +16,7 @@ Ten a mano:
 - **La IP del VPS.** En hPanel: *VPS* → tu servidor → en el resumen aparece la dirección IPv4 (cuatro números separados por puntos).
 - **Acceso a EasyPanel.** Desde hPanel (botón para gestionar el panel del VPS) o en `http://IP-DEL-VPS:3000`.
 - **El repositorio:** [github.com/scilasystems-maker/scilaai-web](https://github.com/scilasystems-maker/scilaai-web) (privado), rama `main`.
-- **Los datos SMTP del buzón que enviará los mensajes del formulario:** servidor, puerto, usuario y contraseña. Si el correo está en Hostinger, normalmente el servidor es `smtp.hostinger.com` y el puerto `465`.
+- **La contraseña del buzón `clientes@scilaai.com`**, que es el que envía los mensajes del formulario. El correo de scilaai.com está en IONOS: su servidor de salida (SMTP) es `smtp.ionos.es` y el puerto, `465`.
 
 ---
 
@@ -56,18 +56,18 @@ Como el repositorio es privado, EasyPanel necesita un permiso de lectura (un *to
 En la pestaña **Environment** del servicio `web`, pega esto y rellena los valores:
 
 ```env
-SMTP_HOST=smtp.hostinger.com
+SMTP_HOST=smtp.ionos.es
 SMTP_PORT=465
-SMTP_USER=info@scilaai.com
+SMTP_USER=clientes@scilaai.com
 SMTP_PASS=contraseña-del-buzón
 CONTACTO_DESTINO=clientes@scilaai.com
 ```
 
 | Variable | Qué es |
 |---|---|
-| `SMTP_HOST` | Servidor de correo saliente de tu proveedor. |
+| `SMTP_HOST` | Servidor de correo saliente de IONOS. |
 | `SMTP_PORT` | `465` (conexión cifrada SSL). Usa `587` solo si tu proveedor lo pide. |
-| `SMTP_USER` | Buzón que envía los mensajes del formulario. También es el remitente. |
+| `SMTP_USER` | Buzón que envía los mensajes del formulario: `clientes@scilaai.com`, el único correo de la empresa. También es el remitente. |
 | `SMTP_PASS` | Contraseña de ese buzón. Solo vive en EasyPanel, nunca en el código. |
 | `CONTACTO_DESTINO` | A dónde llegan los mensajes del formulario: `clientes@scilaai.com`. |
 
@@ -81,14 +81,7 @@ Guarda. Las variables de Umami (analítica) se añaden en el paso 8. `ANTHROPIC_
 
 1. Pulsa **Deploy** (arriba, en el servicio `web`).
 2. Abre los registros de la compilación. La primera vez tarda unos minutos: instala dependencias y compila la web.
-3. Es normal ver este aviso mientras falten los datos legales de la empresa:
-
-   ```
-   ⚠  DATOS LEGALES PENDIENTES en src/lib/empresa.ts: ...
-   ```
-
-   Es solo un aviso, no un error: la compilación sigue. Pero **no se debe publicar en scilaai.com hasta completarlos** (ver la lista de comprobación).
-4. Cuando termine, el servicio debe aparecer en verde (en marcha).
+3. Cuando termine, el servicio debe aparecer en verde (en marcha).
 
 ---
 
@@ -150,6 +143,8 @@ Cuando la respuesta muestre la IP del VPS, pasa al paso 7.
 
 Umami cuenta las visitas sin cookies y sin datos personales. Por eso la web no necesita aviso de cookies.
 
+> **Antes de activarlo**, hay que actualizar la política de privacidad y la de cookies (`docs/legal/`): hoy dicen que la web no mide las visitas.
+
 ### 8.1 · Instalarlo
 
 1. En Hostinger, crea un registro **A** con nombre `analitica` que apunte a la **IP del VPS** (como en el paso 6).
@@ -189,17 +184,13 @@ Umami cuenta las visitas sin cookies y sin datos personales. Por eso la web no n
 
 No anuncies scilaai.com hasta tener todo marcado:
 
-- [ ] **Datos legales completos** en `src/lib/empresa.ts`: titular, NIF, domicilio y datos registrales. Después, push a GitHub y **Deploy**. Para comprobarlo:
-  - El registro de compilación ya no muestra «⚠ DATOS LEGALES PENDIENTES».
-  - En `/aviso-legal` y `/privacidad` no queda ningún «[Pendiente]».
-  - Si algún dato no aplica (por ejemplo, los datos registrales si la actividad es de un autónomo), no lo dejes vacío: hay que ajustar el texto legal.
-- [ ] **Buzón `info@scilaai.com` creado.** Es la dirección que aparece en la web y en los textos legales.
-- [ ] **`clientes@scilaai.com` recibe correo** (buzón propio o alias). Es el destino del formulario.
+- [x] **Datos legales** en `src/lib/empresa.ts`: titular, CIF, domicilio social, correo y teléfono. La inscripción en el Registro Mercantil sigue en trámite: cuando llegue, sustituye «En trámite de inscripción…» (`datosRegistrales`) por tomo, folio, hoja e inscripción, actualiza la fecha de los textos legales y vuelve a desplegar.
+- [ ] **`clientes@scilaai.com` recibe correo.** Es el único correo de la empresa: aparece en la web y en los textos legales, y envía y recibe los mensajes del formulario.
 - [ ] **SMTP funcionando:** una prueba desde el formulario llega a `clientes@scilaai.com`, no cae en spam y «Responder» va al visitante.
 - [ ] **Fecha de los textos legales** (`fechaActualizacion` en `src/lib/empresa.ts`) correcta.
 - [ ] **HTTPS:** candado en `https://scilaai.com` y `www.scilaai.com` redirige a `scilaai.com`.
 - [ ] **Móvil:** portada, Discovery y formulario revisados en un teléfono real.
-- [ ] *(Opcional)* **Umami** cuenta las visitas.
+- [ ] *(Opcional)* **Umami** cuenta las visitas, y las políticas de privacidad y de cookies ya lo explican.
 
 ## Después de publicar
 
