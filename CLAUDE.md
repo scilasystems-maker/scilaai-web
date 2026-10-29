@@ -26,7 +26,9 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
     - Lighthouse móvil medido en producción con el eclipse: rendimiento 96. Si una mejora lo baja de 90, se simplifica.
 - **Despliegue:** VPS de Hostinger con EasyPanel. `output: "standalone"`, Dockerfile multi-etapa con Node (no nginx: la web tiene rutas de servidor). No usar Vercel.
   - Guía paso a paso: `docs/despliegue.md`.
-  - El dominio (sus DNS) y el correo están en **IONOS**, no en Hostinger (comprobado en sus registros DNS el 29-10-2026). El formulario envía por el SMTP de IONOS (`smtp.ionos.es`).
+  - **Hoy el dominio (sus DNS) y el correo siguen en IONOS** (comprobado en sus registros DNS el 29-10-2026): el formulario envía por el SMTP de IONOS (`smtp.ionos.es`). Está previsto pasarlos a Hostinger. Los pasos 6 a 8 de `docs/despliegue.md` ya dan por hecho que el dominio está allí: no se adaptan a IONOS. Al migrar:
+    - `SMTP_HOST` pasa a `smtp.hostinger.com`: en EasyPanel, en `.env.example` y en `docs/despliegue.md`.
+    - En la política de privacidad, Hostinger sustituye a IONOS como proveedor de correo (y se actualiza `fechaActualizacion`).
   - `next.config.ts` define una Content-Security-Policy: cualquier servicio externo nuevo (vídeo, calendario, chat…) hay que añadirlo ahí o el navegador lo bloqueará.
 
 ## Entorno de desarrollo
@@ -263,10 +265,10 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - Enlaces: Privacidad · Aviso legal · Cookies · Contacto.
 - **Cookies y analítica:** la web no usa cookies ni analítica, y no lleva aviso de cookies. El código está preparado para Umami autoalojado y sin cookies (se activa con dos variables al compilar: paso 8 de `docs/despliegue.md`), pero antes de activarlo hay que actualizar la política de privacidad y la de cookies, que hoy dicen que no se miden las visitas. Si algún día se añaden cookies no técnicas, habrá que poner un aviso con Aceptar / Rechazar / Configurar, las tres con la misma visibilidad.
 - **Textos legales:** viven en `docs/legal/*.md` y toman los datos de la empresa de `src/lib/empresa.ts` con marcas como `{{TITULAR}}` (una marca desconocida rompe la compilación). Nunca inventar datos: preguntar.
-  - Los datos legales ya están: titular (SCILA ARTIFICIAL INTELLIGENCE, S.L.), denominación completa, nombre comercial, CIF, domicilio social, correo y teléfono. El nombre comercial figura como «ScilaAI», sin espacio, tal como lo dio la empresa: solo en ese campo de los textos legales; la marca en la web sigue siendo «Scila AI».
+  - Los datos legales ya están: titular (SCILA ARTIFICIAL INTELLIGENCE, S.L.), denominación completa, nombre comercial, CIF, domicilio social, correo y teléfono. El nombre comercial es «ScilaAI», sin espacio (confirmado por la empresa), y solo se usa en los textos legales; en el resto de la web, la marca sigue siendo «Scila AI».
   - **La inscripción en el Registro Mercantil sigue en trámite.** Hoy pone «En trámite de inscripción en el Registro Mercantil de Murcia» (`datosRegistrales`). Cuando se tenga, sustituirlo por tomo, folio, hoja e inscripción, y actualizar `fechaActualizacion`.
   - El teléfono (641 42 97 38) solo aparece en el aviso legal y en la política de privacidad. No añadirlo en ninguna otra parte de la web sin preguntar.
-  - La política de privacidad nombra como encargados del tratamiento a Hostinger (alojamiento) y a IONOS (correo). Hay que actualizarla si cambia alguno, si se conecta el CRM del panel, si se activa la analítica o si se activa la fase B de Scila Intelligent.
+  - La política de privacidad nombra como encargados del tratamiento a Hostinger (alojamiento) y a IONOS (correo, hasta la migración a Hostinger: ver *Despliegue*). Hay que actualizarla si cambia alguno, si se conecta el CRM del panel, si se activa la analítica o si se activa la fase B de Scila Intelligent.
 
 ---
 

@@ -16,7 +16,12 @@ Ten a mano:
 - **La IP del VPS.** En hPanel: *VPS* → tu servidor → en el resumen aparece la dirección IPv4 (cuatro números separados por puntos).
 - **Acceso a EasyPanel.** Desde hPanel (botón para gestionar el panel del VPS) o en `http://IP-DEL-VPS:3000`.
 - **El repositorio:** [github.com/scilasystems-maker/scilaai-web](https://github.com/scilasystems-maker/scilaai-web) (privado), rama `main`.
-- **La contraseña del buzón `clientes@scilaai.com`**, que es el que envía los mensajes del formulario. El correo de scilaai.com está en IONOS: su servidor de salida (SMTP) es `smtp.ionos.es` y el puerto, `465`.
+- **La contraseña del buzón `clientes@scilaai.com`**, que es el que envía los mensajes del formulario. Hoy el correo de scilaai.com está en IONOS: su servidor de salida (SMTP) es `smtp.ionos.es` y el puerto, `465`.
+
+> **Hoy el dominio y el correo siguen en IONOS.** Está previsto pasarlos a Hostinger: los pasos 6 a 8 dan por hecho que el dominio ya está allí. Mientras tanto, el formulario envía por el SMTP de IONOS (`smtp.ionos.es`). Cuando se migre:
+>
+> 1. Cambia `SMTP_HOST` a `smtp.hostinger.com` en EasyPanel (**Environment**) y pulsa **Deploy**. Cámbialo también en el paso 3 de esta guía y en `.env.example`.
+> 2. En la política de privacidad (`docs/legal/privacidad.md`), sustituye IONOS por Hostinger como proveedor de correo. Actualiza la fecha de los textos legales (`fechaActualizacion` en `src/lib/empresa.ts`) y vuelve a desplegar.
 
 ---
 
@@ -65,7 +70,7 @@ CONTACTO_DESTINO=clientes@scilaai.com
 
 | Variable | Qué es |
 |---|---|
-| `SMTP_HOST` | Servidor de correo saliente de IONOS. |
+| `SMTP_HOST` | Servidor de correo saliente: hoy, el de IONOS. Tras la migración a Hostinger, `smtp.hostinger.com`. |
 | `SMTP_PORT` | `465` (conexión cifrada SSL). Usa `587` solo si tu proveedor lo pide. |
 | `SMTP_USER` | Buzón que envía los mensajes del formulario: `clientes@scilaai.com`, el único correo de la empresa. También es el remitente. |
 | `SMTP_PASS` | Contraseña de ese buzón. Solo vive en EasyPanel, nunca en el código. |
