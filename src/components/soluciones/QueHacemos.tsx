@@ -1,54 +1,106 @@
-import { Recorrido, type Paso } from "./Recorrido";
+import { Instrument_Serif } from "next/font/google";
+import { Flecha } from "@/components/Flecha";
+import { CargadorPasos } from "./CargadorPasos";
+import { PALABRAS, PASOS } from "./datos";
 import styles from "./QueHacemos.module.css";
 
-const PASOS: Paso[] = [
-  {
-    titulo: "Detectamos",
-    texto:
-      "Identificamos tareas repetitivas y procesos que consumen recursos.",
-  },
-  {
-    titulo: "Diseñamos",
-    texto:
-      "Creamos una solución de inteligencia artificial adaptada a las necesidades reales del negocio.",
-  },
-  {
-    titulo: "Automatizamos",
-    texto:
-      "Conectamos la solución con el proceso de trabajo para que pueda funcionar de forma automatizada.",
-  },
-];
+// Solo para la palabra del tambor, y solo en esta página. No se precarga:
+// queda bajo la portada y no debe competir con lo que se ve al entrar.
+const serif = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  preload: false,
+});
 
-// 02 · Qué hacemos (#soluciones)
+// 02 · Qué hacemos (#soluciones). El HTML sale completo del servidor y la
+// coreografía (coreografia.ts) se engancha a él después de cargar la página.
 export function QueHacemos() {
   return (
     <section
       id="soluciones"
       aria-labelledby="soluciones-titulo"
-      className={styles.seccion}
+      className={`${styles.seccion} ${serif.variable}`}
     >
-      <div className={`contenedor ${styles.contenido}`}>
-        <header className={styles.encabezado}>
-          <p className="text-xs font-medium tracking-[0.24em] text-gris uppercase sm:text-[0.8125rem]">
-            01 — Nuestra forma de trabajar
-          </p>
-          <h2
-            id="soluciones-titulo"
-            className={`mt-6 max-w-[20ch] font-display text-[clamp(2rem,1.25rem+2.4vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-blanco ${styles.titulo}`}
-          >
-            {/* Cada frase empieza en su propia línea */}
-            No necesitas adaptarte a una herramienta.{" "}
-            <span className="block">La tecnología debe adaptarse a ti.</span>
-          </h2>
-          <p className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-gris sm:text-lg">
-            Analizamos cómo trabaja tu empresa y diseñamos sistemas de IA que se
-            integran en tus procesos para reducir tareas manuales, ahorrar
-            tiempo y mejorar la operativa.
-          </p>
-        </header>
-
-        <Recorrido pasos={PASOS} />
+      <div className={styles.intro}>
+        <p className={styles.ante}>
+          <b>01</b> — Nuestra forma de trabajar
+        </p>
+        <h2 id="soluciones-titulo" className={styles.titular}>
+          <span className={styles.linea}>No necesitas adaptarte</span>{" "}
+          <span className={styles.linea}>a una herramienta.</span>{" "}
+          <span className={`${styles.linea} ${styles.final}`}>
+            <span className={styles.apagada}>
+              La tecnología debe adaptarse a
+            </span>{" "}
+            {/* Prisma de cuatro caras: se lee la palabra de `lector` */}
+            <span className={styles.tambor} aria-hidden="true">
+              <span className={styles.prisma}>
+                {PALABRAS.map((palabra) => (
+                  <span key={palabra} className={styles.cara}>
+                    <span className={styles.palabra}>{palabra}</span>
+                  </span>
+                ))}
+              </span>
+              <span className={styles.rayo} />
+              <span className={`${styles.palabra} ${styles.mide}`} />
+            </span>
+            <span className={styles.lector}>{PALABRAS.at(-1)}.</span>
+          </span>
+        </h2>
+        <p className={styles.bajada}>
+          Analizamos cómo trabaja tu empresa y diseñamos sistemas de IA que se
+          integran en tus procesos para reducir tareas manuales, ahorrar tiempo
+          y mejorar la operativa.
+        </p>
       </div>
+
+      <CargadorPasos className={styles.pasos}>
+        {/* Los pasos como texto, para lectores de pantalla y buscadores. Sin
+            JavaScript sustituyen a la escena. */}
+        <ol className={styles.lista}>
+          {PASOS.map((paso) => (
+            <li key={paso.titulo}>
+              <h3>{paso.titulo}</h3>
+              <p>{paso.texto}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className={styles.escena}>
+          <div className={styles.luz} aria-hidden="true">
+            <div className={styles.haz}>
+              <i />
+            </div>
+            <div className={styles.nucleo}>
+              <i />
+            </div>
+            <canvas className={styles.polvo} />
+          </div>
+
+          <div className={styles.contenido}>
+            {/* Letra a letra y palabra a palabra: solo visual */}
+            <p className={styles.tit} aria-hidden="true" />
+            <p className={styles.txt} aria-hidden="true" />
+            <a href="#contacto" className={styles.cta} tabIndex={-1}>
+              <span>
+                Hablemos
+                <Flecha className="size-3.5" />
+              </span>
+            </a>
+          </div>
+
+          <nav className={styles.riel} aria-label="Pasos">
+            <i className={styles.relleno} />
+            {PASOS.map((paso) => (
+              <button key={paso.titulo} type="button">
+                {paso.titulo}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </CargadorPasos>
     </section>
   );
 }

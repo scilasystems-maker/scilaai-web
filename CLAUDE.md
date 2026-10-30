@@ -14,9 +14,10 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 
 - **Next.js** (App Router) + **TypeScript** en modo estricto
 - **Tailwind CSS** para estilos; los tokens de diseño se definen una sola vez
-- **Motion** (antes Framer Motion) para animaciones
+- **Motion** (antes Framer Motion) para animaciones. Hoy no lo importa ningún componente.
+- **GSAP + ScrollTrigger** desde npm, solo en «Qué hacemos» (`#soluciones`), en un archivo aparte que se descarga después de la página
 - **Zod** para validar todo lo que entra en las rutas de API y todo lo que devuelve la IA
-- **Fuentes:** Sora e Inter mediante `next/font`, servidas desde nuestro propio dominio. Nunca se cargan fuentes desde un CDN externo (RGPD).
+- **Fuentes:** Sora e Inter mediante `next/font`, servidas desde nuestro propio dominio. Nunca se cargan fuentes desde un CDN externo (RGPD). Instrument Serif cursiva, igual pero solo en la palabra que gira de «Qué hacemos»: se declara en `QueHacemos.tsx`, sin precarga.
 - **Sin 3D (Three.js / React Three Fiber)** salvo autorización expresa. Los efectos visuales se hacen con CSS, SVG o canvas ligero.
   - **Excepción autorizada: Three.js en Scila Intelligent** (sección 02, `#intelligent`), y solo ahí. Desde npm (imports de `three/examples/jsm`: `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `ShaderPass`), sin React Three Fiber, con estas condiciones:
     - Carga diferida en dos archivos aparte: la experiencia (menú, mapa y escena) se descarga cuando la sección está a una pantalla; Three.js, cuando la experiencia se monta. Nada de esto entra en la carga inicial.
@@ -51,8 +52,8 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 | `azul` | `#4F6BFF` | **Solo** para degradados y resplandores junto al violeta. |
 | `magenta` | `#E5336E` | Resplandor de acento en la esquina inferior derecha de la portada (junto al `rojo`). En la escena de Scila Intelligent, lo que necesita a una persona: la burbuja del equipo, los avisos de revisión, el dato dudoso y las iniciales del contacto; y unas pocas partículas de la tinta (3,5 %). Nunca en textos. |
 | `purpura` | `#8B3DFF` | Púrpura eléctrico de la luz de la portada. **Solo** en la luz de la portada, los botones de cristal, la imagen para redes y, en la escena de Scila Intelligent, los degradados de la burbuja del equipo y de las iniciales del contacto. |
-| `lavanda` | `#CDBDFF` | Brillos: la línea del cuenco, el halo del núcleo de luz y los bordes de los botones de cristal. En Scila Intelligent: el proceso elegido bajo el titular, los nombres de las ramas, los títulos de las indicaciones, los bordes de las piezas de la escena y parte de la tinta. |
-| `cian` | `#72E1FF` | La luz de Scila Intelligent: el paso activo y lo ya procesado (halo de los nodos, luz compartida entre nodo y elemento, datos detectados, rótulo del ejemplo, explicación de un nodo), la corona del eclipse junto al violeta y el azul, y parte de la tinta. Fuera de esa sección, nunca. |
+| `lavanda` | `#CDBDFF` | Brillos: la línea del cuenco, el halo del núcleo de luz y los bordes de los botones de cristal. En Scila Intelligent: el proceso elegido bajo el titular, los nombres de las ramas, los títulos de las indicaciones, los bordes de las piezas de la escena y parte de la tinta. En «Qué hacemos»: el final del degradado de los títulos de los pasos y el borde de su botón. |
+| `cian` | `#72E1FF` | La luz de Scila Intelligent: el paso activo y lo ya procesado (halo de los nodos, luz compartida entre nodo y elemento, datos detectados, rótulo del ejemplo, explicación de un nodo), la corona del eclipse junto al violeta y el azul, y parte de la tinta. En «Qué hacemos»: la línea de luz del tambor, el «01» del antetítulo, el núcleo del haz y la barra de pasos. En ningún otro sitio. |
 | `rojo` | `#FF4538` | **Solo** en el resplandor de la esquina inferior derecha de la portada (nace en el borde y se abre en `magenta`) y en la imagen para redes. Nunca en textos, botones ni bordes. |
 | `blanco` | `#F5F5F7` | Titulares y textos importantes. |
 | `gris` | `#8E8E9A` | Textos secundarios. |
@@ -71,6 +72,8 @@ Solo en la escena de Scila Intelligent (vienen del prototipo aprobado):
 
 Los shaders del eclipse y de la tinta (`sombreadores.ts`, copiados de la referencia) llevan sus colores escritos: violeta, azul, lavanda, magenta y el cian de la referencia (`#6FE3FF`, casi el nuestro). Si cambian esos tokens, hay que cambiarlos también allí.
 
+«Qué hacemos» usa dos valores de su referencia en lugar de los tokens, declarados en `QueHacemos.module.css`: el mismo cian `#6FE3FF` y un gris algo más claro, `#9A9AA8`.
+
 - El violeta se funde suavemente con el azul en degradados muy oscuros.
 - No usar el típico degradado morado-azul a pantalla completa. La luz intensa es exclusiva de la portada y vive dentro del cuenco; en el resto de la web el violeta solo aparece en puntos concretos para dar profundidad.
 - Comprobar el contraste del texto (mínimo WCAG AA). Detrás de texto blanco, la luz puede ser púrpura saturado (casi no tiene luminancia), pero nunca lavanda ni blanco.
@@ -80,7 +83,7 @@ Los shaders del eclipse y de la tinta (`sombreadores.ts`, copiados de la referen
 
 - **Titulares:** Sora, peso 600. Grandes, líneas cortas y mucho espacio alrededor.
 - **Textos y botones:** Inter. Los textos secundarios van más pequeños y en `gris`. Nada de párrafos largos.
-- Máximo dos familias tipográficas.
+- Máximo dos familias tipográficas. Única excepción: Instrument Serif cursiva en la palabra que gira de «Qué hacemos».
 
 ### Principios de diseño
 
@@ -117,7 +120,7 @@ Los shaders del eclipse y de la tinta (`sombreadores.ts`, copiados de la referen
 - `EfectosCristal.tsx` no toca el HTML de React: escribe sus variables como reglas en una hoja de estilos propia. Cambiar atributos de los botones antes de que la página se hidrate rompería la hidratación. También recoge los cristales que aparecen después (el cuadro de Discovery se descarga al acercarse a la sección).
 - Un contenedor con desenfoque o con opacidad (también animada) impide que el cristal vea lo que tiene detrás. Por eso la franja de la navegación es un elemento aparte y la entrada del botón principal se anima en el propio botón.
 - Al hacer scroll, la franja oscura de la navegación mantiene el contraste AA de los enlaces; sobre ella la refracción apenas se nota y el cristal se lee por los brillos.
-- Los demás botones de la web (formulario, página 404) siguen siendo blancos. «Estudiar esta automatización ↗», en el resumen de Scila Intelligent, es una píldora azul translúcida, como en el prototipo.
+- Los demás botones de la web (formulario, página 404) siguen siendo blancos. «Estudiar esta automatización ↗», en el resumen de Scila Intelligent, es una píldora azul translúcida, como en el prototipo. «Hablemos ↗», en la escena de «Qué hacemos», es una píldora violeta, como en su referencia.
 
 ### Responsive
 
@@ -158,15 +161,35 @@ Los shaders del eclipse y de la tinta (`sombreadores.ts`, copiados de la referen
 
 ### 02 · Qué hacemos (`#soluciones`)
 
-- Fondo `noche`. Texto a la izquierda y composición gráfica a la derecha.
+- **Referencia exacta** (aprobada): **`docs/referencias/forma-de-trabajar.html`**. Ante cualquier duda, manda ella. De ella se descartan la píldora «Ejemplo», la sección final de relleno y sus pasos 03 y 04, que son inventados.
+- Fondo `negro`: enlaza sin costura con la portada y con Scila Intelligent.
 - Antetítulo: `01 — NUESTRA FORMA DE TRABAJAR`
 - Titular: **No necesitas adaptarte a una herramienta. La tecnología debe adaptarse a ti.**
 - Texto: Analizamos cómo trabaja tu empresa y diseñamos sistemas de IA que se integran en tus procesos para reducir tareas manuales, ahorrar tiempo y mejorar la operativa.
-- Tres pasos:
-  - **01. Detectamos** — Identificamos tareas repetitivas y procesos que consumen recursos.
-  - **02. Diseñamos** — Creamos una solución de inteligencia artificial adaptada a las necesidades reales del negocio.
-  - **03. Automatizamos** — Conectamos la solución con el proceso de trabajo para que pueda funcionar de forma automatizada.
-- **Visual:** líneas luminosas que conectan puntos dispersos y se ordenan en un flujo. Se iluminan progresivamente al hacer scroll.
+- Tres pasos (`datos.ts`). Ningún número en ellos: ni contador, ni número de fondo, ni en la barra.
+  - **Detectamos** — Identificamos tareas repetitivas y procesos que consumen recursos.
+  - **Diseñamos** — Creamos una solución de inteligencia artificial adaptada a las necesidades reales del negocio.
+  - **Automatizamos** — Conectamos la solución con el proceso de trabajo para que pueda funcionar de forma automatizada.
+
+**Palabra que gira** (`tambor.ts`)
+- «La tecnología debe adaptarse a» y un prisma CSS de cuatro caras: tu empresa → tus procesos → tu equipo → ti. Empieza en «ti». Sin caja ni marco: la palabra en cromo y, debajo, la línea de luz que se recoge mientras gira.
+- Ritmo de la referencia: cada cambio dura 2 s (giro de 1,1 s con `expo.inOut`) y después la palabra sigue 1,9 s, o 3,4 s si es «ti». Solo cambia con el titular en pantalla: el primer cambio llega a los 2,2 s de verlo.
+- El tambor es `aria-hidden`: los lectores de pantalla leen la frase entera con la palabra actual.
+- El bucle del tambor queda fuera del contexto de GSAP (el contexto guarda todo lo que se crea en él y crecería sin fin) y se para a mano al desmontar.
+
+**Escena fija** (`coreografia.ts`, `polvo.ts`)
+- Fijada con el `pin` de ScrollTrigger durante 3,4 pantallas; cada tercio del recorrido es un paso. El alto lo reserva el CSS (`.pasos`, con `pinSpacing: false`): la página mide lo mismo antes y después de cargar GSAP y los enlaces a `#contacto` caen en su sitio.
+- **Carga (`CargadorPasos.tsx`):** GSAP se descarga cuando el navegador queda libre y los pins se crean con la página quieta. Crear un `pin` obliga a ScrollTrigger a llevar la página a 0 y devolverla, y eso corta el scroll suave de los enlaces que cruzan la escena. Por lo mismo, se usa `ScrollTrigger.refresh(true)`, que espera a que acabe el scroll. Lighthouse móvil en local: 93-94 con GSAP, 94 sin él (unos 35 ms más de TBT).
+- **Empuje:** entre `top 95%` y `top top` de `.pasos` (scrub 0,7), el titular sube un 22 % de pantalla, se encoge, se desenfoca y se apaga mientras el paso sube hasta su sitio. El primer paso se forma a `top 82%`.
+- **Cola:** el scroll solo marca el paso objetivo. Las transiciones se reproducen una a una y enteras, pasando por los intermedios; con pasos pendientes, a 1,6x. Quien llega desde arriba siempre empieza por el primer paso, aunque baje de golpe. `timeScale()` se aplica al final: sobre un timeline vacío lo da por terminado y un `.call()` añadido después no llega a ejecutarse.
+- **Haz:** `.luz > .haz, .nucleo` y el lienzo del polvo. El desenfoque va en el contenedor y el `clip-path` en el `<i>`; la máscara de `.luz` lo difumina arriba y abajo (sin cortes rectos: salto máximo de 1,4 niveles entre filas). El color cambia por paso (`--c1`, `--c2`).
+- **Polvo:** 110 motas en escritorio y 60 en móvil, densidad máxima 2, en pausa fuera de pantalla. Cada mota estampa un sello ya pintado: es más barato que un degradado por mota y cuadro.
+- **Títulos:** letras que llegan desde posiciones 3D aleatorias y se dispersan hacia arriba. Tamaño `clamp(34px, 11.5vw, 136px)`: «Automatizamos» mide 7,55 em y así cabe en una línea desde 320 px. El margen de `.letra` evita que el espaciado negativo corte el pie de la «A», porque el degradado solo se pinta dentro de la caja de cada letra.
+- **Barra:** nombres de los pasos, relleno de progreso y puntos. Pulsar un paso desplaza hasta él. Las etiquetas apagadas van al 50 % de blanco para cumplir AA (4,99:1; la referencia, con 45 %, se quedaba en 4,2:1).
+- **«Hablemos ↗»:** con el último paso ya formado y más del 90 % de recorrido, crece desde un punto y se alarga. Lleva a `#contacto`.
+- Los pasos también están como lista en el HTML del servidor, para lectores de pantalla y buscadores; la escena es `aria-hidden`. Sin JavaScript (`@media (scripting: none)`) la lista sustituye a la escena.
+- Con `prefers-reduced-motion`: sin empuje, sin vuelos de letras ni giros. Los cambios son un fundido simple, también el de la palabra, y el polvo se dibuja una vez, quieto.
+- `styles.x` sale `undefined` si la clase no tiene reglas en el CSS, y TypeScript no lo avisa: toda clase que busque el código tiene que estar definida en `QueHacemos.module.css`.
 
 ### 03 · Scila Intelligent (`#intelligent`)
 
