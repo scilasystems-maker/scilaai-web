@@ -53,7 +53,7 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
 | `magenta` | `#E5336E` | Resplandor de acento en la esquina inferior derecha de la portada (junto al `rojo`). En la escena de Scila Intelligent, lo que necesita a una persona: la burbuja del equipo, los avisos de revisión, el dato dudoso y las iniciales del contacto; y unas pocas partículas de la tinta (3,5 %). Nunca en textos. |
 | `purpura` | `#8B3DFF` | Púrpura eléctrico de la luz de la portada. **Solo** en la luz de la portada, los botones de cristal, la imagen para redes y, en la escena de Scila Intelligent, los degradados de la burbuja del equipo y de las iniciales del contacto. |
 | `lavanda` | `#CDBDFF` | Brillos: la línea del cuenco, el halo del núcleo de luz y los bordes de los botones de cristal. En Scila Intelligent: el proceso elegido bajo el titular, los nombres de las ramas, los títulos de las indicaciones, los bordes de las piezas de la escena y parte de la tinta. En «Qué hacemos»: el final del degradado de los títulos de los pasos y el borde de su botón. |
-| `cian` | `#72E1FF` | La luz de Scila Intelligent: el paso activo y lo ya procesado (halo de los nodos, luz compartida entre nodo y elemento, datos detectados, rótulo del ejemplo, explicación de un nodo), la corona del eclipse junto al violeta y el azul, y parte de la tinta. En «Qué hacemos»: la línea de luz del tambor, el «01» del antetítulo, el núcleo del haz y la barra de pasos. En ningún otro sitio. |
+| `cian` | `#72E1FF` | La luz de Scila Intelligent: el paso activo y lo ya procesado (halo de los nodos, luz compartida entre nodo y elemento, datos detectados, rótulo del ejemplo, explicación de un nodo), la corona del eclipse junto al violeta y el azul, y parte de la tinta. En «Qué hacemos»: la línea de luz del tambor, el «01» del antetítulo y el núcleo del haz. En ningún otro sitio. |
 | `rojo` | `#FF4538` | **Solo** en el resplandor de la esquina inferior derecha de la portada (nace en el borde y se abre en `magenta`) y en la imagen para redes. Nunca en textos, botones ni bordes. |
 | `blanco` | `#F5F5F7` | Titulares y textos importantes. |
 | `gris` | `#8E8E9A` | Textos secundarios. |
@@ -161,12 +161,12 @@ Los shaders del eclipse y de la tinta (`sombreadores.ts`, copiados de la referen
 
 ### 02 · Qué hacemos (`#soluciones`)
 
-- **Referencia exacta** (aprobada): **`docs/referencias/forma-de-trabajar.html`**. Ante cualquier duda, manda ella. De ella se descartan la píldora «Ejemplo», la sección final de relleno y sus pasos 03 y 04, que son inventados.
+- **Referencia exacta** (aprobada): **`docs/referencias/forma-de-trabajar.html`**. Ante cualquier duda, manda ella. De ella se descartan la píldora «Ejemplo», la sección final de relleno, sus pasos 03 y 04, que son inventados, y la barra de pasos de abajo. Su titular tampoco se copia: lleva el tamaño de la portada.
 - Fondo `negro`: enlaza sin costura con la portada y con Scila Intelligent.
 - Antetítulo: `01 — NUESTRA FORMA DE TRABAJAR`
-- Titular: **No necesitas adaptarte a una herramienta. La tecnología debe adaptarse a ti.**
+- Titular: **No necesitas adaptarte a una herramienta. La tecnología debe adaptarse a ti.** Mismo tamaño, interlineado y espaciado que el titular de la portada (`Portada.tsx`): los valores están repetidos en `QueHacemos.module.css`, y si cambian en un sitio hay que cambiarlos en el otro. Da 64 px en escritorio y 40 px en móvil. Con `text-wrap: balance`, como el de la portada, para que no quede una «a» sola en una línea.
 - Texto: Analizamos cómo trabaja tu empresa y diseñamos sistemas de IA que se integran en tus procesos para reducir tareas manuales, ahorrar tiempo y mejorar la operativa.
-- Tres pasos (`datos.ts`). Ningún número en ellos: ni contador, ni número de fondo, ni en la barra.
+- Tres pasos (`datos.ts`). Ningún número en ellos: ni contador ni número de fondo.
   - **Detectamos** — Identificamos tareas repetitivas y procesos que consumen recursos.
   - **Diseñamos** — Creamos una solución de inteligencia artificial adaptada a las necesidades reales del negocio.
   - **Automatizamos** — Conectamos la solución con el proceso de trabajo para que pueda funcionar de forma automatizada.
@@ -178,14 +178,14 @@ Los shaders del eclipse y de la tinta (`sombreadores.ts`, copiados de la referen
 - El bucle del tambor queda fuera del contexto de GSAP (el contexto guarda todo lo que se crea en él y crecería sin fin) y se para a mano al desmontar.
 
 **Escena fija** (`coreografia.ts`, `polvo.ts`)
-- Fijada con el `pin` de ScrollTrigger durante 3,4 pantallas; cada tercio del recorrido es un paso. El alto lo reserva el CSS (`.pasos`, con `pinSpacing: false`): la página mide lo mismo antes y después de cargar GSAP y los enlaces a `#contacto` caen en su sitio.
-- **Carga (`CargadorPasos.tsx`):** GSAP se descarga cuando el navegador queda libre y los pins se crean con la página quieta. Crear un `pin` obliga a ScrollTrigger a llevar la página a 0 y devolverla, y eso corta el scroll suave de los enlaces que cruzan la escena. Por lo mismo, se usa `ScrollTrigger.refresh(true)`, que espera a que acabe el scroll. Lighthouse móvil en local: 93-94 con GSAP, 94 sin él (unos 35 ms más de TBT).
+- Fijada con el `pin` de ScrollTrigger durante 2,6 pantallas; cada tercio del recorrido es un paso, y cada paso dura lo mismo que en la referencia (allí, 3,4 pantallas entre cuatro). Los pasos pasan solos con el scroll. El alto lo reserva el CSS (`.pasos`, con `pinSpacing: false`): la página mide lo mismo antes y después de cargar GSAP y los enlaces a `#contacto` caen en su sitio.
+- **Carga (`CargadorPasos.tsx`):** GSAP se descarga cuando el navegador queda libre y los pins se crean con la página quieta. Crear un `pin` obliga a ScrollTrigger a llevar la página a 0 y devolverla, y eso corta el scroll suave de los enlaces que cruzan la escena. Por lo mismo, se usa `ScrollTrigger.refresh(true)`, que espera a que acabe el scroll. Lighthouse móvil en local: 96. GSAP cuesta en torno a 1 punto y 35 ms de TBT.
 - **Empuje:** entre `top 95%` y `top top` de `.pasos` (scrub 0,7), el titular sube un 22 % de pantalla, se encoge, se desenfoca y se apaga mientras el paso sube hasta su sitio. El primer paso se forma a `top 82%`.
+- **Hueco antes del primer paso:** medido desde el final del subtítulo hasta el título del paso, a mitad del empuje: 258 px a 1440 (referencia, 276) y 360 a 390 (referencia, 359). En móvil, el `padding-bottom: 14vh` de `.intro` compensa el `margin-top: -14vh` de `.pasos`: la escena empieza justo bajo el subtítulo, que se lee entero antes de que empiece el empuje. Si cambia el titular, hay que volver a medirlo.
 - **Cola:** el scroll solo marca el paso objetivo. Las transiciones se reproducen una a una y enteras, pasando por los intermedios; con pasos pendientes, a 1,6x. Quien llega desde arriba siempre empieza por el primer paso, aunque baje de golpe. `timeScale()` se aplica al final: sobre un timeline vacío lo da por terminado y un `.call()` añadido después no llega a ejecutarse.
 - **Haz:** `.luz > .haz, .nucleo` y el lienzo del polvo. El desenfoque va en el contenedor y el `clip-path` en el `<i>`; la máscara de `.luz` lo difumina arriba y abajo (sin cortes rectos: salto máximo de 1,4 niveles entre filas). El color cambia por paso (`--c1`, `--c2`).
 - **Polvo:** 110 motas en escritorio y 60 en móvil, densidad máxima 2, en pausa fuera de pantalla. Cada mota estampa un sello ya pintado: es más barato que un degradado por mota y cuadro.
 - **Títulos:** letras que llegan desde posiciones 3D aleatorias y se dispersan hacia arriba. Tamaño `clamp(34px, 11.5vw, 136px)`: «Automatizamos» mide 7,55 em y así cabe en una línea desde 320 px. El margen de `.letra` evita que el espaciado negativo corte el pie de la «A», porque el degradado solo se pinta dentro de la caja de cada letra.
-- **Barra:** nombres de los pasos, relleno de progreso y puntos. Pulsar un paso desplaza hasta él. Las etiquetas apagadas van al 50 % de blanco para cumplir AA (4,99:1; la referencia, con 45 %, se quedaba en 4,2:1).
 - **«Hablemos ↗»:** con el último paso ya formado y más del 90 % de recorrido, crece desde un punto y se alarga. Lleva a `#contacto`.
 - Los pasos también están como lista en el HTML del servidor, para lectores de pantalla y buscadores; la escena es `aria-hidden`. Sin JavaScript (`@media (scripting: none)`) la lista sustituye a la escena.
 - Con `prefers-reduced-motion`: sin empuje, sin vuelos de letras ni giros. Los cambios son un fundido simple, también el de la palabra, y el polvo se dibuja una vez, quieto.

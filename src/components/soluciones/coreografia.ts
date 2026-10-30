@@ -46,8 +46,6 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
     const texto = pieza(styles.txt);
     const cta = pieza<HTMLAnchorElement>(styles.cta);
     const etiquetaCta = cta.firstElementChild!;
-    const relleno = pieza(styles.relleno);
-    const botones = [...pieza(styles.riel).querySelectorAll("button")];
 
     const tambor = iniciarTambor(seccion, quieto);
     const pararPolvo = iniciarPolvo(pieza<HTMLCanvasElement>(styles.polvo), quieto);
@@ -89,10 +87,6 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
         "--c2": datos.nucleo,
         duration: 1.2 / prisa,
         ease: "power2.out",
-      });
-      botones.forEach((boton, k) => {
-        boton.setAttribute("aria-current", k === i ? "step" : "false");
-        boton.classList.toggle(styles.hecho, k < i);
       });
 
       // Sin salida que animar, el paso entra directamente
@@ -224,7 +218,7 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
 
     // El alto de la escena fija lo reserva el CSS (.pasos): sin relleno de
     // GSAP, la página no cambia de tamaño al cargar esto
-    const fijado = ScrollTrigger.create({
+    ScrollTrigger.create({
       trigger: pasos,
       start: "top top",
       end: () => `+=${pasos.offsetHeight - escena.offsetHeight}`,
@@ -234,25 +228,8 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       onUpdate: seguro((yo: ScrollTrigger) => {
         progreso = yo.progress;
         pedir(Math.min(ULTIMO, Math.floor(yo.progress * PASOS.length * 0.999)));
-        relleno.style.width = `${(yo.progress * 100).toFixed(2)}%`;
         revisarCta();
       }),
-    });
-
-    // Cada botón de la barra lleva al principio de su tramo
-    const oyentes = new AbortController();
-    botones.forEach((boton, i) => {
-      boton.addEventListener(
-        "click",
-        () => {
-          const tramo = Math.min(0.95, (i + 0.15) / PASOS.length);
-          window.scrollTo({
-            top: fijado.start + (fijado.end - fijado.start) * tramo,
-            behavior: quieto ? "auto" : "smooth",
-          });
-        },
-        { signal: oyentes.signal },
-      );
     });
 
     // El primer paso se forma al llegar a la escena
@@ -327,7 +304,6 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
     return () => {
       montado = false;
       ScrollTrigger.removeEventListener("refreshInit", tambor.medir);
-      oyentes.abort();
       tambor.parar();
       pararPolvo();
     };

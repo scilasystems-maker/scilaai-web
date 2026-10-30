@@ -90,15 +90,6 @@ export function QueHacemos() {
               </span>
             </a>
           </div>
-
-          <nav className={styles.riel} aria-label="Pasos">
-            <i className={styles.relleno} />
-            {PASOS.map((paso) => (
-              <button key={paso.titulo} type="button">
-                {paso.titulo}
-              </button>
-            ))}
-          </nav>
         </div>
       </CargadorPasos>
     </section>
