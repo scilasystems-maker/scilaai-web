@@ -2,6 +2,16 @@
 // llegar: «La tecnología debe adaptarse a ti».
 export const PALABRAS = ["tu empresa", "tus procesos", "tu equipo", "ti"];
 
+// Recorrido de la escena fija, en pantallas de scroll. Los pasos se reparten en
+// TRAMO (así cada uno dura lo mismo que en la referencia). DESCANSO se añade
+// antes y después y alarga el primer paso y el último: sin él, la sección se
+// suelta nada más formarse «Automatizamos» y, al subir, «Detectamos».
+// RECORRIDO llega al CSS en el HTML (QueHacemos.tsx), así que ajustar DESCANSO
+// aquí basta: el alto de .pasos sale de este valor.
+export const TRAMO = 2.6;
+export const DESCANSO = 0.6;
+export const RECORRIDO = TRAMO + 2 * DESCANSO;
+
 // Pasos de la escena. `haz` y `nucleo` son el color de las dos capas de luz
 // (--c1 y --c2): los mismos que los pasos 1 a 3 de la referencia.
 export const PASOS = [

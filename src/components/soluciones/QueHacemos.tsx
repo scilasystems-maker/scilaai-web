@@ -1,7 +1,8 @@
+import type { CSSProperties } from "react";
 import { Instrument_Serif } from "next/font/google";
 import { Flecha } from "@/components/Flecha";
 import { CargadorPasos } from "./CargadorPasos";
-import { PALABRAS, PASOS } from "./datos";
+import { PALABRAS, PASOS, RECORRIDO } from "./datos";
 import styles from "./QueHacemos.module.css";
 
 // Solo para la palabra del tambor, y solo en esta página. No se precarga:
@@ -22,6 +23,7 @@ export function QueHacemos() {
       id="soluciones"
       aria-labelledby="soluciones-titulo"
       className={`${styles.seccion} ${serif.variable}`}
+      style={{ "--recorrido": RECORRIDO } as CSSProperties}
     >
       <div className={styles.intro}>
         <p className={styles.ante}>

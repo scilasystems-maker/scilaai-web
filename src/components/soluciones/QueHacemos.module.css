@@ -184,12 +184,12 @@
 
 /* ---------- 2 · Pasos ---------- */
 
-/* El tamaño se reserva aquí y no lo añade GSAP: 2,6 pantallas fijas, para que
-   cada uno de los tres pasos dure lo mismo que en la referencia. Así la página
-   mide lo mismo antes y después de cargar la coreografía. */
+/* El tamaño se reserva aquí y no lo añade GSAP: --recorrido son las pantallas
+   fijas (datos.ts) y llega en el HTML, en la sección. Así la página mide lo
+   mismo antes y después de cargar la coreografía. */
 .pasos {
   position: relative;
-  height: calc(100svh + 260vh);
+  height: calc(100svh + var(--recorrido) * 100vh);
   margin-top: -14vh;
 }
 

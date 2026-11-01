@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PASOS } from "./datos";
+import { DESCANSO, PASOS, RECORRIDO, TRAMO } from "./datos";
 import { iniciarPolvo } from "./polvo";
 import { iniciarTambor } from "./tambor";
 import styles from "./QueHacemos.module.css";
@@ -55,7 +55,8 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
     let paso = -1;
     let objetivo = -1;
     let enCurso = false;
-    let progreso = 0;
+    // Avance por el tramo de los pasos: 0 en el descanso inicial, 1 en el final
+    let tramo = 0;
     let ctaVisible = false;
 
     function pedir(i: number) {
@@ -186,9 +187,9 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       llegada.timeScale(prisa);
     }
 
-    // «Hablemos» aparece con el último paso ya formado y casi al final
+    // «Hablemos» aparece con el último paso ya formado, en el descanso final
     function revisarCta() {
-      verCta(paso === ULTIMO && !enCurso && progreso > 0.9);
+      verCta(paso === ULTIMO && !enCurso && tramo === 1);
     }
 
     // Crece desde un punto y se alarga
@@ -226,8 +227,8 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       pinSpacing: false,
       anticipatePin: 1,
       onUpdate: seguro((yo: ScrollTrigger) => {
-        progreso = yo.progress;
-        pedir(Math.min(ULTIMO, Math.floor(yo.progress * PASOS.length * 0.999)));
+        tramo = gsap.utils.clamp(0, 1, (yo.progress * RECORRIDO - DESCANSO) / TRAMO);
+        pedir(Math.min(ULTIMO, Math.floor(tramo * PASOS.length * 0.999)));
         revisarCta();
       }),
     });
