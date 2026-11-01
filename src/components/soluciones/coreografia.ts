@@ -1,6 +1,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DESCANSO, PASOS, RECORRIDO, TRAMO } from "./datos";
+import { iniciarFreno, type Sentido } from "./freno";
 import { iniciarPolvo } from "./polvo";
 import { iniciarTambor } from "./tambor";
 import styles from "./QueHacemos.module.css";
@@ -10,6 +11,11 @@ gsap.registerPlugin(ScrollTrigger);
 const ULTIMO = PASOS.length - 1;
 // Con pasos pendientes en la cola, las transiciones van más rápidas
 const PRISA = 1.6;
+// Con el freno puesto, más aún: así los tres pasos caben en sus 2,5 s aunque se
+// llegue al borde de golpe (1,9 s, más la pausa)
+const PRISA_FRENO = 2.6;
+// Lo que se ve el paso del extremo ya formado antes de soltar la escena, en ms
+const PAUSA_FRENO = 400;
 
 const azar = (minimo: number, maximo: number) =>
   minimo + Math.random() * (maximo - minimo);
@@ -58,6 +64,20 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
     // Avance por el tramo de los pasos: 0 en el descanso inicial, 1 en el final
     let tramo = 0;
     let ctaVisible = false;
+    // La transición en marcha, cuándo terminó de formarse el paso actual y si
+    // el freno está reteniendo la página
+    let linea: gsap.core.Timeline | undefined;
+    let serie = 0;
+    let formadoEn: number | null = null;
+    let retenido = false;
+
+    const ritmo = (prisa: number) => (retenido ? PRISA_FRENO : prisa);
+
+    function pendiente(sentido: Sentido) {
+      const extremo = sentido > 0 ? ULTIMO : 0;
+      if (paso !== extremo || enCurso || formadoEn === null) return true;
+      return performance.now() - formadoEn < PAUSA_FRENO;
+    }
 
     function pedir(i: number) {
       objetivo = i;
@@ -76,13 +96,17 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       // forma directamente el paso que toca.
       const primero = desdeArriba ? 0 : objetivo;
       const siguiente = paso < 0 ? primero : paso + Math.sign(objetivo - paso);
-      transicion(siguiente, objetivo !== siguiente ? PRISA : 1);
+      transicion(siguiente, ritmo(objetivo !== siguiente ? PRISA : 1));
     }
 
     function transicion(i: number, prisa: number) {
       const datos = PASOS[i];
       const primera = paso < 0;
       paso = i;
+      // Aquí y no al entrar: la llegada del paso anterior puede terminar
+      // durante la salida y no debe contar como que este ya está formado
+      serie += 1;
+      formadoEn = null;
       gsap.to(escena, {
         "--c1": datos.haz,
         "--c2": datos.nucleo,
@@ -95,7 +119,7 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
         entrar(i, prisa);
         return;
       }
-      gsap
+      linea = gsap
         .timeline()
         .to(
           titulo.children,
@@ -125,7 +149,7 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
           },
           0,
         )
-        .call(() => entrar(i, prisa), undefined, 0.42)
+        .call(() => entrar(i, ritmo(prisa)), undefined, 0.42)
         // Siempre lo último: en un timeline vacío, timeScale() lo da por
         // terminado y lo que se añade después puede no llegar a ejecutarse
         .timeScale(prisa);
@@ -135,7 +159,13 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       const { titulo: nombre, texto: descripcion } = PASOS[i];
       const letras = trocear(titulo, [...nombre], styles.letra);
       const palabras = trocear(texto, descripcion.split(/(\s+)/), styles.pal);
-      const llegada = gsap.timeline();
+      const esta = serie;
+      const llegada = gsap.timeline({
+        onComplete: () => {
+          if (esta === serie) formadoEn = performance.now();
+        },
+      });
+      linea = llegada;
 
       if (quieto) {
         llegada
@@ -219,7 +249,7 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
 
     // El alto de la escena fija lo reserva el CSS (.pasos): sin relleno de
     // GSAP, la página no cambia de tamaño al cargar esto
-    ScrollTrigger.create({
+    const pin = ScrollTrigger.create({
       trigger: pasos,
       start: "top top",
       end: () => `+=${pasos.offsetHeight - escena.offsetHeight}`,
@@ -232,6 +262,21 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
         revisarCta();
       }),
     });
+
+    const pararFreno = quieto
+      ? undefined
+      : iniciarFreno({
+          medidas: () => ({
+            inicio: pin.start,
+            fin: pin.end,
+            descanso: ((pin.end - pin.start) * DESCANSO) / RECORRIDO,
+          }),
+          pendiente,
+          alCambiar: (reteniendo) => {
+            retenido = reteniendo;
+            if (reteniendo) linea?.timeScale(PRISA_FRENO);
+          },
+        });
 
     // El primer paso se forma al llegar a la escena
     ScrollTrigger.create({
@@ -307,6 +352,7 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       ScrollTrigger.removeEventListener("refreshInit", tambor.medir);
       tambor.parar();
       pararPolvo();
+      pararFreno?.();
     };
   });
 
