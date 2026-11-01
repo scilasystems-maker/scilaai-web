@@ -10,7 +10,7 @@ export function smtpConfigurado() {
   return Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS && CONTACTO_DESTINO);
 }
 
-// Correo a clientes@scilaai.com, con Reply-To al visitante para contestarle
+// Correo a info@scilaai.com, con Reply-To al visitante para contestarle
 // directamente. Sin SMTP configurado (en desarrollo), el mensaje se escribe
 // en la consola del servidor para poder probar el formulario.
 const porCorreo: Destino = async (lead, texto) => {

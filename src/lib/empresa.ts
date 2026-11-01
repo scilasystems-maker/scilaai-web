@@ -12,9 +12,9 @@ export const EMPRESA = {
   datosRegistrales: "En trámite de inscripción en el Registro Mercantil de Murcia",
   // El único correo de la empresa: textos legales, contacto y destino del
   // formulario
-  email: "clientes@scilaai.com",
+  email: "info@scilaai.com",
   // Solo en el aviso legal y en la política de privacidad
   telefono: "641 42 97 38",
   // Fecha de la última actualización de los textos legales
-  fechaActualizacion: "29 de octubre de 2026",
+  fechaActualizacion: "1 de noviembre de 2026",
 };

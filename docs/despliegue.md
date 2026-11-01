@@ -26,7 +26,7 @@ Ten a mano:
 - **La IP del VPS.** En hPanel: *VPS* → tu servidor → en el resumen aparece la dirección IPv4 (cuatro números separados por puntos).
 - **Acceso a EasyPanel.** Desde hPanel (botón para gestionar el panel del VPS) o en `http://IP-DEL-VPS:3000`.
 - **El repositorio:** [github.com/scilasystems-maker/scilaai-web](https://github.com/scilasystems-maker/scilaai-web) (privado), rama `main`.
-- **La contraseña del buzón `clientes@scilaai.com`**, que es el que envía los mensajes del formulario. Hoy el correo de scilaai.com está en IONOS: su servidor de salida (SMTP) es `smtp.ionos.es` y el puerto, `465`.
+- **La contraseña del buzón `info@scilaai.com`**, que es el que envía los mensajes del formulario. Hoy el correo de scilaai.com está en IONOS: su servidor de salida (SMTP) es `smtp.ionos.es` y el puerto, `465`.
 
 > **Hoy el dominio y el correo siguen en IONOS.** Está previsto pasarlos a Hostinger: los pasos 6 a 8 dan por hecho que el dominio ya está allí. Mientras tanto, el formulario envía por el SMTP de IONOS (`smtp.ionos.es`). Cuando se migre:
 >
@@ -73,18 +73,18 @@ En la pestaña **Environment** del servicio `web`, pega esto y rellena los valor
 ```env
 SMTP_HOST=smtp.ionos.es
 SMTP_PORT=465
-SMTP_USER=clientes@scilaai.com
+SMTP_USER=info@scilaai.com
 SMTP_PASS=contraseña-del-buzón
-CONTACTO_DESTINO=clientes@scilaai.com
+CONTACTO_DESTINO=info@scilaai.com
 ```
 
 | Variable | Qué es |
 |---|---|
 | `SMTP_HOST` | Servidor de correo saliente: hoy, el de IONOS. Tras la migración a Hostinger, `smtp.hostinger.com`. |
 | `SMTP_PORT` | `465` (conexión cifrada SSL). Usa `587` solo si tu proveedor lo pide. |
-| `SMTP_USER` | Buzón que envía los mensajes del formulario: `clientes@scilaai.com`, el único correo de la empresa. También es el remitente. |
+| `SMTP_USER` | Buzón que envía los mensajes del formulario: `info@scilaai.com`, el único correo de la empresa. También es el remitente. |
 | `SMTP_PASS` | Contraseña de ese buzón. Solo vive en EasyPanel, nunca en el código. |
-| `CONTACTO_DESTINO` | A dónde llegan los mensajes del formulario: `clientes@scilaai.com`. |
+| `CONTACTO_DESTINO` | A dónde llegan los mensajes del formulario: `info@scilaai.com`. |
 
 Guarda. Las variables de Umami (analítica) se añaden en el paso 8. `ANTHROPIC_API_KEY` y `PANEL_INGESTA_*` no hacen falta todavía: son para la versión de Discovery con Claude, que aún no está activada.
 
@@ -109,13 +109,13 @@ Antes de tocar scilaai.com, comprueba que todo funciona en una dirección provis
 3. Abre la dirección y revisa:
    - [ ] La portada carga y las secciones se ven bien (también en el móvil).
    - [ ] Scila Intelligent: elige un proceso; la esfera se transforma en el mapa y la escena reproduce sus dos ejemplos.
-   - [ ] El formulario envía y el mensaje llega a `clientes@scilaai.com`. Mira también la carpeta de spam. Al pulsar «Responder», el correo debe ir a la dirección que escribiste en el formulario.
+   - [ ] El formulario envía y el mensaje llega a `info@scilaai.com`. Mira también la carpeta de spam. Al pulsar «Responder», el correo debe ir a la dirección que escribiste en el formulario.
    - [ ] Las páginas `/privacidad`, `/aviso-legal` y `/cookies` se abren.
    - [ ] Una dirección inventada (por ejemplo, `/prueba`) muestra la página «Esta página no existe».
 
 > El dominio de pruebas actual es `https://scilaai-web-web.hrt9si.easypanel.host` y se queda para probar cosas. Se sirve con la cabecera `X-Robots-Tag: noindex, nofollow` y con un `robots.txt` que lo bloquea (`Disallow: /`), así que no entra en Google. Los enlaces para compartir, el sitemap y la dirección «oficial» de cada página apuntan siempre a `https://scilaai.com`.
 >
-> El formulario funciona de verdad también aquí: lo que envíes llega a `clientes@scilaai.com`.
+> El formulario funciona de verdad también aquí: lo que envíes llega a `info@scilaai.com`.
 
 ---
 
@@ -206,8 +206,8 @@ Umami cuenta las visitas sin cookies y sin datos personales. Por eso la web no n
 No anuncies scilaai.com hasta tener todo marcado:
 
 - [x] **Datos legales** en `src/lib/empresa.ts`: titular, CIF, domicilio social, correo y teléfono. La inscripción en el Registro Mercantil sigue en trámite: cuando llegue, sustituye «En trámite de inscripción…» (`datosRegistrales`) por tomo, folio, hoja e inscripción, actualiza la fecha de los textos legales y vuelve a desplegar.
-- [ ] **`clientes@scilaai.com` recibe correo.** Es el único correo de la empresa: aparece en la web y en los textos legales, y envía y recibe los mensajes del formulario.
-- [ ] **SMTP funcionando:** una prueba desde el formulario llega a `clientes@scilaai.com`, no cae en spam y «Responder» va al visitante.
+- [ ] **`info@scilaai.com` recibe correo.** Es el único correo de la empresa: aparece en la web y en los textos legales, y envía y recibe los mensajes del formulario.
+- [ ] **SMTP funcionando:** una prueba desde el formulario llega a `info@scilaai.com`, no cae en spam y «Responder» va al visitante.
 - [ ] **Fecha de los textos legales** (`fechaActualizacion` en `src/lib/empresa.ts`) correcta.
 - [x] **HTTPS:** candado en `https://scilaai.com` y `www.scilaai.com` redirige a `scilaai.com`.
 - [ ] **Los tres dominios** responden como en *Comprobar los tres dominios*.

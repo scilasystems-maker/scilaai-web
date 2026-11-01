@@ -282,8 +282,8 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - Botón: «Encontrar mi solución ↗». Tras enviar, se muestra una confirmación elegante.
 - Si el visitante ha usado Scila Intelligent, el mapa y el identificador de sesión se adjuntan al lead.
 - Destino: correo + CRM del panel. Validación con Zod en servidor y protección anti-spam (campo trampa y límite por IP).
-- **Correo:** el único es **clientes@scilaai.com**. Es el visible en toda la web y en los textos legales, el del ejercicio de derechos y el que envía y recibe los mensajes del formulario. info@scilaai.com no existe: no usarlo nunca.
-- Debajo del formulario va el correo directo: clientes@scilaai.com
+- **Correo:** el único es **info@scilaai.com**. Es el visible en toda la web y en los textos legales, el del ejercicio de derechos y el que envía y recibe los mensajes del formulario. No usar ninguna otra dirección.
+- Debajo del formulario va el correo directo: info@scilaai.com
 - Necesita casilla de aceptación de la política de privacidad.
 
 ### 05 · Pie
