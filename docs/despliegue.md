@@ -6,6 +6,16 @@ Esta guía explica, paso a paso, cómo publicar la web en el VPS de Hostinger co
 
 > Los nombres de los botones de EasyPanel están en inglés y pueden cambiar un poco según la versión. Si alguno no coincide, busca el más parecido.
 
+**Estado actual (1 de noviembre de 2026).** La web está publicada en **https://scilaai.com**, su única dirección oficial, sin `www`. El DNS sigue en IONOS, con `scilaai.com` y `www.scilaai.com` apuntando al VPS, y EasyPanel gestiona el certificado de Let's Encrypt. El mismo contenedor responde a tres direcciones:
+
+| Dirección | Qué hace |
+|---|---|
+| `https://scilaai.com` | La web real. Es la única que indexan los buscadores. |
+| `https://www.scilaai.com` | Redirección 301 a `https://scilaai.com`, con la ruta y los parámetros. |
+| `https://scilaai-web-web.hrt9si.easypanel.host` | Dominio de pruebas: funciona igual, pero fuera de los buscadores. |
+
+Para comprobarlo después de un despliegue: *Comprobar los tres dominios*, más abajo.
+
 ---
 
 ## Antes de empezar
@@ -103,13 +113,17 @@ Antes de tocar scilaai.com, comprueba que todo funciona en una dirección provis
    - [ ] Las páginas `/privacidad`, `/aviso-legal` y `/cookies` se abren.
    - [ ] Una dirección inventada (por ejemplo, `/prueba`) muestra la página «Esta página no existe».
 
-> En el dominio de pruebas, los enlaces para compartir, el sitemap y la dirección «oficial» de cada página ya apuntan a `https://scilaai.com`. Es lo correcto: Google no tomará la dirección de pruebas como una copia.
+> El dominio de pruebas actual es `https://scilaai-web-web.hrt9si.easypanel.host` y se queda para probar cosas. Se sirve con la cabecera `X-Robots-Tag: noindex, nofollow` y con un `robots.txt` que lo bloquea (`Disallow: /`), así que no entra en Google. Los enlaces para compartir, el sitemap y la dirección «oficial» de cada página apuntan siempre a `https://scilaai.com`.
+>
+> El formulario funciona de verdad también aquí: lo que envíes llega a `clientes@scilaai.com`.
 
 ---
 
 ## Paso 6 · Apuntar scilaai.com al VPS (DNS en Hostinger)
 
-Ahora mismo el dominio apunta a una página de aparcamiento de Hostinger. Hay que cambiarlo para que apunte al VPS.
+> **Ya hecho en IONOS.** Hoy `scilaai.com` y `www.scilaai.com` apuntan al VPS desde el DNS de IONOS. Estos pasos quedan para cuando el dominio pase a Hostinger.
+
+Un dominio recién llegado a Hostinger apunta a una página de aparcamiento. Hay que cambiarlo para que apunte al VPS.
 
 1. En hPanel: **Dominios** → `scilaai.com` → **DNS** (registros DNS / zona DNS).
 2. Busca el registro de tipo **A** con nombre **@**. Trae una IP de aparcamiento de Hostinger. **Edítalo** y pon la **IP del VPS**.
@@ -131,12 +145,14 @@ Cuando la respuesta muestre la IP del VPS, pasa al paso 7.
 
 ## Paso 7 · Añadir scilaai.com en EasyPanel con HTTPS
 
+> **Ya hecho.** `scilaai.com` y `www.scilaai.com` están en **Domains**, con su certificado de Let's Encrypt. El dominio de pruebas sigue ahí también.
+
 1. En el servicio `web` → **Domains** → **Add Domain**:
    - **Host:** `scilaai.com`
    - **HTTPS:** activado
    - **Port:** `3000`
    - **Certificate resolver:** escribe **`letsencrypt`** a mano. EasyPanel no lo rellena solo y, sin él, no se crea el certificado.
-2. Repite con **Host:** `www.scilaai.com` (mismos datos). La web redirige automáticamente `www.scilaai.com` a `scilaai.com`.
+2. Repite con **Host:** `www.scilaai.com` (mismos datos). La web redirige automáticamente `www.scilaai.com` a `scilaai.com` con un 301.
 3. Espera uno o dos minutos y abre `https://scilaai.com`. Debe aparecer el candado del navegador.
 4. Abre `https://www.scilaai.com`: debe llevarte a `https://scilaai.com`.
 
@@ -193,14 +209,37 @@ No anuncies scilaai.com hasta tener todo marcado:
 - [ ] **`clientes@scilaai.com` recibe correo.** Es el único correo de la empresa: aparece en la web y en los textos legales, y envía y recibe los mensajes del formulario.
 - [ ] **SMTP funcionando:** una prueba desde el formulario llega a `clientes@scilaai.com`, no cae en spam y «Responder» va al visitante.
 - [ ] **Fecha de los textos legales** (`fechaActualizacion` en `src/lib/empresa.ts`) correcta.
-- [ ] **HTTPS:** candado en `https://scilaai.com` y `www.scilaai.com` redirige a `scilaai.com`.
+- [x] **HTTPS:** candado en `https://scilaai.com` y `www.scilaai.com` redirige a `scilaai.com`.
+- [ ] **Los tres dominios** responden como en *Comprobar los tres dominios*.
 - [ ] **Móvil:** portada, Discovery y formulario revisados en un teléfono real.
 - [ ] *(Opcional)* **Umami** cuenta las visitas, y las políticas de privacidad y de cookies ya lo explican.
 
 ## Después de publicar
 
-- Borra el dominio de pruebas en EasyPanel (pestaña **Domains**) y, si creaste `pruebas.scilaai.com`, su registro A en Hostinger.
-- *(Opcional)* En [Google Search Console](https://search.google.com/search-console), añade la propiedad `scilaai.com` (se verifica con un registro TXT en el DNS de Hostinger) y envía el sitemap: `https://scilaai.com/sitemap.xml`.
+- El dominio de pruebas se queda en EasyPanel para probar cosas: está fuera de los buscadores. Si algún día se quiere retirar, se borra en la pestaña **Domains**.
+- *(Opcional)* En [Google Search Console](https://search.google.com/search-console), añade la propiedad `scilaai.com` (se verifica con un registro TXT en el DNS, que hoy está en IONOS) y envía el sitemap: `https://scilaai.com/sitemap.xml`.
+
+## Comprobar los tres dominios
+
+Después de desplegar, abre PowerShell y ejecuta esto. Se escribe `curl.exe`, no `curl`: en PowerShell, `curl` es otro comando.
+
+```powershell
+curl.exe -sI "https://www.scilaai.com/privacidad?prueba=1"
+curl.exe -s "https://scilaai.com/robots.txt"
+curl.exe -sI "https://scilaai.com"
+curl.exe -s "https://scilaai-web-web.hrt9si.easypanel.host/robots.txt"
+curl.exe -sI "https://scilaai-web-web.hrt9si.easypanel.host"
+```
+
+Qué debe salir, en el mismo orden:
+
+| Comando | Resultado correcto |
+|---|---|
+| `www.scilaai.com/privacidad?prueba=1` | `301` y `Location: https://scilaai.com/privacidad?prueba=1` |
+| `scilaai.com/robots.txt` | `Allow: /`, `Disallow: /api/` y `Sitemap: https://scilaai.com/sitemap.xml` |
+| `scilaai.com` | `200` y **sin** `X-Robots-Tag` |
+| `robots.txt` del dominio de pruebas | Solo `User-Agent: *` y `Disallow: /` |
+| Dominio de pruebas | `200` y `X-Robots-Tag: noindex, nofollow` |
 
 ---
 
@@ -224,6 +263,7 @@ Mientras se compila la versión nueva, la anterior sigue en marcha. Al cambiar d
 | «502 Bad Gateway» o «Service unavailable» | El puerto del dominio no es 3000, o la web se ha parado | Revisa el puerto en **Domains** y mira los registros (**Logs**) del servicio. |
 | Sale la página de aparcamiento de Hostinger | El DNS aún apunta al aparcamiento (o queda un AAAA) | Repite el paso 6 y espera a que `nslookup` muestre la IP del VPS. |
 | No hay candado (HTTPS) | Falta `letsencrypt` o el DNS no apuntaba aún al VPS | Paso 7: escribe `letsencrypt` y vuelve a guardar el dominio. |
+| Lighthouse da 66 en SEO | Se ha medido en `localhost` o en el dominio de pruebas, que llevan el `noindex` a propósito | Es lo esperado. El SEO se mide en `https://scilaai.com`. |
 | El formulario dice que no se ha podido enviar | Variables SMTP vacías o incorrectas | Mira los **Logs**: «Falta la configuración SMTP» significa variables vacías; un error de autenticación, usuario o contraseña mal. Corrige en **Environment** y pulsa **Deploy**. |
 | Umami no cuenta visitas | Variables añadidas sin volver a desplegar, o un bloqueador | Paso 8.3: **Deploy** y comprobación de `script.js`. Prueba sin bloqueador. |
 
@@ -250,7 +290,19 @@ Mientras se compila la versión nueva, la anterior sigue en marcha. Al cambiar d
 
 La CSP permite scripts en línea (`'unsafe-inline'`) porque Next.js los inserta en las páginas estáticas. La alternativa (un *nonce* por visita) obligaría a generar cada página en cada visita y la web perdería velocidad. Si algún día se inserta un servicio externo (un vídeo, un calendario de citas, un chat…), hay que añadir su dominio a la CSP en `next.config.ts`. Si no, el navegador lo bloqueará.
 
-**`www` → sin `www`.** Las visitas a `www.scilaai.com` se redirigen de forma permanente (308) a `scilaai.com` (en `next.config.ts`).
+**Dirección oficial.** Vive en una sola constante, `URL_SITIO` (`src/lib/sitio.ts`). De ella salen `metadataBase`, las URL canónicas, `og:url`, las imágenes para redes, el sitemap, `robots.txt`, los datos estructurados y las reglas por dominio de `next.config.ts`. Es una constante y no una variable de entorno para que no dependa de lo que haya en EasyPanel al compilar: las reglas de `next.config.ts` quedan grabadas en la compilación.
+
+**Qué hace cada dominio.** La web mira la cabecera `Host`, que el proxy de EasyPanel le pasa tal cual:
+
+- **`scilaai.com`:** la web normal, con `robots.txt` y sitemap.
+- **`www.scilaai.com`:** 301 a `scilaai.com`, con la ruta y los parámetros (en `next.config.ts`, con `statusCode: 301`, porque `permanent: true` daría un 308). Una dirección con barra final, como `/privacidad/`, pasa antes por el 308 con el que Next quita la barra y después por el 301: llega al mismo sitio.
+- **Cualquier otro** (el dominio de pruebas, la IP del VPS…): la web funciona igual, con `X-Robots-Tag: noindex, nofollow` en todas las respuestas (`next.config.ts`) y un `robots.txt` con `Disallow: /` (`src/app/robots.ts`, que se genera en cada petición porque lee el dominio). Un dominio público nuevo necesita su propia regla o quedará fuera de Google.
+
+El paso de `http://` a `https://` lo hace antes el proxy de EasyPanel (301), así que `http://www.scilaai.com` da dos saltos hasta `https://scilaai.com`. Es normal.
+
+Con `Disallow: /`, Google no entra en el dominio de pruebas y por tanto no llega a leer el `noindex`. Si alguna vez apareciera en Google, hay que quitar el `Disallow: /` de forma temporal, para que lo lea y lo retire.
+
+**Dominio de pruebas.** Nada de la web depende de él: el formulario llama a una ruta relativa (`/api/contacto`), la CSP solo permite `'self'` y los textos legales no lo nombran. Si EasyPanel lo cambia, basta con actualizar esta guía y `CLAUDE.md`, que son los únicos sitios que lo nombran.
 
 **Límite de envíos por IP.** El formulario limita los envíos por IP. Para identificar la IP usa la cabecera `X-Real-IP` que añade el proxy de EasyPanel. El contador vive en memoria: se reinicia con cada despliegue, y es normal.
 

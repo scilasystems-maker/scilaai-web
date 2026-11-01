@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
-// Dirección pública de la web: metadatos, sitemap, robots y datos
-// estructurados salen de aquí
+// Dirección pública de la web, sin www: metadatos, sitemap, robots, datos
+// estructurados y las reglas por host de next.config.ts salen de aquí
 export const URL_SITIO = "https://scilaai.com";
+export const HOST_SITIO = new URL(URL_SITIO).hostname;
 export const NOMBRE_SITIO = "Scila AI";
 export const TITULO_INICIO = "Scila AI — Inteligencia artificial a medida";
 export const DESCRIPCION_INICIO =

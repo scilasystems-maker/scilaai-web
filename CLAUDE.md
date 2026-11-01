@@ -27,7 +27,12 @@ El mensaje central es **automatización de procesos a medida**. Nunca debe parec
     - Lighthouse móvil medido en producción con el eclipse: rendimiento 96. Si una mejora lo baja de 90, se simplifica.
 - **Despliegue:** VPS de Hostinger con EasyPanel. `output: "standalone"`, Dockerfile multi-etapa con Node (no nginx: la web tiene rutas de servidor). No usar Vercel.
   - Guía paso a paso: `docs/despliegue.md`.
-  - **Hoy el dominio (sus DNS) y el correo siguen en IONOS** (comprobado en sus registros DNS el 29-10-2026): el formulario envía por el SMTP de IONOS (`smtp.ionos.es`). Está previsto pasarlos a Hostinger. Los pasos 6 a 8 de `docs/despliegue.md` ya dan por hecho que el dominio está allí: no se adaptan a IONOS. Al migrar:
+  - **Publicada en `https://scilaai.com`, sin www** (desde el 1-11-2026; certificado de Let's Encrypt en EasyPanel). El mismo contenedor sirve también `www.scilaai.com` y el dominio de pruebas, `scilaai-web-web.hrt9si.easypanel.host`, que se queda para probar cosas. Las reglas miran la cabecera `Host`:
+    - Toda URL absoluta de la web sale de `URL_SITIO` (`src/lib/sitio.ts`): metadatos, canónicas, imágenes para redes, sitemap, robots, datos estructurados y las reglas por host de `next.config.ts`. Ninguna se escribe a mano en otro sitio. Es una constante y no una variable de entorno.
+    - `www.scilaai.com`: 301 a `scilaai.com`, con ruta y parámetros (`next.config.ts`; con `statusCode: 301`, porque `permanent: true` da 308).
+    - Cualquier otro host: `X-Robots-Tag: noindex, nofollow` (`next.config.ts`) y `robots.txt` con `Disallow: /` (`robots.ts`). Un dominio público nuevo necesita su propia regla.
+    - `robots.ts` lee el host, así que se genera en cada petición. Si se prerenderizara al compilar, el `Disallow: /` llegaría también a `scilaai.com`: tiene que salir como `ƒ` en `npm run build`.
+  - **Hoy el dominio (sus DNS) y el correo siguen en IONOS** (comprobado en sus registros DNS el 1-11-2026, con `scilaai.com` y `www` apuntando al VPS): el formulario envía por el SMTP de IONOS (`smtp.ionos.es`). Está previsto pasarlos a Hostinger. Los pasos 6 a 8 de `docs/despliegue.md` describen Hostinger y no se adaptan a IONOS: en IONOS los pasos 6 y 7 ya están hechos, y el 6 se repite al migrar. Al migrar:
     - `SMTP_HOST` pasa a `smtp.hostinger.com`: en EasyPanel, en `.env.example` y en `docs/despliegue.md`.
     - En la política de privacidad, Hostinger sustituye a IONOS como proveedor de correo (y se actualiza `fechaActualizacion`).
   - `next.config.ts` define una Content-Security-Policy: cualquier servicio externo nuevo (vídeo, calendario, chat…) hay que añadirlo ahí o el navegador lo bloqueará.
@@ -307,7 +312,7 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 - **No hacer push, no crear repos en GitHub y no desplegar sin permiso expreso.** La cuenta de GitHub es `scilasystems-maker`.
 - **No meter claves reales en el código.** Las variables se documentan en `.env.example`.
 - **Rendimiento:**
-  - Objetivo Lighthouse ≥ 90 en móvil en todas las categorías.
+  - Objetivo Lighthouse ≥ 90 en móvil en todas las categorías. El SEO se mide en `https://scilaai.com`: en `localhost` y en el dominio de pruebas da 66 por el `noindex`, y es lo esperado.
   - Los efectos pesados se cargan de forma diferida y solo en la sección que los usa.
 
 @AGENTS.md

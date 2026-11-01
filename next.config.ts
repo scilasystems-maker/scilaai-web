@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
-import { URL_SITIO } from "./src/lib/sitio";
+import { HOST_SITIO, URL_SITIO } from "./src/lib/sitio";
+
+// En `has` y `missing`, el host es una expresión regular: el punto, literal
+const HOST_EXACTO = HOST_SITIO.replaceAll(".", "\\.");
 
 // Origen de Umami (si está configurado), para permitirlo en la CSP
 function origenUmami() {
@@ -56,17 +59,28 @@ const nextConfig: NextConfig = {
   // No anunciar en las cabeceras con qué tecnología está hecha la web
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: CABECERAS_DE_SEGURIDAD }];
+    return [
+      { source: "/:path*", headers: CABECERAS_DE_SEGURIDAD },
+      // Otro host (el dominio de pruebas, la IP del VPS…): la web funciona
+      // igual, pero fuera de los buscadores. robots.ts hace lo mismo con
+      // robots.txt. Next no aplica estas cabeceras a las redirecciones: el
+      // 301 de www sale limpio.
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: HOST_EXACTO }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
   },
   // www.scilaai.com → scilaai.com: una sola dirección para buscadores y
-  // enlaces (308, permanente)
+  // enlaces. Con `statusCode`, porque `permanent` daría un 308.
   async redirects() {
     return [
       {
         source: "/:path*",
-        has: [{ type: "host", value: "www.scilaai.com" }],
+        has: [{ type: "host", value: `www\\.${HOST_EXACTO}` }],
         destination: `${URL_SITIO}/:path*`,
-        permanent: true,
+        statusCode: 301,
       },
     ];
   },
