@@ -1,0 +1,508 @@
+/*
+ * Pantallas de las tarjetas de «Qué hacemos»: animaciones CSS, las mismas de la
+ * referencia (docs/referencias/forma-de-trabajar.html), salvo el escáner y el
+ * punto de luz de los cables, que allí animan `top` y aquí `transform`: se ven
+ * igual, sin recalcular la página en cada cuadro.
+ *
+ * Empiezan cuando coreografia.ts pone `.activa`, y con ella se reinician. Con
+ * movimiento reducido no se anima nada y cada pantalla está en su estado final.
+ * --cian y --gris vienen de .seccion (QueHacemos.module.css).
+ */
+
+.app {
+  position: relative;
+  width: 100%;
+  padding: 16px;
+  overflow: hidden;
+  font-size: 13px;
+  color: rgba(245, 245, 247, 0.86);
+  background: linear-gradient(180deg, rgba(18, 19, 38, 0.97), rgba(9, 10, 20, 0.98));
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(205, 189, 255, 0.13),
+    0 -10px 40px -20px rgba(0, 0, 0, 0.9),
+    0 40px 80px -40px rgba(0, 0, 0, 0.95);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cabecera > span {
+  display: flex;
+  align-items: center;
+}
+
+.puntos {
+  display: flex;
+  gap: 5px;
+  margin-right: 10px;
+}
+
+.puntos i {
+  width: 7px;
+  height: 7px;
+  background: rgba(245, 245, 247, 0.16);
+  border-radius: 50%;
+}
+
+.estado {
+  padding: 4px 9px;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--cian);
+  background: rgba(111, 227, 255, 0.1);
+  border-radius: 999px;
+}
+
+.vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vivo::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--cian);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--cian);
+}
+
+/* ---------- Detectamos ---------- */
+
+.detectar ul {
+  display: grid;
+  gap: 4px;
+}
+
+.detectar li {
+  display: grid;
+  grid-template-columns: 8px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+}
+
+.detectar li i {
+  width: 7px;
+  height: 7px;
+  background: rgba(245, 245, 247, 0.22);
+  border-radius: 50%;
+}
+
+.horas {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gris);
+}
+
+.detectar li em {
+  padding: 3px 7px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--cian);
+  background: rgba(111, 227, 255, 0.12);
+  border-radius: 999px;
+  opacity: 0;
+}
+
+.detectar li:not(.repetitiva) em {
+  visibility: hidden;
+}
+
+.pie {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  font-size: 12px;
+  color: var(--gris);
+  border-top: 1px solid var(--color-linea);
+}
+
+.pie b {
+  font: 600 18px/1 var(--font-display);
+  color: var(--color-blanco);
+  opacity: 0.25;
+}
+
+/* Ocupa toda la pantalla y solo pinta su parte de abajo: así puede moverse con
+   `transform`, que se mide contra su propia altura */
+.escaner {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent calc(100% - 60px),
+    rgba(111, 227, 255, 0.12)
+  );
+  border-bottom: 1px solid rgba(111, 227, 255, 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Diseñamos ---------- */
+
+.flujo {
+  --alto-cable: 24px;
+  display: grid;
+  justify-items: center;
+  padding: 6px 0 4px;
+}
+
+.nodo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(320px, 100%);
+  padding: 10px 12px;
+  font-weight: 500;
+  background: rgba(245, 245, 247, 0.04);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(205, 189, 255, 0.16);
+}
+
+.icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--color-lavanda);
+  background: rgba(205, 189, 255, 0.1);
+  border-radius: 8px;
+}
+
+.icono svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ia {
+  background: linear-gradient(90deg, rgba(120, 101, 255, 0.16), rgba(79, 107, 255, 0.06));
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 101, 255, 0.7),
+    0 0 30px -8px rgba(120, 101, 255, 0.7);
+}
+
+.ia .icono {
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-violeta), var(--color-azul));
+}
+
+.nodo b {
+  margin-left: auto;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-lavanda);
+  background: rgba(120, 101, 255, 0.2);
+  border-radius: 999px;
+}
+
+.cable {
+  position: relative;
+  width: 2px;
+  height: var(--alto-cable);
+  background: linear-gradient(var(--color-lavanda), var(--color-violeta));
+  opacity: 0.55;
+  transform-origin: top;
+}
+
+.cable::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px var(--cian);
+  opacity: 0;
+}
+
+/* ---------- Automatizamos ---------- */
+
+.avisos {
+  position: relative;
+  height: 252px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 14%, #000 80%, transparent);
+  mask: linear-gradient(180deg, transparent, #000 14%, #000 80%, transparent);
+}
+
+/* El relleno es el hueco entre las dos copias de la lista: con él, la mitad de
+   la cinta es exactamente una vuelta */
+.cinta {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.aviso {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(245, 245, 247, 0.04);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(245, 245, 247, 0.06);
+}
+
+.hecho {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--color-negro);
+  background: linear-gradient(135deg, var(--cian), var(--color-violeta));
+  border-radius: 50%;
+}
+
+.hecho svg {
+  width: 12px;
+  height: 12px;
+}
+
+.aviso small {
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--gris);
+}
+
+.contadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.contadores div {
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--gris);
+  background: rgba(120, 101, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(120, 101, 255, 0.25);
+}
+
+.contadores b {
+  display: block;
+  margin-bottom: 2px;
+  font: 600 20px/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-blanco);
+}
+
+/* ---------- Animaciones ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .activa .vivo::before {
+    animation: late 1.4s ease-in-out infinite;
+  }
+
+  .detectar.activa li {
+    animation: entra 0.5s both;
+    animation-delay: calc(var(--n) * 0.08s);
+  }
+
+  .detectar.activa li.repetitiva {
+    animation:
+      entra 0.5s both,
+      marca 0.6s forwards;
+    animation-delay: calc(var(--n) * 0.08s), calc(1.2s + var(--r) * 0.4s);
+  }
+
+  .detectar.activa li.repetitiva i {
+    animation: punto 0.4s forwards;
+    animation-delay: calc(1.2s + var(--r) * 0.4s);
+  }
+
+  .detectar.activa li.repetitiva em {
+    animation: pop 0.4s forwards;
+    animation-delay: calc(1.2s + var(--r) * 0.4s);
+  }
+
+  .detectar.activa .escaner {
+    animation: barrido 2.6s linear infinite 0.3s;
+  }
+
+  .detectar.activa .pie b {
+    animation: aparece 0.6s forwards 3s;
+  }
+
+  .disenar.activa .nodo {
+    animation: pop 0.5s both;
+    animation-delay: calc(var(--n) * 0.45s);
+  }
+
+  .disenar.activa .cable {
+    animation: crece 0.3s both;
+    animation-delay: calc(var(--n) * 0.45s + 0.3s);
+  }
+
+  .disenar.activa .cable::after {
+    animation: baja 1.2s linear infinite;
+    animation-delay: calc(2s + var(--n) * 0.4s);
+  }
+
+  .automatizar.activa .cinta {
+    animation: sube 12s linear infinite;
+  }
+}
+
+/* Sin animaciones, lo que estas dejarían al terminar */
+@media (prefers-reduced-motion: reduce) {
+  .detectar li.repetitiva {
+    background: rgba(111, 227, 255, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(111, 227, 255, 0.3);
+  }
+
+  .detectar li.repetitiva i {
+    background: var(--cian);
+    box-shadow: 0 0 8px var(--cian);
+  }
+
+  .detectar li.repetitiva em {
+    opacity: 1;
+  }
+
+  .pie b {
+    color: var(--cian);
+    text-shadow: 0 0 16px rgba(111, 227, 255, 0.5);
+    opacity: 1;
+  }
+}
+
+@keyframes late {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marca {
+  to {
+    background: rgba(111, 227, 255, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(111, 227, 255, 0.3);
+  }
+}
+
+@keyframes punto {
+  to {
+    background: var(--cian);
+    box-shadow: 0 0 8px var(--cian);
+  }
+}
+
+/* De justo encima de la pantalla a 60 px por debajo de ella */
+@keyframes barrido {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+
+@keyframes aparece {
+  to {
+    color: var(--cian);
+    text-shadow: 0 0 16px rgba(111, 227, 255, 0.5);
+    opacity: 1;
+  }
+}
+
+@keyframes crece {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes baja {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(var(--alto-cable));
+  }
+}
+
+@keyframes sube {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Mismo corte que .vidrio en QueHacemos.module.css */
+@media (width <= 53.75rem) {
+  .app {
+    padding: 12px;
+    font-size: 11.5px;
+  }
+
+  .detectar li {
+    padding: 6px 8px;
+  }
+
+  .pie {
+    display: none;
+  }
+
+  .flujo {
+    --alto-cable: 16px;
+  }
+
+  .nodo {
+    padding: 8px 10px;
+  }
+
+  .avisos {
+    height: 170px;
+  }
+}

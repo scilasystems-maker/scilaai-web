@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { Instrument_Serif } from "next/font/google";
-import { Flecha } from "@/components/Flecha";
 import { CargadorPasos } from "./CargadorPasos";
 import { PALABRAS, PASOS, RECORRIDO } from "./datos";
+import { PANTALLAS } from "./Pantallas";
 import styles from "./QueHacemos.module.css";
 
 // Solo para la palabra del tambor, y solo en esta página. No se precarga:
@@ -70,27 +70,27 @@ export function QueHacemos() {
           ))}
         </ol>
 
-        <div className={styles.escena}>
-          <div className={styles.luz} aria-hidden="true">
-            <div className={styles.haz}>
-              <i />
-            </div>
-            <div className={styles.nucleo}>
-              <i />
-            </div>
-            <canvas className={styles.polvo} />
+        <div className={styles.escena} aria-hidden="true">
+          {/* luz.ts pone el lienzo en .luz cuando la escena se acerca */}
+          <div className={styles.luzBorde}>
+            <div className={styles.luz} />
+            <div className={styles.grano} />
           </div>
 
-          <div className={styles.contenido}>
-            {/* Letra a letra y palabra a palabra: solo visual */}
-            <p className={styles.tit} aria-hidden="true" />
-            <p className={styles.txt} aria-hidden="true" />
-            <a href="#contacto" className={styles.cta} tabIndex={-1}>
-              <span>
-                Hablemos
-                <Flecha className="size-3.5" />
-              </span>
-            </a>
+          <div className={styles.tarjetas}>
+            {PASOS.map(({ etiqueta, titulo, texto }, i) => {
+              const Pantalla = PANTALLAS[i];
+              return (
+                <div key={titulo} className={styles.vidrio}>
+                  <div className={styles.texto}>
+                    <p className={styles.etiqueta}>{etiqueta}</p>
+                    <p className={styles.titulo}>{titulo}</p>
+                    <p className={styles.descripcion}>{texto}</p>
+                  </div>
+                  <Pantalla />
+                </div>
+              );
+            })}
           </div>
         </div>
       </CargadorPasos>
