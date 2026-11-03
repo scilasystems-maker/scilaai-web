@@ -48,6 +48,7 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
     const cartas = [...tarjetas.querySelectorAll<HTMLElement>(`.${styles.vidrio}`)];
     const apps = cartas.map((carta) => carta.querySelector(`.${pantallas.app}`)!);
     const cuenta = pieza(pantallas.contadores).querySelector("b")!;
+    const cta = pieza<HTMLAnchorElement>(styles.cta);
 
     const tambor = iniciarTambor(seccion, quieto);
 
@@ -114,6 +115,9 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       const nueva = cartas[i];
       paso = i;
       formadoEn = null;
+      // «Hablemos» solo recibe el foco con su tarjeta activa. Sin ella tampoco
+      // se ve: la tarjeta que sale termina en visibility: hidden (autoAlpha)
+      cta.tabIndex = i === ULTIMO ? 0 : -1;
 
       // Al ponerle la clase, las animaciones de la pantalla empiezan de nuevo
       if (!quieto) apps[i].classList.add(pantallas.activa);
@@ -323,6 +327,7 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       linea?.kill();
       contador?.kill();
       luz?.destruir();
+      cta.tabIndex = -1;
     };
   });
 

@@ -2,9 +2,9 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { AVISOS, NODOS, TAREAS, TAREAS_HOY } from "./datos";
 import styles from "./Pantallas.module.css";
 
-// Pantallas de la derecha de las tarjetas. Son solo visuales: la escena entera
-// es aria-hidden. Sus animaciones son CSS y empiezan cuando coreografia.ts les
-// pone la clase `activa`.
+// Pantallas de la derecha de las tarjetas. Son solo visuales (aria-hidden): los
+// pasos se leen en la lista de QueHacemos.tsx. Sus animaciones son CSS y
+// empiezan cuando coreografia.ts les pone la clase `activa`.
 
 const ICONOS = {
   correo: (
@@ -53,9 +53,15 @@ const HECHO = (
 const retardos = (variables: Record<string, number>) => variables as CSSProperties;
 
 function App({ clase, children }: { clase: string; children: ReactNode }) {
-  return <div className={`${styles.app} ${clase}`}>{children}</div>;
+  return (
+    <div className={`${styles.app} ${clase}`} aria-hidden="true">
+      {children}
+    </div>
+  );
 }
 
+// «Ejemplo» va en todas: los datos son ficticios y nadie debe tomarlos por
+// cifras reales
 function Cabecera({
   titulo,
   estado,
@@ -73,7 +79,8 @@ function Cabecera({
           <i />
           <i />
         </span>
-        {titulo}
+        <span className={styles.nombre}>{titulo}</span>
+        <small className={styles.ejemplo}>Ejemplo</small>
       </span>
       <b className={vivo ? `${styles.estado} ${styles.vivo}` : styles.estado}>
         {estado}

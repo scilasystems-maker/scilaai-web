@@ -298,12 +298,15 @@
 }
 
 /* Sin desenfoque ni opacidad en los contenedores: el cristal dejaría de ver la
-   luz que tiene detrás */
+   luz que tiene detrás. Las tres miden lo que la más alta (en móvil, la última,
+   por «Hablemos»): en las demás el contenido se centra en bloque, y lo que sobra
+   queda arriba y abajo y no entre el texto y la pantalla. */
 .vidrio {
   display: grid;
   grid-area: 1 / 1;
   grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
   gap: clamp(28px, 5vw, 80px);
+  align-content: center;
   align-items: center;
   padding: clamp(28px, 4.4vw, 60px);
   line-height: normal;
@@ -359,6 +362,39 @@
   color: rgba(245, 245, 247, 0.7);
 }
 
+/* «Hablemos ↗», en la última tarjeta: la píldora violeta de la versión
+   anterior de la escena. Llega y se va con su tarjeta, y coreografia.ts solo
+   le da el foco cuando esa tarjeta está activa. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  justify-self: start;
+  width: 168px;
+  height: 46px;
+  margin-top: 10px;
+  font: 500 15px/1 var(--font-sans);
+  white-space: nowrap;
+  color: var(--color-blanco);
+  background:
+    radial-gradient(120% 120% at 30% 0%, rgba(205, 189, 255, 0.35), transparent 60%),
+    linear-gradient(180deg, rgba(120, 101, 255, 0.55), rgba(79, 107, 255, 0.35));
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(205, 189, 255, 0.35),
+    0 10px 40px -10px rgba(120, 101, 255, 0.8);
+  transition: box-shadow 0.3s;
+}
+
+.cta:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(205, 189, 255, 0.6),
+    0 12px 50px -8px rgba(111, 227, 255, 0.7);
+}
+
 /* Mismo corte que en Pantallas.module.css */
 @media (width <= 53.75rem) {
   .vidrio {
@@ -376,6 +412,11 @@
   .descripcion {
     max-width: none;
     font-size: 14.5px;
+  }
+
+  /* A 18 px de la descripción, como el hueco entre el texto y la pantalla */
+  .cta {
+    margin-top: 4px;
   }
 }
 

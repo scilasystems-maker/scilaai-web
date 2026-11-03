@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Instrument_Serif } from "next/font/google";
+import { Flecha } from "@/components/Flecha";
 import { CargadorPasos } from "./CargadorPasos";
 import { PALABRAS, PASOS, RECORRIDO } from "./datos";
 import { PANTALLAS } from "./Pantallas";
@@ -70,9 +71,12 @@ export function QueHacemos() {
           ))}
         </ol>
 
-        <div className={styles.escena} aria-hidden="true">
+        {/* La escena es visual (aria-hidden) salvo «Hablemos»: un enlace que
+            recibe el foco no puede estar dentro de algo oculto a los lectores
+            de pantalla */}
+        <div className={styles.escena}>
           {/* luz.ts pone el lienzo en .luz cuando la escena se acerca */}
-          <div className={styles.luzBorde}>
+          <div className={styles.luzBorde} aria-hidden="true">
             <div className={styles.luz} />
             <div className={styles.grano} />
           </div>
@@ -83,9 +87,27 @@ export function QueHacemos() {
               return (
                 <div key={titulo} className={styles.vidrio}>
                   <div className={styles.texto}>
-                    <p className={styles.etiqueta}>{etiqueta}</p>
-                    <p className={styles.titulo}>{titulo}</p>
-                    <p className={styles.descripcion}>{texto}</p>
+                    <p className={styles.etiqueta} aria-hidden="true">
+                      {etiqueta}
+                    </p>
+                    <p className={styles.titulo} aria-hidden="true">
+                      {titulo}
+                    </p>
+                    <p className={styles.descripcion} aria-hidden="true">
+                      {texto}
+                    </p>
+                    {/* Solo en la última. Se ve con su tarjeta, y
+                        coreografia.ts le da el foco cuando está activa */}
+                    {i === PASOS.length - 1 && (
+                      <a
+                        href="#contacto"
+                        className={`group ${styles.cta}`}
+                        tabIndex={-1}
+                      >
+                        Hablemos
+                        <Flecha className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    )}
                   </div>
                   <Pantalla />
                 </div>

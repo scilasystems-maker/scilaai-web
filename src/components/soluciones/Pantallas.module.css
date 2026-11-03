@@ -38,6 +38,28 @@
 .cabecera > span {
   display: flex;
   align-items: center;
+  min-width: 0;
+}
+
+/* Si faltara sitio, se corta el nombre antes que la etiqueta o el estado */
+.nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Los datos son ficticios: lo dice esta etiqueta, pequeña, discreta y en gris,
+   con el mismo criterio que la nota de datos ficticios de Scila Intelligent */
+.ejemplo {
+  flex: none;
+  margin-left: 8px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--gris);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(245, 245, 247, 0.14);
 }
 
 .puntos {
@@ -504,5 +526,28 @@
 
   .avisos {
     height: 170px;
+  }
+}
+
+/* En el móvil no caben a la vez los puntos de ventana, el nombre, «Ejemplo» y
+   el estado: se quitan los puntos y la cabecera baja un punto. Así cabe entera
+   desde 360 px; por debajo se corta el nombre, nunca la etiqueta. */
+@media (width < 40rem) {
+  .cabecera {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .puntos {
+    display: none;
+  }
+
+  .ejemplo {
+    margin-left: 6px;
+    padding-inline: 6px;
+  }
+
+  .estado {
+    padding-inline: 8px;
   }
 }
