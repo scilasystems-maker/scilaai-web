@@ -1,7 +1,8 @@
 /*
- * «Qué hacemos»: arriba, el titular con la palabra que gira; debajo, una
- * escena fija con una tarjeta de cristal por paso sobre una luz líquida en
- * WebGL. Referencia exacta: docs/referencias/forma-de-trabajar.html. El
+ * «Qué hacemos»: una sola escena fija. La cabecera (el titular con la palabra
+ * que gira) llega grande y centrada, se encoge hasta quedar arriba y debajo
+ * saltan las tarjetas de cristal, una por paso, sobre una luz líquida en
+ * WebGL. Referencia exacta: docs/referencias/forma-de-trabajar-fija.html. El
  * movimiento está en coreografia.ts, tambor.ts y luz.ts, y las pantallas de
  * las tarjetas, en Pantallas.module.css.
  *
@@ -18,42 +19,48 @@
   background: var(--color-negro);
 }
 
-/* ---------- 1 · Titular ---------- */
-
-.intro {
+/* El tamaño se reserva aquí y no lo añade GSAP: la escena (una pantalla) más
+   el recorrido fijado. --recorrido son pantallas (datos.ts) y llega en el
+   HTML, en la sección. Así la página mide lo mismo antes y después de cargar
+   la coreografía, y los enlaces a #contacto caen en su sitio. */
+.pasos {
   position: relative;
-  z-index: 2;
+  height: calc(100svh + var(--recorrido) * 100vh);
+}
+
+.escena {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* ---------- Cabecera ---------- */
+
+/* Centrada en la escena hasta que llega la coreografía, que la coloca con
+   transform (y y scale, con el origen arriba): coreografia.ts calcula cuánto
+   se encoge y dónde se queda según el alto de la pantalla. */
+.cabeza {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  z-index: 3;
   display: grid;
-  place-content: center;
   justify-items: center;
   gap: 28px;
-  min-height: 80vh;
-  padding: 120px var(--margen) 0;
+  padding: 0 var(--margen);
   text-align: center;
+  transform: translateY(-50%);
+  transform-origin: 50% 0;
 }
 
-.intro::before {
-  content: "";
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  width: min(900px, 120vw);
-  height: 520px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    closest-side,
-    rgba(120, 101, 255, 0.16),
-    rgba(79, 107, 255, 0.05) 55%,
-    transparent
-  );
-  pointer-events: none;
-}
-
+/* Encogida, coreografia.ts lo agranda desde abajo para que siempre se lea */
 .ante {
   font-size: 12px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gris);
+  transform-origin: 50% 100%;
 }
 
 .ante b {
@@ -183,16 +190,7 @@
   pointer-events: none;
 }
 
-/* ---------- 2 · Pasos ---------- */
-
-/* El tamaño se reserva aquí y no lo añade GSAP: --recorrido son las pantallas
-   fijas (datos.ts) y llega en el HTML, en la sección. Así la página mide lo
-   mismo antes y después de cargar la coreografía. */
-.pasos {
-  position: relative;
-  height: calc(100svh + var(--recorrido) * 100vh);
-  margin-top: -14vh;
-}
+/* ---------- Escena ---------- */
 
 /* Solo para lectores de pantalla y buscadores: la palabra actual del tambor y
    los pasos como texto */
@@ -207,12 +205,6 @@
   white-space: nowrap;
 }
 
-.escena {
-  position: relative;
-  height: 100svh;
-  overflow: hidden;
-}
-
 /* Fuera de pantalla se detienen las animaciones de las pantallas. !important:
    el `animation` de cada regla vuelve a ponerlas en marcha */
 .pausa *,
@@ -222,11 +214,15 @@
 }
 
 /* Arriba y abajo la luz se difumina hasta el negro: nunca se ve el borde de la
-   sección. coreografia.ts sube su opacidad al entrar y la baja al salir */
+   sección. coreografia.ts la apaga mientras sube, al soltarse la escena.
+   No se pinta hasta que la escena se acerca (data-cerca, a la vez que se
+   descarga la luz): la escena empieza justo bajo la portada, y la máscara y
+   el grano ocuparían la GPU durante la carga. Antes no se vería: la luz está
+   apagada y el grano, sobre negro, no se nota. */
 .luzBorde {
   position: absolute;
   inset: 0;
-  opacity: 0;
+  display: none;
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent 0,
@@ -244,18 +240,25 @@
   pointer-events: none;
 }
 
-/* Tenue y difuminada por todos los lados, para fundirse con el negro de la web */
+.luzBorde[data-cerca] {
+  display: block;
+}
+
+/* Tenue y difuminada por todos los lados, para fundirse con el negro de la web,
+   y más abajo que el centro, donde están las tarjetas. Se enciende mientras
+   la cabecera se encoge (coreografia.ts) */
 .luz {
   position: absolute;
   inset: -6% 0;
+  opacity: 0;
   -webkit-mask-image: radial-gradient(
-    75% 62% at 50% 52%,
+    75% 58% at 50% 62%,
     #000 25%,
     rgba(0, 0, 0, 0.55) 55%,
     transparent 82%
   );
   mask-image: radial-gradient(
-    75% 62% at 50% 52%,
+    75% 58% at 50% 62%,
     #000 25%,
     rgba(0, 0, 0, 0.55) 55%,
     transparent 82%
@@ -286,15 +289,21 @@
   pointer-events: none;
 }
 
-/* Entre la navegación y el borde de abajo, con lo que el centro queda en el 53 %
-   de la pantalla, como en la referencia. Las tarjetas comparten una celda que
-   mide lo que la más alta: las tres miden igual y están en el mismo sitio. */
+/* El hueco que deja la cabecera encogida: coreografia.ts le da su sitio y su
+   alto y, si la tarjeta no cabe, la reduce desde el centro. Las tarjetas
+   comparten una celda que mide lo que la más alta: las tres miden igual y
+   están en el mismo sitio. */
 .tarjetas {
   position: absolute;
-  inset: 4.5rem 0 1rem;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
   display: grid;
   grid-template-columns: min(1120px, 100% - 2 * var(--margen));
   place-content: center;
+  height: 100%;
+  transform-origin: 50% 50%;
 }
 
 /* Sin desenfoque ni opacidad en los contenedores: el cristal dejaría de ver la
@@ -308,7 +317,7 @@
   gap: clamp(28px, 5vw, 80px);
   align-content: center;
   align-items: center;
-  padding: clamp(28px, 4.4vw, 60px);
+  padding: clamp(28px, 4vw, 52px);
   line-height: normal;
   background: linear-gradient(
     160deg,
@@ -345,7 +354,7 @@
 .titulo {
   padding: 0 0.06em 0.06em 0;
   font-family: var(--font-display);
-  font-size: clamp(40px, 4.6vw, 68px);
+  font-size: clamp(40px, 4.4vw, 64px);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -395,18 +404,29 @@
     0 12px 50px -8px rgba(111, 227, 255, 0.7);
 }
 
-/* Mismo corte que en Pantallas.module.css */
+/* Mismo corte que en Pantallas.module.css y que el `movil` de coreografia.ts */
 @media (width <= 53.75rem) {
+  .cabeza {
+    gap: 18px;
+  }
+
+  /* El tambor, siempre en su propia línea: la cabecera mide lo mismo con
+     cualquier palabra y la tarjeta no se mueve */
+  .final {
+    flex-direction: column;
+    gap: 0.18em;
+  }
+
   .vidrio {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 16px;
     padding: 22px 18px;
     border-radius: 24px;
   }
 
   /* «Automatizamos» mide 7,55 em: así cabe dentro de la tarjeta desde 320 px */
   .titulo {
-    font-size: min(36px, 10.4vw);
+    font-size: min(34px, 10.4vw);
   }
 
   .descripcion {
@@ -414,42 +434,36 @@
     font-size: 14.5px;
   }
 
-  /* A 18 px de la descripción, como el hueco entre el texto y la pantalla */
+  /* A 16 px de la descripción, como el hueco entre el texto y la pantalla */
   .cta {
-    margin-top: 4px;
+    margin-top: 2px;
   }
 }
 
-/* La navegación es más baja en móvil */
-@media (width < 40rem) {
-  .tarjetas {
-    top: 4rem;
-  }
-}
-
-@media (width <= 43.75rem) {
-  /* En móvil el titular ocupa más que en la referencia. Este relleno compensa
-     el margen negativo de .pasos: la escena empieza justo bajo el subtítulo,
-     que así se lee entero antes de que empiece el empuje */
-  .intro {
-    padding-bottom: 14vh;
-  }
-
-  .final {
-    flex-direction: column;
-    gap: 0.18em;
-  }
-}
-
-/* Sin JavaScript no hay escena: se leen los pasos como una lista */
+/* Sin JavaScript no hay escena fija: el titular y, debajo, los pasos como una
+   lista */
 @media (scripting: none) {
   .pasos {
     height: auto;
-    margin-top: 0;
-    padding: 4rem var(--margen) 6rem;
+    padding-bottom: 6rem;
   }
 
   .escena {
+    height: auto;
+    overflow: visible;
+  }
+
+  .cabeza {
+    position: static;
+    align-content: center;
+    min-height: 80vh;
+    padding-top: 120px;
+    padding-bottom: 4rem;
+    transform: none;
+  }
+
+  .luzBorde,
+  .tarjetas {
     display: none;
   }
 
@@ -461,6 +475,7 @@
     max-width: 40ch;
     height: auto;
     margin: 0 auto;
+    padding-inline: var(--margen);
     overflow: visible;
     clip-path: none;
     text-align: center;

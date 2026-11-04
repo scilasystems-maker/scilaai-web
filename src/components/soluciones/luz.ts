@@ -11,8 +11,8 @@ import {
 
 // Luz líquida de «Qué hacemos» (Three.js): un plano a pantalla completa con
 // ruido, muy oscuro, cuyo color depende del paso. Referencia:
-// docs/referencias/forma-de-trabajar.html. Se pinta a media resolución: la luz
-// no tiene detalle, y a 30 cuadros por segundo: se mueve muy despacio.
+// docs/referencias/forma-de-trabajar-fija.html. Se pinta a media resolución:
+// la luz no tiene detalle, y a 30 cuadros por segundo: se mueve muy despacio.
 
 const RESOLUCION = 0.5;
 const INTERVALO = 30;

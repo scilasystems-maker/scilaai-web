@@ -1,6 +1,6 @@
 /*
  * Pantallas de las tarjetas de «Qué hacemos»: animaciones CSS, las mismas de la
- * referencia (docs/referencias/forma-de-trabajar.html), salvo el escáner y el
+ * referencia (docs/referencias/forma-de-trabajar-fija.html), salvo el escáner y el
  * punto de luz de los cables, que allí animan `top` y aquí `transform`: se ven
  * igual, sin recalcular la página en cada cuadro.
  *

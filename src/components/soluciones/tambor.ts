@@ -47,8 +47,8 @@ export function iniciarTambor(seccion: HTMLElement, quieto: boolean) {
     });
   }
 
-  // offset* y no getBoundingClientRect: el empuje encoge el titular y las
-  // medidas no deben depender de ello
+  // offset* y no getBoundingClientRect: la cabecera se encoge con un scale y
+  // las medidas no deben depender de ello
   function medir() {
     alto = tambor.offsetHeight;
     const em = parseFloat(getComputedStyle(tambor).fontSize);
