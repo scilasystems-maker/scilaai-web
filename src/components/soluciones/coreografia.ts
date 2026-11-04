@@ -1,7 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CORTES, DESCANSO, ENCOGIDO, PASOS, RECORRIDO, TAREAS_HOY } from "./datos";
-import { iniciarFreno, type Sentido } from "./freno";
+import { CORTES, ENCOGIDO, PASOS, TAREAS_HOY } from "./datos";
 import type { Luz } from "./luz";
 import { iniciarTambor } from "./tambor";
 import pantallas from "./Pantallas.module.css";
@@ -12,18 +11,19 @@ gsap.registerPlugin(ScrollTrigger);
 const ULTIMO = PASOS.length - 1;
 // Antes del primer corte no hay tarjeta: la cabecera, grande o encogiéndose
 const SIN_TARJETA = -1;
-// Con pasos pendientes en la cola, las transiciones van más rápidas
+// Con pasos pendientes en la cola, y en el salto al soltarse la escena, las
+// transiciones van más rápidas
 const PRISA = 1.6;
-// Con el freno puesto, más aún: así los tres pasos caben en sus 2,5 s aunque se
-// llegue al borde de golpe (1,3 s, más la pausa)
-const PRISA_FRENO = 2.6;
-// Lo que se ve el estado del extremo ya formado antes de soltar la escena, en ms
-const PAUSA_FRENO = 400;
 // El salto: la tarjeta vieja tarda SALIDA en irse y la nueva sale RELEVO
-// después de que la vieja empiece a moverse
+// después de que la vieja empiece a moverse. Llega desde ENTRADA px, del
+// ESCALA_ENTRADA al 100 % y con GIRO grados, con un rebote (REBOTE).
 const SALIDA = 0.45;
 const RELEVO = 0.18;
 const LLEGADA = 1;
+const ENTRADA = 340;
+const ESCALA_ENTRADA = 0.9;
+const GIRO = 1.5;
+const REBOTE = "back.out(1.8)";
 const FUNDIDO = 0.4;
 // La cabecera termina de apartarse cuando llega la primera tarjeta, y vuelve a
 // crecer cuando esta se ha ido hacia abajo
@@ -51,6 +51,13 @@ const ESCALA = [
   [0.4, 0.56],
   [0.56, 0.74],
 ];
+// Móvil bajo (menos de BAJO px de alto): tarjetas compactas (data-compacta,
+// ver los CSS) y una cabecera que puede encoger más
+const BAJO = 760;
+const ESCALA_COMPACTA = [0.42, 0.74];
+// Lo que queda, como mínimo, entre la línea de luz del tambor y la tarjeta en
+// lo más alto del rebote del salto
+const MARGEN_REBOTE = 4;
 // El párrafo solo se queda si encogido mide esto o más, en px
 const LEGIBLE = 13;
 // Lo que se encoge el antetítulo, como mucho
@@ -69,6 +76,22 @@ const suave = (k: number) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) 
 const pasoEn = (avance: number) =>
   CORTES.reduce((paso, corte, i) => (avance >= corte ? i : paso), SIN_TARJETA);
 
+// Lo que sube por encima de su sitio una tarjeta de ancho × alto en lo más
+// alto del rebote del salto, en px (sin la escala de .tarjetas): el
+// desplazamiento, más lo que crece y lo que gira su caja
+function subidaDelRebote(ancho: number, alto: number) {
+  const curva = gsap.parseEase(REBOTE);
+  let subida = 0;
+  for (let t = 0; t <= 1; t += 0.01) {
+    const e = curva(t);
+    const escala = mezcla(ESCALA_ENTRADA, 1, e);
+    const giro = (Math.abs(GIRO * (1 - e)) * Math.PI) / 180;
+    const media = escala * ((alto / 2) * Math.cos(giro) + (ancho / 2) * Math.sin(giro));
+    subida = Math.max(subida, -ENTRADA * (1 - e) + media - alto / 2);
+  }
+  return subida;
+}
+
 // Toda la animación de la sección, sobre el HTML que llega del servidor.
 // Devuelve la función que la deshace: el contexto de GSAP recoge lo que se crea
 // aquí, y contextSafe, lo que se crea después desde ScrollTrigger.
@@ -79,6 +102,9 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
   const escena = pieza(styles.escena);
   const cabeza = pieza(styles.cabeza);
   const ante = pieza(styles.ante);
+  const titular = pieza(styles.titular);
+  const caja = pieza(styles.tambor);
+  const rayo = pieza(styles.rayo);
   const bajada = pieza(styles.bajada);
   const luzBorde = pieza(styles.luzBorde);
   const luzCaja = pieza(styles.luz);
@@ -117,14 +143,16 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
     function maquetar() {
       const alto = escena.clientHeight;
       const m = escena.clientWidth <= MOVIL ? 1 : 0;
+      // En un móvil bajo, tarjetas compactas: antes de medirlas
+      const compacta = m === 1 && alto < BAJO;
+      seccion.toggleAttribute("data-compacta", compacta);
       const arriba = (barra?.offsetHeight ?? 72) + BAJO_BARRA[m];
       const abajo = ABAJO[m];
-      const hueco = HUECO[m];
-      const [sMin, sMax] = ESCALA[m];
+      const [sMin, sMax] = compacta ? ESCALA_COMPACTA : ESCALA[m];
       const H = cabeza.offsetHeight;
       const Hsin = H - bajada.offsetHeight - parseFloat(getComputedStyle(cabeza).rowGap);
       const cartaH = Math.max(...cartas.map((carta) => carta.offsetHeight));
-      const libre = alto - arriba - abajo - hueco;
+      const libre = alto - arriba - abajo - HUECO[m];
 
       // Con el párrafo, si encogido se sigue leyendo bien; si no, se apaga
       // mientras la cabecera se encoge
@@ -139,10 +167,27 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       }
 
       // Las tarjetas ocupan el hueco que queda y se reducen si no caben
-      const zonaArriba = arriba + s * visto + hueco;
-      const zonaAlto = alto - zonaArriba - abajo;
-      const escala = Math.min(1, zonaAlto / cartaH);
-      gsap.set(tarjetas, { top: zonaArriba, height: zonaAlto, scale: escala });
+      let hueco = HUECO[m];
+      const zona = () => {
+        const arribaZona = arriba + s * visto + hueco;
+        const altoZona = alto - arribaZona - abajo;
+        const escala = Math.min(1, altoZona / cartaH);
+        return { arribaZona, altoZona, escala, cartaArriba: arribaZona + (altoZona - escala * cartaH) / 2 };
+      };
+      // Más hueco si hace falta para que, con la cabecera encogida, la
+      // tarjeta no pase por detrás de la línea de luz del tambor en el rebote
+      // del salto. Al reducirse la tarjeta, el rebote también es menor: tres
+      // vueltas bastan.
+      const rayoLocal = titular.offsetTop + caja.offsetTop + rayo.offsetTop + rayo.offsetHeight;
+      const subida = subidaDelRebote(cartas[0].offsetWidth, cartaH);
+      for (let vuelta = 0; vuelta < 3; vuelta++) {
+        const { escala, cartaArriba } = zona();
+        const falta = arriba + s * rayoLocal + escala * subida + MARGEN_REBOTE - cartaArriba;
+        if (falta <= 0) break;
+        hueco += falta;
+      }
+      const { arribaZona, altoZona, escala, cartaArriba } = zona();
+      gsap.set(tarjetas, { top: arribaZona, height: altoZona, scale: escala });
 
       // Grande, centrada en la pantalla. Si así quedaría bajo la barra, justo
       // debajo de ella mientras quepa entera; si no cabe de ninguna manera,
@@ -151,17 +196,22 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
         (alto - H) / 2,
         Math.max(arriba * 0.5, Math.min(arriba, alto - H)),
       );
-      // Borde de abajo del titular (y del párrafo mientras se ve) con cada
-      // encogido, y borde de arriba de la tarjeta ya en su sitio
-      const bajo = (k: number) => {
+      // El menor encogido con el que, con cada encogido, el titular (y el
+      // párrafo mientras se ve) queda por encima de la tarjeta en su sitio, y
+      // la línea de luz por encima de lo más alto del rebote: la primera
+      // tarjeta llega mientras la cabecera aún se encoge
+      const bajo = (k: number, medida: number) => {
         const e = suave(k);
-        const medida = conPara || k < APAGAR_PARRAFO ? H : Hsin;
         return mezcla(yLleno, arriba, e) + mezcla(1, s, e) * medida;
       };
-      const cartaArriba = zonaArriba + (zonaAlto - escala * cartaH) / 2;
       let kLibre = 1;
       for (let k = 0; k <= 1; k += 0.01) {
-        if (bajo(k) <= cartaArriba - SEPARACION) {
+        const texto = bajo(k, conPara || k < APAGAR_PARRAFO ? H : Hsin);
+        const luzTambor = bajo(k, rayoLocal);
+        if (
+          texto <= cartaArriba - SEPARACION &&
+          luzTambor <= cartaArriba - escala * subida - MARGEN_REBOTE
+        ) {
           kLibre = k;
           break;
         }
@@ -191,9 +241,12 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       const y = mezcla(maqueta.yLleno, maqueta.arriba, e);
       const escala = mezcla(1, maqueta.s, e);
       cabeza.style.transform = `translate(0px, ${y}px) scale(${escala})`;
-      // El «01 — Nuestra forma de trabajar» no se encoge tanto: siempre se lee
-      const crece = mezcla(1, Math.max(1, ANTE / maqueta.s), e);
-      ante.style.transform = `scale(${crece})`;
+      // El «01 — Nuestra forma de trabajar» no se encoge tanto: siempre se
+      // lee. Al final, el mayor de 1 y 0,9/s, como en la referencia; por el
+      // camino, su tamaño aparente baja sin crecer antes (con la cabecera muy
+      // encogida, a medio encoger llegaba a los bordes de la pantalla)
+      const aparente = mezcla(1, Math.max(maqueta.s, ANTE), e);
+      ante.style.transform = `scale(${aparente / escala})`;
       bajada.style.opacity = maqueta.conPara
         ? ""
         : String(1 - tramo(k, 0, APAGAR_PARRAFO));
@@ -204,7 +257,8 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
 
     // ---------- Cola de pasos ----------
     // El scroll solo marca el paso objetivo; las transiciones se reproducen
-    // una a una y enteras, aunque se baje muy rápido
+    // una a una y enteras. Si la escena se suelta con pasos pendientes, un
+    // solo salto lleva al estado de ese extremo (soltar()).
     let paso = SIN_TARJETA;
     let objetivo = SIN_TARJETA;
     let enCurso = false;
@@ -213,22 +267,10 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
     // empieza siempre por la primera, aunque se baje de golpe. Solo vale para
     // la primera petición (ver el final).
     let directo = !desdeArriba;
-    // La transición en marcha, cuándo terminó la del estado actual (al
-    // empezar, sin tarjeta, ya está formado) y si el freno retiene la página
     let linea: gsap.core.Timeline | undefined;
-    let formadoEn: number | null = -Infinity;
-    let retenido = false;
     let contador: gsap.core.Tween | undefined;
     let luz: Luz | null = null;
     let montado = true;
-
-    const ritmo = (prisa: number) => (retenido ? PRISA_FRENO : prisa);
-
-    function pendiente(sentido: Sentido) {
-      const extremo = sentido > 0 ? ULTIMO : SIN_TARJETA;
-      if (paso !== extremo || enCurso || formadoEn === null) return true;
-      return performance.now() - formadoEn < PAUSA_FRENO;
-    }
 
     function pedir(i: number) {
       objetivo = i;
@@ -244,7 +286,20 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       // Se pasa por todos los pasos, también por «sin tarjeta» al subir
       const siguiente = directo ? objetivo : paso + Math.sign(objetivo - paso);
       directo = false;
-      transicion(siguiente, ritmo(objetivo !== siguiente ? PRISA : 1));
+      transicion(siguiente, objetivo !== siguiente ? PRISA : 1);
+    }
+
+    // La escena se suelta por abajo («Automatizamos») o por arriba («sin
+    // tarjeta», con la cabecera grande). Si la cola no ha llegado a ese
+    // extremo, un solo salto desde lo que se ve, sin pasar por los
+    // intermedios. La página nunca se detiene.
+    function soltar(extremo: number) {
+      objetivo = extremo;
+      if (paso === extremo) return;
+      linea?.kill();
+      enCurso = true;
+      directo = false;
+      transicion(extremo, PRISA);
     }
 
     function contar() {
@@ -263,65 +318,73 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
     }
 
     function transicion(i: number, prisa: number) {
-      const vieja = paso === SIN_TARJETA ? null : paso;
       const nueva = i === SIN_TARJETA ? null : cartas[i];
+      // Las que se ven y se van. Normalmente, la del paso anterior; en el
+      // salto al soltarse la escena puede haber dos a medias.
+      const viejas = cartas.filter(
+        (carta) => carta !== nueva && Number(gsap.getProperty(carta, "opacity")) > 0,
+      );
       // d = 1 bajando y -1 subiendo: subiendo, el salto va al revés, y al
-      // volver a «sin tarjeta» la de «Detectamos» se va hacia abajo
+      // volver a «sin tarjeta» la tarjeta se va hacia abajo
       const d = i < paso ? -1 : 1;
       paso = i;
-      formadoEn = null;
       // «Hablemos» solo recibe el foco con su tarjeta activa. Sin ella tampoco
       // se ve: la tarjeta que sale termina en visibility: hidden (autoAlpha)
       cta.tabIndex = i === ULTIMO ? 0 : -1;
 
+      cartas.forEach((carta, k) => {
+        carta.style.zIndex = k === i ? "1" : "0";
+        // Las pantallas que ya no se ven dejan de animarse
+        if (carta !== nueva && !viejas.includes(carta)) {
+          apps[k].classList.remove(pantallas.activa);
+        }
+      });
       if (nueva) {
         // Al ponerle la clase, las animaciones de la pantalla empiezan de nuevo
         if (!quieto) apps[i].classList.add(pantallas.activa);
         if (!quieto && i === ULTIMO) contar();
         luz?.cambiar(i);
       }
-      cartas.forEach((carta, k) => {
-        carta.style.zIndex = k === i ? "1" : "0";
-      });
 
       // Una sola línea por transición: al terminarla, la tarjeta ha terminado
-      // su salto (o se ha ido y la cabecera ha vuelto a crecer), el estado
-      // está formado y se mira si hay otro esperando
-      linea = gsap.timeline({
-        onComplete: () => {
-          formadoEn = performance.now();
-          avanzar();
-        },
-      });
+      // su salto (o se ha ido y la cabecera ha vuelto a crecer) y se mira si
+      // hay otro paso esperando
+      linea = gsap.timeline({ onComplete: avanzar });
 
       if (quieto) {
         const mitad = FUNDIDO / 2;
-        if (vieja !== null) {
-          linea.to(cartas[vieja], { autoAlpha: 0, duration: FUNDIDO }, 0);
-        }
-        // Entre «sin tarjeta» y la primera, la cabecera cambia de sitio con un
-        // fundido, y nunca está grande con una tarjeta en pantalla
-        if (vieja === null || !nueva) {
+        viejas.forEach((vieja) => {
+          linea!.to(vieja, { autoAlpha: 0, duration: FUNDIDO }, 0);
+        });
+        // La cabecera cambia de sitio con un fundido, y nunca está grande con
+        // una tarjeta en pantalla
+        const kDestino = nueva ? 1 : 0;
+        const cambia = kDestino !== kQuieto;
+        if (cambia) {
           const apagar = nueva ? 0 : mitad;
           linea
             .to(cabeza, { opacity: 0, duration: mitad }, apagar)
             .call(
               () => {
-                kQuieto = nueva ? 1 : 0;
+                kQuieto = kDestino;
                 pintarCabeza();
               },
               undefined,
               apagar + mitad,
             )
             .to(cabeza, { opacity: 1, duration: mitad }, apagar + mitad);
+        } else if (Number(gsap.getProperty(cabeza, "opacity")) < 1) {
+          // Un salto ha cortado un fundido a medias
+          linea.to(cabeza, { opacity: 1, duration: mitad }, 0);
         }
         if (nueva) {
-          linea.to(nueva, { autoAlpha: 1, duration: FUNDIDO }, vieja === null ? mitad : 0);
+          linea.to(nueva, { autoAlpha: 1, duration: FUNDIDO }, cambia ? mitad : 0);
         }
       } else {
-        if (vieja !== null) {
-          linea.to(
-            cartas[vieja],
+        viejas.forEach((vieja) => {
+          const k = cartas.indexOf(vieja);
+          linea!.to(
+            vieja,
             {
               y: -d * 150,
               scale: 0.94,
@@ -329,38 +392,38 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
               duration: SALIDA,
               ease: "power3.in",
               // Hasta aquí y no antes: la tarjeta sale con su pantalla entera
-              onComplete: () => apps[vieja].classList.remove(pantallas.activa),
+              onComplete: () => apps[k].classList.remove(pantallas.activa),
             },
             0,
           );
-        }
+        });
         if (nueva) {
           linea.fromTo(
             nueva,
-            { y: d * 340, scale: 0.9, rotation: d * 1.5, autoAlpha: 0 },
+            { y: d * ENTRADA, scale: ESCALA_ENTRADA, rotation: d * GIRO, autoAlpha: 0 },
             {
               y: 0,
               scale: 1,
               rotation: 0,
               autoAlpha: 1,
               duration: LLEGADA,
-              ease: "back.out(1.8)",
+              ease: REBOTE,
             },
-            vieja === null ? 0 : RELEVO,
+            viejas.length ? RELEVO : 0,
           );
-        }
-        if (vieja === null) {
-          linea.to(
-            tope,
-            { f: 1, duration: APARTAR, ease: "power2.out", onUpdate: pintarCabeza },
-            0,
-          );
-        }
-        if (!nueva) {
+          // Con una tarjeta en pantalla, la cabecera se aparta de su camino
+          if (tope.f < 1) {
+            linea.to(
+              tope,
+              { f: 1, duration: APARTAR, ease: "power2.out", onUpdate: pintarCabeza },
+              0,
+            );
+          }
+        } else {
           linea.to(
             tope,
             { f: 0, duration: VOLVER, ease: "power2.inOut", onUpdate: pintarCabeza },
-            SALIDA,
+            viejas.length ? SALIDA : 0,
           );
         }
       }
@@ -381,6 +444,8 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       pinSpacing: false,
       anticipatePin: 1,
       onUpdate: seguro((yo: ScrollTrigger) => pedir(pasoEn(yo.progress))),
+      onLeave: seguro(() => soltar(ULTIMO)),
+      onLeaveBack: seguro(() => soltar(SIN_TARJETA)),
     });
 
     // El encogido de la cabecera y el encendido de la luz siguen al scroll,
@@ -419,21 +484,6 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
         },
       },
     );
-
-    const pararFreno = quieto
-      ? undefined
-      : iniciarFreno({
-          medidas: () => ({
-            inicio: pin.start,
-            fin: pin.end,
-            descanso: ((pin.end - pin.start) * DESCANSO) / RECORRIDO,
-          }),
-          pendiente,
-          alCambiar: (reteniendo) => {
-            retenido = reteniendo;
-            if (reteniendo) linea?.timeScale(PRISA_FRENO);
-          },
-        });
 
     // Three.js va en otro archivo y solo se descarga con la escena cerca. Sin
     // él (o sin WebGL) la escena se queda en negro y se lee igual. La capa de
@@ -485,7 +535,6 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       ScrollTrigger.removeEventListener("refreshInit", maquetar);
       ScrollTrigger.removeEventListener("refresh", pintarCabeza);
       tambor.parar();
-      pararFreno?.();
       cerca.disconnect();
       vista.disconnect();
       // Lo creado desde la cola queda fuera del contexto
@@ -493,6 +542,7 @@ export function iniciarCoreografia(seccion: HTMLElement, desdeArriba: boolean) {
       contador?.kill();
       luz?.destruir();
       delete luzBorde.dataset.cerca;
+      seccion.removeAttribute("data-compacta");
       cta.tabIndex = -1;
     };
   });

@@ -2,22 +2,17 @@
 // llegar: «La tecnología debe adaptarse a ti».
 export const PALABRAS = ["tu empresa", "tus procesos", "tu equipo", "ti"];
 
-// Recorrido de la escena fija, en pantallas de scroll, como en la referencia
-// (docs/referencias/forma-de-trabajar-fija.html). Llega al CSS en el HTML
-// (QueHacemos.tsx): el alto de .pasos sale de este valor.
-export const RECORRIDO = 3.6;
+// Recorrido de la escena fija, en pantallas de scroll: 4,2, más que las 3,6 de
+// la referencia (docs/referencias/forma-de-trabajar-fija.html) para que
+// «Automatizamos» se vea un rato antes de soltar la escena. Llega al CSS en el
+// HTML (QueHacemos.tsx): el alto de .pasos sale de este valor.
+export const RECORRIDO = 4.2;
 
-// Avance del recorrido (de 0 a 1) en que llega cada paso. Antes del primero no
-// hay tarjeta: la cabecera se encoge y sube entre 0 y ENCOGIDO, y la luz se
-// enciende a la vez.
+// Avance del recorrido (de 0 a 1) en que llega cada paso, como en la
+// referencia. Antes del primero no hay tarjeta: la cabecera se encoge y sube
+// entre 0 y ENCOGIDO, y la luz se enciende a la vez.
 export const CORTES = [0.12, 0.42, 0.71];
 export const ENCOGIDO = 0.16;
-
-// Descanso en los dos extremos, en pantallas: arriba es el tramo sin tarjeta,
-// donde la cabecera vuelve a crecer antes de soltar la escena; abajo queda
-// dentro del de «Automatizamos». El freno retiene la página dentro de él, y ahí
-// ya se ha pedido el estado del extremo.
-export const DESCANSO = CORTES[0] * RECORRIDO;
 
 // Pasos de la escena: una tarjeta por paso, en el orden de CORTES
 export const PASOS = [

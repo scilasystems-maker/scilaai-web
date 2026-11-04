@@ -440,6 +440,14 @@
   }
 }
 
+/* Móvil bajo (coreografia.ts pone data-compacta con menos de 760 px de alto):
+   tarjetas compactas, con el mismo texto. Las pantallas, en
+   Pantallas.module.css */
+.seccion[data-compacta] .vidrio {
+  gap: 10px;
+  padding: 14px;
+}
+
 /* Sin JavaScript no hay escena fija: el titular y, debajo, los pasos como una
    lista */
 @media (scripting: none) {

@@ -529,6 +529,55 @@
   }
 }
 
+/* Móvil bajo (data-compacta en la sección, lo pone coreografia.ts): pantallas
+   compactas, para que la tarjeta no baje del 85 % a 375 × 667 ni a 360 × 640.
+   Detectamos enseña 4 tareas, el feed de Automatizamos es más bajo y los
+   rellenos y huecos, menores. La más alta es Automatizamos, por «Hablemos». */
+[data-compacta] .app {
+  padding: 6px 8px;
+}
+
+[data-compacta] .cabecera {
+  margin-bottom: 5px;
+}
+
+[data-compacta] .detectar ul {
+  gap: 2px;
+}
+
+[data-compacta] .detectar li {
+  padding: 4px 8px;
+}
+
+[data-compacta] .detectar li:nth-child(n + 5) {
+  display: none;
+}
+
+[data-compacta] .flujo {
+  --alto-cable: 8px;
+  padding: 0;
+}
+
+[data-compacta] .nodo {
+  padding: 3px 10px;
+}
+
+[data-compacta] .avisos {
+  height: 48px;
+}
+
+[data-compacta] .aviso {
+  padding: 6px 10px;
+}
+
+[data-compacta] .contadores {
+  margin-top: 4px;
+}
+
+[data-compacta] .contadores div {
+  padding: 4px 10px;
+}
+
 /* En el móvil no caben a la vez los puntos de ventana, el nombre, «Ejemplo» y
    el estado: se quitan los puntos y la cabecera baja un punto. Así cabe entera
    desde 360 px; por debajo se corta el nombre, nunca la etiqueta. */
