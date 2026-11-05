@@ -5,8 +5,8 @@
  * dentro de .escenario.
  *
  * El escenario escribe en su raíz: lado | pila (disposición), con-webgl (el
- * lienzo ya ha pintado), sin-eclipse (el eclipse se ha transformado) y
- * en-demo.
+ * lienzo ya ha pintado), sin-eclipse (el eclipse se ha transformado),
+ * en-demo y pausa (fuera de pantalla).
  */
 
 .escenario {
@@ -22,6 +22,15 @@
   .escenario {
     height: clamp(500px, 64vh, 600px);
   }
+}
+
+/* Fuera de pantalla se detienen también sus animaciones CSS: al volver
+   siguen donde estaban, como el bucle de escenario.ts. !important: el
+   `animation` de cada regla vuelve a ponerlas en marcha */
+.escenario:global(.pausa) *,
+.escenario:global(.pausa) *::before,
+.escenario:global(.pausa) *::after {
+  animation-play-state: paused !important;
 }
 
 /* Durante la transformación sobresale por arriba (--extra) para que la

@@ -83,7 +83,10 @@ export class Escenario {
   private ultimo = 0;
   private pintado = 0;
   private fotograma = 0;
+  // La sección se ve si asoma el escenario o el lienzo, que durante la
+  // transformación sobresale por arriba y puede verse solo él
   private visible = false;
+  private vistos = new Set<Element>();
   // Cuadros que hay que pintar sí o sí tras un cambio (varios: el
   // posprocesado se reajusta al segundo). Con movimiento reducido solo se
   // pinta entonces.
@@ -135,9 +138,12 @@ export class Escenario {
     document.addEventListener("visibilitychange", this.alCambiarVisibilidad);
     this.observadorTamano = new ResizeObserver(this.medir);
     this.observadorTamano.observe(raiz);
-    this.observadorVista = new IntersectionObserver(([entrada]) => {
-      this.visible = entrada.isIntersecting;
-      this.arrancar();
+    this.observadorVista = new IntersectionObserver((entradas) => {
+      for (const { target, isIntersecting } of entradas) {
+        if (isIntersecting) this.vistos.add(target);
+        else this.vistos.delete(target);
+      }
+      this.alCambiarVista();
     });
     this.observadorVista.observe(raiz);
 
@@ -153,6 +159,7 @@ export class Escenario {
         }
         escena.lienzo.classList.add("lienzo");
         raiz.prepend(escena.lienzo);
+        this.observadorVista.observe(escena.lienzo);
         return escena;
       })
       .catch(() => null)
@@ -273,6 +280,17 @@ export class Escenario {
 
   // ---------------- Bucle ----------------
 
+  // Fuera de pantalla todo se pausa: el bucle (y con él los relojes de la
+  // transformación, la vuelta, la demostración y la luz del eclipse) y las
+  // animaciones CSS del escenario (clase pausa). Al volver, sigue donde
+  // estaba.
+  private alCambiarVista() {
+    this.visible = this.vistos.size > 0;
+    this.raiz.classList.toggle("pausa", !this.visible);
+    if (this.visible) this.arrancar();
+    else this.parar();
+  }
+
   private arrancar = () => {
     if (this.destruido || this.fotograma || !this.visible || document.hidden) return;
     this.ultimo = performance.now();
@@ -314,8 +332,7 @@ export class Escenario {
       this.porPintar--;
     } else {
       this.relojEclipse += dt * 0.9;
-      // La respiración solo avanza con la sección en pantalla
-      if (this.visible) this.respiracion.avanzar(dt, this.fase === "reposo");
+      this.respiracion.avanzar(dt, this.fase === "reposo");
       // Con el mapa formado solo cambian el grano y el brillo de la tinta
       // posada: basta con 30 cuadros por segundo
       if (this.fase === "mapa" && this.porPintar <= 0 && ahora - this.pintado < 30) return;
@@ -342,7 +359,12 @@ export class Escenario {
     const escena = this.escena3d;
     this.escena3d = null;
     this.raiz.classList.remove("con-webgl");
-    escena?.lienzo.remove();
+    if (escena) {
+      escena.lienzo.remove();
+      this.observadorVista.unobserve(escena.lienzo);
+      this.vistos.delete(escena.lienzo);
+      this.alCambiarVista();
+    }
     // Lo que estuviera en marcha termina sin movimiento
     if (this.fase === "transformando") this.mostrarFinal();
     else if (this.fase === "volviendo") this.reiniciar();
@@ -567,7 +589,7 @@ export class Escenario {
     this.raiz.removeAttribute("style");
     this.raiz.className = this.raiz.className
       .split(" ")
-      .filter((c) => !["pila", "lado", "con-webgl", "sin-eclipse", "en-demo"].includes(c))
+      .filter((c) => !["pila", "lado", "con-webgl", "sin-eclipse", "en-demo", "pausa"].includes(c))
       .join(" ");
   }
 }
