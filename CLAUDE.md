@@ -289,7 +289,10 @@ Es la pieza diferenciadora. **No es un chat ni una burbuja flotante**: es una ex
 
 **Accesibilidad**
 - Todo funciona con teclado y con el foco `violeta` visible. Avisos `aria-live` al elegir, al formarse el mapa y al cambiar de ejemplo; la escena es decorativa (`aria-hidden`) y lo importante está en el rótulo y en las explicaciones de los nodos.
-- Con `prefers-reduced-motion`: sin partículas ni transformación; un fundido sencillo del eclipse al mapa (1 s, y al revés al volver). Cada paso aparece ya en su estado final y el bucle sigue, sin movimiento. El eclipse se dibuja quieto y no respira.
+- Con `prefers-reduced-motion`: sin partículas ni transformación; un fundido sencillo del eclipse al mapa (1 s, y al revés al volver). El eclipse se dibuja quieto y no respira.
+  - Al terminar el fundido se abren la escena viva y el rótulo, y la demostración empieza 0,7 s después, como sin movimiento reducido (lo hace `Fundido`, en `coreografia.ts`).
+  - Cada elemento aparece ya en su estado final, sin movimiento ni señal por las conexiones, y el bucle sigue.
+  - Comprobado con «Atención al cliente» y «Gestión de citas» a 1440 y 390: la escena final del primer ejemplo es la misma que sin movimiento reducido, pieza a pieza (posición, tamaño, opacidad y texto).
 
 **Fase A — sin IA**
 - Los procesos y sus ejemplos son fijos. Se presentan como ejemplos con datos ficticios, nunca como resultados reales.

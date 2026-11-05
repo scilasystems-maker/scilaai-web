@@ -13,7 +13,8 @@ import { tNodo } from "./particulas";
 //   nodo aparece su botón y después se dibujan sus conexiones.
 // - Vuelta (2,6 s): la tinta que queda se apaga, el mapa se funde y el
 //   eclipse reaparece.
-// - Con movimiento reducido: un fundido sencillo entre el eclipse y el mapa.
+// - Con movimiento reducido: un fundido sencillo entre el eclipse y el mapa;
+//   al terminar se abre la escena viva.
 // - En reposo, la luz del eclipse respira (docs/referencias/esfera-respira.html).
 
 export const DURACION_TRANSFORMACION = 9.6;
@@ -213,11 +214,14 @@ export class Vuelta implements Animacion {
 }
 
 // Movimiento reducido: el mapa aparece (o se va) con un fundido sencillo
-// mientras el eclipse se apaga (o vuelve), sin partículas ni movimiento
+// mientras el eclipse se apaga (o vuelve), sin partículas ni movimiento. Al
+// terminar el fundido hacia el mapa se abre la escena viva (abrirEscena),
+// como hace la transformación.
 export class Fundido implements Animacion {
   constructor(
     private mapa: MapaVivo,
     private haciaMapa: boolean,
+    private abrirEscena?: () => void,
   ) {
     if (!haciaMapa) return;
     for (const enlace of mapa.enlaces) {
@@ -230,7 +234,9 @@ export class Fundido implements Animacion {
 
   actualizar(t: number) {
     this.mapa.opacidad(this.haciaMapa ? suave(0.3, 1, t) : 1 - suave(0, 0.6, t));
-    return t >= DURACION_FUNDIDO;
+    if (t < DURACION_FUNDIDO) return false;
+    this.abrirEscena?.();
+    return true;
   }
 
   escena(t: number, reloj: number) {

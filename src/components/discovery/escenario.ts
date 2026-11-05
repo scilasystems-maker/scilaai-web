@@ -391,7 +391,7 @@ export class Escenario {
       return;
     }
     this.animacion = this.opciones.reducido
-      ? new Fundido(this.mapa, true)
+      ? new Fundido(this.mapa, true, () => this.abrirEscena())
       : new Transformacion(this.mapa, () => this.abrirEscena());
     this.t = 0;
     this.tt = 0;
