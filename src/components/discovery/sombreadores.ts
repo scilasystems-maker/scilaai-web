@@ -118,8 +118,13 @@ varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelVie
 
 // Corona del eclipse, que se suma a lo que hay detrás. La bola es r < 1 y
 // el plano llega a KE radios. uE: energía; uCorona y uDisco: brillo.
+// En reposo, toda su luz respira (docs/referencias/esfera-respira.html; lo
+// nuevo, marcado con «RESPIRA»): uRes, de 0 a 1, es el momento de la
+// respiración; uBajo y uAlto, la intensidad mínima y máxima; uEsf, el
+// brillo extra de la esfera arriba. uRespira la funde: con 0, la luz de
+// siempre (fuera del reposo y con movimiento reducido); con 1, entera.
 export const FRAGMENTOS_ECLIPSE = /* glsl */ `precision highp float;
-uniform float uT, uE, uCorona, uDisco;
+uniform float uT, uE, uCorona, uDisco, uRes, uBajo, uAlto, uEsf, uRespira;
 varying vec2 vUv;
 const float KE = 2.4;
 const vec3 VIO = vec3(0.47, 0.40, 1.0), AZU = vec3(0.31, 0.42, 1.0), CIA = vec3(0.44, 0.89, 1.0);
@@ -133,19 +138,30 @@ void main(){
   float resp = 0.86 + 0.14*sin(t*0.7);
   float fuerza = 1.0 + 0.45*uE;
   float k = uCorona, ks = uCorona;
+  // RESPIRA: luz = intensidad de toda la luz (la k de la referencia: 1, la de
+  // siempre); halo, la del resplandor suave; lleno = brillo de la esfera.
+  // Con uRespira = 0 valen 1, 1 y 0, y el brillo que gira no cambia.
+  float luz = mix(uBajo, uAlto, uRes);
+  float halo = mix(1.0, 0.5 + 0.6*luz, uRespira);
+  float lleno = uRes*uEsf*uRespira;
+  brillo *= mix(1.0, 0.6 + 0.8*uRes, uRespira);
+  luz = mix(1.0, luz, uRespira);
   float d = r - 1.0;
   vec3 col = vec3(0.0);
   if (d >= 0.0) {
     float nitida = exp(-d*20.0/resp)*0.95, suave = exp(-d*5.0/resp)*0.26 + exp(-d*1.7)*0.06;
-    col += tinte*(nitida*k + suave*ks)*(0.3 + 0.95*dir)*fuerza + vec3(1.0)*exp(-d*34.0)*brillo*(0.7 + 0.5*uE)*k;
+    col += tinte*(nitida*k*luz + suave*ks*halo)*(0.3 + 0.95*dir)*fuerza + vec3(1.0)*exp(-d*34.0)*brillo*(0.7 + 0.5*uE)*k;
   } else {
     float z = sqrt(max(0.0, 1.0 - r*r));
-    col = tinte*pow(1.0 - z, 6.0)*0.4*(0.35 + 0.85*dir)*ks;
+    col = tinte*pow(1.0 - z, 6.0)*0.4*(0.35 + 0.85*dir)*ks*(0.4 + 0.6*luz);
     col += VIO*0.035*smoothstep(0.55, 1.0, r)*(0.5 + 0.5*sin(ang*3.0 + t*0.25))*uDisco;
-    col += tinte*exp(d*70.0)*(0.55 + 0.95*dir)*fuerza*k + vec3(1.0)*exp(d*110.0)*brillo*0.85*k;
+    col += tinte*exp(d*70.0)*(0.55 + 0.95*dir)*fuerza*k*luz + vec3(1.0)*exp(d*110.0)*brillo*0.85*k;
+    // RESPIRA: arriba, la esfera se ilumina por todo el borde
+    col += tinte*(pow(1.0 - z, 2.5)*0.45 + pow(1.0 - z, 8.0)*0.5)*lleno*ks;
   }
+  // Reflejo en el suelo: respira con la luz (RESPIRA: *luz)
   vec2 f = vec2(p.x/1.3, (p.y + 1.24)/0.09);
-  col += mix(VIO, CIA, 0.4)*exp(-dot(f, f))*0.2*uDisco;
+  col += mix(VIO, CIA, 0.4)*exp(-dot(f, f))*0.2*uDisco*luz;
   col *= smoothstep(KE, KE*0.8, r);
   gl_FragColor = vec4(col, 1.0);
 }`;

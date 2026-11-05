@@ -23,7 +23,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import type { EstadoEscena } from "./coreografia";
+import type { EstadoEscena, RESPIRA, Respiracion } from "./coreografia";
 import type { Punto } from "./disposicion";
 import type { DatosParticulas } from "./particulas";
 import {
@@ -89,8 +89,10 @@ export class Escena3d {
   private reajuste = 0;
 
   // Lanza un error si no hay WebGL 2 con aceleración gráfica (el contexto se
-  // pide antes: así Three.js no llega a escribir el fallo en la consola)
-  constructor(alPerderContexto: () => void) {
+  // pide antes: así Three.js no llega a escribir el fallo en la consola).
+  // respira: los valores fijos de la respiración del eclipse. Llegan de
+  // fuera para que este archivo solo importe tipos de la coreografía.
+  constructor(alPerderContexto: () => void, respira: typeof RESPIRA) {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("webgl2", {
       alpha: false,
@@ -133,14 +135,24 @@ export class Escena3d {
     this.compositor.addPass(this.pelicula);
 
     // Eclipse: el disco tapa (se dibuja el primero y escribe profundidad) y
-    // la corona se suma encima de todo
+    // la corona se suma encima de todo. Empieza sin respirar.
     this.disco = new Mesh(new CircleGeometry(1, 96), new MeshBasicMaterial({ color: FONDO }));
     this.disco.renderOrder = -1;
     this.escena.add(this.disco);
     this.corona = new Mesh(
       new PlaneGeometry(2, 2),
       new ShaderMaterial({
-        uniforms: { uT: { value: 0 }, uE: { value: 0 }, uCorona: { value: 1 }, uDisco: { value: 1 } },
+        uniforms: {
+          uT: { value: 0 },
+          uE: { value: 0 },
+          uCorona: { value: 1 },
+          uDisco: { value: 1 },
+          uRes: { value: 0.5 },
+          uBajo: { value: respira.bajo },
+          uAlto: { value: respira.alto },
+          uEsf: { value: respira.esfera },
+          uRespira: { value: 0 },
+        },
         vertexShader: VERTICES_PLANO,
         fragmentShader: FRAGMENTOS_ECLIPSE,
         transparent: true,
@@ -237,7 +249,9 @@ export class Escena3d {
     this.particulas = datos?.cantidad ?? 0;
   }
 
-  fijar(e: EstadoEscena) {
+  // respiracion: la de la luz del eclipse en reposo (se suma a lo que diga
+  // la coreografía, que no respira)
+  fijar(e: EstadoEscena, respiracion: Respiracion) {
     const p = this.tinta.material.uniforms;
     p.uT.value = e.t;
     p.uFade.value = e.tinta;
@@ -251,6 +265,8 @@ export class Escena3d {
     c.uE.value = e.energia;
     c.uCorona.value = e.corona;
     c.uDisco.value = e.corona;
+    c.uRes.value = respiracion.momento;
+    c.uRespira.value = respiracion.cuanto;
     this.corona.scale.setScalar(this.radio * KE * e.escala);
     this.corona.visible = e.corona > 0.003;
     this.disco.scale.setScalar(Math.max(0.001, this.radio * 0.99 * e.disco));

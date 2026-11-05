@@ -14,6 +14,7 @@ import { tNodo } from "./particulas";
 // - Vuelta (2,6 s): la tinta que queda se apaga, el mapa se funde y el
 //   eclipse reaparece.
 // - Con movimiento reducido: un fundido sencillo entre el eclipse y el mapa.
+// - En reposo, la luz del eclipse respira (docs/referencias/esfera-respira.html).
 
 export const DURACION_TRANSFORMACION = 9.6;
 export const DURACION_VUELTA = 2.6;
@@ -113,6 +114,45 @@ export function escenaVuelta(v: number, t: number, reloj: number): EstadoEscena 
 // apagado (el mapa a la vista)
 export function escenaQuieta(k: number, reloj: number): EstadoEscena {
   return { ...escenaReposo(reloj), corona: 1 - k, disco: 1 - k };
+}
+
+// Respiración del eclipse en reposo: toda su luz sube y baja, despacio y sin
+// apagarse nunca. bajo y alto: intensidad mínima y máxima (1, la de
+// siempre); esfera: brillo extra de la esfera arriba; periodo: segundos por
+// respiración; fundido: segundos en que entra al llegar al reposo y se va
+// al salir de él.
+export const RESPIRA = { bajo: 0.35, alto: 1.65, esfera: 0.6, periodo: 4.2, fundido: 0.5 };
+
+// Momento de la respiración (uRes) con el que la intensidad es 1, y segundo
+// en que pasa por él subiendo: la respiración empieza ahí
+const NEUTRO = (1 - RESPIRA.bajo) / (RESPIRA.alto - RESPIRA.bajo);
+const INICIO = (RESPIRA.periodo / (2 * Math.PI)) * Math.acos(1 - 2 * NEUTRO);
+
+// Solo respira en reposo: al salir de él (transformación, mapa y vuelta) se
+// funde con la luz de siempre, y al volver entra igual de suave. El
+// escenario solo la avanza con la sección en pantalla; su reloj, solo
+// mientras se nota, y ya fundida vuelve al principio. Con movimiento
+// reducido no se avanza nunca: no respira, y el momento se queda en NEUTRO
+// (k = 1).
+export class Respiracion {
+  private reloj = INICIO;
+  private entrada = 0;
+
+  avanzar(dt: number, enReposo: boolean) {
+    const paso = dt / RESPIRA.fundido;
+    this.entrada = enReposo ? Math.min(1, this.entrada + paso) : Math.max(0, this.entrada - paso);
+    this.reloj = this.entrada > 0 ? (this.reloj + dt) % RESPIRA.periodo : INICIO;
+  }
+
+  // uRes: de 0 (lo más bajo) a 1 (lo más alto) y vuelta, cada periodo
+  get momento() {
+    return 0.5 - 0.5 * Math.cos((2 * Math.PI * this.reloj) / RESPIRA.periodo);
+  }
+
+  // uRespira: 0, la luz de siempre; 1, la respiración entera
+  get cuanto() {
+    return suave(0, 1, this.entrada);
+  }
 }
 
 export class Transformacion implements Animacion {

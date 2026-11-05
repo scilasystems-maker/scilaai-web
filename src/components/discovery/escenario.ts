@@ -1,6 +1,8 @@
 import { interpretar } from "./acciones";
 import {
   Fundido,
+  RESPIRA,
+  Respiracion,
   Transformacion,
   Vuelta,
   escenaQuieta,
@@ -70,8 +72,10 @@ export class Escenario {
   private t = 0;
   // Segundos desde que empezó la transformación: el tiempo de la tinta
   private tt = 0;
-  // Reloj de la luz del eclipse (quieto con movimiento reducido)
+  // Reloj de la luz del eclipse y su respiración en reposo (quietos con
+  // movimiento reducido)
   private relojEclipse = 0;
+  private respiracion = new Respiracion();
   // La tinta se rehace en el cuadro siguiente si cambian el mapa o el
   // escenario
   private tintaPendiente = false;
@@ -141,7 +145,7 @@ export class Escenario {
     this.cargando = import("./escena3d")
       .then(async ({ Escena3d }) => {
         if (this.destruido) return null;
-        const escena = new Escena3d(() => this.perderWebgl());
+        const escena = new Escena3d(() => this.perderWebgl(), RESPIRA);
         await escena.compilar();
         if (this.destruido) {
           escena.destruir();
@@ -310,13 +314,15 @@ export class Escenario {
       this.porPintar--;
     } else {
       this.relojEclipse += dt * 0.9;
+      // La respiración solo avanza con la sección en pantalla
+      if (this.visible) this.respiracion.avanzar(dt, this.fase === "reposo");
       // Con el mapa formado solo cambian el grano y el brillo de la tinta
       // posada: basta con 30 cuadros por segundo
       if (this.fase === "mapa" && this.porPintar <= 0 && ahora - this.pintado < 30) return;
       this.porPintar = Math.max(0, this.porPintar - 1);
     }
     this.pintado = ahora;
-    escena.fijar(this.estadoEscena());
+    escena.fijar(this.estadoEscena(), this.respiracion);
     escena.pintar(reducido ? 0 : ahora / 1000);
     // El lienzo sustituye a la imagen fija en cuanto ha pintado
     if (!this.raiz.classList.contains("con-webgl")) this.raiz.classList.add("con-webgl");
