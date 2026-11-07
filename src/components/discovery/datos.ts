@@ -170,11 +170,11 @@ export function procesoPorId(id: IdTema) {
 // Cada palabra cuenta al principio de una palabra del texto: «inventario»
 // no es una venta ni «solicitar», una cita.
 const PALABRAS_CLAVE: [IdTema, RegExp][] = [
-  ["gestion-citas", /(cita|reserv|agenda|turno)/i],
-  ["documentacion", /(factura|document|contrato|archiv|pdf|albar)/i],
-  ["ventas", /(venta|vender|comercial|lead|presupuesto|oportunidad)/i],
-  ["procesos-internos", /(vacacion|solicitud|aprobaci|emplead|intern|rrhh)/i],
-  ["atencion-cliente", /(whatsapp|consulta|atenci|soporte|mensaje|pregunta|chat|correo|email)/i],
+  ["gestion-citas", /\b(cita|reserv|agenda|turno)/i],
+  ["documentacion", /\b(factura|document|contrato|archiv|pdf|albar)/i],
+  ["ventas", /\b(venta|vender|comercial|lead|presupuesto|oportunidad)/i],
+  ["procesos-internos", /\b(vacacion|solicitud|aprobaci|emplead|intern|rrhh)/i],
+  ["atencion-cliente", /\b(whatsapp|consulta|atenci|soporte|mensaje|pregunta|chat|correo|email)/i],
 ];
 
 export function procesoParaTexto(texto: string): { proceso: Proceso; tarea: string | null } {
