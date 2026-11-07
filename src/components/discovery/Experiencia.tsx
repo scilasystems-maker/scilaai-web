@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { Flecha } from "@/components/Flecha";
 import { Magnetico } from "@/components/Magnetico";
 import { guardarExploracion } from "./almacen";
-import { procesoParaTexto, procesoPorId } from "./datos";
+import { ID_CONTEXTO, procesoParaTexto, procesoPorId } from "./datos";
 import imagenEclipse from "./eclipse.webp";
 import { Escenario, type Fase } from "./escenario";
 import type { Eleccion, Proceso } from "./esquema";
@@ -37,12 +38,16 @@ export default function Experiencia() {
   const menu = useRef<HTMLDivElement>(null);
   const [fase, setFase] = useState<Fase>("reposo");
   const [seleccion, setSeleccion] = useState<Seleccion | null>(null);
-  // Cambia cada vez que se vuelve al eclipse: vacía el cuadro de texto
+  // Cambia cada vez que se vuelve a la esfera: el menú se rehace (la barra,
+  // vacía)
   const [vueltas, setVueltas] = useState(0);
   const [anuncio, setAnuncio] = useState("");
   const [resumenVisible, setResumenVisible] = useState(false);
   const elegida = useRef<Seleccion | null>(null);
   const enfocarTemas = useRef(false);
+  // Hueco del subtítulo en la cabecera (Discovery.tsx): con el mapa formado,
+  // el proceso elegido ocupa su lugar
+  const [hueco] = useState(() => document.getElementById(ID_CONTEXTO));
 
   useEffect(() => {
     const elemento = raiz.current;
@@ -50,7 +55,7 @@ export default function Experiencia() {
     let fotograma = 0;
     // Cada cambio de fase del escenario: con el mapa formado se guarda lo
     // explorado (el formulario de contacto lo adjunta) y aparece el resumen;
-    // al volver al eclipse, el cuadro de texto se vacía
+    // al volver a la esfera, el menú se rehace
     const alCambiarFase = (nueva: Fase) => {
       setFase(nueva);
       cancelAnimationFrame(fotograma);
@@ -81,12 +86,23 @@ export default function Experiencia() {
     };
   }, [reducido]);
 
-  // Al volver de un mapa con «Probar otra idea», el foco pasa al primer tema
+  // Al volver de un mapa con «Probar otra idea», el foco pasa al primer
+  // proceso
   useEffect(() => {
     if (fase !== "reposo" || !enfocarTemas.current) return;
     enfocarTemas.current = false;
-    menu.current?.querySelector("button")?.focus({ preventScroll: true });
+    menu.current?.querySelector<HTMLElement>("[data-proceso]")?.focus({ preventScroll: true });
   }, [fase]);
+
+  // El anillo de la esfera se aviva hacia la pastilla señalada
+  function senalar(pastilla: HTMLElement | null) {
+    if (!pastilla) {
+      control.current?.senalar(null);
+      return;
+    }
+    const caja = pastilla.getBoundingClientRect();
+    control.current?.senalar({ x: caja.left + caja.width / 2, y: caja.top + caja.height / 2 });
+  }
 
   function elegir(eleccion: Eleccion) {
     if (fase !== "reposo" || !control.current) return;
@@ -107,14 +123,24 @@ export default function Experiencia() {
 
   return (
     <div className={styles.experiencia}>
-      <p className={styles.contexto} data-ver={(fase === "mapa" && seleccion) || undefined}>
-        {seleccion?.nombre}
-      </p>
+      {hueco &&
+        createPortal(
+          <p className={styles.contexto} data-ver={(fase === "mapa" && seleccion) || undefined}>
+            {seleccion?.nombre}
+          </p>,
+          hueco,
+        )}
 
       <div ref={raiz} className={`${escenario.escenario} ${escena.raiz}`} />
 
       <div ref={menu} hidden={conMapa} className={styles.envoltorioMenu}>
-        <Menu vueltas={vueltas} oculto={fase !== "reposo"} onElegir={elegir} />
+        <Menu
+          key={vueltas}
+          oculto={fase !== "reposo"}
+          reducido={reducido}
+          onElegir={elegir}
+          onSenalar={senalar}
+        />
       </div>
 
       {conMapa && seleccion && (

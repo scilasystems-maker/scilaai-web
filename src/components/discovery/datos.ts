@@ -1,16 +1,22 @@
 import type { IdTema, Proceso } from "./esquema";
 
+// Hueco del subtítulo, bajo el titular de la sección (Discovery.tsx): con
+// el mapa formado, la experiencia escribe ahí el proceso elegido
+export const ID_CONTEXTO = "intelligent-contexto";
+
 // Los seis procesos de Scila Intelligent (fase A, sin IA): el mapa de cada
 // uno y sus dos ejemplos (el camino principal y el alternativo). Son
 // ejemplos con datos ficticios, nunca resultados reales. Se validan con Zod
 // al compilar la página (ver Discovery.tsx). Lo que ocurre en la escena de
 // cada ejemplo está en escenarios/.
 
-// En el orden de ID_TEMAS: los tres primeros a la vista y el resto tras «···»
+// En el orden de ID_TEMAS. Las descripciones son las de la referencia
+// (docs/referencias/scila-intelligent-seda.html).
 export const PROCESOS: Proceso[] = [
   {
     id: "atencion-cliente",
     nombre: "Atención al cliente",
+    descripcion: "Responde los mensajes de tus clientes al momento y pasa a tu equipo solo lo importante.",
     beneficio:
       "Las preguntas de siempre se responden al momento, a cualquier hora, y tu equipo solo dedica su tiempo a los casos que de verdad lo necesitan.",
     ejemplos: ["Consulta habitual", "Caso delicado"],
@@ -36,6 +42,7 @@ export const PROCESOS: Proceso[] = [
   {
     id: "gestion-citas",
     nombre: "Gestión de citas",
+    descripcion: "Agenda, confirma y recuerda las citas sin que tengas que llamar a nadie.",
     beneficio:
       "Tus clientes reservan solos, cuando les viene bien, y tu agenda se mantiene ordenada sin llamadas ni mensajes de ida y vuelta.",
     ejemplos: ["Hay hueco", "Sin hueco"],
@@ -61,6 +68,7 @@ export const PROCESOS: Proceso[] = [
   {
     id: "tareas-administrativas",
     nombre: "Tareas administrativas",
+    descripcion: "Pasa los datos de un programa a otro sin copiar nada a mano.",
     beneficio:
       "Las tareas repetitivas se hacen solas, de principio a fin, y tú solo intervienes cuando algo no cuadra.",
     ejemplos: ["Todo correcto", "Algo no cuadra"],
@@ -86,6 +94,7 @@ export const PROCESOS: Proceso[] = [
   {
     id: "documentacion",
     nombre: "Documentación",
+    descripcion: "Lee contratos y albaranes, saca lo importante y los archiva donde toca.",
     beneficio:
       "Cada documento se lee, se registra y se archiva solo, y tu equipo deja de copiar datos a mano.",
     ejemplos: ["Todo claro", "Falta algo"],
@@ -111,6 +120,7 @@ export const PROCESOS: Proceso[] = [
   {
     id: "ventas",
     nombre: "Ventas",
+    descripcion: "Prepara presupuestos y hace el seguimiento de cada cliente por ti.",
     beneficio:
       "Cada posible cliente recibe respuesta al momento y ninguna oportunidad se queda olvidada en la bandeja de entrada.",
     ejemplos: ["Quiere información", "Quiere hablar ya"],
@@ -136,6 +146,7 @@ export const PROCESOS: Proceso[] = [
   {
     id: "procesos-internos",
     nombre: "Procesos internos",
+    descripcion: "Avisa a quien toca y lleva las aprobaciones sin perseguir a nadie.",
     beneficio:
       "Las solicitudes del equipo llegan solas a quien corresponde y cada persona sabe en todo momento en qué punto está la suya.",
     ejemplos: ["Material de trabajo", "Gasto especial"],

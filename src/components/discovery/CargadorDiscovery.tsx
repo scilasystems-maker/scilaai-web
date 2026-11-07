@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import styles from "./Discovery.module.css";
 
-// Ocupa lo mismo que la escena en reposo y el menú: al cargar no se mueve
+// Ocupa lo mismo que la caja de la esfera y el menú: al cargar no se mueve
 // nada
 function Reserva() {
   return <div className={styles.reserva} aria-hidden="true" />;
@@ -38,8 +38,8 @@ export function CargadorDiscovery() {
     );
     observador.observe(elemento);
     // Con el teclado se avanza con Tab sin hacer scroll: en cuanto algo
-    // recibe el foco se carga, para que los temas no se queden fuera del
-    // recorrido
+    // recibe el foco se carga, para que la barra y los procesos no se queden
+    // fuera del recorrido
     document.addEventListener("focusin", activar);
     return () => {
       observador.disconnect();

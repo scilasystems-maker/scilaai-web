@@ -217,7 +217,8 @@ export function EfectosCristal() {
   // Refracción: un filtro a la medida de cada botón, que se rehace si cambia
   // de tamaño. No es urgente: los mapas se generan de uno en uno cuando el
   // navegador está desocupado, fuera de la carga de la página. Se vuelve a
-  // buscar los botones al cambiar de página.
+  // buscar los botones al cambiar de página (todos llegan con ella: ninguno
+  // aparece después).
   useEffect(() => {
     const svg = contenedor.current;
     const hoja = estilos.current?.sheet;
@@ -290,24 +291,10 @@ export function EfectosCristal() {
       .querySelectorAll<HTMLElement>(SELECTOR)
       .forEach((boton) => observador.observe(boton));
 
-    // Cristales que aparecen después (el cuadro de texto de Discovery se
-    // descarga al acercarse a la sección)
-    const novedades = new MutationObserver((cambios) => {
-      for (const cambio of cambios) {
-        for (const nodo of cambio.addedNodes) {
-          if (!(nodo instanceof HTMLElement)) continue;
-          if (nodo.matches(SELECTOR)) observador.observe(nodo);
-          nodo.querySelectorAll<HTMLElement>(SELECTOR).forEach((boton) => observador.observe(boton));
-        }
-      }
-    });
-    novedades.observe(document.body, { childList: true, subtree: true });
-
     return () => {
       activo = false;
       cancelar?.();
       observador.disconnect();
-      novedades.disconnect();
       reglas.borrar();
       for (const { filtro, url } of filtros.values()) {
         filtro.remove();

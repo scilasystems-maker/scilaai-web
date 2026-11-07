@@ -1,26 +1,29 @@
 /*
- * Escenario de Scila Intelligent: el lienzo WebGL (el eclipse y la tinta),
+ * Escenario de Scila Intelligent: el lienzo WebGL (la esfera y la tinta),
  * las conexiones del mapa (SVG), los nodos y la escena viva. Sus elementos
  * los crea escenario.ts fuera de React, con clases globales que solo valen
  * dentro de .escenario.
  *
  * El escenario escribe en su raíz: lado | pila (disposición), con-webgl (el
- * lienzo ya ha pintado), sin-eclipse (el eclipse se ha transformado),
+ * lienzo ya ha pintado), sin-eclipse (la esfera se ha transformado),
  * en-demo y pausa (fuera de pantalla).
  */
 
+/* En reposo mide lo que la caja de la esfera (escenario.ts escribe su alto:
+   el mismo); con el mapa, más */
 .escenario {
   position: relative;
   width: 100%;
   max-width: 82rem;
-  height: 470px;
+  height: clamp(360px, 44vh, 420px);
   margin-inline: auto;
   isolation: isolate;
 }
 
-@media (width >= 72.5rem) {
+/* El mismo corte que CAJA_COMPACTA (disposicion.ts) */
+@media (width <= 47.5rem) {
   .escenario {
-    height: clamp(500px, 64vh, 600px);
+    height: 300px;
   }
 }
 
@@ -51,7 +54,7 @@
   opacity: 1;
 }
 
-/* Imagen fija del eclipse: mientras llega WebGL, o si no hay */
+/* Imagen fija de la esfera en reposo: mientras llega WebGL, o si no hay */
 .escenario > :global(.eclipse-fijo) {
   position: absolute;
   max-width: none;

@@ -1,7 +1,8 @@
-// Shaders de la escena WebGL de Scila Intelligent, copiados de la
-// referencia (docs/referencias/giro-tinta.html). Son GLSL de ShaderMaterial:
-// Three.js 0.186 los convierte a GLSL 3 (attribute, varying, texture2D y
-// gl_FragColor siguen valiendo).
+// Shaders de la escena WebGL de Scila Intelligent, copiados de las
+// referencias: la transformación, de docs/referencias/giro-tinta.html, y la
+// esfera en reposo, de docs/referencias/scila-intelligent-seda.html. Son
+// GLSL de ShaderMaterial: Three.js 0.186 los convierte a GLSL 3 (attribute,
+// varying, texture2D y gl_FragColor siguen valiendo).
 
 // Ruido simplex 3D (Ashima Arts, licencia MIT)
 const RUIDO = /* glsl */ `
@@ -116,21 +117,46 @@ void main(){
 export const VERTICES_PLANO = /* glsl */ `
 varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }`;
 
-// Corona del eclipse, que se suma a lo que hay detrás. La bola es r < 1 y
-// el plano llega a KE radios. uE: energía; uCorona y uDisco: brillo.
-// En reposo, toda su luz respira (docs/referencias/esfera-respira.html; lo
-// nuevo, marcado con «RESPIRA»): uRes, de 0 a 1, es el momento de la
-// respiración; uBajo y uAlto, la intensidad mínima y máxima; uEsf, el
-// brillo extra de la esfera arriba. uRespira la funde: con 0, la luz de
-// siempre (fuera del reposo y con movimiento reducido); con 1, entera.
-export const FRAGMENTOS_ECLIPSE = /* glsl */ `precision highp float;
-uniform float uT, uE, uCorona, uDisco, uRes, uBajo, uAlto, uEsf, uRespira;
+// La esfera, que se suma a lo que hay detrás. La bola es r < 1 y el plano
+// llega a KE radios. Tiene dos aspectos y uSeda los funde:
+// - Con 0, la corona del eclipse de la transformación (eclipse(), el FS_ECL
+//   de giro-tinta.html): anillo nítido violeta → cian → azul, un brillo
+//   blanco que gira, resplandor suave y un reflejo en el suelo. uT: su reloj;
+//   uE: energía; uCorona y uDisco: brillo.
+// - Con 1, la esfera en reposo (seda(), el modo 8 de scila-intelligent-
+//   seda.html, tal cual): cinco cintas de seda que giran y van y vienen,
+//   vistas a través de una bola de cristal, y una luz suave que da la vuelta
+//   al anillo, en una paleta de morados que cambia con el tiempo. uTs: su
+//   reloj; uFoco y uFocoOn: hacia dónde y cuánto se aviva el anillo (el
+//   proceso señalado); uPulso: el destello al elegir. Se apaga con uCorona.
+// Cada parte solo se calcula si se ve: con uSeda = 0 sale exactamente la
+// corona de siempre, y la transformación no cambia.
+export const FRAGMENTOS_ECLIPSE =
+  /* glsl */ `precision highp float;
+uniform float uT, uE, uCorona, uDisco, uSeda, uTs, uFoco, uFocoOn, uPulso;
 varying vec2 vUv;
-const float KE = 2.4;
+const float KE = 2.4, TAU = 6.2831853;
 const vec3 VIO = vec3(0.47, 0.40, 1.0), AZU = vec3(0.31, 0.42, 1.0), CIA = vec3(0.44, 0.89, 1.0);
-void main(){
-  vec2 p = (vUv - 0.5)*2.0*KE; float r = length(p); float t = uT;
-  float ang = atan(p.y, p.x);
+const vec3 DEEP = vec3(0.07, 0.03, 0.18);
+` +
+  RUIDO +
+  /* glsl */ `
+// Varios tonos de morado que se van turnando: índigo, violeta, magenta, lila y azul violeta
+vec3 tono(float x){
+  x = fract(x)*5.0;
+  vec3 S0 = vec3(0.28, 0.24, 0.95), S1 = vec3(0.52, 0.30, 1.0), S2 = vec3(0.86, 0.28, 0.88), S3 = vec3(0.80, 0.50, 0.98), S4 = vec3(0.36, 0.46, 1.0);
+  if (x < 1.0) return mix(S0, S1, smoothstep(0.0, 1.0, x));
+  if (x < 2.0) return mix(S1, S2, smoothstep(0.0, 1.0, x - 1.0));
+  if (x < 3.0) return mix(S2, S3, smoothstep(0.0, 1.0, x - 2.0));
+  if (x < 4.0) return mix(S3, S4, smoothstep(0.0, 1.0, x - 3.0));
+  return mix(S4, S0, smoothstep(0.0, 1.0, x - 4.0));
+}
+float detras(float a, float cab, float s){ return mod(s*(cab - a), TAU); }
+float cola(float a, float cab, float s, float largo){ float da = detras(a, cab, s); return exp(-da*largo) + exp(-(TAU - da)*24.0)*0.4; }
+float cabeza(float a, float cab, float s){ float da = detras(a, cab, s); da = min(da, TAU - da); return exp(-da*da*40.0); }
+
+vec3 eclipse(vec2 p, float r, float ang){
+  float t = uT;
   vec3 tinte = mix(VIO, CIA, 0.5 + 0.5*sin(ang + t*0.12));
   tinte = mix(tinte, AZU, 0.25 + 0.2*sin(ang*2.0 - t*0.17));
   float dir = 0.5 + 0.5*cos(ang - (-0.9 + 0.35*sin(t*0.18)));
@@ -138,48 +164,98 @@ void main(){
   float resp = 0.86 + 0.14*sin(t*0.7);
   float fuerza = 1.0 + 0.45*uE;
   float k = uCorona, ks = uCorona;
-  // RESPIRA: luz = intensidad de toda la luz (la k de la referencia: 1, la de
-  // siempre); halo, la del resplandor suave; lleno = brillo de la esfera.
-  // Con uRespira = 0 valen 1, 1 y 0, y el brillo que gira no cambia.
-  float luz = mix(uBajo, uAlto, uRes);
-  float halo = mix(1.0, 0.5 + 0.6*luz, uRespira);
-  float lleno = uRes*uEsf*uRespira;
-  brillo *= mix(1.0, 0.6 + 0.8*uRes, uRespira);
-  luz = mix(1.0, luz, uRespira);
   float d = r - 1.0;
   vec3 col = vec3(0.0);
   if (d >= 0.0) {
     float nitida = exp(-d*20.0/resp)*0.95, suave = exp(-d*5.0/resp)*0.26 + exp(-d*1.7)*0.06;
-    col += tinte*(nitida*k*luz + suave*ks*halo)*(0.3 + 0.95*dir)*fuerza + vec3(1.0)*exp(-d*34.0)*brillo*(0.7 + 0.5*uE)*k;
+    col += tinte*(nitida*k + suave*ks)*(0.3 + 0.95*dir)*fuerza + vec3(1.0)*exp(-d*34.0)*brillo*(0.7 + 0.5*uE)*k;
   } else {
     float z = sqrt(max(0.0, 1.0 - r*r));
-    col = tinte*pow(1.0 - z, 6.0)*0.4*(0.35 + 0.85*dir)*ks*(0.4 + 0.6*luz);
+    col = tinte*pow(1.0 - z, 6.0)*0.4*(0.35 + 0.85*dir)*ks;
     col += VIO*0.035*smoothstep(0.55, 1.0, r)*(0.5 + 0.5*sin(ang*3.0 + t*0.25))*uDisco;
-    col += tinte*exp(d*70.0)*(0.55 + 0.95*dir)*fuerza*k*luz + vec3(1.0)*exp(d*110.0)*brillo*0.85*k;
-    // RESPIRA: arriba, la esfera se ilumina por todo el borde
-    col += tinte*(pow(1.0 - z, 2.5)*0.45 + pow(1.0 - z, 8.0)*0.5)*lleno*ks;
+    col += tinte*exp(d*70.0)*(0.55 + 0.95*dir)*fuerza*k + vec3(1.0)*exp(d*110.0)*brillo*0.85*k;
   }
-  // Reflejo en el suelo: respira con la luz (RESPIRA: *luz)
   vec2 f = vec2(p.x/1.3, (p.y + 1.24)/0.09);
-  col += mix(VIO, CIA, 0.4)*exp(-dot(f, f))*0.2*uDisco*luz;
+  col += mix(VIO, CIA, 0.4)*exp(-dot(f, f))*0.2*uDisco;
   col *= smoothstep(KE, KE*0.8, r);
+  return col;
+}
+
+vec3 seda(vec2 p, float r, float ang){
+  float t = uTs, d = r - 1.0;
+  float sh = t*0.022;                     // los tonos van cambiando con el tiempo
+  vec3 col = vec3(0.0);
+
+  // El interior, solo dentro del disco
+  if (r < 1.0) {
+    float z = sqrt(max(0.0, 1.0 - r*r));
+    vec2 q = p/(0.7 + 0.3*z);           // se ve a través de una bola de cristal: se curva hacia el borde
+    // Seda: cintas que cruzan en distintas direcciones; cada una gira despacio y va y viene
+    vec3 liq = DEEP*0.6;
+    for (int i = 0; i < 5; i++) {
+      float fi = float(i);
+      float sentido = mod(fi, 2.0) < 1.0 ? 1.0 : -1.0;
+      float a = fi*1.26 + sentido*t*0.045 + 0.35*sin(t*0.07 + fi);
+      vec2 dir = vec2(cos(a), sin(a)), nor = vec2(-dir.y, dir.x);
+      float va = 0.5*sin(t*0.12 + fi*2.1);
+      float along = dot(q, dir) + t*0.06*sentido, across = dot(q, nor);
+      float y = across - va + 0.24*sin(along*1.6 + t*0.22 + fi*1.7) + 0.12*snoise(vec3(q*0.8, t*0.05 + fi));
+      liq += tono(sh + fi*0.18)*exp(-y*y*20.0)*0.12 + tono(sh + fi*0.18 + 0.3)*exp(-y*y*150.0)*0.14;
+    }
+    // Volumen: más oscuro hacia el borde, y un reflejo suave del cristal arriba a la izquierda
+    liq *= mix(0.45, 1.0, z);
+    vec2 hp = p - vec2(-0.38, 0.42);
+    liq += tono(sh + 0.6)*exp(-dot(hp, hp)*9.0)*0.09;
+    col = liq*smoothstep(1.0, 0.975, r);
+  }
+
+  // La luz que gira: lenta, suave y translúcida, en tonos que cambian
+  float a1 = t*0.33;
+  float L = 0.36 + 0.5*cola(ang, a1, 1.0, 0.55);
+  float fo = exp(-pow(atan(sin(ang - uFoco), cos(ang - uFoco)), 2.0)*5.0)*uFocoOn;
+  L *= 1.0 + 0.5*fo + 0.6*uPulso;
+  vec3 cR = mix(tono(sh + 0.14*sin(ang + t*0.07) + 0.06*sin(2.0*ang - t*0.05)), tono(sh + 0.35), 0.35);
+  float cab = cabeza(ang, a1, 1.0);
+  if (d >= 0.0) {
+    float nit = exp(-d*24.0)*0.75, sua = exp(-d*6.0)*0.16 + exp(-d*1.8)*0.04;
+    col += cR*(nit*L + sua*(0.5 + 0.5*L)) + cR*exp(-d*20.0)*cab*0.35;
+  } else {
+    col += cR*exp(d*55.0)*L*0.75 + cR*exp(d*70.0)*cab*0.3;
+  }
+  // Reflejo en el suelo, morado
+  vec2 f = vec2(p.x/1.3, (p.y + 1.24)/0.09);
+  col += tono(sh + 0.15)*exp(-dot(f, f))*0.22;
+  col *= smoothstep(KE, KE*0.8, r);
+  return col;
+}
+
+void main(){
+  vec2 p = (vUv - 0.5)*2.0*KE; float r = length(p);
+  float ang = atan(p.y, p.x);
+  vec3 col = vec3(0.0);
+  if (uSeda < 1.0) col = eclipse(p, r, ang);
+  if (uSeda > 0.0) col = mix(col, seda(p, r, ang)*uCorona, uSeda);
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-// Película: grano, viñeta y una ligera aberración en los bordes, como en la
-// referencia. Allí el escenario es una caja; aquí se funde con la sección,
-// así que el fondo (negro) no cambia: la viñeta y el grano solo tocan la luz
-// y todo se apaga antes de llegar a los bordes del lienzo (uBorde: margen en
-// cada lado, de 0 a 1), para que no se vea un rectángulo.
+// Película: grano, viñeta y una ligera aberración en los bordes, como en
+// giro-tinta.html. Allí el escenario es una caja; aquí se funde con la
+// sección, así que el fondo (negro) no cambia: la viñeta y el grano solo
+// tocan la luz y todo se apaga antes de llegar a los bordes del lienzo
+// (uBorde: margen en cada lado, de 0 a 1), para que no se vea un rectángulo.
+// uFuerza: 1, la película entera (la transformación); 0, sin grano, viñeta
+// ni aberración (la esfera en reposo, como en su referencia), pero con los
+// bordes apagados.
 export const FRAGMENTOS_PELICULA = /* glsl */ `
-uniform sampler2D tDiffuse; uniform float uT; uniform vec4 uBorde; varying vec2 vUv;
+uniform sampler2D tDiffuse; uniform float uT, uFuerza; uniform vec4 uBorde; varying vec2 vUv;
 const vec3 FONDO = vec3(8., 9., 13.)/255.;
 float rnd(vec2 c){ return fract(sin(dot(c, vec2(12.9898, 78.233)))*43758.5453); }
 void main(){
   vec2 d = vUv - 0.5; float k = dot(d, d);
-  vec3 c = vec3(texture2D(tDiffuse, vUv + d*k*0.012).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - d*k*0.012).b);
+  float ab = 0.012*uFuerza;
+  vec3 c = vec3(texture2D(tDiffuse, vUv + d*k*ab).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - d*k*ab).b);
   float borde = smoothstep(0., uBorde.x, vUv.x)*smoothstep(0., uBorde.y, 1. - vUv.x)*smoothstep(0., uBorde.z, 1. - vUv.y)*smoothstep(0., uBorde.w, vUv.y);
-  c = FONDO + (c - FONDO)*(1. - 0.32*smoothstep(0.12, 0.62, k*1.6))*borde;
-  c += (rnd(vUv*731.3 + fract(uT*7.13)) - 0.5)*0.03*borde;
+  c = FONDO + (c - FONDO)*(1. - 0.32*uFuerza*smoothstep(0.12, 0.62, k*1.6))*borde;
+  c += (rnd(vUv*731.3 + fract(uT*7.13)) - 0.5)*0.03*uFuerza*borde;
   gl_FragColor = vec4(c, 1.);
 }`;

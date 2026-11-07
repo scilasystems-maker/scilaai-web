@@ -12,28 +12,36 @@ export type Caja = Punto & { w: number; h: number };
 
 export const ANCHO_LADO = 1160;
 
+// Hasta este ancho de ventana, la caja de la esfera en reposo mide 300 px
+// (el mismo corte que Discovery.module.css y Escenario.module.css)
+export const CAJA_COMPACTA = "(width <= 47.5rem)";
+
 export type Medidas = {
   modo: Modo;
-  // Alto en reposo (el eclipse y nada más) y con el mapa
+  // Alto en reposo (la caja de la esfera y nada más) y con el mapa
   reposo: number;
   conMapa: number;
-  // Radio de la bola del eclipse (su centro es el del escenario en reposo)
-  // y partículas de tinta. Como en la referencia: en móvil (menos de
-  // 620 px), bola de 74 px y la mitad de partículas.
+  // Radio de la bola y partículas de tinta (en móvil, por debajo de 620 px,
+  // la mitad, como en giro-tinta.html)
   radio: number;
   particulas: number;
 };
 
-export function medir(ancho: number, altoVentana: number): Medidas {
+// compacta: la ventana cumple CAJA_COMPACTA
+export function medir(ancho: number, altoVentana: number, compacta: boolean): Medidas {
   const modo: Modo = ancho < ANCHO_LADO ? "pila" : "lado";
-  const reposo = modo === "pila" ? 470 : Math.round(Math.max(500, Math.min(600, altoVentana * 0.64)));
-  const movil = ancho < 620;
+  // Como en docs/referencias/scila-intelligent-seda.html: la caja de la
+  // esfera mide 300 px en móvil y, si no, el 44 % del alto de la ventana
+  // entre 360 y 420; el radio, el 30 % de su alto y de su ancho (hasta
+  // 640 px, con 16 de margen a cada lado), y nunca más de 125
+  const reposo = compacta ? 300 : Math.round(Math.max(360, Math.min(420, altoVentana * 0.44)));
+  const anchoCaja = Math.min(640, ancho - 32);
   return {
     modo,
     reposo,
     conMapa: modo === "pila" ? 800 : 690,
-    radio: movil ? 74 : Math.min(112, Math.max(92, reposo * 0.2)),
-    particulas: movil ? 28000 : 55000,
+    radio: Math.min(reposo * 0.3, anchoCaja * 0.3, 125),
+    particulas: ancho < 620 ? 28000 : 55000,
   };
 }
 

@@ -1,8 +1,7 @@
 import { interpretar } from "./acciones";
 import {
   Fundido,
-  RESPIRA,
-  Respiracion,
+  Seda,
   Transformacion,
   Vuelta,
   escenaQuieta,
@@ -12,7 +11,14 @@ import {
   type Animacion,
   type EstadoEscena,
 } from "./coreografia";
-import { disponer, medir, type Disposicion, type Medidas, type Punto } from "./disposicion";
+import {
+  CAJA_COMPACTA,
+  disponer,
+  medir,
+  type Disposicion,
+  type Medidas,
+  type Punto,
+} from "./disposicion";
 import { ESCENARIOS } from "./escenarios";
 import type { Bordes, Escena3d } from "./escena3d";
 import type { Proceso } from "./esquema";
@@ -20,17 +26,20 @@ import { MapaVivo } from "./mapa";
 import { Motor, elemento } from "./motor";
 import { construirParticulas } from "./particulas";
 
-// Escenario de Scila Intelligent: el eclipse y la tinta (WebGL), el mapa y
+// Escenario de Scila Intelligent: la esfera y la tinta (WebGL), el mapa y
 // la escena viva. React solo pinta el contenedor; todo lo de dentro se
 // gestiona aquí, fuera de React, porque cambia en cada cuadro.
 //
 // reposo → transformando → mapa (los dos ejemplos en bucle) → volviendo → reposo
+//
+// En reposo, el escenario es la caja de la esfera de seda; al transformarse,
+// la esfera pasa a ser el eclipse de giro-tinta.html (ver coreografia.ts).
 
 export type Fase = "reposo" | "transformando" | "mapa" | "volviendo";
 
 export type Opciones = {
   reducido: boolean;
-  // Imagen fija del eclipse: mientras carga WebGL o si no hay
+  // Imagen fija de la esfera en reposo: mientras carga WebGL o si no hay
   imagenEclipse: string;
   alCambiarFase: (fase: Fase) => void;
   anunciar: (texto: string) => void;
@@ -72,10 +81,12 @@ export class Escenario {
   private t = 0;
   // Segundos desde que empezó la transformación: el tiempo de la tinta
   private tt = 0;
-  // Reloj de la luz del eclipse y su respiración en reposo (quietos con
-  // movimiento reducido)
+  // Reloj de la luz del eclipse (quieto con movimiento reducido) y la esfera
+  // en reposo, de seda
   private relojEclipse = 0;
-  private respiracion = new Respiracion();
+  private seda: Seda;
+  // La caja de la esfera, compacta en móvil
+  private compacta = window.matchMedia(CAJA_COMPACTA);
   // La tinta se rehace en el cuadro siguiente si cambian el mapa o el
   // escenario
   private tintaPendiente = false;
@@ -101,6 +112,7 @@ export class Escenario {
     private raiz: HTMLElement,
     private opciones: Opciones,
   ) {
+    this.seda = new Seda(opciones.reducido);
     this.imagen = document.createElement("img");
     this.imagen.className = "eclipse-fijo";
     this.imagen.src = opciones.imagenEclipse;
@@ -128,7 +140,7 @@ export class Escenario {
       interpretar,
     );
 
-    this.medidas = medir(raiz.clientWidth || 1, window.innerHeight);
+    this.medidas = medir(raiz.clientWidth || 1, window.innerHeight, this.compacta.matches);
     this.medir();
 
     raiz.addEventListener("click", this.alPulsarFuera);
@@ -151,7 +163,7 @@ export class Escenario {
     this.cargando = import("./escena3d")
       .then(async ({ Escena3d }) => {
         if (this.destruido) return null;
-        const escena = new Escena3d(() => this.perderWebgl(), RESPIRA);
+        const escena = new Escena3d(() => this.perderWebgl());
         await escena.compilar();
         if (this.destruido) {
           escena.destruir();
@@ -180,13 +192,13 @@ export class Escenario {
   private medir = () => {
     if (this.destruido) return;
     this.ancho = this.raiz.clientWidth || 1;
-    this.medidas = medir(this.ancho, window.innerHeight);
+    this.medidas = medir(this.ancho, window.innerHeight, this.compacta.matches);
     const { modo, reposo, conMapa, radio } = this.medidas;
     this.alto = this.fase === "reposo" ? reposo : conMapa;
     if (Math.abs(this.raiz.clientHeight - this.alto) > 0.5) this.raiz.style.height = `${this.alto}px`;
     this.raiz.classList.toggle("pila", modo === "pila");
     this.raiz.classList.toggle("lado", modo === "lado");
-    // La imagen cubre la corona entera (2,4 radios)
+    // La imagen cubre toda la luz de la esfera (2,4 radios)
     const centro = this.centro;
     Object.assign(this.imagen.style, {
       width: `${radio * 4.8}px`,
@@ -221,10 +233,11 @@ export class Escenario {
     this.anchoAnterior = this.ancho;
   };
 
-  // Centro del eclipse: el del escenario en reposo (no se mueve al crecer
-  // el escenario con el mapa)
+  // Centro de la esfera: el de su caja (el escenario en reposo), desplazado
+  // un 6 % de su alto hacia arriba, como en la referencia. No se mueve al
+  // crecer el escenario con el mapa.
   private get centro(): Punto {
-    return { x: this.ancho / 2, y: this.medidas.reposo / 2 };
+    return { x: this.ancho / 2, y: this.medidas.reposo * 0.44 };
   }
 
   // La luz se apaga antes de los bordes del lienzo que no coinciden con los
@@ -281,9 +294,9 @@ export class Escenario {
   // ---------------- Bucle ----------------
 
   // Fuera de pantalla todo se pausa: el bucle (y con él los relojes de la
-  // transformación, la vuelta, la demostración y la luz del eclipse) y las
-  // animaciones CSS del escenario (clase pausa). Al volver, sigue donde
-  // estaba.
+  // transformación, la vuelta, la demostración, la luz del eclipse y la
+  // seda) y las animaciones CSS del escenario (clase pausa). Al volver, sigue
+  // donde estaba.
   private alCambiarVista() {
     this.visible = this.vistos.size > 0;
     this.raiz.classList.toggle("pausa", !this.visible);
@@ -325,21 +338,23 @@ export class Escenario {
       this.tintaPendiente = false;
       this.rehacerTinta();
     }
+    // La esfera de seda: su fundido, su reloj y el anillo que se aviva
+    const cambiaSeda = this.seda.avanzar(dt, this.fase === "reposo");
     if (reducido) {
       // Solo se pinta mientras algo cambia
       if (this.animacion) this.porPintar = 3;
+      else if (cambiaSeda) this.porPintar = Math.max(this.porPintar, 1);
       if (this.porPintar <= 0) return;
       this.porPintar--;
     } else {
       this.relojEclipse += dt * 0.9;
-      this.respiracion.avanzar(dt, this.fase === "reposo");
       // Con el mapa formado solo cambian el grano y el brillo de la tinta
       // posada: basta con 30 cuadros por segundo
       if (this.fase === "mapa" && this.porPintar <= 0 && ahora - this.pintado < 30) return;
       this.porPintar = Math.max(0, this.porPintar - 1);
     }
     this.pintado = ahora;
-    escena.fijar(this.estadoEscena(), this.respiracion);
+    escena.fijar(this.estadoEscena(), this.seda);
     escena.pintar(reducido ? 0 : ahora / 1000);
     // El lienzo sustituye a la imagen fija en cuanto ha pintado
     if (!this.raiz.classList.contains("con-webgl")) this.raiz.classList.add("con-webgl");
@@ -370,10 +385,26 @@ export class Escenario {
     else if (this.fase === "volviendo") this.reiniciar();
   }
 
+  // ---------------- La esfera en reposo ----------------
+
+  // El anillo se aviva en la parte que mira al proceso señalado (el centro
+  // de su pastilla, en coordenadas de la ventana); null: ninguno
+  senalar(punto: Punto | null) {
+    if (!punto) {
+      this.seda.senalar(null);
+      return;
+    }
+    const caja = this.raiz.getBoundingClientRect();
+    const c = this.centro;
+    this.seda.senalar(Math.atan2(caja.top + c.y - punto.y, punto.x - caja.left - c.x));
+  }
+
   // ---------------- Transformación ----------------
 
   async iniciar(proceso: Proceso, nombre: string, tarea: string | null) {
     if (this.fase !== "reposo" || this.destruido) return;
+    // Al elegir, el anillo destella mientras la seda se funde con el eclipse
+    this.seda.destello();
     this.proceso = proceso;
     this.motor.tarea = tarea;
     this.mapa = new MapaVivo(this.raiz, this.capa, proceso.mapa, (id) => this.abrirDetalle(id));

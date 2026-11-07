@@ -23,7 +23,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import type { EstadoEscena, RESPIRA, Respiracion } from "./coreografia";
+import type { EstadoEscena, EstadoSeda } from "./coreografia";
 import type { Punto } from "./disposicion";
 import type { DatosParticulas } from "./particulas";
 import {
@@ -34,18 +34,30 @@ import {
   VERTICES_PLANO,
 } from "./sombreadores";
 
-// Escena WebGL de Scila Intelligent (Three.js): el eclipse (una corona de
-// luz que se suma y un disco oscuro que escribe profundidad, para tapar la
-// tinta que pasa por detrás) y las partículas de tinta, con resplandor
-// (bloom) y un pase final de película. Cámara en perspectiva cuyo eje pasa
-// por el centro del eclipse (el origen): de frente, el plano z = 0 coincide
-// con los píxeles del escenario.
+// Escena WebGL de Scila Intelligent (Three.js): la esfera (un plano de luz
+// que se suma y un disco oscuro que escribe profundidad, para tapar la tinta
+// que pasa por detrás) y las partículas de tinta, con resplandor (bloom) y
+// un pase final de película. En reposo la esfera es la de seda; al
+// transformarse, el eclipse (ver FRAGMENTOS_ECLIPSE). Cámara en perspectiva
+// cuyo eje pasa por el centro de la esfera (el origen): de frente, el plano
+// z = 0 coincide con los píxeles del escenario.
 
 const FOV = 35;
-// La corona llega a 2,4 radios de la bola
+// La luz de la esfera llega a 2,4 radios de la bola
 const KE = 2.4;
 // El negro de la web; sin gestión de color: se pinta tal cual
 const FONDO = new Color(8 / 255, 9 / 255, 13 / 255);
+
+// Resplandor (intensidad, radio y umbral) de cada referencia, con la
+// intensidad dividida entre 3: desde la r128 de las referencias, Three.js la
+// multiplica por 3 al componer el bloom (y ya no la pondera por su alfa);
+// así suma lo mismo. El eclipse de la transformación, el de giro-tinta.html;
+// la esfera en reposo, el de scila-intelligent-seda.html.
+const RESPLANDOR_ECLIPSE = { intensidad: 0.9 / 3, radio: 0.55, umbral: 0.09 };
+const RESPLANDOR_SEDA = { intensidad: 0.55 / 3, radio: 0.55, umbral: 0.25 };
+
+// De a (k = 0) a b (k = 1), exactos en los extremos
+const mezclar = (a: number, b: number, k: number) => a * (1 - k) + b * k;
 
 // Margen (en px) en que la luz se apaga antes de cada borde del lienzo
 export type Bordes = { izquierda: number; derecha: number; arriba: number; abajo: number };
@@ -90,9 +102,9 @@ export class Escena3d {
 
   // Lanza un error si no hay WebGL 2 con aceleración gráfica (el contexto se
   // pide antes: así Three.js no llega a escribir el fallo en la consola).
-  // respira: los valores fijos de la respiración del eclipse. Llegan de
-  // fuera para que este archivo solo importe tipos de la coreografía.
-  constructor(alPerderContexto: () => void, respira: typeof RESPIRA) {
+  // Este archivo solo importa tipos de la coreografía: así la experiencia
+  // sigue en un único archivo y Three.js en otro.
+  constructor(alPerderContexto: () => void) {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("webgl2", {
       alpha: false,
@@ -121,21 +133,29 @@ export class Escena3d {
       new WebGLRenderTarget(1, 1, { type: UnsignedByteType }),
     );
     this.compositor.addPass(new RenderPass(this.escena, this.camara));
-    // Resplandor de la referencia: 0,9; 0,55; 0,09. Desde la r128 de la
-    // referencia, Three.js multiplica por 3 la intensidad del bloom al
-    // componerlo (y ya no la pondera por su alfa): se divide entre 3 para
-    // que sume lo mismo.
-    this.bloom = new UnrealBloomPass(new Vector2(256, 256), 0.9 / 3, 0.55, 0.09);
+    // Empieza en reposo: el resplandor de la seda (fijar() lo funde con el
+    // del eclipse)
+    this.bloom = new UnrealBloomPass(
+      new Vector2(256, 256),
+      RESPLANDOR_SEDA.intensidad,
+      RESPLANDOR_SEDA.radio,
+      RESPLANDOR_SEDA.umbral,
+    );
     this.compositor.addPass(this.bloom);
     this.pelicula = new ShaderPass({
-      uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uBorde: { value: new Vector4() } },
+      uniforms: {
+        tDiffuse: { value: null },
+        uT: { value: 0 },
+        uFuerza: { value: 0 },
+        uBorde: { value: new Vector4() },
+      },
       vertexShader: VERTICES_PLANO,
       fragmentShader: FRAGMENTOS_PELICULA,
     });
     this.compositor.addPass(this.pelicula);
 
-    // Eclipse: el disco tapa (se dibuja el primero y escribe profundidad) y
-    // la corona se suma encima de todo. Empieza sin respirar.
+    // La esfera: el disco tapa (se dibuja el primero y escribe profundidad)
+    // y su luz se suma encima de todo. Empieza en reposo, de seda.
     this.disco = new Mesh(new CircleGeometry(1, 96), new MeshBasicMaterial({ color: FONDO }));
     this.disco.renderOrder = -1;
     this.escena.add(this.disco);
@@ -147,11 +167,11 @@ export class Escena3d {
           uE: { value: 0 },
           uCorona: { value: 1 },
           uDisco: { value: 1 },
-          uRes: { value: 0.5 },
-          uBajo: { value: respira.bajo },
-          uAlto: { value: respira.alto },
-          uEsf: { value: respira.esfera },
-          uRespira: { value: 0 },
+          uSeda: { value: 1 },
+          uTs: { value: 0 },
+          uFoco: { value: -Math.PI / 2 },
+          uFocoOn: { value: 0 },
+          uPulso: { value: 0 },
         },
         vertexShader: VERTICES_PLANO,
         fragmentShader: FRAGMENTOS_ECLIPSE,
@@ -249,9 +269,9 @@ export class Escena3d {
     this.particulas = datos?.cantidad ?? 0;
   }
 
-  // respiracion: la de la luz del eclipse en reposo (se suma a lo que diga
-  // la coreografía, que no respira)
-  fijar(e: EstadoEscena, respiracion: Respiracion) {
+  // seda: el aspecto de la esfera en reposo y cuánto se ve (se funde con el
+  // eclipse de la coreografía, que no lo conoce)
+  fijar(e: EstadoEscena, seda: EstadoSeda) {
     const p = this.tinta.material.uniforms;
     p.uT.value = e.t;
     p.uFade.value = e.tinta;
@@ -265,8 +285,18 @@ export class Escena3d {
     c.uE.value = e.energia;
     c.uCorona.value = e.corona;
     c.uDisco.value = e.corona;
-    c.uRes.value = respiracion.momento;
-    c.uRespira.value = respiracion.cuanto;
+    c.uSeda.value = seda.cuanto;
+    c.uTs.value = seda.reloj;
+    c.uFoco.value = seda.foco;
+    c.uFocoOn.value = seda.focoOn;
+    c.uPulso.value = seda.pulso;
+    // El resplandor y la película también pasan de los de la seda a los del
+    // eclipse (con movimiento reducido, mientras la esfera se apaga)
+    const s = seda.cuanto * e.corona;
+    this.bloom.strength = mezclar(RESPLANDOR_ECLIPSE.intensidad, RESPLANDOR_SEDA.intensidad, s);
+    this.bloom.radius = mezclar(RESPLANDOR_ECLIPSE.radio, RESPLANDOR_SEDA.radio, s);
+    this.bloom.threshold = mezclar(RESPLANDOR_ECLIPSE.umbral, RESPLANDOR_SEDA.umbral, s);
+    this.pelicula.uniforms.uFuerza.value = 1 - s;
     this.corona.scale.setScalar(this.radio * KE * e.escala);
     this.corona.visible = e.corona > 0.003;
     this.disco.scale.setScalar(Math.max(0.001, this.radio * 0.99 * e.disco));

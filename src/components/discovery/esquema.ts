@@ -55,8 +55,7 @@ export type Nodo = z.infer<typeof EsquemaNodo>;
 export type Enlace = z.infer<typeof EsquemaEnlace>;
 export type Mapa = z.infer<typeof EsquemaMapa>;
 
-// En el orden en que se muestran: los tres primeros a la vista y el resto
-// tras «···»
+// En el orden en que se muestran sus pastillas
 export const ID_TEMAS = [
   "atencion-cliente",
   "gestion-citas",
@@ -69,10 +68,13 @@ export const ID_TEMAS = [
 export const EsquemaIdTema = z.enum(ID_TEMAS);
 export type IdTema = z.infer<typeof EsquemaIdTema>;
 
-// Cada proceso tiene dos ejemplos: el camino principal y el alternativo
+// Cada proceso tiene dos ejemplos: el camino principal y el alternativo.
+// descripcion: lo que haría la IA, en una frase (bajo las pastillas, al
+// señalar una); beneficio: el del resumen final.
 export const EsquemaProceso = z.strictObject({
   id: EsquemaIdTema,
   nombre: textoCorto(40),
+  descripcion: textoCorto(110),
   beneficio: textoCorto(220),
   ejemplos: z.tuple([textoCorto(24), textoCorto(24)]),
   mapa: EsquemaMapa,

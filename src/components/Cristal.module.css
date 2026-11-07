@@ -1,7 +1,7 @@
 /*
  * Cristal líquido, como el Liquid Glass de Apple (docs/referencias/
  * boton-gota.jpg): el único estilo de los botones de cristal (navegación y
- * botón principal de la portada) y del cuadro de texto de Discovery.
+ * botón principal de la portada).
  *
  * - Centro casi limpio: sin relleno y con muy poco desenfoque.
  * - En el borde, el fondo se curva y se amplía como a través de una gota, con
@@ -14,7 +14,7 @@
  * - Con el ratón encima, el brillo gira hacia el cursor (EfectosCristal.tsx
  *   escribe --reflejo-x y --reflejo-y, de -1 a 1).
  *
- * Uso: `${cristal.cristal} ${cristal.capsula | marcado | denso | campo}` y un
+ * Uso: `${cristal.cristal} ${cristal.capsula | marcado | denso}` y un
  * data-cristal propio en cada botón (identifica su filtro de refracción). El
  * tamaño, el relleno y el texto van con clases de Tailwind en cada botón.
  */
@@ -171,29 +171,6 @@
   --sombra:
     0 0.5rem 1.5rem -0.75rem
     color-mix(in oklab, var(--color-purpura) 50%, transparent);
-}
-
-/* Cuadro de texto de Scila Intelligent: una gota alargada, discreta como la
-   cápsula. Su filo completo, lavanda muy claro, contrasta al menos 3:1 con
-   el fondo para que se lea como campo (WCAG 1.4.11); los brillos
-   especulares se suman encima. */
-.campo {
-  --tinte: rgb(245 245 247 / 0.025);
-  --tinte-hover: rgb(245 245 247 / 0.04);
-  --especular: rgb(245 245 247 / 0.75);
-  --especular-bajo: rgb(245 245 247 / 0.35);
-  --brillo-interior: 0.09;
-  --reflejo-encendido: 0.05;
-  --sombra:
-    inset 0 0 0 1px
-      color-mix(
-        in oklab,
-        color-mix(in oklab, var(--color-lavanda) 40%, var(--color-blanco)) 47%,
-        transparent
-      ),
-    0 0.5rem 1.25rem -0.75rem rgb(0 0 0 / 0.55);
-  --refraccion-borde: 16;
-  --refraccion-escala: 24;
 }
 
 /* Botón principal de la portada: el velo violeta mínimo para que su texto

@@ -15,7 +15,8 @@ import { tNodo } from "./particulas";
 //   eclipse reaparece.
 // - Con movimiento reducido: un fundido sencillo entre el eclipse y el mapa;
 //   al terminar se abre la escena viva.
-// - En reposo, la luz del eclipse respira (docs/referencias/esfera-respira.html).
+// - En reposo, la esfera es la de seda (docs/referencias/scila-intelligent-
+//   seda.html): ver Seda, abajo.
 
 export const DURACION_TRANSFORMACION = 9.6;
 export const DURACION_VUELTA = 2.6;
@@ -117,42 +118,76 @@ export function escenaQuieta(k: number, reloj: number): EstadoEscena {
   return { ...escenaReposo(reloj), corona: 1 - k, disco: 1 - k };
 }
 
-// Respiración del eclipse en reposo: toda su luz sube y baja, despacio y sin
-// apagarse nunca. bajo y alto: intensidad mínima y máxima (1, la de
-// siempre); esfera: brillo extra de la esfera arriba; periodo: segundos por
-// respiración; fundido: segundos en que entra al llegar al reposo y se va
-// al salir de él.
-export const RESPIRA = { bajo: 0.35, alto: 1.65, esfera: 0.6, periodo: 4.2, fundido: 0.5 };
+// La esfera en reposo (docs/referencias/scila-intelligent-seda.html): lo que
+// necesita escena3d.ts para dibujarla. cuanto: 1, la seda entera; 0, el
+// eclipse de la coreografía. reloj: el uT de la referencia. foco y focoOn:
+// hacia dónde (ángulo desde el centro de la esfera, con la y hacia arriba) y
+// cuánto se aviva el anillo; pulso: el destello al elegir.
+export type EstadoSeda = {
+  readonly cuanto: number;
+  readonly reloj: number;
+  readonly foco: number;
+  readonly focoOn: number;
+  readonly pulso: number;
+};
 
-// Momento de la respiración (uRes) con el que la intensidad es 1, y segundo
-// en que pasa por él subiendo: la respiración empieza ahí
-const NEUTRO = (1 - RESPIRA.bajo) / (RESPIRA.alto - RESPIRA.bajo);
-const INICIO = (RESPIRA.periodo / (2 * Math.PI)) * Math.acos(1 - 2 * NEUTRO);
+// Segundos en que la seda y su luz se funden con el eclipse al empezar la
+// transformación, y en que vuelven al terminar la vuelta
+const FUNDIDO_SEDA = 0.5;
 
-// Solo respira en reposo: al salir de él (transformación, mapa y vuelta) se
-// funde con la luz de siempre, y al volver entra igual de suave. El
+// Solo en reposo: al transformarse, la seda se funde con lo que ya hace la
+// transformación (el eclipse) y al volver al reposo entra igual de suave. El
 // escenario solo la avanza con la sección en pantalla; su reloj, solo
-// mientras se nota, y ya fundida vuelve al principio. Con movimiento
-// reducido no se avanza nunca: no respira, y el momento se queda en NEUTRO
-// (k = 1).
-export class Respiracion {
-  private reloj = INICIO;
-  private entrada = 0;
+// mientras se ve: al volver sigue donde estaba. El anillo se aviva hacia el
+// proceso señalado y destella al elegir, como en la referencia (también con
+// movimiento reducido: no es un movimiento, solo luz que sube y baja).
+// Con movimiento reducido la seda no se mueve: su reloj se queda en 0 (el
+// primer cuadro, el de la imagen fija) y no se funde con el eclipse, que
+// tampoco se ve: es el Fundido el que la apaga y la enciende.
+export class Seda implements EstadoSeda {
+  reloj = 0;
+  foco = -Math.PI / 2;
+  focoOn = 0;
+  pulso = 0;
+  private entrada = 1;
+  private senalado = false;
+  // Algo ha cambiado sin avanzar el tiempo (otro proceso señalado)
+  private salto = false;
 
-  avanzar(dt: number, enReposo: boolean) {
-    const paso = dt / RESPIRA.fundido;
-    this.entrada = enReposo ? Math.min(1, this.entrada + paso) : Math.max(0, this.entrada - paso);
-    this.reloj = this.entrada > 0 ? (this.reloj + dt) % RESPIRA.periodo : INICIO;
-  }
+  constructor(private reducido: boolean) {}
 
-  // uRes: de 0 (lo más bajo) a 1 (lo más alto) y vuelta, cada periodo
-  get momento() {
-    return 0.5 - 0.5 * Math.cos((2 * Math.PI * this.reloj) / RESPIRA.periodo);
-  }
-
-  // uRespira: 0, la luz de siempre; 1, la respiración entera
   get cuanto() {
-    return suave(0, 1, this.entrada);
+    return this.reducido ? 1 : suave(0, 1, this.entrada);
+  }
+
+  // angulo: el del proceso señalado; null, ninguno
+  senalar(angulo: number | null) {
+    this.senalado = angulo !== null;
+    if (angulo === null || angulo === this.foco) return;
+    this.foco = angulo;
+    this.salto = this.focoOn > 0;
+  }
+
+  destello() {
+    this.pulso = 1;
+  }
+
+  // Devuelve si ha cambiado algo de lo que se ve
+  avanzar(dt: number, enReposo: boolean) {
+    const { entrada, focoOn, pulso } = this;
+    if (!this.reducido) {
+      const paso = dt / FUNDIDO_SEDA;
+      this.entrada = enReposo ? Math.min(1, entrada + paso) : Math.max(0, entrada - paso);
+      if (this.entrada > 0) this.reloj += dt;
+    }
+    const meta = this.senalado ? 1 : 0;
+    this.focoOn += (meta - focoOn) * Math.min(1, dt * 6);
+    if (Math.abs(meta - this.focoOn) < 0.002) this.focoOn = meta;
+    this.pulso = Math.max(0, pulso - dt * 1.4);
+    const cambia =
+      this.salto || this.entrada !== entrada || this.focoOn !== focoOn || this.pulso !== pulso;
+    this.salto = false;
+    return cambia;
   }
 }
 
