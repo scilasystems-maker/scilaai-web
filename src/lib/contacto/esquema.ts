@@ -1,6 +1,17 @@
 import { z } from "zod";
-import { EsquemaExploracion } from "@/components/discovery/esquema";
 import { LIMITES_CONTACTO } from "./limites";
+
+// Teléfono o correo: lo que el visitante prefiera para que le contestemos
+const pareceCorreo = (valor: string) => z.email().safeParse(valor).success;
+const pareceTelefono = (valor: string) => /^[+\d][\d\s().-]{7,}$/.test(valor) && valor.replace(/\D/g, "").length >= 9;
+
+// Lo que vio en la demostración de Scila, si llegó a probarla
+const EsquemaDemo = z.strictObject({
+  negocio: z.string().trim().max(LIMITES_CONTACTO.demo),
+  sector: z.string().trim().max(LIMITES_CONTACTO.demo),
+  trabajo: z.string().trim().max(LIMITES_CONTACTO.demo),
+  caso: z.string().trim().max(LIMITES_CONTACTO.demo),
+});
 
 // Lo que envía el formulario de contacto. El servidor lo valida siempre,
 // aunque el navegador ya lo haya comprobado.
@@ -10,26 +21,23 @@ export const EsquemaContacto = z.strictObject({
     .trim()
     .min(2, "Escribe tu nombre.")
     .max(LIMITES_CONTACTO.nombre, "El nombre es demasiado largo."),
-  empresa: z
+  negocio: z
     .string()
     .trim()
-    .max(LIMITES_CONTACTO.empresa, "El nombre de la empresa es demasiado largo."),
-  email: z
-    .email("Escribe un correo electrónico válido.")
-    .max(LIMITES_CONTACTO.email, "El correo electrónico es demasiado largo."),
-  proceso: z
+    .min(2, "Escribe el nombre de tu negocio.")
+    .max(LIMITES_CONTACTO.negocio, "El nombre del negocio es demasiado largo."),
+  contacto: z
     .string()
     .trim()
-    .min(
-      LIMITES_CONTACTO.procesoMinimo,
-      "Cuéntanos un poco más sobre el proceso que quieres automatizar.",
-    )
-    .max(LIMITES_CONTACTO.proceso, "El texto es demasiado largo."),
+    .max(LIMITES_CONTACTO.contacto, "El teléfono o el correo es demasiado largo.")
+    .refine((valor) => pareceCorreo(valor) || pareceTelefono(valor), {
+      error: "Escribe un teléfono o un correo con el que podamos contestarte.",
+    }),
+  mensaje: z.string().trim().max(LIMITES_CONTACTO.mensaje, "El mensaje es demasiado largo."),
   privacidad: z.literal(true, {
     error: "Necesitamos que aceptes la política de privacidad.",
   }),
-  // Lo explorado en Scila Intelligent, si el visitante no lo ha quitado
-  exploracion: EsquemaExploracion.nullable(),
+  demo: EsquemaDemo.nullable(),
   // Anti-spam: campo trampa (las personas no lo ven) y tiempo rellenando
   sitioWeb: z.string().max(200),
   segundos: z.number().nonnegative(),
@@ -37,7 +45,11 @@ export const EsquemaContacto = z.strictObject({
 
 export type DatosContacto = z.infer<typeof EsquemaContacto>;
 
-export type CampoContacto = "nombre" | "empresa" | "email" | "proceso" | "privacidad";
+export type CampoContacto = "nombre" | "negocio" | "contacto" | "mensaje" | "privacidad";
+
+export function esCorreo(valor: string) {
+  return pareceCorreo(valor);
+}
 
 // Respuesta de la ruta /api/contacto
 export type RespuestaContacto =

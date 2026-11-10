@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Script from "next/script";
-import { EfectosCristal } from "@/components/EfectosCristal";
-import { Navegacion } from "@/components/Navegacion";
-import { Pie } from "@/components/Pie";
 import {
   DESCRIPCION_INICIO,
   NOMBRE_SITIO,
@@ -12,17 +9,24 @@ import {
 } from "@/lib/sitio";
 import "./globals.css";
 
-// next/font descarga las fuentes al compilar y las sirve desde nuestro propio
-// dominio: el navegador nunca contacta con Google (RGPD).
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  weight: "600",
+// Las fuentes viven en src/app/fuentes (de Fontsource, licencia OFL) y se
+// sirven desde nuestro propio dominio: el navegador nunca contacta con
+// Google (RGPD). Las tres son variables: un archivo por familia.
+const familjen = localFont({
+  src: "./fuentes/familjen-grotesk.woff2",
+  variable: "--font-familjen",
+  weight: "400 700",
 });
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const onest = localFont({
+  src: "./fuentes/onest.woff2",
+  variable: "--font-onest",
+  weight: "100 900",
+});
+const azeret = localFont({
+  src: "./fuentes/azeret-mono.woff2",
+  variable: "--font-azeret",
+  weight: "100 900",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -39,6 +43,17 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F2FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0C1F" },
+  ],
+};
+
+// Antes de pintar: el tema que eligió el visitante (si eligió alguno). Sin
+// elección, manda la preferencia del sistema (lo resuelve el CSS).
+const TEMA = `try{var t=localStorage.getItem("scila-tema");if(t)document.documentElement.dataset.theme=t;}catch(e){}`;
+
 // Analítica con Umami autoalojado, sin cookies. Solo se carga si existen las
 // dos variables; sin ellas no se pide nada a ningún servidor.
 const UMAMI_URL = process.env.NEXT_PUBLIC_UMAMI_URL?.replace(/\/$/, "");
@@ -49,20 +64,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       data-scroll-behavior="smooth"
-      className={`${sora.variable} ${inter.variable} antialiased`}
+      className={`${familjen.variable} ${onest.variable} ${azeret.variable}`}
+      suppressHydrationWarning
     >
-      <body className="bg-negro font-sans text-blanco">
-        {/* Primer elemento del teclado: salta la navegación */}
-        <a
-          href="#contenido"
-          className="fixed top-3 left-3 z-[60] -translate-y-20 rounded-full bg-blanco px-4 py-2.5 text-sm font-medium text-negro transition-transform focus-visible:translate-y-0 motion-reduce:transition-none"
-        >
-          Saltar al contenido
-        </a>
-        <Navegacion />
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: TEMA }} />
+      </head>
+      <body>
         {children}
-        <Pie />
-        <EfectosCristal />
         {UMAMI_URL && UMAMI_ID && (
           <Script
             src={`${UMAMI_URL}/script.js`}

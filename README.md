@@ -1,8 +1,8 @@
 # scilaai.com
 
-Web corporativa de **Scila AI**: una única página que explica qué hacemos y recoge qué quiere automatizar cada empresa. Las reglas de diseño, contenido y forma de trabajar están en [CLAUDE.md](CLAUDE.md).
+Web de **Scila AI**: una única página donde el dueño de un negocio ve a Scila trabajando en un negocio como el suyo y nos pide uno. Las reglas de diseño, contenido y forma de trabajar están en [CLAUDE.md](CLAUDE.md); el diseño, en [docs/DESIGN.md](docs/DESIGN.md).
 
-**Stack:** Next.js 16 (App Router) · TypeScript estricto · Tailwind CSS 4 · Motion · GSAP · Zod
+**Stack:** Next.js 16 (App Router) · TypeScript estricto · CSS propio · GSAP · Zod · nodemailer
 
 ## Desarrollo
 

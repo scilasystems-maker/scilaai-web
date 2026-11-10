@@ -13,8 +13,13 @@ export const EMPRESA = {
   // El único correo de la empresa: textos legales, contacto y destino del
   // formulario
   email: "info@scilaai.com",
-  // Solo en el aviso legal y en la política de privacidad
+  // Textos legales y contacto (llamadas y WhatsApp), confirmado por la empresa
   telefono: "641 42 97 38",
   // Fecha de la última actualización de los textos legales
-  fechaActualizacion: "1 de noviembre de 2026",
+  fechaActualizacion: "10 de noviembre de 2026",
+  // Proveedor de IA de la demostración de Scila. Pendiente de elegir: hasta
+  // entonces la política de privacidad lo marca como pendiente
+  proveedorIA: "",
+  // Transferencias internacionales: depende del proveedor de IA
+  transferencias: "No realizamos transferencias internacionales de datos.",
 };

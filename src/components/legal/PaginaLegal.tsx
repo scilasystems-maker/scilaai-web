@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { marked } from "marked";
 import { cacheLife } from "next/cache";
+import Link from "next/link";
+import { anioActual } from "@/lib/anio";
 import { EMPRESA } from "@/lib/empresa";
-import styles from "./Legal.module.css";
 
 export type DocumentoLegal = "aviso-legal" | "privacidad" | "cookies";
 
@@ -14,6 +15,9 @@ async function leerDocumento(documento: DocumentoLegal) {
   cacheLife("max");
   return readFile(path.join(process.cwd(), "docs", "legal", `${documento}.md`), "utf8");
 }
+
+// Lo que aún falta se ve marcado en violeta, nunca inventado
+const pendiente = (texto: string) => `<span class="ph">${texto}</span>`;
 
 // {{CLAVE}} → dato de src/lib/empresa.ts
 const DATOS: Record<string, string> = {
@@ -26,6 +30,10 @@ const DATOS: Record<string, string> = {
   EMAIL: EMPRESA.email,
   TELEFONO: EMPRESA.telefono,
   FECHA_ACTUALIZACION: EMPRESA.fechaActualizacion,
+  PROVEEDOR_IA: EMPRESA.proveedorIA || pendiente("PROVEEDOR DE IA (pendiente de elegir)"),
+  TRANSFERENCIAS: EMPRESA.proveedorIA
+    ? EMPRESA.transferencias
+    : `${EMPRESA.transferencias} ${pendiente("REVISAR al elegir el proveedor de IA")}`,
 };
 
 function aHtml(markdown: string) {
@@ -34,21 +42,41 @@ function aHtml(markdown: string) {
     if (!Object.hasOwn(DATOS, clave)) throw new Error(`Dato desconocido en docs/legal: ${marca}`);
     return DATOS[clave];
   });
-  return (
-    (marked.parse(completo, { async: false }) as string)
-      // Las tablas de datos no llevan cabecera: se quita la fila vacía
-      .replace(/<thead>\s*<tr>(\s*<th[^>]*>\s*<\/th>)+\s*<\/tr>\s*<\/thead>/g, "")
-  );
+  return marked.parse(completo, { async: false }) as string;
 }
 
+const LINEA = (
+  <svg viewBox="0 0 22 14" aria-hidden="true">
+    <path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" />
+  </svg>
+);
+
+// Cabecera y pie propios: las páginas legales no llevan el motor de Scila.
+// Al volver a la portada, el motor de Scila arranca con la página.
 export async function PaginaLegal({ documento }: { documento: DocumentoLegal }) {
   const html = aHtml(await leerDocumento(documento));
+  const anio = await anioActual();
   return (
-    <main id="contenido" className={styles.pagina}>
-      <article
-        className={`contenedor ${styles.texto}`}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
-    </main>
+    <>
+      <a className="skiplink" href="#contenido">Saltar al contenido</a>
+      <header className="top">
+        <Link className="brand" href="/" aria-label="Scila AI, ir al inicio">
+          {LINEA}Scila AI
+        </Link>
+        <span />
+        <div className="right">
+          <Link className="hablemos" href="/">Volver a la web</Link>
+        </div>
+      </header>
+      <main id="contenido" className="legal">
+        <article dangerouslySetInnerHTML={{ __html: html }} />
+      </main>
+      <footer className="legal-foot">
+        <a href="/aviso-legal">Aviso legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/cookies">Cookies</a>
+        <span>© {anio} Scila AI</span>
+      </footer>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { esCorreo } from "./esquema";
 import { asuntoDe, componerMensaje, type Lead } from "./mensaje";
 
 // Cada destino recibe el lead y el texto ya compuesto. Si uno falla, el
@@ -10,8 +11,8 @@ export function smtpConfigurado() {
   return Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS && CONTACTO_DESTINO);
 }
 
-// Correo a info@scilaai.com, con Reply-To al visitante para contestarle
-// directamente. Sin SMTP configurado (en desarrollo), el mensaje se escribe
+// Correo a info@scilaai.com, con Reply-To al visitante si dejó un correo
+// (si dejó un teléfono, está en el mensaje). Sin SMTP configurado (en desarrollo), el mensaje se escribe
 // en la consola del servidor para poder probar el formulario.
 const porCorreo: Destino = async (lead, texto) => {
   if (!smtpConfigurado()) {
@@ -20,7 +21,7 @@ const porCorreo: Destino = async (lead, texto) => {
     }
     console.info(
       `\n[contacto] SMTP sin configurar: el mensaje no se envía, se muestra aquí.\n` +
-        `Asunto: ${asuntoDe(lead)}\nResponder a: ${lead.email}\n\n${texto}\n`,
+        `Asunto: ${asuntoDe(lead)}\nContacto: ${lead.contacto}\n\n${texto}\n`,
     );
     return;
   }
@@ -35,15 +36,14 @@ const porCorreo: Destino = async (lead, texto) => {
   await transporte.sendMail({
     from: { name: "Web de Scila AI", address: process.env.SMTP_USER ?? "" },
     to: process.env.CONTACTO_DESTINO,
-    replyTo: { name: lead.nombre, address: lead.email },
+    ...(esCorreo(lead.contacto) && { replyTo: { name: lead.nombre, address: lead.contacto } }),
     subject: asuntoDe(lead),
     text: texto,
   });
 };
 
-// Pendiente: enviar también el lead al CRM del panel (clientes.scilaai.com)
-// con un destino más en esta lista. Recibirá el mismo Lead, que ya incluye
-// el mapa y el identificador de sesión de Discovery.
+// Si algún día el lead tiene que llegar a otro sitio (un CRM), es un destino
+// más en esta lista y recibe el mismo Lead.
 const DESTINOS: Destino[] = [porCorreo];
 
 export async function entregarLead(lead: Lead) {

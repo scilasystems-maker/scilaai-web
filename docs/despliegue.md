@@ -86,7 +86,7 @@ CONTACTO_DESTINO=info@scilaai.com
 | `SMTP_PASS` | Contraseña de ese buzón. Solo vive en EasyPanel, nunca en el código. |
 | `CONTACTO_DESTINO` | A dónde llegan los mensajes del formulario: `info@scilaai.com`. |
 
-Guarda. Las variables de Umami (analítica) se añaden en el paso 8. `ANTHROPIC_API_KEY` y `PANEL_INGESTA_*` no hacen falta todavía: son para la versión de Discovery con Claude, que aún no está activada.
+Guarda. Las variables de Umami (analítica) se añaden en el paso 8. `ANTHROPIC_API_KEY` no hace falta todavía: es para la IA de la demostración de Scila (fase 2), que aún no está activada. Sin ella, la demostración funciona con sus trabajos preparados. `PANEL_INGESTA_*` no la usa la web nueva.
 
 > **Importante:** sin las variables SMTP, la web funciona pero el formulario de contacto da error al enviar. Así ningún mensaje se pierde sin que nadie se entere.
 
@@ -211,7 +211,7 @@ No anuncies scilaai.com hasta tener todo marcado:
 - [ ] **Fecha de los textos legales** (`fechaActualizacion` en `src/lib/empresa.ts`) correcta.
 - [x] **HTTPS:** candado en `https://scilaai.com` y `www.scilaai.com` redirige a `scilaai.com`.
 - [ ] **Los tres dominios** responden como en *Comprobar los tres dominios*.
-- [ ] **Móvil:** portada, Discovery y formulario revisados en un teléfono real.
+- [ ] **Móvil:** portada, demostración de Scila y formulario revisados en un teléfono real.
 - [ ] *(Opcional)* **Umami** cuenta las visitas, y las políticas de privacidad y de cookies ya lo explican.
 
 ## Después de publicar
@@ -306,4 +306,4 @@ Con `Disallow: /`, Google no entra en el dominio de pruebas y por tanto no llega
 
 **Límite de envíos por IP.** El formulario limita los envíos por IP. Para identificar la IP usa la cabecera `X-Real-IP` que añade el proxy de EasyPanel. El contador vive en memoria: se reinicia con cada despliegue, y es normal.
 
-**Discovery con Claude (fase B).** Aún no está activada. Cuando se active, harán falta `ANTHROPIC_API_KEY`, `PANEL_INGESTA_URL` y `PANEL_INGESTA_SECRET`. Antes de publicarla, hay que actualizar la política de privacidad.
+**IA de la demostración (fase 2).** Aún no está activada. Cuando se active, hará falta `ANTHROPIC_API_KEY`. Antes de publicarla, hay que nombrar al proveedor en la política de privacidad (`proveedorIA` y `transferencias` en `src/lib/empresa.ts`).

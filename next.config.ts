@@ -97,17 +97,6 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.25"],
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        // Tailwind solo procesa el CSS global: con `as: "*.css"` los CSS
-        // Modules dejarían de ser módulos y perderían sus clases
-        condition: { not: { path: /\.module\.css$/ } },
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

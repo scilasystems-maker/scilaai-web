@@ -1,75 +1,52 @@
 # Política de privacidad
 
-En Scila AI tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD). Aquí te explicamos, de forma clara, qué datos recogemos, para qué y qué derechos tienes.
+Última actualización: {{FECHA_ACTUALIZACION}}
 
-## 1. Responsable del tratamiento
+En Scila AI tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).
 
-| | |
-|---|---|
-| Titular | {{TITULAR}} |
-| Nombre comercial | {{NOMBRE_COMERCIAL}} |
-| NIF / CIF | {{NIF}} |
-| Domicilio social | {{DOMICILIO}} |
-| Correo electrónico | {{EMAIL}} |
-| Teléfono | {{TELEFONO}} |
+## Responsable
 
-## 2. Qué datos tratamos
+- Titular: {{TITULAR}} (denominación completa: {{DENOMINACION}})
+- Nombre comercial: {{NOMBRE_COMERCIAL}}
+- NIF: {{NIF}}
+- Domicilio social: {{DOMICILIO}}
+- Correo electrónico: [{{EMAIL}}](mailto:{{EMAIL}})
+- Teléfono: {{TELEFONO}}
+- Datos registrales: {{DATOS_REGISTRALES}}
 
-**Formulario de contacto.** Cuando nos escribes, tratamos los datos que nos facilitas:
+## Qué datos tratamos y para qué
 
-- Nombre.
-- Empresa (opcional).
-- Correo electrónico.
-- La descripción del proceso que te gustaría automatizar.
+- **Formulario de contacto.** Tu nombre, tu negocio, tu teléfono o correo y lo que nos cuentes. Si antes probaste la demostración de Scila, se adjunta el nombre del negocio y el trabajo que viste. Los usamos para responder a tu consulta y estudiar cómo podríamos ayudarte, y para enviarte la información o la propuesta que nos pidas.
+- **Demostración de Scila.** Lo que escribes a Scila (a qué se dedica tu negocio y qué te gustaría que hiciera) se envía a un proveedor de inteligencia artificial para generar la respuesta. No lo guardamos. Te pedimos que no escribas datos personales ni de terceros.
+- **Datos de conexión.** Para mantener la seguridad del sitio web y evitar el spam.
 
-**Scila Intelligent.** Lo que eliges o escribes en Scila Intelligent se queda en tu navegador: mientras exploras, no nos llega nada. Si después envías el formulario de contacto, se adjunta a tu mensaje, salvo que lo quites antes con el botón «Quitar»:
+## Por qué podemos tratarlos
 
-- El área que elegiste o el texto que escribiste en «¿Qué te gustaría automatizar?».
-- El mapa de ejemplo que viste y la fecha en que lo exploraste.
-- Un identificador aleatorio de la visita, que no sirve para identificarte.
+- Tu consentimiento, que nos das al marcar la casilla y enviar el formulario, y que puedes retirar cuando quieras.
+- Nuestro interés legítimo en la seguridad del sitio web y en evitar el spam.
+- Si llegas a ser cliente, la relación contractual y nuestras obligaciones legales.
 
-Si escribiste tu idea con tus palabras, ese texto rellena además el campo «¿Qué proceso te gustaría automatizar?» del formulario, que puedes cambiar antes de enviarlo.
+## Cuánto tiempo los guardamos
 
-**Datos técnicos.** Como en cualquier sitio web, el servidor recibe datos técnicos de tu conexión, como la dirección IP o el navegador que usas, para poder mostrarte las páginas. Cuando envías el formulario, usamos tu dirección IP solo para limitar los envíos repetidos y frenar el spam: se guarda temporalmente en la memoria del servidor y no se guarda junto a tu mensaje.
+- Los datos del formulario, el tiempo necesario para responder a tu consulta. Si no llegas a ser cliente, como máximo un año desde tu último contacto con nosotros.
+- Si eres cliente, mientras dure la relación comercial y, después, los plazos que marque la ley.
+- Los datos de conexión, solo el tiempo imprescindible para la seguridad del sitio web.
 
-No usamos cookies ni herramientas de analítica. Te lo explicamos en la [Política de cookies](/cookies).
+## Quién más los ve
 
-No te pediremos datos especialmente protegidos ni tomaremos decisiones automatizadas con efectos jurídicos sobre ti.
+No vendemos ni cedemos tus datos. Estos proveedores nos ayudan a prestar el servicio, como encargados del tratamiento y con contratos que cumplen el RGPD:
 
-## 3. Para qué los usamos
+- Hostinger, donde está alojada la web. Su servidor recibe el formulario y lo reenvía por correo.
+- IONOS, nuestro proveedor de correo electrónico. Aloja el buzón y los mensajes recibidos.
+- {{PROVEEDOR_IA}}, que genera las respuestas de la demostración de Scila.
 
-- Responder a tu consulta y estudiar cómo podríamos ayudarte.
-- Enviarte la información o la propuesta que nos pidas.
-- Mantener la seguridad del sitio web y evitar el spam.
+## Transferencias internacionales
 
-No usaremos tus datos para enviarte comunicaciones comerciales que no hayas solicitado.
+{{TRANSFERENCIAS}}
 
-## 4. Base legal
+## Tus derechos
 
-- **Tu consentimiento**, que nos das al marcar la casilla y enviar el formulario. Puedes retirarlo en cualquier momento.
-- **Nuestro interés legítimo** en mantener la seguridad del sitio web y evitar el spam.
-- Si llegas a ser cliente, **la relación contractual** y el cumplimiento de nuestras **obligaciones legales**.
-
-## 5. Cuánto tiempo los conservamos
-
-- Los datos del formulario, el tiempo necesario para responder a tu consulta. Si no llegas a ser cliente, como máximo un año desde tu último contacto con nosotros; después los eliminamos.
-- Si llegas a ser cliente, mientras dure la relación comercial y, después, durante los plazos que exija la ley.
-- Los datos técnicos de la conexión, solo el tiempo imprescindible para la seguridad del sitio web.
-
-## 6. Quién puede acceder a tus datos
-
-No cedemos tus datos a terceros, salvo obligación legal.
-
-Los mensajes del formulario llegan a nuestro correo, {{EMAIL}}. Para ello contamos con dos proveedores que tratan los datos por cuenta nuestra, como encargados del tratamiento, con los contratos que exige el RGPD:
-
-- **Hostinger**, donde está alojada la web: su servidor recibe el formulario y nos lo envía por correo.
-- **IONOS**, nuestro proveedor de correo electrónico: en sus servidores están nuestro buzón y los mensajes que recibimos.
-
-No realizamos transferencias internacionales de datos. Si en el futuro alguno de nuestros proveedores las implicara, solo trabajaríamos con aquellos que ofrezcan las garantías adecuadas previstas en el RGPD, y lo indicaríamos en esta política.
-
-## 7. Tus derechos
-
-Puedes ejercer en cualquier momento tus derechos de:
+Puedes ejercer en cualquier momento estos derechos:
 
 - Acceso a tus datos.
 - Rectificación de los datos inexactos.
@@ -79,20 +56,4 @@ Puedes ejercer en cualquier momento tus derechos de:
 - Portabilidad de tus datos.
 - Retirada del consentimiento, sin que ello afecte a la licitud del tratamiento anterior.
 
-Para ejercerlos, escríbenos a {{EMAIL}} indicando qué derecho quieres ejercer.
-
-Si consideras que no hemos tratado tus datos correctamente, puedes presentar una reclamación ante la Agencia Española de Protección de Datos ([www.aepd.es](https://www.aepd.es)).
-
-## 8. Menores de edad
-
-Este sitio web está dirigido a empresas y profesionales. No recogemos de forma consciente datos de menores de 14 años.
-
-## 9. Seguridad
-
-Aplicamos las medidas técnicas y organizativas adecuadas para proteger tus datos y evitar su pérdida, alteración o acceso no autorizado. La comunicación con este sitio web está cifrada (HTTPS).
-
-## 10. Cambios en esta política
-
-Podemos actualizar esta política para adaptarla a cambios legislativos o en nuestros servicios. Publicaremos siempre la versión vigente en esta página.
-
-Última actualización: {{FECHA_ACTUALIZACION}}
+Para ejercerlos, escríbenos a [{{EMAIL}}](mailto:{{EMAIL}}) diciendo qué derecho quieres ejercer. Si crees que no tratamos bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos en [www.aepd.es](https://www.aepd.es).
