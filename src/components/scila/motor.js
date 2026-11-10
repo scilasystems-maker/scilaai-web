@@ -903,14 +903,17 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{ const s=SCN[e.target.id]
   else if(!e.isIntersecting&&s.vis){ s.vis=false; s.tok++; } }),{threshold:.3});
 
 /* la mesa vista desde arriba */
-function sizeDesk(){ const d=$('#desk'), di=$('#deskIn'); if(!d||!di) return; const narrow=d.clientWidth<700, bw=narrow?640:1200, bh=narrow?700:580, k=d.clientWidth/bw;
-  di.classList.toggle('narrow',narrow); di.style.width=bw+'px'; di.style.height=bh+'px'; di.style.transform=`scale(${k})`; d.style.height=Math.round(bh*k)+'px'; }
+// En pantallas grandes el tablero no pasa de 1,1×: se ensancha y las piezas se reparten (--sx)
+function sizeDesk(){ const d=$('#desk'), di=$('#deskIn'); if(!d||!di) return; const dw=d.clientWidth, narrow=dw<700;
+  const bh=narrow?820:620, k=narrow?dw/640:Math.min(dw/1280,1.1), bw=narrow?640:dw/k, sx=narrow?1:bw/1280;
+  di.classList.toggle('narrow',narrow); di.classList.toggle('wide',sx>=1.45); di.style.setProperty('--sx',sx.toFixed(4));
+  di.style.width=bw+'px'; di.style.height=bh+'px'; di.style.transform=`scale(${k})`; d.style.height=Math.round(bh*k)+'px'; }
 sizeDesk();
 (function deskWave(){ const w=document.querySelectorAll('.d-wave i'); w.forEach((b,i)=>{ b.style.height=(8+Math.abs(Math.sin(i*1.7))*26)+'px'; }); })();
 scene('desk',async alive=>{
   if(SCN.desk.done||RM) return; SCN.desk.done=true;
   gsap.from('#deskIn > *',{y:34,opacity:0,rotate:'+=4',duration:.9,ease:'expo.out',stagger:.11});
-  const cell=document.querySelector('.d-cal .new'); if(cell) gsap.from(cell,{backgroundColor:'rgba(106,85,245,0)',borderColor:'#D3CDE6',duration:.6,delay:.9});
+  const cell=document.querySelector('.d-ag .new'); if(cell) gsap.from(cell,{backgroundColor:'rgba(106,85,245,0)',borderColor:'#D3CDE6',duration:.6,delay:.9});
   const bars=[...document.querySelectorAll('.d-wave i')]; let t0=performance.now();
   while(alive()){ const t=(performance.now()-t0)/170; bars.forEach((b,i)=>{ b.style.height=(8+Math.abs(Math.sin(t+i*.6)*Math.sin(t*.7+i*.3))*28)+'px'; }); await sleep(110); }
 });

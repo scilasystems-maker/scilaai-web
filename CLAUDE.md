@@ -49,7 +49,7 @@ Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salv
 
 1. **Portada** (`#portada`): «Tú cierras. Scila sigue.», subtítulo y dos botones. Cinco avisos fuera de horario que la línea recorre al cargar y deja resueltos.
 2. **Así trabajamos** (`#metodo`): sección fijada (440 vh) con Detectamos, Diseñamos, Automatizamos y Acompañamos; cada paso tiene su escena (la semana escaneada, la ficha de Scila, la red de herramientas y el chat de ajustes). En móvil, apilada.
-3. **Hola, soy Scila** (`#scila`): la demostración. Conversación (negocio, nombre, trabajo) y, a pantalla completa, la noche, la escala y la mañana con «Quiero mi Scila» (rellena el formulario), «Seguir viendo la web» y salir con × o Escape. Seis trabajos preparados y texto libre con IA (ver *IA*).
+3. **Scila Intelligent** (`#scila`): la demostración. Conversación (negocio, nombre, trabajo) y, a pantalla completa, la noche, la escala y la mañana con «Quiero mi Scila» (rellena el formulario), «Seguir viendo la web» y salir con × o Escape. Seis trabajos preparados y texto libre con IA (ver *IA*).
 4. **La mesa** (`#agentes`): la mesa vista desde arriba y tres capítulos con su escena: agente de WhatsApp, de llamadas (cada uno con sus versiones) y a medida. Las escenas usan el negocio del visitante si ya habló con Scila.
 5. **Sí / No** (`#limites`), **Preguntas** (`#preguntas`) y **Contacto** (`#contacto`) con teléfono, WhatsApp, correo y formulario; el pie va dentro del contacto.
 
@@ -86,7 +86,7 @@ La web nueva se publicó el 10-11-2026 con esto por hacer, en este orden salvo q
 1. **IA de la demostración (fase 2):** la ruta `/api/scila` (ver *IA de la demostración*). Antes, la empresa tiene que dar el visto bueno al coste, poner `ANTHROPIC_API_KEY` en EasyPanel y aceptar que la política de privacidad nombre a Anthropic (EE. UU.). El plan y las instrucciones para la IA, ya escritas, están en `docs/ia-demostracion.md`.
 2. **Logo:** hoy hay uno provisional (la línea). Para cambiarlo: la cabecera y el pie (`page.tsx`, `PaginaLegal.tsx`), `src/lib/marca/icono.tsx` e `imagenes.tsx`.
 3. **Nombres, precios y contenido de las versiones** de los agentes de WhatsApp y de llamadas: hoy se ven como marcadores («NOMBRE», «XX€/mes» y «Qué incluye: por definir»). No inventarlos.
-4. **El nombre «Scila Intelligent»** no está cerrado (hoy apenas aparece).
+4. **El nombre «Scila Intelligent»** no está cerrado; hoy titula la demostración (`#scila`).
 5. **Registro Mercantil:** cuando llegue la inscripción, completar `datosRegistrales` (ver *Textos legales*).
 6. **Medir Lighthouse** en `https://scilaai.com` (en móvil) y corregir lo que baje de 90.
 

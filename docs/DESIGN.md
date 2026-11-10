@@ -48,7 +48,7 @@ Las variables propias de cada tema son --desk, --paper, --ph (texto de ejemplo e
 - Las escenas de ejemplo solo se animan cuando se ven. Con movimiento reducido se muestra el estado final, sin bucle.
 
 ## Orden de la página
-Portada ("Tú cierras. Scila sigue.") · Así trabajamos (recorrido fijado de 440vh: Detectamos, Diseñamos, Automatizamos y Acompañamos, cada uno con su escena; en móvil, apilado) · Hola, soy Scila (demostración) · La mesa (agentes de WhatsApp, de llamadas y a medida) · Sí/No · Preguntas · Contacto.
+Portada ("Tú cierras. Scila sigue.") · Así trabajamos (recorrido fijado de 440vh: Detectamos, Diseñamos, Automatizamos y Acompañamos, cada uno con su escena; en móvil, apilado) · Scila Intelligent (demostración) · La mesa (agentes de WhatsApp, de llamadas y a medida) · Sí/No · Preguntas · Contacto.
 
 ## Modos de la línea
 cover (atraviesa los avisos de la portada; la primera vez se dibuja) · mesa (rodea el elemento que se ve: la escena activa de "Así trabajamos", la mesa y cada figura de los agentes; con data-from="left" entra por la izquierda) · idle (sección de Scila) · scene (noche) · core (escala) · morning (mañana) · cidle (contacto). Fuera de esos sitios, la línea se desvanece.

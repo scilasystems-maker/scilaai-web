@@ -131,7 +131,7 @@ export default async function Inicio() {
       </section>
 
       <section className="act on" id="a1" aria-label="Habla con Scila">
-        <h2 className="greet" id="scila">Hola, soy Scila.</h2>
+        <h2 className="greet" id="scila">Scila Intelligent</h2>
         <div id="vslot" aria-hidden="true"></div>
         <div className="talk">
           <div className="log" id="log" aria-live="polite"></div>
@@ -157,11 +157,68 @@ export default async function Inicio() {
           <figure className="fig fig-desk" aria-label="Ejemplo: la mesa de un negocio con Scila trabajando">
             <div className="desk" id="desk" data-rad="28">
               <div className="desk-in" id="deskIn">
-                <div className="d-phone d-chat"><div className="d-head"><i></i><span className="d-name">Clínica Sonrisa</span></div><div className="d-msgs"><p className="b me">¿Tenéis hueco el jueves?</p><p className="b ag">Sí, a las 17:00. ¿Te lo reservo?</p><p className="b me">Perfecto</p></div></div>
-                <div className="d-phone d-call"><div className="av"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" /></svg></div><span className="d-name">En llamada · 01:12</span><div className="d-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                <div className="d-panel d-agenda"><span className="d-t">Agenda · jueves</span><div className="d-cal"><i></i><i className="busy"></i><i></i><i className="busy"></i><i className="busy"></i><i></i><i className="busy"></i><i className="new"></i><i></i><i className="busy"></i><i></i><i className="busy"></i></div></div>
-                <div className="d-panel d-sheet"><span className="d-t">Facturas.xlsx</span><div className="d-rows"><i></i><i></i><i className="warn"></i><i></i></div></div>
-                <div className="note d-note"><small>Para ti · Scila</small><p>Esta noche: 3 citas nuevas y una llamada que te espera.</p></div>
+                <div className="d-phone d-chat">
+                  <div className="d-head"><i></i><div><span className="d-name">Clínica Sonrisa</span><small className="d-st">Responde al momento</small></div></div>
+                  <span className="d-pill"><i></i>Scila contesta por ti</span>
+                  <div className="d-msgs">
+                    <span className="d-day">Hoy · 23:41</span>
+                    <p className="b me">Hola, buenas noches. ¿Hacéis limpiezas dentales?</p>
+                    <p className="b ag">Sí, cuesta 45 € y dura unos 30 minutos.</p>
+                    <p className="b me">¿Tenéis hueco el jueves?</p>
+                    <p className="b ag">Sí, a las 17:00. ¿Te lo reservo?</p>
+                    <p className="b me">Perfecto</p>
+                    <p className="b ag">Hecho. Te lo recuerdo el miércoles.</p>
+                  </div>
+                  <div className="d-input">Escribe un mensaje</div>
+                </div>
+                <div className="d-phone d-call">
+                  <div className="av"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" /></svg></div>
+                  <span className="d-name">En llamada · 01:12</span>
+                  <small className="d-st">Marta López</small>
+                  <div className="d-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div className="d-tr">
+                    <p className="t-them">«¿Puedo cambiar mi cita del viernes?»</p>
+                    <p className="t-sc">Claro. Te la paso al lunes a las 10:00.</p>
+                  </div>
+                  <div className="d-mini"><span>Antes</span><s>viernes 12:00</s><span>Ahora</span><b>lunes 10:00</b></div>
+                  <span className="d-ok"><i></i>Cita cambiada · ficha hecha</span>
+                  <span className="d-end" aria-hidden="true"><svg viewBox="0 0 22 14"><path d="M2 8.5c4.5-4 13.5-4 18 0l-1.6 2.6-3.4-1.1V8c-2.4-.8-5.6-.8-8 0v2l-3.4 1.1z" /></svg></span>
+                </div>
+                <div className="d-panel d-agenda">
+                  <div className="d-top"><span className="d-t">Agenda · jueves</span><span className="d-m">4 citas</span></div>
+                  <ul className="d-ag">
+                    <li><time>09:30</time><b>Laura Gil</b><span>Revisión</span></li>
+                    <li><time>11:00</time><b>Pablo Martín</b><span>Empaste</span></li>
+                    <li className="free"><time>13:00</time><b>Libre</b></li>
+                    <li className="new"><time>17:00</time><b>Lucía Ramos</b><span>Nueva</span></li>
+                    <li><time>18:30</time><b>Andrés Molina</b><span>Revisión</span></li>
+                  </ul>
+                  <span className="d-foot">+2 citas nuevas el viernes</span>
+                </div>
+                <div className="d-panel d-sheet">
+                  <div className="d-top"><span className="d-t">Facturas.xlsx</span><span className="d-m">noviembre</span></div>
+                  <div className="d-tab">
+                    <div className="th"><span>Proveedor</span><span>Fecha</span><span>Total</span></div>
+                    <div><span>Papelería Centro</span><span>01/11</span><span>42,10 €</span></div>
+                    <div><span>Depósito Dental Sur</span><span>03/11</span><span>1.248,60 €</span></div>
+                    <div className="warn"><span>Laboratorio Ortiz</span><span>04/11</span><span>612,40 €</span></div>
+                    <div><span>Telefonía Uno</span><span>05/11</span><span>86,90 €</span></div>
+                    <div className="tot"><span>Total</span><span></span><span>1.990,00 €</span></div>
+                  </div>
+                  <span className="d-stamp">REVISAR</span>
+                </div>
+                <div className="d-panel d-card d-mail">
+                  <span className="d-k">Correo · 02:14</span>
+                  <p>Javier Ruiz pide presupuesto de ortodoncia</p>
+                  <span className="d-ok"><i></i>Enviado · 3 opciones</span>
+                </div>
+                <div className="d-panel d-card d-review">
+                  <span className="d-k">Reseña nueva · 22:15</span>
+                  <svg className="d-stars" viewBox="0 0 77 13" aria-label="4 de 5 estrellas" role="img"><path d="M6.5 0l1.9 4.1 4.6.5-3.4 3.1.9 4.5-4-2.3-4 2.3.9-4.5L0 4.6l4.6-.5z" /><path transform="translate(16 0)" d="M6.5 0l1.9 4.1 4.6.5-3.4 3.1.9 4.5-4-2.3-4 2.3.9-4.5L0 4.6l4.6-.5z" /><path transform="translate(32 0)" d="M6.5 0l1.9 4.1 4.6.5-3.4 3.1.9 4.5-4-2.3-4 2.3.9-4.5L0 4.6l4.6-.5z" /><path transform="translate(48 0)" d="M6.5 0l1.9 4.1 4.6.5-3.4 3.1.9 4.5-4-2.3-4 2.3.9-4.5L0 4.6l4.6-.5z" /><path className="off" transform="translate(64 0)" d="M6.5 0l1.9 4.1 4.6.5-3.4 3.1.9 4.5-4-2.3-4 2.3.9-4.5L0 4.6l4.6-.5z" /></svg>
+                  <p>«Muy amables, aunque esperé un poco.»</p>
+                  <span className="d-ok"><i></i>Respondida con tacto</span>
+                </div>
+                <div className="note d-note"><small>Para ti · Scila</small><p>Esta noche: 3 citas nuevas, 1 cambiada y una factura que no cuadra.</p></div>
               </div>
             </div>
             <figcaption>Ejemplo con datos inventados</figcaption>
