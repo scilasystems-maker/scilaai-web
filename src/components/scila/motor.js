@@ -1021,61 +1021,90 @@ document.querySelectorAll('.vb').forEach(b=>b.addEventListener('click',()=>{ if(
 const metIO=new IntersectionObserver(es=>es.forEach(e=>{ if(W>860) return; const i=MS.findIndex(m=>m.el===e.target); if(i<0) return; if(e.isIntersecting) runStage(i); else stopStage(i); }),{threshold:.35});
 MS.forEach(m=>metIO.observe(m.el));
 
-/* 1 · la semana */
-const WK={built:false};
-function buildWeek(){ if(WK.built) return; WK.built=true; const g=$('#wk'); const days=['Lun','Mar','Mié','Jue','Vie','Sáb'], hrs=['9h','11h','13h','17h','19h'];
-  const C={w:'#9C8CFF',c:'#CDBDFF',l:'#F2B66B',p:'#5BD6A0'}; const pat='wcwowlcwpwcowwlcwowcpwlwocwwcwlowpwcwowlcwcwopwwcl'; let k=0;
-  let h=`<span></span>${days.map(d=>`<span class="dh">${d}</span>`).join('')}`;
-  hrs.forEach((hr,hi)=>{ h+=`<span class="hh">${hr}</span>`; days.forEach((d,di)=>{ const n=1+((di*7+hi*3)%3===0?2:(di+hi)%2); let cell=''; for(let j=0;j<n;j++){ const t=pat[k++%pat.length]; cell+=`<i data-t="${t}" data-d="${di}" style="--c:${C[t]||'transparent'};width:${62+((di*13+hi*7+j*11)%38)}%"></i>`; } h+=`<div class="cl">${cell}</div>`; }); });
-  g.insertAdjacentHTML('beforeend',h); }
-async function runWeek(alive){ buildWeek(); const scan=$('#wkScan'), g=$('#wk'), chips=[...g.querySelectorAll('i[data-d]')], nums=[...document.querySelectorAll('.wk-leg b')], sum=$('#wkSum');
-  chips.forEach(c=>c.classList.remove('lit')); nums.forEach(b=>b.textContent='0'); sum.classList.remove('on');
-  const fin=()=>{ chips.forEach(c=>{ if(c.dataset.t!=='o') c.classList.add('lit'); }); nums.forEach(b=>b.textContent=b.dataset.n); sum.classList.add('on'); scan.style.opacity=0; };
+/* 1 · la semana: se leen los días y cada fila crece con lo que se repite */
+const WK_FIN='Semana leída · 74 tareas que se repiten', WK_DIAS=['lunes','martes','miércoles','jueves','viernes','sábado'];
+async function runWeek(alive){ const days=[...document.querySelectorAll('#wkDays span')], rows=[...document.querySelectorAll('.wk-rows li')], st=$('#wkSt'), sum=$('#wkSum');
+  const fin=()=>{ days.forEach(d=>d.classList.remove('wait','now')); rows.forEach(r=>{ r.classList.remove('dim'); r.querySelector('em').style.width=''; r.querySelector('b').textContent=r.dataset.n; }); st.textContent=WK_FIN; sum.classList.add('on'); };
   if(RM){ fin(); return; }
-  await sleep(450); if(!alive()) return;
-  const x0=38, w=g.clientWidth-x0, col=w/6; const st={x:0}, K=nums.map(()=>({v:0}));
-  scan.style.opacity=1;
-  gsap.to(st,{x:w,duration:2.8,ease:'power1.inOut',onUpdate(){ if(!alive()) return; scan.style.transform=`translateX(${st.x}px)`; const d=Math.floor(st.x/col); chips.forEach(c=>{ if(c.dataset.t!=='o'&&+c.dataset.d<=d) c.classList.add('lit'); }); }});
-  nums.forEach((b,i)=>gsap.to(K[i],{v:+b.dataset.n,duration:2.8,ease:'power1.inOut',onUpdate(){ if(alive()) b.textContent=Math.round(K[i].v); }}));
-  await sleep(2900); if(!alive()) return; fin(); }
+  days.forEach(d=>{ d.classList.add('wait'); d.classList.remove('now'); }); sum.classList.remove('on'); st.textContent='';
+  rows.forEach(r=>{ r.classList.add('dim'); r.querySelector('em').style.width='0%'; r.querySelector('b').textContent='0'; });
+  await sleep(450);
+  const max=Math.max(...rows.map(r=>+r.dataset.n));
+  for(let i=0;i<days.length;i++){ if(!alive()) return;
+    days.forEach((d,k)=>d.classList.toggle('now',k===i)); days[i].classList.remove('wait'); st.textContent=`Leyendo el ${WK_DIAS[i]}…`;
+    const f=(i+1)/days.length;
+    rows.forEach(r=>{ const n=Math.round(+r.dataset.n*f); if(n>0) r.classList.remove('dim'); gsap.to(r.querySelector('em'),{width:(n/max*100)+'%',duration:.5,ease:'power2.out'}); r.querySelector('b').textContent=n; });
+    L.energy=Math.min(1.2,L.energy+.15); await sleep(560); }
+  if(!alive()) return; fin(); }
 
-/* 2 · la ficha */
-async function runFicha(alive){ const rows=[...document.querySelectorAll('.fi-r')], stamp=$('#ms1 .stamp');
-  rows.forEach(r=>{ r.classList.remove('typing'); r.querySelector('b').textContent=''; }); stamp.classList.remove('on');
-  if(RM){ rows.forEach(r=>{ const b=r.querySelector('b'); b.textContent=b.dataset.v.replace('del negocio','de '+mesaData().name); }); return; }
-  await sleep(400);
-  for(const r of rows){ if(!alive()) return; const b=r.querySelector('b'), v=b.dataset.v.replace('del negocio','de '+mesaData().name); r.classList.add('typing');
-    for(const ch of v){ if(!alive()) return; b.textContent+=ch; await sleep(18); } r.classList.remove('typing'); await sleep(220); }
-  if(!alive()) return; stamp.textContent='DISEÑADA'; stamp.style.left='72%'; stamp.style.top='86%'; stamp.classList.add('on'); }
+/* 2 · la ficha: las etiquetas entran por filas y Scila contesta aplicándolas */
+async function runFicha(alive){ const chips=[...document.querySelectorAll('#ms1 .fi-c')], bs=[...document.querySelectorAll('#fiPv .b')], dto=$('#fiDto'), stamp=$('#ms1 .stamp');
+  const sello=()=>{ stamp.textContent='DISEÑADA'; stamp.style.left=W<861?'78%':'84%'; stamp.style.top=W<861?'11%':'9%'; stamp.classList.add('on'); };
+  stamp.classList.remove('on'); dto.classList.remove('hl');
+  if(RM){ chips.forEach(c=>c.classList.remove('wait')); bs.forEach(b=>b.classList.remove('wait')); dto.classList.add('hl'); sello(); return; }
+  chips.forEach(c=>c.classList.add('wait')); bs.forEach(b=>b.classList.add('wait'));
+  await sleep(350);
+  for(const c of chips){ if(!alive()) return; c.classList.remove('wait'); await sleep(120); }
+  await sleep(450);
+  for(const b of bs){ if(!alive()) return; b.classList.remove('wait'); await sleep(850); }
+  if(!alive()) return; dto.classList.add('hl'); L.energy=Math.min(1.2,L.energy+.4); await sleep(700);
+  if(!alive()) return; sello(); }
 
-/* 3 · la red */
-async function runNet(alive){ const paths=[0,1,2,3,4].map(i=>document.getElementById('np'+i)), nodes=[0,1,2,3,4].map(i=>document.getElementById('nd'+i)), dot=$('#fdot'), lab=$('#flab');
-  if(RM){ paths.forEach(p=>{ p.style.strokeDasharray=''; p.style.strokeDashoffset=''; }); return; }
-  paths.forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=L; });
-  gsap.fromTo(nodes,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.5,stagger:.1,ease:'expo.out'});
-  paths.forEach((p,i)=>gsap.to(p,{strokeDashoffset:0,duration:.9,delay:.15+i*.12,ease:'power2.inOut'}));
-  await sleep(1500);
-  const at=(p,t)=>{ const L=p.getTotalLength(), q=p.getPointAtLength(L*t); return {x:q.x/760*100,y:q.y/520*100}; };
-  const flows=[[0,2,'Cita · jueves 17:00'],[1,3,'Ficha · Andrés Molina'],[4,3,'Factura · 612,40 €']];
-  let f=0;
-  while(alive()){ const [a,b,txt]=flows[f++%flows.length]; const o={t:0};
-    nodes[a].classList.add('hit'); dot.style.opacity=1; lab.classList.remove('on');
-    await new Promise(res=>gsap.to(o,{t:1,duration:.9,ease:'power1.in',onUpdate(){ const q=at(paths[a],o.t); dot.style.left=q.x+'%'; dot.style.top=q.y+'%'; },onComplete:res}));
-    if(!alive()) break; nodes[a].classList.remove('hit'); L.energy=Math.min(1.2,L.energy+.3); await sleep(250); o.t=1;
-    await new Promise(res=>gsap.to(o,{t:0,duration:.9,ease:'power1.out',onUpdate(){ const q=at(paths[b],o.t); dot.style.left=q.x+'%'; dot.style.top=q.y+'%'; },onComplete:res}));
-    if(!alive()) break; dot.style.opacity=0; nodes[b].classList.add('hit'); const q=at(paths[b],0); lab.textContent=txt; lab.style.left=q.x+'%'; lab.style.top=q.y+'%'; lab.classList.add('on');
-    await sleep(1700); nodes[b].classList.remove('hit'); lab.classList.remove('on'); await sleep(350); }
-  dot.style.opacity=0; lab.classList.remove('on'); nodes.forEach(n=>n.classList.remove('hit')); }
+/* 3 · la red: lo que llega viaja hasta Scila y cae, ya resuelto, en su sitio */
+function netGeom(){ const st=$('#ms2'), core=$('#ntCore .av'), srcs=[...st.querySelectorAll('.nt-src')], dsts=[...st.querySelectorAll('.nt-dst')], svg=$('#netSvg');
+  // Posiciones de maqueta (sin transformaciones) respecto a la escena
+  const rel=e=>{ let x=0,y=0,n=e; while(n&&n!==st){ x+=n.offsetLeft; y+=n.offsetTop; n=n.offsetParent; } return {l:x,t:y,w:e.offsetWidth,h:e.offsetHeight,cx:x+e.offsetWidth/2,cy:y+e.offsetHeight/2}; };
+  const c=rel(core), S=srcs.map(rel), D=dsts.map(rel), W2=st.offsetWidth, H2=st.offsetHeight;
+  const flat=S[0].l+S[0].w<c.l; // en ancho: entradas a la izquierda, Scila en medio y destinos a la derecha
+  const cv=(a,b,hz)=>hz?[a,{x:(a.x+b.x)/2,y:a.y},{x:(a.x+b.x)/2,y:b.y},b]:[a,{x:a.x,y:(a.y+b.y)/2},{x:b.x,y:(a.y+b.y)/2},b];
+  const C={x:c.cx,y:c.cy};
+  const inn=S.map(s=>flat?cv({x:s.l+s.w,y:s.cy},C,true):cv({x:s.cx,y:s.cy},C,false));
+  const out=D.map(d=>flat?cv(C,{x:d.l,y:d.cy},true):cv(C,{x:d.cx,y:d.cy},false));
+  const dPath=p=>`M${p[0].x} ${p[0].y}C${p[1].x} ${p[1].y} ${p[2].x} ${p[2].y} ${p[3].x} ${p[3].y}`;
+  svg.setAttribute('viewBox',`0 0 ${W2} ${H2}`);
+  // En estrecho las líneas van de bloque a bloque; el viaje sigue su propia curva
+  const lines=flat?[...inn,...out]:[cv({x:C.x,y:S[S.length-1].t+S[S.length-1].h},{x:C.x,y:c.t},false),cv({x:C.x,y:c.t+c.h},{x:C.x,y:D[0].t},false)];
+  svg.innerHTML=lines.map(dPath).map(d=>`<path d="${d}"/>`).join('');
+  const ps=[...svg.querySelectorAll('path')];
+  return {srcs,dsts,inn,out,pin:i=>flat?ps[i]:ps[0],pout:i=>flat?ps[S.length+i]:ps[1]}; }
+const bez=(p,t)=>{ const u=1-t; return {x:u*u*u*p[0].x+3*u*u*t*p[1].x+3*u*t*t*p[2].x+t*t*t*p[3].x,y:u*u*u*p[0].y+3*u*u*t*p[1].y+3*u*t*t*p[2].y+t*t*t*p[3].y}; };
+async function runNet(alive){ const st=$('#ms2'), fly=$('#ntFly'), fi=fly.querySelector('.nd-i'), ft=fly.querySelector('.nt-fly-t'), core=$('#ntCore');
+  const srcs=[...st.querySelectorAll('.nt-src')], dsts=[...st.querySelectorAll('.nt-dst')], news=dsts.map(d=>d.querySelector('li.new'));
+  const done=()=>{ srcs.forEach(s=>{ s.classList.remove('hit'); s.classList.add('done'); const m=s.querySelector('small'); m.textContent=m.dataset.d; }); news.forEach(n=>n.classList.remove('wait')); };
+  const reset=()=>{ srcs.forEach(s=>{ s.classList.remove('hit','done'); const m=s.querySelector('small'); m.textContent=m.dataset.s; }); dsts.forEach(d=>d.classList.remove('got')); news.forEach(n=>n.classList.add('wait')); };
+  fly.classList.remove('on'); gsap.set(fly,{xPercent:-50,yPercent:-50});
+  if(RM){ await sleep(80); netGeom(); done(); return; }
+  reset(); await sleep(650); if(!alive()) return;
+  let g=netGeom();
+  gsap.fromTo([...srcs,...dsts],{opacity:0,y:8},{opacity:1,y:0,duration:.5,stagger:.07,ease:'expo.out'});
+  await sleep(900);
+  const go=(p,a,b)=>new Promise(r=>{ const o={t:a}; gsap.to(o,{t:b,duration:.95,ease:'power1.inOut',onUpdate(){ const q=bez(p,o.t); fly.style.left=q.x+'px'; fly.style.top=q.y+'px'; },onComplete:r}); });
+  for(let k=0;alive();k++){ const i=k%srcs.length;
+    if(i===0&&k>0){ await sleep(1800); if(!alive()) break; reset(); await sleep(500); if(!alive()) break; }
+    g=netGeom(); const s=srcs[i], d=dsts[i], pin=g.pin(i), pout=g.pout(i);
+    s.classList.add('hit'); fi.innerHTML=s.querySelector('.nd-i').innerHTML; ft.textContent=s.dataset.q; fly.classList.add('on'); pin.classList.add('live');
+    await go(g.inn[i],0,1); if(!alive()) break;
+    pin.classList.remove('live'); s.classList.remove('hit'); core.classList.add('pulse'); L.energy=Math.min(1.2,L.energy+.35);
+    fi.innerHTML=d.querySelector('.nd-i').innerHTML; ft.textContent=d.dataset.r; gsap.fromTo(fly,{scale:.8},{scale:1,duration:.4,ease:'back.out(2)'});
+    await sleep(300); core.classList.remove('pulse'); if(!alive()) break;
+    pout.classList.add('live'); await go(g.out[i],0,1); if(!alive()) break;
+    pout.classList.remove('live'); fly.classList.remove('on'); d.classList.add('got'); news[i].classList.remove('wait');
+    const m=s.querySelector('small'); s.classList.add('done'); m.textContent=m.dataset.d;
+    await sleep(1300); d.classList.remove('got'); }
+  fly.classList.remove('on'); core.classList.remove('pulse'); st.querySelectorAll('.net path').forEach(p=>p.classList.remove('live')); }
 
-/* 4 · el chat */
-async function runChat(alive){ const m=$('#chMsgs'), ch=$('#chChange'), stamp=ch.querySelector('.stamp');
+/* 4 · el chat: la pruebas tú, se activa y, cuando algo cambia, se ajusta */
+async function runChat(alive){ const m=$('#chMsgs'), ch=$('#chChange'), stamp=ch.querySelector('.stamp'), items=[...document.querySelectorAll('#chTest li')], on=$('#chOn');
   const msgs=[['me','Tú','En diciembre abrimos también los sábados.'],['ag','Scila AI','Hecho. Scila ya da citas los sábados.'],['me','Tú','¿Podría recordar las revisiones cada seis meses?'],['ag','Scila AI','Sí. Lo preparamos, lo pruebas tú y lo activamos.']];
   const add=(c,who,t)=>{ const d=document.createElement('div'); d.className='b '+c; d.innerHTML=`<small>${esc(who)}</small>${esc(t)}`; m.appendChild(d); if(!RM) gsap.from(d,{y:10,opacity:0,duration:.45,ease:'expo.out'}); };
   m.innerHTML=''; ch.classList.remove('done'); stamp.classList.remove('on');
-  if(RM){ msgs.forEach(x=>add(...x)); ch.classList.add('done'); return; }
+  if(RM){ items.forEach(i=>i.classList.remove('wait')); on.classList.remove('wait'); msgs.forEach(x=>add(...x)); ch.classList.add('done'); return; }
+  items.forEach(i=>i.classList.add('wait')); on.classList.add('wait');
   await sleep(400);
+  for(const it of items){ if(!alive()) return; it.classList.remove('wait'); await sleep(420); }
+  if(!alive()) return; on.classList.remove('wait'); L.energy=Math.min(1.2,L.energy+.3); await sleep(900);
   for(let i=0;i<msgs.length;i++){ if(!alive()) return; add(...msgs[i]); await sleep(i%2?900:1300);
-    if(i===1){ if(!alive()) return; ch.classList.add('done'); stamp.textContent='AJUSTADA'; stamp.style.left=W<861?'74%':'78%'; stamp.style.top=W<861?'24%':'56%'; stamp.classList.add('on'); await sleep(1200); } } }
+    if(i===1){ if(!alive()) return; ch.classList.add('done'); stamp.textContent='AJUSTADA'; stamp.style.left=W<861?'76%':'78%'; stamp.style.top=W<861?'16%':'56%'; stamp.classList.add('on'); await sleep(1200); } } }
 const STG=[runWeek,runFicha,runNet,runChat];
 
 /* ---------- portada: Scila resuelve lo pendiente ---------- */

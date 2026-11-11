@@ -3,7 +3,7 @@
 Web de Scila AI y su pieza central, la demostración de Scila. El marcado está en `src/app/page.tsx`, los estilos en `src/app/globals.css` y el comportamiento en `src/components/scila/motor.js`. Este documento describe lo que está construido; si cambia el código, se actualiza aquí.
 
 ## Idea
-Scila es una línea violeta continua dibujada en un canvas fijo. En la portada se dibuja de izquierda a derecha a través de cinco avisos pendientes y los resuelve. En "Así trabajamos", una sección fijada sobre fondo de noche, rodea la escena activa (la semana escaneada, la ficha de Scila, la red de herramientas y el chat de ajustes), en la sección de Scila es su voz y en la noche de la demostración recorre cada pantalla. En "la mesa" rodea cada herramienta y en el contacto vuelve a ser voz. La demostración cae a noche y amanece; al cerrarse, la web vuelve al tema que haya elegido el visitante.
+Scila es una línea violeta continua dibujada en un canvas fijo. En la portada se dibuja de izquierda a derecha a través de cinco avisos pendientes y los resuelve. En "Así trabajamos", una sección fijada sobre fondo de noche, rodea la escena activa (la semana contada: días que se leen y cuatro filas con su ejemplo, barra y cifra; la ficha con etiquetas y «Así contestará»; la red de herramientas con trabajos que viajan y estados que cambian; la prueba del dueño y el chat de ajustes), en la sección de Scila es su voz y en la noche de la demostración recorre cada pantalla. En "la mesa" rodea cada herramienta y en el contacto vuelve a ser voz. La demostración cae a noche y amanece; al cerrarse, la web vuelve al tema que haya elegido el visitante.
 
 ## Color
 | Rol | Valor |

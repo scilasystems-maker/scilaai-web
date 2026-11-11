@@ -86,42 +86,59 @@ export default async function Inicio() {
             </ol>
           </div>
           <div className="met-stages">
-            <div className="mst ms-week on" id="ms0" data-rad="24" aria-label="Ejemplo: una semana del negocio con lo que se repite marcado">
+            <div className="mst ms-week on" id="ms0" data-rad="24" aria-label="Ejemplo: lo que se repite en una semana del negocio, contado">
               <div className="mst-hd"><b>Tu semana</b><span>Ejemplo</span></div>
-              <div className="wk-wrap"><div className="wk" id="wk"><div className="wk-scan" id="wkScan"></div></div>
-                <div className="wk-side"><ul className="wk-leg">
-                  <li style={{"--c": "#9C8CFF"} as CSSProperties}><i></i><span>Preguntas de precios y horarios</span><b data-n="38">0</b></li>
-                  <li style={{"--c": "#CDBDFF"} as CSSProperties}><i></i><span>Pedir o cambiar una cita</span><b data-n="21">0</b></li>
-                  <li style={{"--c": "#F2B66B"} as CSSProperties}><i></i><span>Llamadas que nadie coge</span><b data-n="9">0</b></li>
-                  <li style={{"--c": "#5BD6A0"} as CSSProperties}><i></i><span>Presupuestos y papeles</span><b data-n="6">0</b></li>
-                </ul><p className="wk-sum" id="wkSum"><b>≈ 11 h</b><span>a la semana se van en esto</span></p></div>
-              </div>
+              <div className="wk-days" id="wkDays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+              <p className="wk-st" id="wkSt">Semana leída · 74 tareas que se repiten</p>
+              <ul className="wk-rows">
+                <li data-n="38" style={{"--w": "100%"} as CSSProperties}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8.5z" /><path d="M10.4 8.4a1.7 1.7 0 1 1 2.3 1.6c-.4.2-.7.5-.7 1v.4" /><path d="M12 13.4v.1" /></svg></i><div className="wk-tx"><span>Preguntas de precios y horarios</span><small>«¿Cuánto cuesta una limpieza?»</small></div><div className="wk-bar"><em></em></div><b>38</b></li>
+                <li data-n="21" style={{"--w": "55.3%"} as CSSProperties}><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 14.6l1.8 1.8 3.4-3.6" /></svg></i><div className="wk-tx"><span>Pedir o cambiar una cita</span><small>«¿Me la pasáis al viernes?»</small></div><div className="wk-bar"><em></em></div><b>21</b></li>
+                <li data-n="9" style={{"--w": "23.7%"} as CSSProperties}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.3a10.5 10.5 0 0 0 5.2 5.2l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" /><path d="M15.5 3.8l4 4M19.5 3.8l-4 4" /></svg></i><div className="wk-tx"><span>Llamadas que nadie coge</span><small>Llamada perdida · 13:05</small></div><div className="wk-bar"><em></em></div><b>9</b></li>
+                <li data-n="6" style={{"--w": "15.8%"} as CSSProperties}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7.5z" /><path d="M14 3.5v4h4M9 12h6M9 15.5h4" /></svg></i><div className="wk-tx"><span>Presupuestos y papeles</span><small>Factura de Depósito Dental Sur</small></div><div className="wk-bar"><em></em></div><b>6</b></li>
+              </ul>
+              <p className="wk-sum on" id="wkSum"><b>≈ 11 h</b><span>a la semana se van en esto</span></p>
             </div>
-            <div className="mst ms-ficha" id="ms1" data-rad="24" aria-label="Ejemplo: la ficha con la que se diseña Scila">
+            <div className="mst ms-ficha" id="ms1" data-rad="24" aria-label="Ejemplo: la ficha con la que se diseña Scila y cómo contestará">
               <div className="fi-hd"><div className="av"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" /></svg></div><div><b data-biz>Clínica Sonrisa</b><span>Ficha de tu Scila</span></div></div>
               <div className="fi-rows">
-                <div className="fi-r"><span>Contesta</span><b data-v="Precios, horarios, cómo llegar y dónde aparcar"></b></div>
-                <div className="fi-r"><span>Apunta</span><b data-v="Citas de lunes a sábado, con recordatorio el día antes"></b></div>
-                <div className="fi-r"><span>Te pasa a ti</span><b data-v="Urgencias, quejas y cualquier descuento"></b></div>
-                <div className="fi-r"><span>Habla</span><b data-v="Cercana, de tú y sin tecnicismos"></b></div>
-                <div className="fi-r"><span>Dice siempre</span><b data-v="Que es el asistente del negocio"></b></div>
+                <div className="fi-r"><span>Contesta</span><div className="fi-cs"><b className="fi-c">Precios</b><b className="fi-c">Horarios</b><b className="fi-c">Cómo llegar</b><b className="fi-c">Dónde aparcar</b></div></div>
+                <div className="fi-r"><span>Apunta</span><div className="fi-cs"><b className="fi-c">Citas de lunes a sábado</b><b className="fi-c">Recordatorio el día antes</b></div></div>
+                <div className="fi-r"><span>Te pasa a ti</span><div className="fi-cs"><b className="fi-c">Urgencias</b><b className="fi-c">Quejas</b><b className="fi-c" id="fiDto">Descuentos</b></div></div>
+                <div className="fi-r"><span>Habla</span><div className="fi-cs"><b className="fi-c">Cercana</b><b className="fi-c">De tú</b><b className="fi-c">Sin tecnicismos</b></div></div>
+                <div className="fi-r"><span>Dice siempre</span><div className="fi-cs"><b className="fi-c fi-q">«Soy el asistente de <span data-biz>Clínica Sonrisa</span>»</b></div></div>
+              </div>
+              <div className="fi-pv" id="fiPv">
+                <span className="fi-pl">Así contestará</span>
+                <p className="b me">¿Me hacéis descuento si venimos dos?</p>
+                <p className="b ag">Los descuentos los decide la clínica. Se lo paso ahora y mañana te dicen algo.</p>
               </div>
               <div className="stamp"></div>
             </div>
-            <div className="mst ms-net" id="ms2" data-rad="24" aria-label="Ejemplo: Scila conectada con WhatsApp, teléfono, agenda, hoja de cálculo y correo">
-              <svg className="net" viewBox="0 0 760 520" preserveAspectRatio="none" aria-hidden="true">
-                <path id="np0" d="M150 112 Q260 150 380 260" /><path id="np1" d="M150 408 Q260 370 380 260" /><path id="np2" d="M610 112 Q500 150 380 260" /><path id="np3" d="M610 408 Q500 370 380 260" /><path id="np4" d="M380 462 Q380 360 380 260" />
-              </svg>
-              <div className="nd nd-c" style={{left: "50%", top: "50%"}}><div className="av av-lg"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" /></svg></div><span>Scila</span></div>
-              <div className="nd" id="nd0" style={{left: "19.7%", top: "21.5%"}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8.5z" /><path d="M8.5 9.5h7M8.5 12.5h4" /></svg><span>WhatsApp</span></div>
-              <div className="nd" id="nd1" style={{left: "19.7%", top: "78.5%"}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.3a10.5 10.5 0 0 0 5.2 5.2l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" /></svg><span>Teléfono</span></div>
-              <div className="nd" id="nd2" style={{left: "80.3%", top: "21.5%"}}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg><span>Agenda</span></div>
-              <div className="nd" id="nd3" style={{left: "80.3%", top: "78.5%"}}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" /><path d="M4 9.5h16M4 14.5h16M10 4v16" /></svg><span>Hoja de cálculo</span></div>
-              <div className="nd" id="nd4" style={{left: "50%", top: "88.8%"}}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" /><path d="M4.5 7l7.5 6 7.5-6" /></svg><span>Correo</span></div>
-              <i className="fdot" id="fdot"></i><div className="flab" id="flab"></div>
+            <div className="mst ms-net" id="ms2" data-rad="24" aria-label="Ejemplo: lo que llega por WhatsApp, teléfono y correo, Scila lo apunta en la agenda, en los clientes y en las facturas">
+              <svg className="net" id="netSvg" aria-hidden="true"></svg>
+              <div className="mst-hd nt-hd"><b>Esta noche en <span data-biz>Clínica Sonrisa</span></b><span>Ejemplo</span></div>
+              <div className="nt-col nt-in">
+                <span className="nt-k">Llega</span>
+                <div className="nt-src" data-q="¿Hueco el jueves?"><span className="nd-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8.5z" /><path d="M8.5 9.5h7M8.5 12.5h4" /></svg></span><div><b>WhatsApp</b><small data-s="23:48 · Pide cita" data-d="23:48 · Contestado">23:48 · Contestado</small></div></div>
+                <div className="nt-src" data-q="Andrés Molina"><span className="nd-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.3a10.5 10.5 0 0 0 5.2 5.2l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" /></svg></span><div><b>Llamada</b><small data-s="21:15 · Andrés Molina" data-d="21:15 · Atendida">21:15 · Atendida</small></div></div>
+                <div className="nt-src" data-q="Factura recibida"><span className="nd-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" /><path d="M4.5 7l7.5 6 7.5-6" /></svg></span><div><b>Correo</b><small data-s="02:14 · Factura nueva" data-d="02:14 · Apuntada">02:14 · Apuntada</small></div></div>
+              </div>
+              <div className="nt-core" id="ntCore"><div className="av av-lg"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" /></svg></div><span>Scila</span></div>
+              <div className="nt-col nt-out">
+                <span className="nt-k">Se apunta en</span>
+                <div className="nt-dst" data-r="Cita · jueves 17:00"><div className="nt-top"><span className="nd-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg></span><b>Agenda · jueves</b></div><ul><li><time>16:00</time><span>Laura Gil</span></li><li className="new"><time>17:00</time><span>Lucía Ramos · nueva</span></li><li><time>18:30</time><span>Pablo Martín</span></li></ul></div>
+                <div className="nt-dst" data-r="Ficha · Andrés Molina"><div className="nt-top"><span className="nd-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 19.5c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5" /></svg></span><b>Clientes</b></div><ul><li><span>Marta López</span><em>revisión</em></li><li><span>Pablo Martín</span><em>empaste</em></li><li className="new"><span>Andrés Molina</span><em>llamarle mañana</em></li></ul></div>
+                <div className="nt-dst" data-r="Factura · 612,40 €"><div className="nt-top"><span className="nd-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5" /><path d="M4 9.5h16M4 14.5h16M10 4v16" /></svg></span><b>Facturas.xlsx</b></div><ul><li><span>Papelería Centro</span><em>42,10 €</em></li><li><span>Telefonía Uno</span><em>86,90 €</em></li><li className="new"><span>Laboratorio Ortiz</span><em>612,40 €</em></li></ul></div>
+              </div>
+              <div className="nt-fly" id="ntFly" aria-hidden="true"><span className="nd-i"></span><span className="nt-fly-t"></span></div>
             </div>
-            <div className="mst ms-chat" id="ms3" data-rad="24" aria-label="Ejemplo: el dueño pide un cambio y el equipo ajusta a Scila">
+            <div className="mst ms-chat" id="ms3" data-rad="24" aria-label="Ejemplo: el dueño prueba a Scila, pide un cambio y el equipo la ajusta">
               <div className="ch-hd"><b>Tú y el equipo de Scila AI</b><span>Ejemplo</span></div>
+              <div className="ch-test" id="chTest">
+                <div className="ch-tt"><span>Tu prueba, antes de nadie</span><b id="chOn">Activada</b></div>
+                <ul><li>Contesta precios y horarios</li><li>Da citas con recordatorio</li><li>Te pasa las urgencias</li></ul>
+              </div>
+              <span className="ch-sep">Un mes después</span>
               <div className="ch-msgs" id="chMsgs"></div>
               <div className="ch-change" id="chChange"><span>Horario de citas</span><div className="ch-v"><s id="chOld">Lunes a viernes</s><b id="chNew">Lunes a sábado</b></div><div className="stamp"></div></div>
             </div>

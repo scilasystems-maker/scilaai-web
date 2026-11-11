@@ -48,7 +48,7 @@ Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salv
 ## Estructura de la página (`src/app/page.tsx`)
 
 1. **Portada** (`#portada`): «Tú cierras. Scila sigue.», subtítulo y dos botones. Cinco avisos fuera de horario que la línea recorre al cargar y deja resueltos.
-2. **Así trabajamos** (`#metodo`): sección fijada (440 vh) con Detectamos, Diseñamos, Automatizamos y Acompañamos; cada paso tiene su escena (la semana escaneada, la ficha de Scila, la red de herramientas y el chat de ajustes). En móvil, apilada.
+2. **Así trabajamos** (`#metodo`): sección fijada (440 vh) con Detectamos, Diseñamos, Automatizamos y Acompañamos; cada paso tiene su escena (la semana contada: días que se leen y cuatro filas con su ejemplo, barra y cifra; la ficha con etiquetas y «Así contestará»; la red de herramientas con trabajos que viajan y estados que cambian; la prueba del dueño y el chat de ajustes). En móvil, apilada.
 3. **Scila Intelligent** (`#scila`): la demostración. Conversación (negocio, nombre, trabajo) y, a pantalla completa, la noche, la escala y la mañana con «Quiero mi Scila» (rellena el formulario), «Seguir viendo la web» y salir con × o Escape. Seis trabajos preparados y texto libre con IA (ver *IA*).
 4. **La mesa** (`#agentes`): la mesa vista desde arriba y tres capítulos con su escena: agente de WhatsApp, de llamadas (cada uno con sus versiones) y a medida. Las escenas usan el negocio del visitante si ya habló con Scila.
 5. **Sí / No** (`#limites`), **Preguntas** (`#preguntas`) y **Contacto** (`#contacto`) con teléfono, WhatsApp, correo y formulario; el pie va dentro del contacto.
