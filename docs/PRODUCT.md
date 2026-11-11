@@ -20,7 +20,7 @@ ScilaAI (Lorca, Murcia, Spain) designs and deploys AI agents ("empleados digital
 
 ## Positioning
 
-The site shows the agent working instead of describing it. Its centerpiece, Scila Intelligent, is ScilaAI's own assistant presence: the visitor meets Scila, picks a job (appointments, customer service, calls, quotes, invoices, reviews…) and watches, very visually, how an agent would do that job in a business like theirs.
+The site shows the agent working instead of describing it. Its centerpiece, Scila Intelligence, is ScilaAI's own assistant presence: the visitor meets Scila, picks a job (appointments, customer service, calls, quotes, invoices, reviews…) and watches, very visually, how an agent would do that job in a business like theirs.
 
 ## Operating Context
 
@@ -28,9 +28,9 @@ Visitors are business owners evaluating a provider, often on a phone, often betw
 
 ## Capabilities and Constraints
 
-- Scila Intelligent demo mode: scripted scenarios with synthetic example data, always available. A later live mode (chat inside the web, voice call through the browser) depends on agents and a voice provider not yet built or chosen.
+- Scila Intelligence demo mode: scripted scenarios with synthetic example data, always available. A later live mode (chat inside the web, voice call through the browser) depends on agents and a voice provider not yet built or chosen.
 - Predefined agents: WhatsApp agent and call agent, 2–3 versions each. Version names and prices are UNDECIDED: use the placeholders "NOMBRE" and "XX€".
-- The name "Scila Intelligent" is not final.
+- The demo is named "Scila Intelligence" (decided on 11-11-2026; previously "Scila Intelligent").
 - Spanish only. Address visitors with "tú".
 - Anything live runs in the site's own server routes (`/api/contacto`, and `/api/scila` for the demo AI in phase 2); keys live only in server environment variables. The contact form must not go through n8n.
 

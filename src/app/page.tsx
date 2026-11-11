@@ -41,7 +41,7 @@ export default async function Inicio() {
       <div id="veil" aria-hidden="true"></div>
 
       <header className="top">
-        <a className="brand" href="#portada" aria-label="Scila AI, ir al inicio"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" /></svg>Scila AI</a>
+        <a className="brand" href="#portada" aria-label="Scila AI, ir al inicio"><span className="brand-mark" aria-hidden="true"></span>Scila AI</a>
         <div className="mid">
           <nav className="nav" aria-label="Secciones">
             <a href="#metodo">Cómo trabajamos</a><a href="#scila">Prueba a Scila</a><a href="#agentes">Agentes</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
@@ -148,7 +148,7 @@ export default async function Inicio() {
       </section>
 
       <section className="act on" id="a1" aria-label="Habla con Scila">
-        <h2 className="greet" id="scila">Scila Intelligent</h2>
+        <h2 className="greet" id="scila">Scila Intelligence</h2>
         <div id="vslot" aria-hidden="true"></div>
         <div className="talk">
           <div className="log" id="log" aria-live="polite"></div>
@@ -368,7 +368,7 @@ export default async function Inicio() {
           </form>
         </div>
         <footer className="foot">
-          <a className="brand" href="#portada"><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" /></svg>Scila AI</a>
+          <a className="brand" href="#portada"><span className="brand-mark" aria-hidden="true"></span>Scila AI</a>
           <p>Agentes de IA para negocios.</p>
           <nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav>
           <p className="copy">© {anio} Scila AI</p>

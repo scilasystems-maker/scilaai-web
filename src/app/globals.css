@@ -45,7 +45,12 @@ body.demo #veil{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 
 .top{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 5vw 24px;background:linear-gradient(var(--bg) 58%,transparent)}
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em;text-decoration:none;justify-self:start}
-.brand svg{width:22px;height:14px;stroke:var(--violet);stroke-width:2;fill:none;stroke-linecap:round}
+/* Logo de Scila AI: en color sobre fondos claros; sobre noche, violeta o en modo
+   oscuro, el mismo dibujo en un solo tono (el archivo hace de máscara) */
+.brand-mark{flex:none;width:23px;height:28px;background:url(/marca/logo.png) center/contain no-repeat}
+:root[data-theme="dark"] .brand-mark,body.night .brand-mark,body.hdr-night .brand-mark,body.hdr-violet .brand-mark,.foot .brand-mark{background:#EEEBFA;-webkit-mask:url(/marca/logo.png) center/contain no-repeat;mask:url(/marca/logo.png) center/contain no-repeat}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-mark{background:#EEEBFA;-webkit-mask:url(/marca/logo.png) center/contain no-repeat;mask:url(/marca/logo.png) center/contain no-repeat}}
+body.hdr-violet .brand-mark{background:#fff}
 .brand em{font-style:normal;font-weight:400;color:var(--dim)}
 .acts{display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:12.5px}
 .acts li{padding:6px 10px;border-radius:999px;color:var(--dim);transition:color .4s var(--ease),background .4s var(--ease)}
@@ -262,7 +267,8 @@ body.demo #veil{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 @media (max-width:860px){
   .top{padding:14px 16px 18px;grid-template-columns:1fr auto}
   .mid{display:none}
-  .brand{font-size:17px}
+  .brand{font-size:17px;gap:8px}
+  .brand-mark{width:20px;height:25px}
   #a1{padding:84px 16px 20px;grid-template-rows:auto minmax(110px,1fr) auto}
   .talk{grid-template-columns:minmax(0,1fr);gap:14px}
   .composer,.log{min-width:0}
@@ -315,7 +321,6 @@ body.hdr-violet .top{background:linear-gradient(var(--fill) 58%,rgba(106,85,245,
 body.hdr-night .top{background:linear-gradient(var(--con-bg) 58%,transparent);color:#EEEBFA}
 body.hdr-violet .nav a,body.hdr-night .nav a{color:inherit}
 @media (hover:hover){body.hdr-violet .nav a:hover,body.hdr-night .nav a:hover{background:rgba(255,255,255,.14)}}
-body.hdr-violet .brand svg{stroke:#fff}
 body.hdr-violet .hablemos,body.hdr-night .hablemos{background:#fff;color:#17142E}
 
 /* portada */

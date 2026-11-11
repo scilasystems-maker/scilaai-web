@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { LOGO_PROPORCION, LOGO_URL } from "@/lib/marca/icono";
 
 // Imágenes para compartir en redes (Open Graph y Twitter), generadas con
 // código al compilar: el papel de día, el eslogan y la línea de Scila. La
@@ -62,15 +63,8 @@ function marca() {
         color: COLOR.tinta,
       }}
     >
-      <svg width={36} height={23} viewBox="0 0 22 14">
-        <path
-          d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3"
-          fill="none"
-          stroke={COLOR.violeta}
-          strokeWidth={2.2}
-          strokeLinecap="round"
-        />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element -- next/og solo admite <img> */}
+      <img src={LOGO_URL} width={Math.round(44 * LOGO_PROPORCION)} height={44} alt="" />
       Scila AI
     </div>
   );

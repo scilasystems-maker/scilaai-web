@@ -38,6 +38,7 @@ Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salv
 - **Idea:** Scila es una línea violeta continua (canvas fijo) que recorre la web: en la portada resuelve los avisos pendientes, en «Así trabajamos» rodea la escena activa, en la sección de Scila es su voz, en la noche de la demostración recorre cada pantalla, en «la mesa» rodea cada herramienta y en el contacto vuelve a ser voz.
 - **Día y noche:** la web es de día (papel `#F4F2FA`, tinta `#17142E`). La demostración cae a noche (`#0B0C1F`) y amanece. «Así trabajamos» y el contacto van sobre noche; «Sí / No», sobre el violeta de relleno `#6A55F5`.
 - **Modo oscuro:** botón en la cabecera (se recuerda en `localStorage`, clave `scila-tema`) o preferencia del sistema. El script en línea del `<head>` (`layout.tsx`) pone `data-theme` antes de pintar. La demostración anima los tokens con `toTheme()` y, al cerrarse, vuelve al tema elegido.
+- **Logo** (llegó el 11-11-2026, sin fondo): `src/lib/marca/logo.png` (600 px de alto) para el favicon, el icono de móvil y las imágenes para redes (`icono.tsx`, `imagenes.tsx`), y `public/marca/logo.png` (160 px) para la cabecera y el pie (`.brand-mark`). En color sobre fondos claros; sobre noche, violeta o en modo oscuro se pinta en un solo tono (`#EEEBFA`, blanco sobre violeta) usando el PNG como máscara, porque su degradado oscuro no se ve ahí. Favicon: `app/favicon.ico` y `app/icon.tsx`, sin fondo; icono de móvil (`apple-icon.tsx`) sobre blanco. La línea violeta sigue siendo el avatar de Scila, el agente.
 - **Materiales:** móviles oscuros, paneles de papel, notas lavanda (`#ECE6FF`), sellos violetas (RESERVADO, FICHA HECHA…) y filas con estado.
 - **Prohibido inventar pruebas sociales o cifras reales:** sin testimonios, clientes ni logos. Todo dato de ejemplo se marca como tal («Ejemplo con datos inventados», «Ejemplo»).
 - Respetar siempre `prefers-reduced-motion` (el motor ya lo hace: estados finales sin animación).
@@ -49,7 +50,7 @@ Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salv
 
 1. **Portada** (`#portada`): «Tú cierras. Scila sigue.», subtítulo y dos botones. Cinco avisos fuera de horario que la línea recorre al cargar y deja resueltos.
 2. **Así trabajamos** (`#metodo`): sección fijada (440 vh) con Detectamos, Diseñamos, Automatizamos y Acompañamos; cada paso tiene su escena (la semana contada: días que se leen y cuatro filas con su ejemplo, barra y cifra; la ficha con etiquetas y «Así contestará»; la red de herramientas con trabajos que viajan y estados que cambian; la prueba del dueño y el chat de ajustes). En móvil, apilada.
-3. **Scila Intelligent** (`#scila`): la demostración. Conversación (negocio, nombre, trabajo) y, a pantalla completa, la noche, la escala y la mañana con «Quiero mi Scila» (rellena el formulario), «Seguir viendo la web» y salir con × o Escape. Seis trabajos preparados y texto libre con IA (ver *IA*).
+3. **Scila Intelligence** (`#scila`): la demostración. Conversación (negocio, nombre, trabajo) y, a pantalla completa, la noche, la escala y la mañana con «Quiero mi Scila» (rellena el formulario), «Seguir viendo la web» y salir con × o Escape. Seis trabajos preparados y texto libre con IA (ver *IA*).
 4. **La mesa** (`#agentes`): la mesa vista desde arriba y tres capítulos con su escena: agente de WhatsApp, de llamadas (cada uno con sus versiones) y a medida. Las escenas usan el negocio del visitante si ya habló con Scila.
 5. **Sí / No** (`#limites`), **Preguntas** (`#preguntas`) y **Contacto** (`#contacto`) con teléfono, WhatsApp, correo y formulario; el pie va dentro del contacto.
 
@@ -69,7 +70,7 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 
 - Campos: nombre, negocio, teléfono o correo, qué le gustaría que hiciera Scila (opcional) y la casilla de privacidad. Si probó la demostración, se adjunta el negocio, el trabajo y su caso escrito.
 - Validación con Zod en el servidor, campo trampa (`sitioWeb`), tiempo mínimo rellenando y límite por IP (`src/lib/contacto/`). Envío por SMTP a `CONTACTO_DESTINO`, con *Reply-To* si dejó un correo. Sin SMTP en desarrollo, el mensaje sale en la consola del servidor.
-- **Correo:** el único es **info@scilaai.com**. **Teléfono:** 641 42 97 38, en los textos legales y, confirmado por la empresa, en el contacto para llamadas y WhatsApp.
+- **Correo:** el único es **info@scilaai.com**. **Teléfono:** 722 62 56 02 (desde el 11-11-2026; antes, 641 42 97 38), en los textos legales y en el contacto para llamadas y WhatsApp. Sale de `EMPRESA.telefono`.
 
 ## Textos legales
 
@@ -84,11 +85,9 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 La web nueva se publicó el 10-11-2026 con esto por hacer, en este orden salvo que la empresa diga otra cosa:
 
 1. **IA de la demostración (fase 2):** la ruta `/api/scila` (ver *IA de la demostración*). Antes, la empresa tiene que dar el visto bueno al coste, poner `ANTHROPIC_API_KEY` en EasyPanel y aceptar que la política de privacidad nombre a Anthropic (EE. UU.). El plan y las instrucciones para la IA, ya escritas, están en `docs/ia-demostracion.md`.
-2. **Logo:** hoy hay uno provisional (la línea). Para cambiarlo: la cabecera y el pie (`page.tsx`, `PaginaLegal.tsx`), `src/lib/marca/icono.tsx` e `imagenes.tsx`.
-3. **Nombres, precios y contenido de las versiones** de los agentes de WhatsApp y de llamadas: hoy se ven como marcadores («NOMBRE», «XX€/mes» y «Qué incluye: por definir»). No inventarlos.
-4. **El nombre «Scila Intelligent»** no está cerrado; hoy titula la demostración (`#scila`).
-5. **Registro Mercantil:** cuando llegue la inscripción, completar `datosRegistrales` (ver *Textos legales*).
-6. **Medir Lighthouse** en `https://scilaai.com` (en móvil) y corregir lo que baje de 90.
+2. **Nombres, precios y contenido de las versiones** de los agentes de WhatsApp y de llamadas: hoy se ven como marcadores («NOMBRE», «XX€/mes» y «Qué incluye: por definir»). No inventarlos.
+3. **Registro Mercantil:** cuando llegue la inscripción, completar `datosRegistrales` (ver *Textos legales*).
+4. **Medir Lighthouse** en `https://scilaai.com` (en móvil) y corregir lo que baje de 90.
 
 ---
 

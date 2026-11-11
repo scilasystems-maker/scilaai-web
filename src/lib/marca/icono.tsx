@@ -1,10 +1,22 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
-// Icono provisional de Scila AI: la línea violeta de Scila sobre la noche.
-// El favicon (app/icon.tsx) y el icono para móvil (app/apple-icon.tsx) salen
-// de aquí: para poner el logo definitivo basta con cambiar este archivo.
+// Logo de Scila AI (src/lib/marca/logo.png, sin fondo y recortado). El favicon
+// (app/icon.tsx), el icono para móvil (app/apple-icon.tsx) y las imágenes para
+// redes (imagenes.tsx) salen de aquí. La cabecera usa public/marca/logo.png.
+// Se lee al importar el módulo: estas imágenes se generan al compilar.
+const LOGO = await readFile(path.join(process.cwd(), "src/lib/marca/logo.png"));
+export const LOGO_URL = `data:image/png;base64,${LOGO.toString("base64")}`;
+// Proporción del logo (ancho / alto) en el archivo de 600 px de alto
+export const LOGO_PROPORCION = 490 / 600;
+
 export function iconoDeMarca(lado: number) {
   const pequeno = lado <= 64;
+  // En la pestaña, el logo sin fondo; en el móvil, sobre blanco (iOS pone
+  // negro detrás de las transparencias y ya redondea las esquinas)
+  const alto = Math.round(lado * (pequeno ? 0.94 : 0.64));
+  const ancho = Math.round(alto * LOGO_PROPORCION);
   return new ImageResponse(
     (
       <div
@@ -14,22 +26,11 @@ export function iconoDeMarca(lado: number) {
           height: "100%",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0B0C1F",
-          // En la pestaña, cuadrado redondeado; en el móvil, el sistema ya
-          // redondea las esquinas
-          borderRadius: pequeno ? lado * 0.24 : 0,
+          background: pequeno ? "transparent" : "#FFFFFF",
         }}
       >
-        <svg width={lado * 0.72} height={lado * 0.46} viewBox="0 0 22 14">
-          <path
-            d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3"
-            fill="none"
-            stroke="#9C8CFF"
-            strokeWidth={pequeno ? 2.4 : 1.8}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        {/* eslint-disable-next-line @next/next/no-img-element -- next/og solo admite <img> */}
+        <img src={LOGO_URL} width={ancho} height={alto} alt="" />
       </div>
     ),
     { width: lado, height: lado },

@@ -45,11 +45,8 @@ function aHtml(markdown: string) {
   return marked.parse(completo, { async: false }) as string;
 }
 
-const LINEA = (
-  <svg viewBox="0 0 22 14" aria-hidden="true">
-    <path d="M1 7c2 0 2-5 4-5s2 10 4 10 2-8 4-8 2 6 4 6 2-3 4-3" />
-  </svg>
-);
+// El logo de Scila AI: se pinta con CSS (.brand-mark) para que cambie con el tema
+const LOGO = <span className="brand-mark" aria-hidden="true"></span>;
 
 // Cabecera y pie propios: las páginas legales no llevan el motor de Scila.
 // Al volver a la portada, el motor de Scila arranca con la página.
@@ -61,7 +58,7 @@ export async function PaginaLegal({ documento }: { documento: DocumentoLegal }) 
       <a className="skiplink" href="#contenido">Saltar al contenido</a>
       <header className="top">
         <Link className="brand" href="/" aria-label="Scila AI, ir al inicio">
-          {LINEA}Scila AI
+          {LOGO}Scila AI
         </Link>
         <span />
         <div className="right">
