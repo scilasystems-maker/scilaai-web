@@ -1001,6 +1001,13 @@ $('#cform').addEventListener('submit',async e=>{
   btn.disabled=false; btn.textContent='Enviar';
 });
 ['#f-name','#f-biz','#f-contact'].forEach(s=>$(s).addEventListener('input',e=>e.target.removeAttribute('aria-invalid')));
+/* Enlaces internos (#portada, #contacto…): bajan a la sección sin dejar «#sección» en la dirección */
+document.addEventListener('click',e=>{ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  const a=e.target.closest('a[href^="#"]'); if(!a) return; const t=document.getElementById(a.getAttribute('href').slice(1)); if(!t) return;
+  e.preventDefault(); t.scrollIntoView({behavior:RM?'instant':'smooth',block:'start'});
+  // El foco va a la sección, como haría el ancla, para quien navega con teclado
+  if(!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1'); t.focus({preventScroll:true});
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search); });
 ['.tolink','#toScila'].forEach(sel=>$(sel)?.addEventListener('click',e=>{ e.preventDefault(); $('#scila').scrollIntoView({behavior:RM?'instant':'smooth',block:'start'}); setTimeout(()=>inp.focus({preventScroll:true}),RM?0:700); }));
 
 /* ---------- así trabajamos: cuatro escenas ---------- */

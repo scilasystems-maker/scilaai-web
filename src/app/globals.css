@@ -30,6 +30,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 html{scroll-padding-top:88px}
+[tabindex="-1"]:focus{outline:none}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.demo{overflow:hidden}
