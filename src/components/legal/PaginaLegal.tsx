@@ -30,6 +30,7 @@ const DATOS: Record<string, string> = {
   EMAIL: EMPRESA.email,
   TELEFONO: EMPRESA.telefono,
   FECHA_ACTUALIZACION: EMPRESA.fechaActualizacion,
+  FECHA_PRIVACIDAD: EMPRESA.fechaPrivacidad,
   PROVEEDOR_IA: EMPRESA.proveedorIA || pendiente("PROVEEDOR DE IA (pendiente de elegir)"),
   TRANSFERENCIAS: EMPRESA.proveedorIA
     ? EMPRESA.transferencias

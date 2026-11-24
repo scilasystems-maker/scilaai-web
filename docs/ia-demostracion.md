@@ -12,7 +12,7 @@ Plan para dar IA a la demostración de Scila. **No está activada**: hoy la demo
    - Límite de peticiones por IP (como en `src/lib/contacto/limites.ts`) y un tope diario total, para que el coste no se dispare. Con 429, el motor sigue sin IA.
    - Sin clave configurada, la ruta responde 503 y la demostración sigue como hoy.
 2. **El motor ya valida lo que vuelve** (`normalizeSpec`): lista blanca de piezas, textos recortados y nunca pinta HTML de la IA.
-3. **Política de privacidad:** rellenar `proveedorIA` y `transferencias` en `src/lib/empresa.ts` (hoy salen marcados como pendientes) y actualizar `fechaActualizacion`.
+3. **Política de privacidad:** ya nombra a Anthropic como proveedor de IA y explica las transferencias (24-11-2026). Solo hay que revisarla si cambia el proveedor (`proveedorIA`, `transferencias` y `fechaPrivacidad` en `src/lib/empresa.ts`).
 4. **CSP:** no cambia, porque el navegador solo habla con nuestro servidor (`'self'`).
 
 En las instrucciones, cada texto del visitante va entre comillas latinas, recortado a 400 caracteres y sin comillas latinas dentro: `«` + texto + `»`. `{{negocio}}` es el tipo de negocio que ya se ha interpretado (o «negocio»), `{{contado}}` lo que el visitante contó al principio y `{{tarea}}` lo que quiere ver. `{NEGOCIO}`, con una sola llave, es una marca que la IA tiene que devolver tal cual: el motor la cambia por el nombre del negocio.

@@ -62,7 +62,7 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 
 - **Fase 1 (hoy): sin IA en el servidor.** El motor pide a `/api/scila` y, si no responde, sigue sin IA: interpreta el negocio con palabras clave y, ante un trabajo escrito a mano, enseña el preparado más parecido. Los seis trabajos preparados no gastan nada nunca.
 - **Fase 2 (pendiente de autorizar): `/api/scila`** con Claude. El navegador envía solo `{ tipo: "interpretar", texto }` o `{ tipo: "disenar", negocio, contado, tarea }`; las instrucciones viven en el servidor. La clave `ANTHROPIC_API_KEY` solo en el servidor. Respuesta en texto plano por partes (el motor enseña la idea mientras llega). Límite de peticiones por IP y `max_tokens` bajo. El motor valida y limpia lo que vuelve (`normalizeSpec`) y nunca pinta HTML de la IA.
-- Al activarla hay que nombrar al proveedor en la política de privacidad (`proveedorIA` y `transferencias` en `src/lib/empresa.ts`; hoy salen marcados como pendientes).
+- La política de privacidad ya nombra a Anthropic como proveedor del modelo de IA (`proveedorIA` y `transferencias` en `src/lib/empresa.ts`, desde el 24-11-2026, por Hermes), así que al activar la fase 2 no hay que tocarla salvo que cambie el proveedor.
 
 ---
 
@@ -76,6 +76,7 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 
 - Viven en `docs/legal/*.md` y toman los datos de `src/lib/empresa.ts` con marcas como `{{TITULAR}}` (una marca desconocida rompe la compilación). Nunca inventar datos: preguntar.
 - La inscripción en el Registro Mercantil sigue en trámite (`datosRegistrales`). Cuando llegue: tomo, folio, hoja e inscripción, y actualizar `fechaActualizacion`.
+- **Política de privacidad (`/privacidad`):** desde el 24-11-2026 cubre también la atención por WhatsApp con Hermes (asistente de IA de Scila AI), los proveedores encargados del tratamiento (Meta, Anthropic, transcripción de voz, Hostinger, Supabase e IONOS), los agentes que instalamos para otras empresas (Scila AI como encargado, art. 28 RGPD) y «Cómo solicitar la eliminación de tus datos» (`#eliminar-datos`). Meta la revisa como Tech Provider de WhatsApp Business Platform: **su dirección no puede cambiar**. Su fecha va aparte (`fechaPrivacidad`); la del aviso legal y la de cookies es `fechaActualizacion`.
 - Hay que actualizarlos si cambia un proveedor, si se activa la IA de la fase 2 o si se añade analítica (Umami está preparado y sin activar: paso 8 de `docs/despliegue.md`). La web no usa cookies; solo guarda en el navegador el tema elegido.
 
 ---
