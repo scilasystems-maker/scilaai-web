@@ -16,20 +16,26 @@ export function metadatosDePagina({
   titulo,
   descripcion,
   ruta,
+  locale = "es_ES",
+  idiomas,
 }: {
   titulo?: string;
   descripcion: string;
   ruta: string;
+  // Para Open Graph: es_ES por defecto; en_GB en la política en inglés
+  locale?: string;
+  // Versiones en otros idiomas (hreflang), p. ej. { es: "/privacidad", en: "/en/privacy" }
+  idiomas?: Record<string, string>;
 }): Metadata {
   // Sin título propio (la portada), se usa el título de inicio
   const tituloCompartido = titulo ? `${titulo} — ${NOMBRE_SITIO}` : TITULO_INICIO;
   return {
     ...(titulo && { title: titulo }),
     description: descripcion,
-    alternates: { canonical: ruta },
+    alternates: { canonical: ruta, ...(idiomas && { languages: idiomas }) },
     openGraph: {
       type: "website",
-      locale: "es_ES",
+      locale,
       siteName: NOMBRE_SITIO,
       url: ruta,
       title: tituloCompartido,

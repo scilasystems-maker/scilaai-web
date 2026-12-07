@@ -4,7 +4,18 @@ import { URL_SITIO } from "@/lib/sitio";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${URL_SITIO}/`, changeFrequency: "monthly", priority: 1 },
-    { url: `${URL_SITIO}/privacidad`, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: `${URL_SITIO}/privacidad`,
+      changeFrequency: "yearly",
+      priority: 0.3,
+      alternates: { languages: { en: `${URL_SITIO}/en/privacy` } },
+    },
+    {
+      url: `${URL_SITIO}/en/privacy`,
+      changeFrequency: "yearly",
+      priority: 0.3,
+      alternates: { languages: { es: `${URL_SITIO}/privacidad` } },
+    },
     { url: `${URL_SITIO}/aviso-legal`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${URL_SITIO}/cookies`, changeFrequency: "yearly", priority: 0.3 },
   ];

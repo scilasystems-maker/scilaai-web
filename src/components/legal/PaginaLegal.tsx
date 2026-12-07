@@ -6,7 +6,9 @@ import Link from "next/link";
 import { anioActual } from "@/lib/anio";
 import { EMPRESA } from "@/lib/empresa";
 
-export type DocumentoLegal = "aviso-legal" | "privacidad" | "cookies";
+// privacy-en es la política de privacidad en inglés (/en/privacy)
+export type DocumentoLegal = "aviso-legal" | "privacidad" | "cookies" | "privacy-en";
+type Idioma = "es" | "en";
 
 // Los textos legales viven en docs/legal/*.md. Se leen al compilar y quedan
 // en caché: las páginas son estáticas.
@@ -20,7 +22,7 @@ async function leerDocumento(documento: DocumentoLegal) {
 const pendiente = (texto: string) => `<span class="ph">${texto}</span>`;
 
 // {{CLAVE}} → dato de src/lib/empresa.ts
-const DATOS: Record<string, string> = {
+const DATOS_ES: Record<string, string> = {
   TITULAR: EMPRESA.titular,
   DENOMINACION: EMPRESA.denominacion,
   NOMBRE_COMERCIAL: EMPRESA.nombreComercial,
@@ -37,11 +39,49 @@ const DATOS: Record<string, string> = {
     : `${EMPRESA.transferencias} ${pendiente("REVISAR al elegir el proveedor de IA")}`,
 };
 
-function aHtml(markdown: string) {
+// En inglés cambian solo los datos que van en un idioma
+const DATOS: Record<Idioma, Record<string, string>> = {
+  es: DATOS_ES,
+  en: {
+    ...DATOS_ES,
+    DATOS_REGISTRALES: EMPRESA.datosRegistralesEn,
+    FECHA_PRIVACIDAD: EMPRESA.fechaPrivacidadEn,
+    TRANSFERENCIAS: EMPRESA.transferenciasEn,
+  },
+};
+
+// Textos de la cabecera y el pie de cada idioma. En inglés solo existe la
+// política de privacidad: el aviso legal y las cookies enlazan a las páginas
+// en español y lo dicen.
+const TEXTOS = {
+  es: {
+    saltar: "Saltar al contenido",
+    inicio: "Scila AI, ir al inicio",
+    volver: "Volver a la web",
+    pie: [
+      { href: "/aviso-legal", texto: "Aviso legal" },
+      { href: "/privacidad", texto: "Privacidad" },
+      { href: "/cookies", texto: "Cookies" },
+    ],
+  },
+  en: {
+    saltar: "Skip to content",
+    inicio: "Scila AI, go to the home page",
+    volver: "Back to the website",
+    pie: [
+      { href: "/aviso-legal", texto: "Legal notice (in Spanish)" },
+      { href: "/en/privacy", texto: "Privacy" },
+      { href: "/cookies", texto: "Cookies (in Spanish)" },
+    ],
+  },
+} as const;
+
+function aHtml(markdown: string, idioma: Idioma) {
   const completo = markdown.replace(/\{\{(\w+)\}\}/g, (marca, clave: string) => {
     // Una marca mal escrita rompe la compilación en vez de llegar a la web
-    if (!Object.hasOwn(DATOS, clave)) throw new Error(`Dato desconocido en docs/legal: ${marca}`);
-    return DATOS[clave];
+    const datos = DATOS[idioma];
+    if (!Object.hasOwn(datos, clave)) throw new Error(`Dato desconocido en docs/legal: ${marca}`);
+    return datos[clave];
   });
   return marked.parse(completo, { async: false }) as string;
 }
@@ -52,27 +92,31 @@ const LOGO = <span className="brand-mark" aria-hidden="true"></span>;
 // Cabecera y pie propios: las páginas legales no llevan el motor de Scila.
 // Al volver a la portada, el motor de Scila arranca con la página.
 export async function PaginaLegal({ documento }: { documento: DocumentoLegal }) {
-  const html = aHtml(await leerDocumento(documento));
+  const idioma: Idioma = documento === "privacy-en" ? "en" : "es";
+  const t = TEXTOS[idioma];
+  const html = aHtml(await leerDocumento(documento), idioma);
   const anio = await anioActual();
+  // El <html> de la web es lang="es": la página en inglés lo indica en cada parte
+  const lang = idioma === "en" ? "en" : undefined;
   return (
     <>
-      <a className="skiplink" href="#contenido">Saltar al contenido</a>
-      <header className="top">
-        <Link className="brand" href="/" aria-label="Scila AI, ir al inicio">
+      <a className="skiplink" href="#contenido" lang={lang}>{t.saltar}</a>
+      <header className="top" lang={lang}>
+        <Link className="brand" href="/" aria-label={t.inicio}>
           {LOGO}Scila AI
         </Link>
         <span />
         <div className="right">
-          <Link className="hablemos" href="/">Volver a la web</Link>
+          <Link className="hablemos" href="/">{t.volver}</Link>
         </div>
       </header>
-      <main id="contenido" className="legal">
+      <main id="contenido" className="legal" lang={lang}>
         <article dangerouslySetInnerHTML={{ __html: html }} />
       </main>
-      <footer className="legal-foot">
-        <a href="/aviso-legal">Aviso legal</a>
-        <a href="/privacidad">Privacidad</a>
-        <a href="/cookies">Cookies</a>
+      <footer className="legal-foot" lang={lang}>
+        {t.pie.map((e) => (
+          <a key={e.href} href={e.href}>{e.texto}</a>
+        ))}
         <span>© {anio} Scila AI</span>
       </footer>
     </>

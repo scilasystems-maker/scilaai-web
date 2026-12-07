@@ -90,6 +90,7 @@ const nextConfig: NextConfig = {
     "/aviso-legal": ["./docs/legal/**/*"],
     "/privacidad": ["./docs/legal/**/*"],
     "/cookies": ["./docs/legal/**/*"],
+    "/en/privacy": ["./docs/legal/**/*"],
   },
   // Desarrollo: permite abrir la web desde el móvil en la misma red
   // (http://192.168.0.25:3000). Si el router cambia la IP del equipo, hay

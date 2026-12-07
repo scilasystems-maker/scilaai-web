@@ -8,6 +8,8 @@ Esta política explica qué datos tratamos cuando visitas esta web, cuando nos e
 
 **¿Quieres que borremos tus datos?** Te lo explicamos paso a paso en [Cómo solicitar la eliminación de tus datos](#eliminar-datos).
 
+<a href="/en/privacy" hreflang="en" lang="en">Read this privacy policy in English</a>
+
 ## Responsable
 
 - Titular: {{TITULAR}} (denominación completa: {{DENOMINACION}})
@@ -40,21 +42,28 @@ Esta política explica qué datos tratamos cuando visitas esta web, cuando nos e
 
 ## Atención por WhatsApp (Hermes, nuestro asistente de IA)
 
-Cuando escribes a Scila AI por WhatsApp, te atiende Hermes, nuestro asistente de inteligencia artificial.
+Cuando escribes a Scila AI por WhatsApp (al {{TELEFONO}}), te atiende Hermes, nuestro asistente de inteligencia artificial. Hermes contesta tus mensajes, te propone y reserva reuniones por videollamada y avisa a nuestro equipo cuando hace falta.
 
 **Qué datos tratamos**
 
 - Tu número de teléfono y el nombre de tu perfil de WhatsApp.
 - El contenido de los mensajes que nos envías y la fecha y hora de cada uno.
+- Los resúmenes de la conversación que prepara Hermes.
 - Tus notas de voz: las pasamos a texto y no guardamos el audio.
-- Las fotos y los documentos que nos envíes.
+- Las fotos y los documentos PDF que nos envíes.
+- Si reservas una reunión, su día y hora.
+
+**Tu ficha en nuestro programa de gestión comercial**
+
+Si nos das tu nombre o el de tu negocio, reservas una reunión o aceptas recibir promociones, creamos una ficha con esos datos en nuestro programa de gestión comercial. Nuestro equipo apunta en ella notas sobre lo que hablamos, y Hermes las lee para recordar lo hablado contigo.
 
 **Para qué los usamos**
 
 - Responder a tus consultas.
 - Informarte de nuestros servicios y precios.
-- Agendar reuniones y enviarte recordatorios de ellas.
-- Enviarte promociones, solo si nos has dado tu consentimiento expreso. Puedes retirarlo en cualquier momento escribiendo «BAJA» en la conversación.
+- Proponerte y reservar reuniones por videollamada, y enviarte recordatorios de ellas.
+- Avisar a nuestro equipo de lo que necesitas, para que una persona pueda seguir la conversación.
+- Enviarte promociones, solo si dices que sí cuando te lo preguntamos (te lo preguntamos una sola vez). Puedes darte de baja cuando quieras respondiendo «BAJA».
 
 **Por qué podemos tratarlos**
 
@@ -63,13 +72,19 @@ Cuando escribes a Scila AI por WhatsApp, te atiende Hermes, nuestro asistente de
 
 **Inteligencia artificial**
 
-Las respuestas las genera un sistema de inteligencia artificial. Te lo avisamos al empezar la conversación y, si prefieres hablar con una persona de nuestro equipo, solo tienes que pedirlo.
+Las respuestas las genera Claude, un sistema de inteligencia artificial de {{PROVEEDOR_IA}}. Te lo avisamos al empezar la conversación y, si prefieres hablar con una persona de nuestro equipo, solo tienes que pedirlo.
+
+**Decisiones automatizadas**
+
+Hermes no toma decisiones con efectos jurídicos sobre ti. <span class="ph">PENDIENTE ASESORÍA: confirmar la redacción conforme al artículo 22 del RGPD (decisiones automatizadas que también afecten de forma significativa)</span>
 
 **Cuánto tiempo los guardamos**
 
-- Los mensajes, 12 meses.
-- Las fotos y los documentos, 30 días.
-- Las notas de voz, solo su texto (se guarda con los mensajes); el audio no se conserva.
+- Las conversaciones (tus mensajes, nuestras respuestas y los resúmenes que hace Hermes): las borramos a los 12 meses de tu último mensaje (como mucho, 30 días más si acabábamos de escribirte).
+- Las fotos y los PDF, 30 días.
+- Las notas de voz, solo su texto (se guarda con la conversación); el audio no lo guardamos nosotros y Speechmatics lo borra a los 7 días.
+- Tu ficha en nuestro programa de gestión comercial: <span class="ph">PENDIENTE ASESORÍA: plazo de conservación de la ficha</span>.
+- Si nos pides que no te escribamos más o te bloqueamos, guardamos solo tu número de teléfono, para respetarlo. <span class="ph">PENDIENTE ASESORÍA: base legal y plazo de conservación de este número</span>
 - Tu consentimiento para recibir promociones, mientras esté vigente y, después, el tiempo necesario para poder acreditar que nos lo diste.
 
 WhatsApp es un servicio de Meta: al usarlo se aplican también sus condiciones y su política de privacidad.
@@ -85,9 +100,11 @@ Si hablaste con el agente de otra empresa y quieres ejercer tus derechos sobre e
 No vendemos ni cedemos tus datos. Estos proveedores los tratan por cuenta de Scila AI, como encargados del tratamiento, solo para prestarnos su servicio y con contratos que cumplen el RGPD:
 
 - Meta Platforms Ireland Ltd., por WhatsApp Business Platform, que transmite los mensajes de WhatsApp entre tú y nosotros.
-- {{PROVEEDOR_IA}}, el proveedor del modelo de inteligencia artificial que genera las respuestas de Hermes (y las de la demostración de Scila, cuando usa inteligencia artificial).
-- Un proveedor de transcripción de voz, que pasa a texto las notas de voz.
-- Hostinger y Supabase, que alojan nuestros servidores y nuestra base de datos. Esta web también está alojada en Hostinger: su servidor recibe el formulario y lo reenvía por correo.
+- {{PROVEEDOR_IA}}, el proveedor de Claude, el modelo de inteligencia artificial que genera las respuestas de Hermes (y las de la demostración de Scila, cuando usa inteligencia artificial).
+- Speechmatics (Cantab Research Ltd, Reino Unido), que pasa a texto las notas de voz. Las procesa en su región de la Unión Europea, no usa los audios para entrenar sus sistemas y los borra a los 7 días.
+- Google, por Google Meet, que crea la sala de cada videollamada. Hermes no le envía tus datos para crearla; cuando entras en la reunión, se aplican las condiciones y la política de privacidad de Google. <span class="ph">PENDIENTE ASESORÍA: confirmar si Google actúa como encargado del tratamiento o como responsable independiente</span>
+- Hostinger, que aloja nuestros servidores y esta web: su servidor recibe el formulario y lo reenvía por correo.
+- Supabase, que aloja nuestra base de datos en la Unión Europea.
 - IONOS, nuestro proveedor de correo electrónico. Aloja el buzón y los mensajes recibidos.
 
 ## Transferencias internacionales
@@ -115,7 +132,7 @@ Si tus datos los trata una empresa para la que hemos instalado un agente, mira e
 1. Escríbenos a [{{EMAIL}}](mailto:{{EMAIL}}) con el asunto «Eliminar mis datos», o pídenoslo por WhatsApp (al {{TELEFONO}} o en la conversación que ya tengas con nosotros).
 2. Dinos el número de teléfono o el correo con el que nos contactaste, para que podamos encontrar tus datos.
 3. Si hace falta, te pediremos que confirmes que eres tú; por ejemplo, contestando desde ese mismo número o correo.
-4. Borraremos tus datos (mensajes, transcripciones de notas de voz, fotos, documentos y datos de contacto) en un plazo máximo de un mes y te avisaremos cuando esté hecho.
+4. Borraremos tus datos (mensajes, resúmenes, transcripciones de notas de voz, fotos, documentos, tu ficha y tus datos de contacto) en un plazo máximo de un mes y te avisaremos cuando esté hecho. Si también nos pides que no volvamos a escribirte, guardaremos solo tu número para respetarlo.
 
 Solo conservaremos, bloqueados, los datos que la ley nos obligue a guardar (por ejemplo, las facturas si eres cliente), y únicamente durante el plazo legal.
 

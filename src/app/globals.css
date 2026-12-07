@@ -572,6 +572,8 @@ body.legalp{overflow:auto}
 .legal ul{padding-left:20px}
 .legal a{color:var(--acc);text-underline-offset:3px}
 .ph{font-family:var(--mono);font-size:.86em;background:color-mix(in srgb,var(--lav) 50%,transparent);border-radius:5px;padding:1px 6px;white-space:nowrap}
+/* En los textos legales las notas pendientes pueden ser largas: que partan línea */
+.legal .ph{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pend{border:1px solid var(--hair);background:var(--card);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.5;color:var(--dim);margin:0 0 40px}
 .legal-foot{max-width:780px;margin:0 auto;padding:28px 24px 60px;border-top:1px solid var(--hair);display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
 .legal-foot a{color:var(--fg);text-underline-offset:3px}

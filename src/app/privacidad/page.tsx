@@ -7,6 +7,7 @@ export const metadata: Metadata = metadatosDePagina({
   descripcion:
     "Qué datos personales trata Scila AI, para qué, durante cuánto tiempo y cómo ejercer tus derechos.",
   ruta: "/privacidad",
+  idiomas: { es: "/privacidad", en: "/en/privacy" },
 });
 
 export default function Privacidad() {
