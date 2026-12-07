@@ -69,6 +69,7 @@ Si nos das tu nombre o el de tu negocio, reservas una reunión o aceptas recibir
 
 - La aplicación, a petición tuya, de medidas precontractuales (artículo 6.1.b del RGPD) y tu consentimiento (artículo 6.1.a del RGPD).
 - Para las comunicaciones comerciales, tu consentimiento previo y expreso (artículo 21 de la LSSI).
+- Para guardar tu número si nos pides que no te escribamos más (o te bloqueamos), nuestro interés legítimo en respetar tu decisión y no volver a escribirte (artículo 6.1.f del RGPD).
 
 **Inteligencia artificial**
 
@@ -76,15 +77,15 @@ Las respuestas las genera Claude, un sistema de inteligencia artificial de {{PRO
 
 **Decisiones automatizadas**
 
-Hermes no toma decisiones con efectos jurídicos sobre ti. <span class="ph">PENDIENTE ASESORÍA: confirmar la redacción conforme al artículo 22 del RGPD (decisiones automatizadas que también afecten de forma significativa)</span>
+Hermes no toma decisiones basadas únicamente en un tratamiento automatizado que produzcan efectos jurídicos sobre ti o te afecten significativamente de forma similar. Las decisiones comerciales las toma siempre una persona del equipo.
 
 **Cuánto tiempo los guardamos**
 
 - Las conversaciones (tus mensajes, nuestras respuestas y los resúmenes que hace Hermes): las borramos a los 12 meses de tu último mensaje (como mucho, 30 días más si acabábamos de escribirte).
 - Las fotos y los PDF, 30 días.
 - Las notas de voz, solo su texto (se guarda con la conversación); el audio no lo guardamos nosotros y Speechmatics lo borra a los 7 días.
-- Tu ficha en nuestro programa de gestión comercial: <span class="ph">PENDIENTE ASESORÍA: plazo de conservación de la ficha</span>.
-- Si nos pides que no te escribamos más o te bloqueamos, guardamos solo tu número de teléfono, para respetarlo. <span class="ph">PENDIENTE ASESORÍA: base legal y plazo de conservación de este número</span>
+- Tu ficha en nuestro programa de gestión comercial, mientras haya interés comercial por ambas partes; puedes pedirnos que la borremos en cualquier momento.
+- Si nos pides que no te escribamos más o te bloqueamos, guardamos solo tu número de teléfono, y solo mientras sea necesario para respetar esa decisión.
 - Tu consentimiento para recibir promociones, mientras esté vigente y, después, el tiempo necesario para poder acreditar que nos lo diste.
 
 WhatsApp es un servicio de Meta: al usarlo se aplican también sus condiciones y su política de privacidad.
@@ -102,10 +103,11 @@ No vendemos ni cedemos tus datos. Estos proveedores los tratan por cuenta de Sci
 - Meta Platforms Ireland Ltd., por WhatsApp Business Platform, que transmite los mensajes de WhatsApp entre tú y nosotros.
 - {{PROVEEDOR_IA}}, el proveedor de Claude, el modelo de inteligencia artificial que genera las respuestas de Hermes (y las de la demostración de Scila, cuando usa inteligencia artificial).
 - Speechmatics (Cantab Research Ltd, Reino Unido), que pasa a texto las notas de voz. Las procesa en su región de la Unión Europea, no usa los audios para entrenar sus sistemas y los borra a los 7 días.
-- Google, por Google Meet, que crea la sala de cada videollamada. Hermes no le envía tus datos para crearla; cuando entras en la reunión, se aplican las condiciones y la política de privacidad de Google. <span class="ph">PENDIENTE ASESORÍA: confirmar si Google actúa como encargado del tratamiento o como responsable independiente</span>
 - Hostinger, que aloja nuestros servidores y esta web: su servidor recibe el formulario y lo reenvía por correo.
 - Supabase, que aloja nuestra base de datos en la Unión Europea.
 - IONOS, nuestro proveedor de correo electrónico. Aloja el buzón y los mensajes recibidos.
+
+Google (Google Meet) nos proporciona la sala de la videollamada. Hermes no le envía tus datos para crearla; al unirte a la reunión, Google trata tus datos de conexión según su propia política de privacidad.
 
 ## Transferencias internacionales
 
