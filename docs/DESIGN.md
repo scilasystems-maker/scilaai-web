@@ -48,6 +48,8 @@ Las variables propias de cada tema son --desk, --paper, --ph (texto de ejemplo e
 - Las escenas de ejemplo solo se animan cuando se ven. Con movimiento reducido se muestra el estado final, sin bucle.
 
 ## Orden de la página
+**Desde el 7-12-2026 la portada es la cabecera 3D entregada por la empresa** (`src/components/portada/`, estilos `h3d-…` al final de `globals.css`): una tienda en 3D a lo largo de una noche, con las mismas cinco tarjetas de avisos. La línea violeta ya no se dibuja en la portada (el modo «cover» queda sin uso porque no hay `#frags`); el menú fijo sigue las clases `h3d-in` y `h3d-night` que pone la cabecera. Lo que sigue sobre la portada describe la anterior.
+
 Portada ("Tú cierras. Scila sigue.") · Así trabajamos (recorrido fijado de 440vh: Detectamos, Diseñamos, Automatizamos y Acompañamos, cada uno con su escena; en móvil, apilado) · Scila Intelligence (demostración) · La mesa (agentes de WhatsApp, de llamadas y a medida) · Sí/No · Preguntas · Contacto.
 
 ## Modos de la línea

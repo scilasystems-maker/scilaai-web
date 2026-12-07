@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import { Cabecera3D } from "@/components/portada/Cabecera3D";
 import { Motor } from "@/components/scila/Motor";
 import { anioActual } from "@/lib/anio";
 import { EMPRESA } from "@/lib/empresa";
@@ -59,20 +60,7 @@ export default async function Inicio() {
       <button className="skip" id="skip" type="button">Saltar al resumen</button>
 
       <main>
-      <section className="cover" id="portada" aria-labelledby="t-cover">
-        <div className="cv-copy">
-          <h1 className="slogan" id="t-cover"><span>Tú cierras.</span><span className="l2">Scila sigue.</span></h1>
-          <p className="cv-sub">Agentes de inteligencia artificial que contestan tus WhatsApp, cogen tus llamadas y se encargan de lo que se repite en tu negocio. De día y de noche.</p>
-          <div className="cv-ctas"><a className="cta" href="#scila" id="toScila">Habla con Scila</a><a className="ghost" href="#metodo">Cómo trabajamos</a></div>
-        </div>
-        <div className="frags" id="frags" aria-label="Ejemplo: lo que le llega a un negocio cuando ya ha cerrado, y Scila resolviéndolo">
-          <div className="frag f1"><span className="fk">WhatsApp · 23:48</span><p>¿Tenéis hueco mañana por la tarde?</p><span className="fs"><i></i><b data-done="Contestado · cita el jueves">Sin contestar</b></span></div>
-          <div className="frag f2"><span className="fk">Llamada perdida · 21:15</span><p>Andrés Molina</p><span className="fs"><i></i><b data-done="Atendida · ficha hecha">Nadie la cogió</b></span></div>
-          <div className="frag f3"><span className="fk">Presupuesto pedido · 20:02</span><p>Comunión para 30 personas</p><span className="fs"><i></i><b data-done="Enviado · 870 €">Pendiente</b></span></div>
-          <div className="frag f4"><span className="fk">Reseña nueva · 22:15</span><p>«Esperé 40 minutos a que me atendieran»</p><span className="fs"><i></i><b data-done="Respondida con tacto">Sin responder</b></span></div>
-          <div className="frag f5"><span className="fk">Factura recibida · 02:14</span><p>Gasóleos del Sur · 612,40 €</p><span className="fs"><i></i><b data-done="Apuntada · no cuadra, marcada">Sin revisar</b></span></div>
-        </div>
-      </section>
+      <Cabecera3D />
 
       <section className="metodo" id="metodo" aria-labelledby="t-met">
         <div className="met-pin">

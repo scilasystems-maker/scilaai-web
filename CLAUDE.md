@@ -13,7 +13,7 @@ Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salv
 - **Next.js 16** (App Router, `cacheComponents`) + **TypeScript** en modo estricto. Esta versión cambia cosas respecto a lo que se suele saber: antes de escribir código, leer la guía de `node_modules/next/dist/docs/` (ver `AGENTS.md`).
 - **CSS propio sin Tailwind**, en `src/app/globals.css`: los tokens son variables CSS y el modo oscuro las cambia (ver *Identidad*).
 - **El motor de Scila** (`src/components/scila/motor.js`): JavaScript sin tipos, a propósito. Es el código del prototipo aprobado: la línea en canvas, la demostración (noche, escala y mañana), las escenas de ejemplo, «Así trabajamos», el tema y el formulario. Trabaja sobre el HTML que llega del servidor (`src/app/page.tsx`) y lo arranca `Motor.tsx` una sola vez por documento. Si se toca, mantener los `id` y clases que usa.
-- **GSAP** desde npm (lo importa el motor). Nada de librerías ni fuentes desde CDN.
+- **GSAP** desde npm (lo importa el motor) y **three.js 0.128.0** desde npm (solo la cabecera 3D). Nada de librerías ni fuentes desde CDN.
 - **Fuentes:** Familjen Grotesk (titulares), Onest (texto) y Azeret Mono (horas, precios y cifras), variables, en `src/app/fuentes/` (de Fontsource, licencia OFL) con `next/font/local`. Servidas desde nuestro dominio (RGPD). Las imágenes para redes usan `src/lib/marca/familjen-grotesk-500.woff` (next/og no admite woff2 ni fuentes variables).
 - **Zod** para validar todo lo que entra en las rutas de API (y, en la fase 2, lo que devuelva la IA).
 - **nodemailer** para el formulario; **marked** para los textos legales.
@@ -48,7 +48,7 @@ Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salv
 
 ## Estructura de la página (`src/app/page.tsx`)
 
-1. **Portada** (`#portada`): «Tú cierras. Scila sigue.», subtítulo y dos botones. Cinco avisos fuera de horario que la línea recorre al cargar y deja resueltos.
+1. **Portada** (`#portada`): desde el 7-12-2026, la **cabecera 3D** entregada por la empresa (`src/components/portada/`): una tienda en 3D a lo largo de una noche (560 vh, escena fijada) con «Tú cierras. Scila sigue.» (`#t-cover`), «Bajas la persiana», «Scila sigue» y «Buenos días», las cinco tarjetas de mensajes y el resumen de la mañana. `Cabecera3D.tsx` es su HTML pasado a JSX; `cabecera3d.js` tiene `scilaHero3D` copiada sin cambios y carga three.js con `import()` solo en el navegador. Usa **three@0.128.0 exacto** (con versiones nuevas cambian luces y colores). Sus estilos (todos `h3d-…`) están al final de `globals.css`, copiados tal cual. Pone en `<body>` `h3d-in` (mientras está bajo el menú: menú sin fondo) y `h3d-night` (escena de noche: menú en claro). La línea violeta no se dibuja sobre ella.
 2. **Así trabajamos** (`#metodo`): sección fijada (440 vh) con Detectamos, Diseñamos, Automatizamos y Acompañamos; cada paso tiene su escena (la semana contada: días que se leen y cuatro filas con su ejemplo, barra y cifra; la ficha con etiquetas y «Así contestará»; la red de herramientas con trabajos que viajan y estados que cambian; la prueba del dueño y el chat de ajustes). En móvil, apilada.
 3. **Scila Intelligence** (`#scila`): la demostración. Conversación (negocio, nombre, trabajo) y, a pantalla completa, la noche, la escala y la mañana con «Quiero mi Scila» (rellena el formulario), «Seguir viendo la web» y salir con × o Escape. Seis trabajos preparados y texto libre con IA (ver *IA*).
 4. **La mesa** (`#agentes`): la mesa vista desde arriba y tres capítulos con su escena: agente de WhatsApp, de llamadas (cada uno con sus versiones) y a medida. Las escenas usan el negocio del visitante si ya habló con Scila.
@@ -70,7 +70,7 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 
 - Campos: nombre, negocio, teléfono o correo, qué le gustaría que hiciera Scila (opcional) y la casilla de privacidad. Si probó la demostración, se adjunta el negocio, el trabajo y su caso escrito.
 - Validación con Zod en el servidor, campo trampa (`sitioWeb`), tiempo mínimo rellenando y límite por IP (`src/lib/contacto/`). Envío por SMTP a `CONTACTO_DESTINO`, con *Reply-To* si dejó un correo. Sin SMTP en desarrollo, el mensaje sale en la consola del servidor.
-- **Correo:** el único es **info@scilaai.com**. **Teléfono:** 722 62 56 02 (desde el 11-11-2026; antes, 641 42 97 38), en los textos legales y en el contacto para llamadas y WhatsApp. Sale de `EMPRESA.telefono`.
+- **Correo:** el único es **info@scilaai.com**. **Teléfono:** 641 42 97 38 (de nuevo desde el 7-12-2026; entre el 11-11 y el 7-12-2026 fue el 722 62 56 02), en los textos legales y en el contacto para llamadas y WhatsApp. Sale de `EMPRESA.telefono`.
 
 ## Textos legales
 

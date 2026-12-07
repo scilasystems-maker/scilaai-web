@@ -14,13 +14,13 @@ export const EMPRESA = {
   // formulario
   email: "info@scilaai.com",
   // Textos legales y contacto (llamadas y WhatsApp), confirmado por la empresa
-  telefono: "722 62 56 02",
+  telefono: "641 42 97 38",
   // Fecha de la última actualización del aviso legal y de la política de
   // cookies
-  fechaActualizacion: "11 de noviembre de 2026",
+  fechaActualizacion: "7 de diciembre de 2026",
   // Fecha de la última actualización de la política de privacidad, que va por
   // su cuenta (Meta la revisa para WhatsApp Business Platform)
-  fechaPrivacidad: "24 de noviembre de 2026",
+  fechaPrivacidad: "7 de diciembre de 2026",
   // Proveedor del modelo de IA: Hermes (WhatsApp) y, cuando la use, la
   // demostración de Scila. Si se deja vacío, la política lo marca como pendiente
   proveedorIA: "Anthropic",
