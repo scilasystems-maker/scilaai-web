@@ -63,7 +63,7 @@ If you give us your name or your business's name, book a meeting or agree to rec
 - Telling you about our services and prices.
 - Suggesting and booking video-call meetings, and sending you reminders about them.
 - Letting our team know what you need, so that a person can follow up the conversation.
-- Sending you promotions, only if you say yes when we ask you (we ask only once). You can unsubscribe at any time by replying “BAJA”.
+- Sending you promotions, only if you say yes when we ask you (we ask only once). You can unsubscribe at any time by replying “STOP” or “BAJA”.
 
 **Why we are allowed to process it**
 
@@ -138,7 +138,7 @@ If your data is processed by a company for which we set up an agent, see the sec
 
 We will only keep, blocked, the data that the law requires us to keep (for example, invoices if you are a client), and only for the legal period.
 
-Deleting the chat on your phone does not delete our copy: to do that, follow these steps. If you only want to stop receiving promotions, reply “BAJA” in the WhatsApp conversation.
+Deleting the chat on your phone does not delete our copy: to do that, follow these steps. If you only want to stop receiving promotions, reply “STOP” or “BAJA” in the WhatsApp conversation.
 
 If you talked to an agent we set up for another company, ask that company (see “Agents we set up for other companies”).
 

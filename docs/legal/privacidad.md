@@ -107,7 +107,7 @@ No vendemos ni cedemos tus datos. Estos proveedores los tratan por cuenta de Sci
 - Supabase, que aloja nuestra base de datos en la Unión Europea.
 - IONOS, nuestro proveedor de correo electrónico. Aloja el buzón y los mensajes recibidos.
 
-Google (Google Meet) nos proporciona la sala de la videollamada. Hermes no le envía tus datos para crearla; al unirte a la reunión, Google trata tus datos de conexión según su propia política de privacidad.
+Además, Google (Google Meet) nos proporciona la sala de la videollamada. Hermes no le envía tus datos para crearla; al unirte a la reunión, Google trata tus datos de conexión según su propia política de privacidad.
 
 ## Transferencias internacionales
 
