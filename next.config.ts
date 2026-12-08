@@ -84,6 +84,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Demo del edificio de agentes: es una página HTML independiente (su propio
+  // CSS y su JavaScript, sin globals.css ni el motor), guardada tal cual en
+  // public/edificio-de-agentes. Se sirve en /edificio-de-agentes, sin
+  // «index.html» en la dirección. Va después de mirar los archivos de public.
+  async rewrites() {
+    return [
+      {
+        source: "/edificio-de-agentes",
+        destination: "/edificio-de-agentes/index.html",
+      },
+    ];
+  },
   // Los textos legales se leen de docs/legal: viajan con el servidor
   // autocontenido por si la caché de esas páginas se renueva en producción
   outputFileTracingIncludes: {

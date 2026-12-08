@@ -2,7 +2,7 @@
 
 Web de **Scila AI** (la marca se escribe así, con espacio; «ScilaAI», junto, solo como nombre comercial en los textos legales). Es una agencia de Lorca (Murcia) que crea agentes de inteligencia artificial para negocios: un agente de WhatsApp, uno de llamadas (cada uno con 2 o 3 versiones) y agentes a medida.
 
-Es **una única página** más las tres páginas legales. Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
+Es **una única página** más las tres páginas legales y la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo). Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
 
 Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salvo la familia de colores violeta, la infraestructura (despliegue, formulario por SMTP, cabeceras de seguridad) y los datos legales. El diseño aprobado está en `docs/DESIGN.md` y el contexto de producto en `docs/PRODUCT.md`.
 
@@ -55,6 +55,17 @@ Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salv
 5. **Sí / No** (`#limites`), **Preguntas** (`#preguntas`) y **Contacto** (`#contacto`) con teléfono, WhatsApp, correo y formulario; el pie va dentro del contacto.
 
 Lo que falta por cerrar está en *Pendiente*, al final.
+
+---
+
+## Demo del edificio de agentes (`/edificio-de-agentes`, desde el 8-12-2026)
+
+- Producto «edificio de agentes»: cada planta es un agente; el visitante elige sector y nombre, ve el edificio en 3D (o pixel), aprueba borradores en el móvil o en el panel (SaaS) y puede «Ver en grande». Todo simulado.
+- Es una **página HTML independiente** en `public/edificio-de-agentes/index.html`, con su CSS y su JavaScript en línea: no usa `globals.css`, React ni el motor (sus clases chocarían con las de la web). `next.config.ts` la sirve en `/edificio-de-agentes` con un *rewrite* y está en `sitemap.ts`.
+- **Todo desde nuestro dominio:** `three.min.js` copiado de `node_modules/three/build` (0.128.0, el mismo que la cabecera 3D; eslint lo ignora), Familjen Grotesk y Onest copiadas de `src/app/fuentes`, Silkscreen de Fontsource (OFL) en `fuentes/` y el logo de `public/marca/logo.png`. Si cambia una fuente o three, volver a copiarlas. Las rutas son absolutas (`/edificio-de-agentes/…`), porque la dirección no lleva barra final.
+- **No guarda nada en el navegador** (sus preferencias viven en memoria): la política de cookies dice que solo se guarda el tema.
+- Va siempre de noche, con su propio día/noche del edificio; no usa el modo oscuro de la web. Los datos de ejemplo están marcados («Modo demo: no se envía nada de verdad», «Datos de ejemplo» y el pie).
+- Imagen para compartir: `og.jpg` (1200×630, captura del edificio sobre el papel de la web). Si el edificio cambia mucho, rehacerla.
 
 ---
 

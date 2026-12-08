@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Capturas y scripts locales de verificación con Playwright
     ".playwright-mcp/**",
+    // three.js ya compilado (copia de node_modules) para la demo del edificio
+    "public/edificio-de-agentes/three.min.js",
   ]),
 ]);
 
