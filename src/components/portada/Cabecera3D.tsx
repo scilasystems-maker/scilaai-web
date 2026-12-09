@@ -46,6 +46,7 @@ export function Cabecera3D() {
     </aside>
 
     <div className="h3d-copy h3d-c1" data-w="-1,-1,.12,.165">
+    <p className="h3d-kicker">Agentes de IA para negocios de Lorca y la Región de Murcia</p>
     <h1 id="t-cover"><span>Tú cierras.</span><span className="h3d-l2">Scila sigue.</span></h1>
     <p className="h3d-lead">Agentes de inteligencia artificial que contestan tus WhatsApp, cogen tus llamadas y se encargan de lo que se repite en tu negocio. De día y de noche.</p>
     <div className="h3d-cta"><a className="h3d-btn h3d-b1" href="#scila">Habla con Scila</a><a className="h3d-btn h3d-b2" href="#metodo">Cómo trabajamos</a></div>

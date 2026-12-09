@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 export const URL_SITIO = "https://scilaai.com";
 export const HOST_SITIO = new URL(URL_SITIO).hostname;
 export const NOMBRE_SITIO = "Scila AI";
-export const TITULO_INICIO = "Scila AI — Agentes de IA para tu negocio";
+export const TITULO_INICIO = "Agentes de IA para empresas en Lorca y Murcia — Scila AI";
 export const DESCRIPCION_INICIO =
-  "Scila contesta tu WhatsApp, coge tus llamadas y se encarga de las tareas que se repiten en tu negocio. Cuéntale a qué te dedicas y te enseña cómo lo haría.";
+  "Agencia de Lorca (Murcia) que crea agentes de IA: contestan tu WhatsApp, cogen tus llamadas y hacen las tareas que se repiten. Pruébalo con tu negocio.";
 
 // Metadatos completos de una página. Open Graph y Twitter no se heredan a
 // trozos del layout: si una página define los suyos, sustituyen a los del

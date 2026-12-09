@@ -510,6 +510,7 @@ a.chan .cv{text-decoration:underline;text-decoration-color:rgba(156,140,255,.5);
 .foot p{margin:0}
 .foot nav{display:flex;gap:18px}
 .foot nav a{color:#C9C4E3;text-underline-offset:3px}
+.foot .foot-more{grid-column:1/-1;flex-wrap:wrap}
 
 /* demostración: botón de seguir */
 #keep{order:5}
@@ -815,6 +816,8 @@ body.hdr-violet .themeb,body.hdr-night .themeb{border-color:rgba(255,255,255,.35
 .h3d-copy h1 .h3d-l2{color:#6a55f5}
 .h3d-copy h2{font-size:clamp(36px,min(4.6vw,8.5vh),64px)}
 .h3d-lead{margin-top:20px!important;font-size:clamp(16px,1.3vw,18px);color:#4a4566;max-width:34em}
+/* Dónde estamos y qué hacemos, sobre el titular (SEO local, 9-12-2026) */
+.h3d-kicker{margin:0 0 16px!important;font:600 15px/1.35 var(--h3d-text);color:#4f3bd6;max-width:34em}
 .h3d-light{color:#eeebfa}
 .h3d-light .h3d-lead{color:#c9c4e0}
 .h3d-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}

@@ -48,7 +48,7 @@ Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salv
 
 ## Estructura de la página (`src/app/page.tsx`)
 
-1. **Portada** (`#portada`): desde el 7-12-2026, la **cabecera 3D** entregada por la empresa (`src/components/portada/`): una tienda en 3D a lo largo de una noche (560 vh, escena fijada) con «Tú cierras. Scila sigue.» (`#t-cover`), «Bajas la persiana», «Scila sigue» y «Buenos días», las cinco tarjetas de mensajes y el resumen de la mañana. `Cabecera3D.tsx` es su HTML pasado a JSX; `cabecera3d.js` tiene `scilaHero3D` copiada sin cambios y carga three.js con `import()` solo en el navegador. Usa **three@0.128.0 exacto** (con versiones nuevas cambian luces y colores). Sus estilos (todos `h3d-…`) están al final de `globals.css`, copiados tal cual. Pone en `<body>` `h3d-in` (mientras está bajo el menú: menú sin fondo) y `h3d-night` (escena de noche: menú en claro). La línea violeta no se dibuja sobre ella.
+1. **Portada** (`#portada`): desde el 7-12-2026, la **cabecera 3D** entregada por la empresa (`src/components/portada/`): una tienda en 3D a lo largo de una noche (560 vh, escena fijada) con «Tú cierras. Scila sigue.» (`#t-cover`), «Bajas la persiana», «Scila sigue» y «Buenos días», las cinco tarjetas de mensajes y el resumen de la mañana. `Cabecera3D.tsx` es su HTML pasado a JSX; `cabecera3d.js` tiene `scilaHero3D` copiada sin cambios y carga three.js con `import()` solo en el navegador. Usa **three@0.128.0 exacto** (con versiones nuevas cambian luces y colores). Sus estilos (todos `h3d-…`) están al final de `globals.css`, copiados tal cual. Pone en `<body>` `h3d-in` (mientras está bajo el menú: menú sin fondo) y `h3d-night` (escena de noche: menú en claro). La línea violeta no se dibuja sobre ella. Sobre el titular lleva una línea pequeña (`.h3d-kicker`, 9-12-2026, por SEO local): «Agentes de IA para negocios de Lorca y la Región de Murcia».
 2. **Así trabajamos** (`#metodo`): sección fijada (440 vh) con Detectamos, Diseñamos, Automatizamos y Acompañamos; cada paso tiene su escena (la semana contada: días que se leen y cuatro filas con su ejemplo, barra y cifra; la ficha con etiquetas y «Así contestará»; la red de herramientas con trabajos que viajan y estados que cambian; la prueba del dueño y el chat de ajustes). En móvil, apilada.
 3. **Scila Intelligence** (`#scila`): la demostración. Conversación (negocio, nombre, trabajo) y, a pantalla completa, la noche, la escala y la mañana con «Quiero mi Scila» (rellena el formulario), «Seguir viendo la web» y salir con × o Escape. Seis trabajos preparados y texto libre con IA (ver *IA*).
 4. **La mesa** (`#agentes`): la mesa vista desde arriba y tres capítulos con su escena: agente de WhatsApp, de llamadas (cada uno con sus versiones) y a medida. Las escenas usan el negocio del visitante si ya habló con Scila.
@@ -77,6 +77,12 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 - Llevan datos estructurados (Service, BreadcrumbList y FAQPage solo con las preguntas visibles) y no guardan nada en el navegador.
 - **Faltan datos de la empresa** y por eso no salen: precio, plazos, dónde se guardan los datos, programas ya conectados, un caso real y el permiso de Huertas Motor para nombrarlos. No inventarlos; al tenerlos, añadirlos en la página y, si es una pregunta frecuente, también en su FAQPage.
 - Las capturas y conversaciones son de ejemplo y van marcadas («Ejemplo con datos inventados»).
+- Se enlazan desde el pie de la portada (`.foot-more`, con el edificio y la ficha de Google Maps).
+
+## SEO local de la portada (9-12-2026)
+
+- Título «Agentes de IA para empresas en Lorca y Murcia — Scila AI» (`TITULO_INICIO`) y descripción con Lorca (`DESCRIPCION_INICIO`), en `src/lib/sitio.ts`.
+- Datos estructurados de la portada: `ProfessionalService` con `@id` `https://scilaai.com/#empresa`, zona de servicio y `sameAs` con la ficha de Google Maps (`cid=10371347366928195483`), Facebook, Instagram y YouTube. La dirección va **sin calle**: en Google Maps somos empresa de servicios en zona y en el domicilio no se atiende al público. No poner la calle ni mostrarla en la ficha.
 
 ---
 

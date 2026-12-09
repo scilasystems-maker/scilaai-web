@@ -16,14 +16,44 @@ export const metadata: Metadata = metadatosDePagina({
   ruta: "/",
 });
 
-// Datos estructurados para buscadores: solo datos reales y confirmados
+// Datos estructurados para buscadores: solo datos reales y confirmados. La
+// dirección va sin calle: en Google Maps somos empresa de servicios en zona
+// (no se atiende al público en el domicilio). sameAs enlaza la web con la ficha
+// de Google y las redes, para que Google sepa que son la misma empresa.
 const ORGANIZACION = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
+  "@id": `${URL_SITIO}/#empresa`,
   name: NOMBRE_SITIO,
-  url: URL_SITIO,
+  alternateName: EMPRESA.nombreComercial,
+  legalName: EMPRESA.titular,
+  taxID: EMPRESA.nif,
+  description:
+    "Agencia de Lorca (Murcia) que crea agentes de inteligencia artificial para negocios: agente de WhatsApp, agente de llamadas y agentes a medida.",
+  url: `${URL_SITIO}/`,
+  logo: `${URL_SITIO}/icon`,
+  image: `${URL_SITIO}/opengraph-image`,
   email: EMPRESA.email,
   telephone: `+34 ${EMPRESA.telefono}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lorca",
+    postalCode: "30815",
+    addressRegion: "Región de Murcia",
+    addressCountry: "ES",
+  },
+  areaServed: [
+    { "@type": "City", name: "Lorca" },
+    { "@type": "AdministrativeArea", name: "Región de Murcia" },
+    { "@type": "Country", name: "España" },
+  ],
+  hasMap: "https://www.google.com/maps?cid=10371347366928195483",
+  sameAs: [
+    "https://www.google.com/maps?cid=10371347366928195483",
+    "https://www.facebook.com/scilaai",
+    "https://www.instagram.com/scilaai/",
+    "https://www.youtube.com/@ScilaAI",
+  ],
 };
 
 // Toda la web es una página. El HTML sale del servidor (buscadores, lectores
@@ -357,9 +387,10 @@ export default async function Inicio() {
         </div>
         <footer className="foot">
           <a className="brand" href="#portada"><span className="brand-mark" aria-hidden="true"></span>Scila AI</a>
-          <p>Agentes de IA para negocios.</p>
+          <p>Agentes de IA para negocios de Lorca y la Región de Murcia.</p>
           <nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav>
           <p className="copy">© {anio} Scila AI</p>
+          <nav className="foot-more" aria-label="Más de Scila"><a href="/optimizacion-de-procesos-con-ia">Procesos con IA</a><a href="/ia-para-concesionarios">IA para concesionarios</a><a href="/edificio-de-agentes">Edificio de agentes</a><a href="https://www.google.com/maps?cid=10371347366928195483" target="_blank" rel="noopener">Google Maps</a></nav>
         </footer>
       </section>
       </main>
