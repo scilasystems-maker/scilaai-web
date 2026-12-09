@@ -115,7 +115,7 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 La web nueva se publicó el 10-11-2026 con esto por hacer, en este orden salvo que la empresa diga otra cosa:
 
 1. **IA de la demostración (fase 2):** la ruta `/api/scila` (ver *IA de la demostración*). Antes, la empresa tiene que dar el visto bueno al coste, poner `ANTHROPIC_API_KEY` en EasyPanel y aceptar que la política de privacidad nombre a Anthropic (EE. UU.). El plan y las instrucciones para la IA, ya escritas, están en `docs/ia-demostracion.md`.
-2. **Nombres, precios y contenido de las versiones** de los agentes de WhatsApp y de llamadas: hoy se ven como marcadores («NOMBRE», «XX€/mes» y «Qué incluye: por definir»). No inventarlos.
+2. **Nombres, precios y contenido de las versiones del agente de llamadas** y la «Versión recomendada» del final de la demostración: hoy se ven como marcadores («NOMBRE», «XX€/mes» y «Qué incluye: por definir»). No inventarlos. Los de WhatsApp ya están (9-12-2026, del PDF «Hermes, agente de WhatsApp: planes y precios»): Hermes Go 49 €, Pro 89 € y Max 149 € al mes, sin IVA y sin permanencia, con 1.000, 2.000 y 4.000 mensajes; 5 céntimos por mensaje de más; pago anual con 2 meses gratis; Meta cobra aparte a partir de 1.000 respuestas al mes.
 3. **Registro Mercantil:** cuando llegue la inscripción, completar `datosRegistrales` (ver *Textos legales*).
 4. **Medir Lighthouse** en `https://scilaai.com` (en móvil) y corregir lo que baje de 90.
 

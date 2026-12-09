@@ -449,6 +449,8 @@ body.hdr-violet .hablemos,body.hdr-night .hablemos{background:#fff;color:#17142E
 .ver-row .pr{font-family:var(--mono);font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;grid-row:span 2;align-self:center;color:var(--acc)}
 .ver-row .pr small{font-size:13px;color:var(--dim);font-weight:400;margin-left:2px}
 .ver-row .inc{font-size:14px;color:var(--dim)}
+.ver-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--dim);max-width:52ch}
+.ver-note .nw{white-space:nowrap}
 .try{margin-top:28px}
 .quote-line{margin:26px 0 0;font-size:15px;color:var(--dim)}
 

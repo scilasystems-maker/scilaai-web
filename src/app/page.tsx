@@ -269,10 +269,11 @@ export default async function Inicio() {
               <li>Da citas y las apunta en tu agenda, con recordatorio.</li>
               <li>Te pasa lo que necesita a una persona, con todo el contexto.</li>
             </ul>
-            <div className="vers" aria-label="Versiones del agente de WhatsApp">
-              <div className="ver-row"><b>NOMBRE</b><span className="pr">XX€<small>/mes</small></span><span className="inc">Qué incluye: por definir</span></div>
-              <div className="ver-row"><b>NOMBRE</b><span className="pr">XX€<small>/mes</small></span><span className="inc">Qué incluye: por definir</span></div>
-              <div className="ver-row"><b>NOMBRE</b><span className="pr">XX€<small>/mes</small></span><span className="inc">Qué incluye: por definir</span></div>
+            <div className="vers" aria-label="Planes de Hermes, el agente de WhatsApp">
+              <div className="ver-row"><b>Hermes Go</b><span className="pr">49€<small>/mes</small></span><span className="inc">Contesta dudas a cualquier hora, entiende audios y te avisa cuando hace falta. 1.000 mensajes al mes.</span></div>
+              <div className="ver-row"><b>Hermes Pro</b><span className="pr">89€<small>/mes</small></span><span className="inc">Todo lo de Go, y además da, cambia y anula citas, con recordatorio. 2.000 mensajes al mes.</span></div>
+              <div className="ver-row"><b>Hermes Max</b><span className="pr">149€<small>/mes</small></span><span className="inc">Todo lo de Pro, y además promociones, seguimiento de presupuestos y recupera clientes. 4.000 mensajes al mes.</span></div>
+              <p className="ver-note">Precios sin IVA y sin permanencia. Pagando el año, 2 meses gratis. Cada mensaje de más, 5 céntimos. WhatsApp (Meta) cobra sus mensajes aparte, a partir de 1.000 respuestas al mes. Pruébalo: escribe a Hermes al <span className="nw">{EMPRESA.telefono}</span>.</p>
             </div>
             <button className="cta try" type="button" data-job="atencion">Verlo con mi negocio</button>
           </div>
@@ -357,7 +358,7 @@ export default async function Inicio() {
           <details><summary>¿Qué pasa si le preguntan algo que no sabe?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>No se lo inventa. Le dice al cliente que lo consulta y te lo pasa a ti con la conversación entera, para que contestes sin preguntar dos veces.</p></details>
           <details><summary>¿Tengo que saber de tecnología?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>No. La preparamos nosotros con la información de tu negocio. Tú nos cuentas cómo trabajas y nos dices qué cambiar.</p></details>
           <details><summary>¿Trabajáis con negocios de fuera de Murcia o de España?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Sí. En Lorca y la Región de Murcia podemos ir en persona. Con el resto de España y con otros países lo hacemos todo en remoto: videollamada, WhatsApp y correo.</p></details>
-          <details><summary>¿Cuánto cuesta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>El agente de WhatsApp y el de llamadas tienen varias versiones, desde <span className="num">XX€</span> al mes. Los agentes a medida se presupuestan según la tarea.</p></details>
+          <details><summary>¿Cuánto cuesta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Hermes, el agente de WhatsApp, va desde <span className="num">49€</span> al mes, sin IVA y sin permanencia. El agente de llamadas y los agentes a medida se presupuestan según lo que necesites.</p></details>
           <details><summary>¿Puedo verla funcionar antes?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Ahora mismo: <a href="#scila" className="tolink">cuéntale a Scila a qué te dedicas</a>. Te enseña cómo lo haría en tu negocio.</p></details>
         </div>
       </section>
