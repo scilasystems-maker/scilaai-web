@@ -356,6 +356,7 @@ export default async function Inicio() {
           <details><summary>¿Mis clientes sabrán que hablan con una IA?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Sí. Scila se presenta como el asistente de tu negocio desde el primer mensaje. Nadie tiene que creerse que habla con una persona.</p></details>
           <details><summary>¿Qué pasa si le preguntan algo que no sabe?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>No se lo inventa. Le dice al cliente que lo consulta y te lo pasa a ti con la conversación entera, para que contestes sin preguntar dos veces.</p></details>
           <details><summary>¿Tengo que saber de tecnología?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>No. La preparamos nosotros con la información de tu negocio. Tú nos cuentas cómo trabajas y nos dices qué cambiar.</p></details>
+          <details><summary>¿Trabajáis con negocios de fuera de Murcia o de España?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Sí. En Lorca y la Región de Murcia podemos ir en persona. Con el resto de España y con otros países lo hacemos todo en remoto: videollamada, WhatsApp y correo.</p></details>
           <details><summary>¿Cuánto cuesta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>El agente de WhatsApp y el de llamadas tienen varias versiones, desde <span className="num">XX€</span> al mes. Los agentes a medida se presupuestan según la tarea.</p></details>
           <details><summary>¿Puedo verla funcionar antes?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Ahora mismo: <a href="#scila" className="tolink">cuéntale a Scila a qué te dedicas</a>. Te enseña cómo lo haría en tu negocio.</p></details>
         </div>
@@ -387,7 +388,7 @@ export default async function Inicio() {
         </div>
         <footer className="foot">
           <a className="brand" href="#portada"><span className="brand-mark" aria-hidden="true"></span>Scila AI</a>
-          <p>Agentes de IA para negocios de Lorca y la Región de Murcia.</p>
+          <p>Agentes de IA desde Lorca para negocios de cualquier país.</p>
           <nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav>
           <p className="copy">© {anio} Scila AI</p>
           <nav className="foot-more" aria-label="Más de Scila"><a href="/optimizacion-de-procesos-con-ia">Procesos con IA</a><a href="/ia-para-concesionarios">IA para concesionarios</a><a href="/edificio-de-agentes">Edificio de agentes</a><a href="https://www.google.com/maps?cid=10371347366928195483" target="_blank" rel="noopener">Google Maps</a></nav>

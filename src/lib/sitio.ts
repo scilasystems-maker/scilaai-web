@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const URL_SITIO = "https://scilaai.com";
 export const HOST_SITIO = new URL(URL_SITIO).hostname;
 export const NOMBRE_SITIO = "Scila AI";
-export const TITULO_INICIO = "Agentes de IA para empresas en Lorca y Murcia — Scila AI";
+export const TITULO_INICIO = "Agentes de IA para empresas en Murcia y toda España — Scila AI";
 export const DESCRIPCION_INICIO =
   "Agencia de Lorca (Murcia) que crea agentes de IA: contestan tu WhatsApp, cogen tus llamadas y hacen las tareas que se repiten. Pruébalo con tu negocio.";
 
