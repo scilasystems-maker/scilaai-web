@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /ia-para-concesionarios).
+     Todo sale de nuestro dominio (fuentes, logo e imágenes): nada de CDN ni de Google Fonts. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA para concesionarios: leads, citas y taller — Scila AI</title>
+<meta name="description" content="Un agente de IA que contesta por WhatsApp y teléfono, agenda pruebas y citas de taller y le pasa el cliente a tu comercial. Lorca, Murcia y toda España.">
+<link rel="canonical" href="/ia-para-concesionarios">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Scila AI">
+<meta property="og:title" content="IA para concesionarios: leads, citas y taller — Scila AI">
+<meta property="og:description" content="Un agente de IA que contesta por WhatsApp y teléfono, agenda pruebas y citas de taller y le pasa el cliente a tu comercial.">
+<meta property="og:image" content="https://scilaai.com/ia-para-concesionarios/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://scilaai.com/ia-para-concesionarios">
+<meta name="theme-color" content="#0B0920">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-icon">
+<link rel="preload" href="/ia-para-concesionarios/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ia-para-concesionarios/fuentes/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fuentes de la web (Fontsource, licencia OFL), servidas desde scilaai.com (RGPD) */
+@font-face{font-family:"Familjen Grotesk";src:url(/ia-para-concesionarios/fuentes/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Onest;src:url(/ia-para-concesionarios/fuentes/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://scilaai.com/ia-para-concesionarios#servicio","name":"IA para concesionarios","serviceType":"Agente de IA para concesionarios de coches","description":"Agente de IA para concesionarios y talleres: contesta por WhatsApp y por teléfono, recoge los datos del comprador, agenda pruebas de conducción y citas de taller y pasa el cliente al comercial.","provider":{"@type":"Organization","name":"Scila AI","url":"https://scilaai.com","telephone":"+34 641 42 97 38","email":"info@scilaai.com"},"areaServed":[{"@type":"City","name":"Lorca"},{"@type":"AdministrativeArea","name":"Región de Murcia"},{"@type":"Country","name":"España"}],"url":"https://scilaai.com/ia-para-concesionarios","availableChannel":{"@type":"ServiceChannel","servicePhone":{"@type":"ContactPoint","telephone":"+34641429738","contactType":"customer service","availableLanguage":"es"},"serviceUrl":"https://scilaai.com/ia-para-concesionarios"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://scilaai.com/"},{"@type":"ListItem","position":2,"name":"IA para concesionarios","item":"https://scilaai.com/ia-para-concesionarios"}]},{"@type":"FAQPage","@id":"https://scilaai.com/ia-para-concesionarios#faq","mainEntity":[{"@type":"Question","name":"¿Qué es la IA para concesionarios?","acceptedAnswer":{"@type":"Answer","text":"Es un agente que atiende por WhatsApp y por teléfono a quien pregunta por un coche o por una cita de taller. Contesta con los datos del concesionario, recoge lo que el equipo necesita saber, agenda pruebas de conducción y citas, y pasa el cliente a una persona cuando llega el momento de negociar."}},{"@type":"Question","name":"¿Sirve para un concesionario oficial y para una compraventa de segunda mano?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cambia de dónde sale la información de los coches disponibles y a quién avisa el agente, pero el funcionamiento es el mismo."}},{"@type":"Question","name":"¿Qué pasa si el cliente quiere hablar con una persona?","acceptedAnswer":{"@type":"Answer","text":"El agente pasa la conversación al equipo en ese momento, o deja un aviso con el resumen si nadie puede atender."}},{"@type":"Question","name":"¿Trabajáis fuera de Lorca?","acceptedAnswer":{"@type":"Answer","text":"Sí. Scila AI va en persona a concesionarios de Lorca y de la Región de Murcia, y trabaja en remoto con toda España."}}]}]}</script>
+<style>
+/* VOICE  talking to a dealership manager: practical, sales-floor language, no hype
+   IDEA   the late-night WhatsApp from a buyer that today goes unanswered, answered and turned into an appointment
+   PICTURE a phone chat playing out live, with the lead card it leaves for the salesperson
+   COLOUR Scila night #0B0920 ground, violet #7865FF lead, WhatsApp green bubbles, amber for what is still pending
+   TYPE   Familjen Grotesk titles, Onest text; LAYOUT bands full width, content 1240px, stacks under 860px */
+:root{color-scheme:dark;--bg:#0B0920;--bg2:#120E2B;--card:#17122F;--ink:#EEEBFF;--mut:#A9A3D3;--line:rgba(238,235,255,.12);--vio:#7865FF;--vio2:#6A55F5;--cy:#39D8F0;--am:#FFB547;--gr:#2DB37A;--paper:#F4F2FA}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{scroll-padding-top:80px}
+body{font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Familjen Grotesk",Onest,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.p{background:var(--vio2);color:#fff}.btn.p:hover{background:var(--vio)}
+.btn.s{border:1px solid var(--line);color:var(--ink)}.btn.s:hover{border-color:var(--mut)}
+.btn svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(18,14,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Familjen Grotesk",sans-serif}
+.brand span{width:40px;height:40px;border-radius:11px;background:var(--paper);display:grid;place-items:center}
+.brand img{height:28px}
+.nav{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mut)}.nav a:hover{color:var(--ink)}
+.top .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:760px){.nav{display:none}.top .btn{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span><img src="/marca/logo.png" alt="" width="24" height="28"></span>Scila AI</a>
+  <nav class="nav" aria-label="Principal">
+    <a href="/">Inicio</a>
+    <a href="#ventas">Ventas</a>
+    <a href="#taller">Taller</a>
+    <a href="#como">Cómo lo montamos</a>
+    <a href="#faq">Preguntas</a>
+  </nav>
+  <a class="btn p" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20IA%20para%20concesionarios">WhatsApp</a>
+</div></header>
+
+<style>
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(48px,6vw,88px);background:radial-gradient(900px 520px at 80% 30%,rgba(120,101,255,.2),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:center}
+.pill{display:inline-block;font-size:14px;color:var(--cy);border:1px solid rgba(57,216,240,.35);background:rgba(57,216,240,.08);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.2vw,48px);margin-bottom:20px}
+.hero .lead{margin-bottom:28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.tel{margin-top:14px;font-size:14px;color:var(--mut)}
+/* phone + lead card */
+.scene{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:center}
+.ph{width:min(310px,100%);background:#ECE5DD;border-radius:34px;border:10px solid #1C1838;box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden;color:#111B21}
+.ph .bar{background:#F7F5F2;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #DDD6CC}
+.ph .av{width:36px;height:36px;border-radius:50%;background:#2B5BA8;color:#fff;display:grid;place-items:center;font:700 14px Onest,sans-serif;flex:none}
+.ph .bar b{display:block;font-size:15px;line-height:1.2}.ph .bar small{font-size:12px;color:#667781}
+.msgs{display:grid;gap:7px;padding:14px 12px 18px;min-height:360px;align-content:start}
+.m{max-width:84%;padding:7px 10px 6px;border-radius:10px;font-size:14px;line-height:1.4;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(6px);animation:in .4s ease forwards}
+.m.c{justify-self:end;background:#D9FDD3}
+.m time{display:block;text-align:right;font-size:11px;color:#667781;margin-top:2px}
+.m:nth-child(1){animation-delay:.3s}.m:nth-child(2){animation-delay:1.3s}.m:nth-child(3){animation-delay:2.5s}.m:nth-child(4){animation-delay:3.5s}.m:nth-child(5){animation-delay:4.6s}.m:nth-child(6){animation-delay:5.6s}
+@keyframes in{to{opacity:1;transform:none}}
+.lc{width:220px;background:var(--card);border:1px solid rgba(120,101,255,.55);border-radius:16px;padding:14px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);font-size:14px;opacity:0;animation:in .5s ease 6.6s forwards}
+.lc h4{margin:0 0 8px;font:600 14px Onest,sans-serif;color:var(--cy)}
+.lc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.lc dt{color:var(--mut)}.lc dd{margin:0}
+.lc .pe{color:var(--am)}
+.ex{flex-basis:100%;font-size:12px;color:var(--mut);text-align:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.lc{width:min(320px,100%)}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill">Concesionarios y talleres · Región de Murcia y toda España</span>
+    <h1>IA para concesionarios: respuesta al momento y la venta para tu comercial</h1>
+    <p class="lead">Son las diez de la noche y alguien pregunta por WhatsApp por el SUV gris del anuncio. A la mañana siguiente tu comercial está en una prueba de conducción y el teléfono del taller suena mientras el jefe de taller está debajo de un coche. Un agente de IA contesta en esos momentos, apunta qué busca cada cliente y deja la cita hecha.</p>
+    <div class="acts">
+      <a class="btn p" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20IA%20para%20concesionarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>Pide una demo para tu concesionario</a>
+      <a class="btn s" href="/#scila">Ver la demo de Scila Intelligence</a>
+    </div>
+    <p class="tel">WhatsApp y teléfono: 641 42 97 38 · info@scilaai.com</p>
+  </div>
+  <div class="scene">
+    <div class="ph" role="img" aria-label="Conversación de WhatsApp a las 22:14: un comprador pregunta por el SUV gris del anuncio, el agente le reserva una prueba el sábado a las 10:30 y apunta el coche que quiere entregar.">
+      <div class="bar"><span class="av">AU</span><div><b>Automóviles del ejemplo</b><small>Cuenta de empresa</small></div></div>
+      <div class="msgs">
+        <p class="m c">Hola, ¿sigue disponible el SUV gris del anuncio?<time>22:14</time></p>
+        <p class="m">Hola, sí, sigue disponible. ¿Quieres venir a verlo? Te puedo reservar una prueba. ¿Te viene mejor por la mañana o por la tarde?<time>22:14</time></p>
+        <p class="m c">El sábado por la mañana. Tengo un coche para entregar.<time>22:15</time></p>
+        <p class="m">Perfecto. ¿Qué coche es, de qué año y cuántos kilómetros tiene? Así el comercial lo lleva mirado.<time>22:15</time></p>
+        <p class="m c">Un utilitario de 2017 con 98.000 km.<time>22:16</time></p>
+        <p class="m">Apuntado. Te reservo el sábado a las 10:30 y el viernes te mando un recordatorio. Si te surge algo, escríbeme por aquí.<time>22:16</time></p>
+      </div>
+    </div>
+    <div class="lc">
+      <h4>Ficha para tu comercial</h4>
+      <dl>
+        <dt>Interés</dt><dd>SUV gris del anuncio</dd>
+        <dt>Prueba</dt><dd>Sábado, 10:30</dd>
+        <dt>Entrega</dt><dd>Utilitario 2017, 98.000 km</dd>
+        <dt>Financiación</dt><dd class="pe">Pendiente de preguntar</dd>
+      </dl>
+    </div>
+    <p class="ex">Ejemplo con datos inventados</p>
+  </div>
+</div></section>
+
+<style>
+.def{background:var(--paper);color:#17142E}
+.def .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:start}
+.def p{font-size:clamp(18px,1.8vw,21px);line-height:1.55}
+@media(max-width:760px){.def .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band def"><div class="wrap">
+  <h2>¿Qué es la IA para concesionarios?</h2>
+  <p>Es un agente que atiende por WhatsApp y por teléfono a quien pregunta por un coche o por una cita de taller. Contesta con los datos de tu concesionario, recoge lo que tu equipo necesita saber, agenda pruebas de conducción y citas, y le pasa el cliente a una persona cuando llega el momento de negociar.</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card svg{width:34px;height:34px;color:var(--vio);margin-bottom:14px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mut)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ventas"><div class="wrap">
+  <h2>En ventas</h2>
+  <div class="grid">
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Contesta al momento</h3><p>También por la noche y en fin de semana, a quien escribe por WhatsApp o llama preguntando por un coche.</p></article>
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/><circle cx="12" cy="12" r="9"/></svg><h3>Pregunta lo que importa</h3><p>Qué modelo busca, cuánto quiere gastar, si va a financiar, si entrega su coche y cuándo puede pasar.</p></article>
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Agenda la prueba</h3><p>En los huecos que tú le marques, y manda un recordatorio el día antes.</p></article>
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><h3>Deja la ficha hecha</h3><p>Con todo lo hablado, para que tu comercial llame sabiendo de qué va.</p></article>
+  </div>
+</div></section>
+
+<style>
+.tw .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.list{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--line)}
+.list li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--mut)}
+.list b{color:var(--ink);font-weight:600}
+.phone{justify-self:center;width:min(300px,100%);border-radius:30px;border:1px solid var(--line);background:var(--bg);padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.phone img{display:block;width:100%;height:auto;border-radius:22px}
+.phone figcaption{font-size:13px;color:var(--mut);text-align:center;padding-top:10px}
+@media(max-width:860px){.tw .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tw" id="taller" style="background:var(--bg2)"><div class="wrap">
+  <div>
+    <h2>En el taller</h2>
+    <ul class="list">
+      <li><b>Citas de taller.</b> Revisión, cambio de aceite, neumáticos. Propone un hueco y lo confirma.</li>
+      <li><b>«¿Está ya mi coche?».</b> Contesta con el estado que marque tu equipo.</li>
+      <li><b>Presupuestos de taller.</b> Prepara el borrador con tus tarifas para que lo revise el jefe de taller.</li>
+      <li><b>Recordatorios de revisión e ITV</b> a los clientes que hayan dado permiso para recibirlos.</li>
+      <li><b>Reseñas.</b> Pide la reseña de Google después de la entrega o de la reparación.</li>
+    </ul>
+  </div>
+  <figure class="phone">
+    <img src="/ia-para-concesionarios/whatsapp-taller.webp" width="640" height="1385" loading="lazy" alt="Conversación de WhatsApp en la que el asistente de un taller ofrece dos huecos para revisar los frenos, el cliente elige el jueves a las 16:30 y el agente confirma la cita y avisa de que mandará un recordatorio.">
+    <figcaption>Ejemplo de cita de taller por WhatsApp</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.team{background:var(--vio2);color:#fff}
+.team .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.team p{font-size:clamp(18px,1.8vw,21px)}
+.slogan{font:700 clamp(30px,4vw,46px)/1.05 "Familjen Grotesk",sans-serif;margin-top:20px}
+@media(max-width:760px){.team .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band team"><div class="wrap">
+  <h2>Lo que sigue haciendo tu equipo</h2>
+  <div>
+    <p>La tasación del usado, la negociación y la firma son de tu gente. El agente prepara la conversación y se aparta en cuanto el cliente pide hablar con una persona.</p>
+    <p class="slogan">Tú cierras. Scila sigue.</p>
+  </div>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{border-top:3px solid var(--vio);padding-top:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(120,101,255,.18);font-weight:700;margin-bottom:12px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--mut)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como"><div class="wrap">
+  <h2>Cómo lo montamos en tu concesionario</h2>
+  <ol class="steps">
+    <li><h3>Detectamos</h3><p>Vemos por dónde os llegan los contactos (WhatsApp, teléfono, portales, web) y cuáles se quedan sin contestar.</p></li>
+    <li><h3>Diseñamos</h3><p>Qué contesta el agente, qué datos recoge y a quién avisa en ventas y en taller.</p></li>
+    <li><h3>Automatizamos</h3><p>Lo conectamos a vuestro WhatsApp, vuestro teléfono y vuestra agenda, y lo probamos con conversaciones reales antes de abrirlo a clientes.</p></li>
+    <li><h3>Acompañamos</h3><p>Revisamos las primeras semanas con vuestro equipo. Cada conversación queda guardada con su resumen.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.faq{max-width:860px;margin-top:28px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:600 19px/1.3 "Familjen Grotesk",sans-serif;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 28px/1 Onest,sans-serif;color:var(--vio);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mut);padding:0 0 22px;max-width:68ch}
+.faq a{color:var(--cy)}
+</style>
+<section class="band" id="faq" style="background:var(--bg2)"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    <details open><summary>¿Sirve para un concesionario oficial y para una compraventa de segunda mano?</summary><p>Sí. Cambia de dónde sale la información de los coches disponibles y a quién avisa el agente, pero el funcionamiento es el mismo.</p></details>
+    <details><summary>¿Qué pasa si el cliente quiere hablar con una persona?</summary><p>El agente le pasa la conversación a tu equipo en ese momento, o deja un aviso con el resumen si nadie puede atender.</p></details>
+    <details><summary>¿Trabajáis fuera de Lorca?</summary><p>Sí. Vamos en persona a concesionarios de Lorca y de la Región de Murcia, y trabajamos en remoto con toda España.</p></details>
+    <details><summary>¿Hacéis esto solo para concesionarios?</summary><p>No. Montamos agentes para talleres, restaurantes, transportes, despachos y más. Lo contamos en <a href="/optimizacion-de-procesos-con-ia">optimización de procesos con IA</a>.</p></details>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--paper);color:#17142E;text-align:center}
+.end h2{font-size:clamp(32px,4.4vw,50px)}
+.end p{font-size:19px;max-width:56ch;margin:16px auto 28px;color:#4A4570}
+.foot{padding:32px 0;color:var(--mut);font-size:14px}
+.foot .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--mut)}
+</style>
+<section class="band end"><div class="wrap">
+  <h2>¿Cuántos mensajes se quedan sin contestar en tu concesionario?</h2>
+  <p>Escríbenos y te enseñamos la demo funcionando. Si te encaja, vemos juntos por dónde empezar: ventas o taller.</p>
+  <a class="btn p" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20ver%20la%20demo%20de%20IA%20para%20concesionarios">Pedir demo por WhatsApp</a>
+  <p style="margin:14px auto 0;font-size:15px">641 42 97 38 · info@scilaai.com</p>
+</div></section>
+<footer class="foot"><div class="wrap">
+  <span>Scila AI · Agentes de IA para empresas · Lorca, Región de Murcia</span>
+  <nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav>
+</div></footer>
+
+</body>
+</html>

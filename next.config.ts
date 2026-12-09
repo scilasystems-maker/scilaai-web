@@ -94,6 +94,17 @@ const nextConfig: NextConfig = {
         source: "/edificio-de-agentes",
         destination: "/edificio-de-agentes/index.html",
       },
+      // Páginas de servicio en las direcciones antiguas que Google todavía
+      // enseña (daban 404). Mismo sistema que el edificio: HTML independiente
+      // en public/, con su CSS en línea, sin globals.css ni el motor.
+      {
+        source: "/optimizacion-de-procesos-con-ia",
+        destination: "/optimizacion-de-procesos-con-ia/index.html",
+      },
+      {
+        source: "/ia-para-concesionarios",
+        destination: "/ia-para-concesionarios/index.html",
+      },
     ];
   },
   // Los textos legales se leen de docs/legal: viajan con el servidor

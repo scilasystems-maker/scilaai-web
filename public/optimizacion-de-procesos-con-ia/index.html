@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /optimizacion-de-procesos-con-ia).
+     Todo sale de nuestro dominio (fuentes, logo e imágenes): nada de CDN ni de Google Fonts. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimización de procesos con IA para pymes — Scila AI</title>
+<meta name="description" content="Detectamos las tareas que tu equipo repite cada día y se las pasamos a un agente de IA: WhatsApp, llamadas, presupuestos, albaranes. Lorca y toda España.">
+<link rel="canonical" href="/optimizacion-de-procesos-con-ia">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Scila AI">
+<meta property="og:title" content="Optimización de procesos con IA para pymes — Scila AI">
+<meta property="og:description" content="Pasamos a agentes de IA las tareas que tu equipo repite cada día: WhatsApp, llamadas, presupuestos y albaranes.">
+<meta property="og:image" content="https://scilaai.com/optimizacion-de-procesos-con-ia/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://scilaai.com/optimizacion-de-procesos-con-ia">
+<meta name="theme-color" content="#0B0920">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-icon">
+<link rel="preload" href="/optimizacion-de-procesos-con-ia/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/optimizacion-de-procesos-con-ia/fuentes/onest.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fuentes de la web (Fontsource, licencia OFL), servidas desde scilaai.com (RGPD) */
+@font-face{font-family:"Familjen Grotesk";src:url(/optimizacion-de-procesos-con-ia/fuentes/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Onest;src:url(/optimizacion-de-procesos-con-ia/fuentes/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","@id":"https://scilaai.com/optimizacion-de-procesos-con-ia#servicio","name":"Optimización de procesos con IA","serviceType":"Optimización de procesos con inteligencia artificial","description":"Detectamos las tareas que se repiten en una empresa (WhatsApp, llamadas, presupuestos, facturas, albaranes, control de palés) y se las pasamos a agentes de IA hechos a medida.","provider":{"@type":"Organization","name":"Scila AI","url":"https://scilaai.com","telephone":"+34 641 42 97 38","email":"info@scilaai.com"},"areaServed":[{"@type":"City","name":"Lorca"},{"@type":"AdministrativeArea","name":"Región de Murcia"},{"@type":"Country","name":"España"}],"url":"https://scilaai.com/optimizacion-de-procesos-con-ia","availableChannel":{"@type":"ServiceChannel","servicePhone":{"@type":"ContactPoint","telephone":"+34641429738","contactType":"customer service","availableLanguage":"es"},"serviceUrl":"https://scilaai.com/optimizacion-de-procesos-con-ia"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://scilaai.com/"},{"@type":"ListItem","position":2,"name":"Optimización de procesos con IA","item":"https://scilaai.com/optimizacion-de-procesos-con-ia"}]},{"@type":"FAQPage","@id":"https://scilaai.com/optimizacion-de-procesos-con-ia#faq","mainEntity":[{"@type":"Question","name":"¿Qué es optimizar procesos con IA?","acceptedAnswer":{"@type":"Answer","text":"Es encargar a un agente de IA las partes de una tarea que siguen siempre los mismos pasos, para que el equipo dedique ese tiempo a lo que necesita criterio. El agente lee mensajes y documentos, contesta, rellena datos y avisa a una persona cuando algo se sale de lo normal."}},{"@type":"Question","name":"¿Qué procesos conviene automatizar primero?","acceptedAnswer":{"@type":"Answer","text":"Los que se repiten muchas veces y siguen siempre los mismos pasos: contestar preguntas habituales, coger citas o pasar datos de un documento a otro. Los que dependen del criterio de una persona en cada caso van al final."}},{"@type":"Question","name":"¿Trabajáis solo en Lorca?","acceptedAnswer":{"@type":"Answer","text":"No. Scila AI va en persona a empresas de Lorca y de la Región de Murcia, y trabaja en remoto con empresas de toda España."}}]}]}</script>
+<style>
+/* VOICE  a Lorca agency talking to a busy owner: plain, concrete, calm
+   IDEA   the company's daily pile of repeated jobs going through one desk and coming out done
+   PICTURE live flow board: jobs come in on the left, the Scila agent in the middle, results out on the right
+   COLOUR Scila night #0B0920 ground, violet #7865FF lead, cyan done, amber "te lo paso a ti"
+   TYPE   Familjen Grotesk titles, Onest text; LAYOUT bands full width, content 1240px, stacks under 760px */
+:root{color-scheme:dark;--bg:#0B0920;--bg2:#120E2B;--card:#17122F;--ink:#EEEBFF;--mut:#A9A3D3;--line:rgba(238,235,255,.12);--vio:#7865FF;--vio2:#6A55F5;--cy:#39D8F0;--am:#FFB547;--gr:#2DB37A;--paper:#F4F2FA}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{scroll-padding-top:80px}
+body{font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Familjen Grotesk",Onest,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.p{background:var(--vio2);color:#fff}.btn.p:hover{background:var(--vio)}
+.btn.s{border:1px solid var(--line);color:var(--ink)}.btn.s:hover{border-color:var(--mut)}
+.btn svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(18,14,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Familjen Grotesk",sans-serif}
+.brand span{width:40px;height:40px;border-radius:11px;background:var(--paper);display:grid;place-items:center}
+.brand img{height:28px}
+.nav{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mut)}.nav a:hover{color:var(--ink)}
+.top .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:760px){.nav{display:none}.top .btn{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span><img src="/marca/logo.png" alt="" width="24" height="28"></span>Scila AI</a>
+  <nav class="nav" aria-label="Principal">
+    <a href="/">Inicio</a>
+    <a href="#procesos">Qué optimizamos</a>
+    <a href="#como">Cómo lo hacemos</a>
+    <a href="/ia-para-concesionarios">Concesionarios</a>
+    <a href="#faq">Preguntas</a>
+  </nav>
+  <a class="btn p" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20optimizar%20un%20proceso%20de%20mi%20empresa%20con%20IA">WhatsApp</a>
+</div></header>
+
+<style>
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(48px,6vw,88px);background:radial-gradient(900px 500px at 85% 20%,rgba(120,101,255,.18),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.pill{display:inline-block;font-size:14px;color:var(--cy);border:1px solid rgba(57,216,240,.35);background:rgba(57,216,240,.08);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:20px}
+.hero .lead{margin-bottom:28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.tel{margin-top:14px;font-size:14px;color:var(--mut)}
+/* flow board */
+.flow{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);gap:14px;align-items:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.col{display:grid;gap:10px}
+.col h4{margin:0 0 2px;font:600 13px Onest,sans-serif;color:var(--mut)}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;position:relative}
+.job b{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.in .job{animation:inp 8s infinite}
+.out .job{opacity:.35;animation:outp 8s infinite}
+.out .job.am{border-color:rgba(255,181,71,.5)}
+.out .job b i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);margin-right:6px}
+.out .job.am b i{background:var(--am)}
+.col .job:nth-of-type(2){animation-delay:2s}.col .job:nth-of-type(3){animation-delay:4s}.col .job:nth-of-type(4){animation-delay:6s}
+@keyframes inp{0%,20%{border-color:var(--vio);box-shadow:0 0 0 3px rgba(120,101,255,.25)}26%,100%{border-color:var(--line);box-shadow:none;opacity:.55}}
+@keyframes outp{0%,14%{opacity:.35}22%,100%{opacity:1}}
+.core{display:grid;justify-items:center;gap:8px;text-align:center;font-size:13px;color:var(--mut)}
+.orb{width:88px;height:88px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(120,101,255,.18),0 0 40px rgba(120,101,255,.55);animation:pulse 2s ease-in-out infinite}
+.orb img{height:52px}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(120,101,255,.08),0 0 60px rgba(120,101,255,.7)}}
+.note{grid-column:1/-1;font-size:12px;color:var(--mut);text-align:right}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr);padding:16px}.core{grid-auto-flow:column;justify-content:start;text-align:left}.orb{width:64px;height:64px}.orb img{height:38px}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill">Lorca, Región de Murcia y toda España</span>
+    <h1>Optimización de procesos con IA: el trabajo que se repite, para un agente</h1>
+    <p class="lead">En cada empresa hay tareas que se hacen igual todos los días: contestar las mismas preguntas por WhatsApp, coger el teléfono para dar el horario, pasar albaranes a mano, preparar presupuestos que se parecen mucho. En Scila AI vemos cómo trabajáis, elegimos qué tarea pasar primero a un agente de IA y la dejamos funcionando con lo que ya usáis.</p>
+    <div class="acts">
+      <a class="btn p" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20optimizar%20un%20proceso%20de%20mi%20empresa%20con%20IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>Cuéntanos qué se repite</a>
+      <a class="btn s" href="/#scila">Ver la demo de Scila Intelligence</a>
+    </div>
+    <p class="tel">WhatsApp y teléfono: 641 42 97 38 · info@scilaai.com</p>
+  </div>
+  <div class="flow" role="img" aria-label="Esquema: un mensaje de WhatsApp, una llamada perdida, un albarán y una petición de presupuesto entran al agente de Scila y salen como respuesta enviada, aviso de llamada, datos pasados a la hoja y borrador de presupuesto para revisar.">
+    <div class="col in">
+      <h4>Entra</h4>
+      <div class="job"><b>WhatsApp · 21:40</b>¿Abrís el sábado?</div>
+      <div class="job"><b>Llamada perdida · 13:05</b>Cliente nuevo, sin mensaje</div>
+      <div class="job"><b>Albarán en PDF</b>12 palés entregados</div>
+      <div class="job"><b>Correo</b>Presupuesto para 40 comensales</div>
+    </div>
+    <div class="core"><div class="orb"><img src="/marca/logo.png" alt=""></div>Agente de Scila</div>
+    <div class="col out">
+      <h4>Sale</h4>
+      <div class="job"><b><i></i>Contestado</b>Horario del sábado enviado</div>
+      <div class="job am"><b><i></i>Te lo pasa a ti</b>Aviso con nombre y motivo</div>
+      <div class="job"><b><i></i>Hecho</b>Datos pasados a tu hoja</div>
+      <div class="job am"><b><i></i>Para revisar</b>Borrador listo con tus tarifas</div>
+    </div>
+    <p class="note">Ejemplo con datos inventados</p>
+  </div>
+</div></section>
+
+<style>
+.def{background:var(--paper);color:#17142E}
+.def .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:start}
+.def p{font-size:clamp(18px,1.8vw,21px);line-height:1.55}
+@media(max-width:760px){.def .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band def"><div class="wrap">
+  <h2>¿Qué es optimizar procesos con IA?</h2>
+  <p>Optimizar un proceso con IA es encargar a un agente las partes de una tarea que siguen siempre los mismos pasos, para que tu equipo dedique ese tiempo a lo que necesita criterio. El agente lee mensajes y documentos, contesta, rellena datos y avisa a una persona cuando algo se sale de lo normal.</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card svg{width:34px;height:34px;color:var(--vio);margin-bottom:14px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mut)}
+.shot{margin:40px 0 0;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:14px}
+.shot img{display:block;width:100%;height:auto;border-radius:12px}
+.shot figcaption{font-size:14px;color:var(--mut);padding:12px 6px 2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="procesos"><div class="wrap">
+  <h2>Qué procesos optimizamos</h2>
+  <p class="lead" style="margin-top:14px">Estos son los que más nos piden. Si el tuyo no está, cuéntanoslo: también hacemos agentes a medida. Para verlos trabajando juntos, entra en el <a href="/edificio-de-agentes" style="color:var(--cy)">edificio de agentes</a>.</p>
+  <div class="grid">
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></svg><h3>Atención por WhatsApp</h3><p>Contesta dudas, horarios y disponibilidad con la información que tú le das, pide los datos que necesitas y te pasa al cliente cuando toca decidir.</p></article>
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><h3>Llamadas</h3><p>Una recepcionista virtual coge el teléfono cuando tú no puedes, apunta quién llama y para qué, y te deja un aviso.</p></article>
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><h3>Presupuestos</h3><p>Prepara el borrador con tus tarifas para que lo revises y lo envíes.</p></article>
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg><h3>Facturas y albaranes</h3><p>Lee el documento, saca los datos y los pasa a tu hoja de cálculo o a tu programa de gestión.</p></article>
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17h18M3 21h18M5 17V9h14v8M9 9V5h6v4"/></svg><h3>Control de palés y stock</h3><p>Apunta entradas y salidas y te enseña en un panel cuántos palés tiene cada cliente.</p></article>
+    <article class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><h3>Reseñas</h3><p>Pide la reseña de Google cuando termina el trabajo y te avisa si alguien deja una mala.</p></article>
+  </div>
+  <figure class="shot">
+    <img src="/optimizacion-de-procesos-con-ia/panel-pales.webp" width="1400" height="875" loading="lazy" alt="Panel de control de palés: saldo de palés por cliente, movimientos de los últimos 14 días y actividad del agente con albaranes leídos y recordatorios enviados.">
+    <figcaption>Ejemplo de panel de control de palés, con datos inventados.</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{border-top:3px solid var(--vio);padding-top:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(120,101,255,.18);color:var(--ink);font-weight:700;margin-bottom:12px}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--mut)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como" style="background:var(--bg2)"><div class="wrap">
+  <h2>Cómo lo hacemos</h2>
+  <ol class="steps">
+    <li><h3>Detectamos</h3><p>Nos sentamos contigo, en persona en Lorca o por videollamada, y apuntamos qué tareas se repiten, cuántas veces y quién las hace.</p></li>
+    <li><h3>Diseñamos</h3><p>Decidimos qué hace el agente, con qué información contesta y en qué momento te pasa el asunto a ti.</p></li>
+    <li><h3>Automatizamos</h3><p>Lo montamos y lo probamos con casos reales de tu empresa antes de que hable con un cliente.</p></li>
+    <li><h3>Acompañamos</h3><p>Revisamos contigo las primeras semanas y ajustamos lo que haga falta. El agente te deja una nota de todo lo que hace.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.lim .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lim p{font-size:18px;color:var(--mut);margin-top:18px;max-width:58ch}
+.slogan{font:700 clamp(30px,4vw,46px)/1.05 "Familjen Grotesk",sans-serif;margin-top:28px;color:var(--ink)}
+.phone{justify-self:center;width:min(300px,100%);border-radius:30px;border:1px solid var(--line);background:var(--bg2);padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.phone img{display:block;width:100%;height:auto;border-radius:22px}
+.phone figcaption{font-size:13px;color:var(--mut);text-align:center;padding-top:10px}
+@media(max-width:760px){.lim .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lim"><div class="wrap">
+  <div>
+    <h2>Una IA que sabe hasta dónde llega</h2>
+    <p>El agente contesta con lo que tú le has enseñado. Si una pregunta se sale de ahí, si el cliente quiere negociar o si algo no le cuadra, te pasa la conversación con un resumen para que no tengas que leerla entera. Las decisiones siguen siendo tuyas.</p>
+    <p class="slogan">Tú cierras. Scila sigue.</p>
+  </div>
+  <figure class="phone">
+    <img src="/optimizacion-de-procesos-con-ia/aviso-llamada.webp" width="640" height="1385" loading="lazy" alt="Aviso en el móvil del dueño con el resumen de una llamada que atendió el agente: quién llamó, para qué y qué hay que hacer.">
+    <figcaption>Ejemplo de aviso de llamada</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.sect{margin-top:32px;border-top:1px solid var(--line)}
+.sect div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.sect h3{font-size:19px}
+.sect p{color:var(--mut)}
+.sect a{color:var(--cy)}
+@media(max-width:620px){.sect div{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>Ejemplos por sector</h2>
+  <div class="sect">
+    <div><h3>Talleres</h3><p>El cliente pregunta por WhatsApp si su coche está listo o pide cita para la revisión. El agente contesta y apunta la cita.</p></div>
+    <div><h3>Restaurantes y catering</h3><p>Recoge los datos de una comida de grupo o de un evento y prepara el presupuesto para que lo confirmes.</p></div>
+    <div><h3>Transporte y logística</h3><p>Lleva la cuenta de los palés de cada cliente y avisa cuando un saldo no cuadra.</p></div>
+    <div><h3>Despachos y asesorías</h3><p>Coge las llamadas en temporada alta, apunta el motivo y pasa el aviso a quien corresponda.</p></div>
+    <div><h3>Concesionarios</h3><p>Contesta a quien pregunta por un coche y agenda pruebas y citas de taller. Lo explicamos en <a href="/ia-para-concesionarios">IA para concesionarios</a>.</p></div>
+  </div>
+</div></section>
+
+<style>
+.start{background:var(--vio2);color:#fff}
+.start .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.start p{font-size:clamp(18px,1.8vw,21px)}
+@media(max-width:760px){.start .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band start"><div class="wrap">
+  <h2>Por dónde empezar</h2>
+  <p>Elige un solo proceso: el que más horas os quita o el que más clientes os hace perder por no contestar a tiempo. Empezamos por ahí. Cuando funcione, pasamos al siguiente.</p>
+</div></section>
+
+<style>
+.faq{max-width:860px;margin-top:28px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:600 19px/1.3 "Familjen Grotesk",sans-serif;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 28px/1 Onest,sans-serif;color:var(--vio);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mut);padding:0 0 22px;max-width:68ch}
+</style>
+<section class="band" id="faq"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    <details open><summary>¿Qué procesos conviene automatizar primero?</summary><p>Los que se repiten muchas veces y siguen siempre los mismos pasos: contestar preguntas habituales, coger citas, pasar datos de un documento a otro. Los que dependen de tu criterio en cada caso van al final.</p></details>
+    <details><summary>¿Tengo que cambiar los programas que uso?</summary><p>Partimos de lo que ya usáis: WhatsApp, vuestro teléfono, vuestras hojas de cálculo. Si algún paso necesita otra herramienta, os lo decimos antes de empezar.</p></details>
+    <details><summary>¿Trabajáis solo en Lorca?</summary><p>No. Vamos en persona a empresas de Lorca y de la Región de Murcia, y trabajamos en remoto con empresas de toda España.</p></details>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--paper);color:#17142E;text-align:center}
+.end h2{font-size:clamp(32px,4.4vw,50px)}
+.end p{font-size:19px;max-width:56ch;margin:16px auto 28px;color:#4A4570}
+.end .tel{color:#4A4570}
+.foot{padding:32px 0;color:var(--mut);font-size:14px}
+.foot .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--mut)}
+</style>
+<section class="band end"><div class="wrap">
+  <h2>¿Qué se repite en tu empresa?</h2>
+  <p>Escríbenos por WhatsApp y cuéntanoslo en dos líneas. Te decimos qué parte puede hacer un agente y por dónde empezaríamos.</p>
+  <a class="btn p" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20optimizar%20un%20proceso%20de%20mi%20empresa%20con%20IA">Escribir por WhatsApp</a>
+  <p class="tel" style="margin:14px auto 0;font-size:15px">641 42 97 38 · info@scilaai.com</p>
+</div></section>
+<footer class="foot"><div class="wrap">
+  <span>Scila AI · Agentes de IA para empresas · Lorca, Región de Murcia</span>
+  <nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav>
+</div></footer>
+
+</body>
+</html>

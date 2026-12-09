@@ -2,7 +2,7 @@
 
 Web de **Scila AI** (la marca se escribe así, con espacio; «ScilaAI», junto, solo como nombre comercial en los textos legales). Es una agencia de Lorca (Murcia) que crea agentes de inteligencia artificial para negocios: un agente de WhatsApp, uno de llamadas (cada uno con 2 o 3 versiones) y agentes a medida.
 
-Es **una única página** más las tres páginas legales y la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo). Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
+Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo) y dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`, ver más abajo). Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
 
 Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salvo la familia de colores violeta, la infraestructura (despliegue, formulario por SMTP, cabeceras de seguridad) y los datos legales. El diseño aprobado está en `docs/DESIGN.md` y el contexto de producto en `docs/PRODUCT.md`.
 
@@ -66,6 +66,17 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 - **No guarda nada en el navegador** (sus preferencias viven en memoria): la política de cookies dice que solo se guarda el tema.
 - Va siempre de noche, con su propio día/noche del edificio; no usa el modo oscuro de la web. Los datos de ejemplo están marcados («Modo demo: no se envía nada de verdad», «Datos de ejemplo» y el pie).
 - Imagen para compartir: `og.jpg` (1200×630, captura del edificio sobre el papel de la web). Si el edificio cambia mucho, rehacerla.
+
+---
+
+## Páginas de servicio (desde el 9-12-2026)
+
+- **`/optimizacion-de-procesos-con-ia`** y **`/ia-para-concesionarios`**: recuperan dos direcciones antiguas que Google seguía enseñando en sus resultados y daban 404. Textos, title y meta del plan SEO (Claude Doc «Plan SEO de scilaai.com», pestañas de cada página).
+- Mismo sistema que el edificio: **HTML independiente** en `public/<ruta>/index.html`, con su CSS en línea (sin `globals.css`, React ni el motor), servido con un *rewrite* en `next.config.ts` y en `sitemap.ts`. Siempre de noche, como el edificio.
+- Todo desde nuestro dominio: Familjen Grotesk y Onest copiadas de `src/app/fuentes` en `fuentes/`, el logo de `public/marca/logo.png`, las capturas de ejemplo en `.webp` y `og.jpg` (1200×630, captura de la cabecera de cada página). Rutas absolutas.
+- Llevan datos estructurados (Service, BreadcrumbList y FAQPage solo con las preguntas visibles) y no guardan nada en el navegador.
+- **Faltan datos de la empresa** y por eso no salen: precio, plazos, dónde se guardan los datos, programas ya conectados, un caso real y el permiso de Huertas Motor para nombrarlos. No inventarlos; al tenerlos, añadirlos en la página y, si es una pregunta frecuente, también en su FAQPage.
+- Las capturas y conversaciones son de ejemplo y van marcadas («Ejemplo con datos inventados»).
 
 ---
 
