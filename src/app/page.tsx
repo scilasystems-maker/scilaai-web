@@ -301,12 +301,11 @@ export default async function Inicio() {
               <li>Te deja la ficha hecha: quién es, qué quiere y para cuándo.</li>
               <li>Da cita o avisa para que llames tú, según lo que haga falta.</li>
             </ul>
-            <div className="vers" aria-label="Versiones del agente de llamadas">
-              <div className="ver-row"><b>NOMBRE</b><span className="pr">XX€<small>/mes</small></span><span className="inc">Qué incluye: por definir</span></div>
-              <div className="ver-row"><b>NOMBRE</b><span className="pr">XX€<small>/mes</small></span><span className="inc">Qué incluye: por definir</span></div>
-              <div className="ver-row"><b>NOMBRE</b><span className="pr">XX€<small>/mes</small></span><span className="inc">Qué incluye: por definir</span></div>
+            <p className="quote-line">Se presupuesta según tu negocio y las llamadas que recibes.</p>
+            <div className="ver-acts">
+              <button className="cta try" type="button" data-job="llamadas">Verlo con mi negocio</button>
+              <a className="ghost" href="#contacto">Pedir presupuesto</a>
             </div>
-            <button className="cta try" type="button" data-job="llamadas">Verlo con mi negocio</button>
           </div>
           <figure className="fig" aria-label="Ejemplo: Scila cogiendo una llamada y rellenando la ficha">
             <div className="phone f-phone" id="fCall" data-rad="38">
