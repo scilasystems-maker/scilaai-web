@@ -82,6 +82,8 @@ const nextConfig: NextConfig = {
         destination: `${URL_SITIO}/:path*`,
         statusCode: 301,
       },
+      // Dirección corta para compartir (tarjetas, redes): lleva a la página de Hermes
+      { source: "/hermes", destination: "/agente-whatsapp-ia", permanent: true },
     ];
   },
   // Demo del edificio de agentes: es una página HTML independiente (su propio
@@ -104,6 +106,11 @@ const nextConfig: NextConfig = {
       {
         source: "/ia-para-concesionarios",
         destination: "/ia-para-concesionarios/index.html",
+      },
+      // Hermes, el agente de WhatsApp: planes, precios y calculadora
+      {
+        source: "/agente-whatsapp-ia",
+        destination: "/agente-whatsapp-ia/index.html",
       },
     ];
   },

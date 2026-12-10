@@ -2,7 +2,7 @@
 
 Web de **Scila AI** (la marca se escribe así, con espacio; «ScilaAI», junto, solo como nombre comercial en los textos legales). Es una agencia de Lorca (Murcia) que crea agentes de inteligencia artificial para negocios: un agente de WhatsApp, uno de llamadas (cada uno con 2 o 3 versiones) y agentes a medida.
 
-Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo) y dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`, ver más abajo). Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
+Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo) dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`) y la página de Hermes, el agente de WhatsApp (`/agente-whatsapp-ia`), ver más abajo. Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
 
 Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salvo la familia de colores violeta, la infraestructura (despliegue, formulario por SMTP, cabeceras de seguridad) y los datos legales. El diseño aprobado está en `docs/DESIGN.md` y el contexto de producto en `docs/PRODUCT.md`.
 
@@ -78,6 +78,14 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 - **Faltan datos de la empresa** y por eso no salen: precio, plazos, dónde se guardan los datos, programas ya conectados, un caso real y el permiso de Huertas Motor para nombrarlos. No inventarlos; al tenerlos, añadirlos en la página y, si es una pregunta frecuente, también en su FAQPage.
 - Las capturas y conversaciones son de ejemplo y van marcadas («Ejemplo con datos inventados»).
 - Se enlazan desde el pie de la portada (`.foot-more`, con el edificio y la ficha de Google Maps).
+
+## Página de Hermes (`/agente-whatsapp-ia`, desde el 10-12-2026)
+
+- Hermes es el agente de WhatsApp. Página con la conversación animada (un audio que acaba en cita, con la nota de la mañana para el dueño), qué hace (con el plan de cada cosa), «Con tu mismo número», los tres planes con selector al mes / al año, la calculadora del mes (cuota + mensajes de más a 5 céntimos + Meta aproximado a 2 céntimos por respuesta a partir de 1.000), cómo empezar, «Sin letra pequeña» y preguntas frecuentes (también en FAQPage).
+- Mismo sistema que las páginas de servicio (HTML independiente en `public/agente-whatsapp-ia/`, rewrite y sitemap). `/hermes` redirige aquí (308, en `next.config.ts`) para compartirla.
+- **Todo sale del PDF «Hermes, agente de WhatsApp: planes y precios» (9-12-2026).** Si cambia un precio o una condición, cambiarlo aquí, en el bloque de WhatsApp de la portada y en la pregunta «¿Cuánto cuesta?». **Nunca publicar la parte «Lo que ganamos (solo para el equipo)»** ni los costes internos de la IA.
+- La conversación y la nota son de ejemplo y van marcadas. «Hermes ya contesta el WhatsApp de Scila AI» es cierto: el 641 42 97 38 lo atiende Hermes.
+- Enlazada desde el bloque del agente de WhatsApp de la portada («Todo sobre Hermes: planes y calculadora», `.more-link`) y desde el pie.
 
 ## SEO local de la portada (9-12-2026)
 

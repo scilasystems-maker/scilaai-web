@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Páginas de servicio (HTML independiente en public/)
     { url: `${URL_SITIO}/optimizacion-de-procesos-con-ia`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${URL_SITIO}/ia-para-concesionarios`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${URL_SITIO}/agente-whatsapp-ia`, changeFrequency: "monthly", priority: 0.9 },
     {
       url: `${URL_SITIO}/privacidad`,
       changeFrequency: "yearly",
