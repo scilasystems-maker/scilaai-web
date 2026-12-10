@@ -273,10 +273,13 @@ export default async function Inicio() {
               <div className="ver-row"><b>Hermes Go</b><span className="pr">49€<small>/mes</small></span><span className="inc">Contesta dudas a cualquier hora, entiende audios y te avisa cuando hace falta. 1.000 mensajes al mes.</span></div>
               <div className="ver-row"><b>Hermes Pro</b><span className="pr">89€<small>/mes</small></span><span className="inc">Todo lo de Go, y además da, cambia y anula citas, con recordatorio. 2.000 mensajes al mes.</span></div>
               <div className="ver-row"><b>Hermes Max</b><span className="pr">149€<small>/mes</small></span><span className="inc">Todo lo de Pro, y además promociones, seguimiento de presupuestos y recupera clientes. 4.000 mensajes al mes.</span></div>
-              <p className="ver-note">Precios sin IVA y sin permanencia. Pagando el año, 2 meses gratis. Cada mensaje de más, 5 céntimos. WhatsApp (Meta) cobra sus mensajes aparte, a partir de 1.000 respuestas al mes. Pruébalo: escribe a Hermes al <span className="nw">{EMPRESA.telefono}</span>.</p>
+              <p className="ver-note">Precios sin IVA.</p>
             </div>
-            <button className="cta try" type="button" data-job="atencion">Verlo con mi negocio</button>
-            <a className="more-link" href="/agente-whatsapp-ia">Todo sobre Hermes: planes y calculadora</a>
+            <div className="ver-acts">
+              <a className="cta" href={`https://wa.me/34${EMPRESA.telefono.replaceAll(" ", "")}?text=${encodeURIComponent("Hola, Hermes. Vengo de la web y quiero probarte.")}`} target="_blank" rel="noopener" aria-label={`Pruébalo en WhatsApp: escribe a Hermes al ${EMPRESA.telefono} (se abre en otra pestaña)`}>Pruébalo en WhatsApp</a>
+              <a className="ghost" href="/agente-whatsapp-ia" aria-label="Más información sobre Hermes, el agente de WhatsApp">Más información</a>
+            </div>
+            <button className="ghost try" type="button" data-job="atencion">Verlo con mi negocio</button>
           </div>
           <figure className="fig" aria-label="Ejemplo: Scila contestando un WhatsApp">
             <div className="phone f-phone" id="fWa" data-rad="38">

@@ -85,7 +85,7 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 - Mismo sistema que las páginas de servicio (HTML independiente en `public/agente-whatsapp-ia/`, rewrite y sitemap). `/hermes` redirige aquí (308, en `next.config.ts`) para compartirla.
 - **Todo sale del PDF «Hermes, agente de WhatsApp: planes y precios» (9-12-2026).** Si cambia un precio o una condición, cambiarlo aquí, en el bloque de WhatsApp de la portada y en la pregunta «¿Cuánto cuesta?». **Nunca publicar la parte «Lo que ganamos (solo para el equipo)»** ni los costes internos de la IA.
 - La conversación y la nota son de ejemplo y van marcadas. «Hermes ya contesta el WhatsApp de Scila AI» es cierto: el 641 42 97 38 lo atiende Hermes.
-- Enlazada desde el bloque del agente de WhatsApp de la portada («Todo sobre Hermes: planes y calculadora», `.more-link`) y desde el pie.
+- Enlazada desde el bloque del agente de WhatsApp de la portada y desde el pie. Ese bloque (10-12-2026) enseña los tres planes, solo la nota «Precios sin IVA.» (las demás condiciones están en esta página) y una fila de botones (`.ver-acts`): «Pruébalo en WhatsApp» (abre un chat con Hermes al número de `EMPRESA.telefono`), «Más información» (lleva aquí) y «Verlo con mi negocio» (la demostración).
 
 ## SEO local de la portada (9-12-2026)
 

@@ -452,7 +452,11 @@ body.hdr-violet .hablemos,body.hdr-night .hablemos{background:#fff;color:#17142E
 .ver-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--dim);max-width:52ch}
 .ver-note .nw{white-space:nowrap}
 .try{margin-top:28px}
-.more-link{display:inline-block;margin:28px 0 0 22px;font-weight:600;color:var(--acc);text-underline-offset:4px}
+.ver-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.ver-acts a{text-decoration:none;display:inline-flex;align-items:center}
+.ver-acts .cta{padding:14px 20px}
+.ver-acts .ghost{padding:13px 16px}
+.ver-acts + .try{margin-top:10px}
 .quote-line{margin:26px 0 0;font-size:15px;color:var(--dim)}
 
 /* límites: el campo violeta */
@@ -530,7 +534,7 @@ a.chan .cv{text-decoration:underline;text-decoration-color:rgba(156,140,255,.5);
   .chap .vers{order:5;margin-top:8px}
   .chap .quote-line{order:5}
   .chap .try{order:6;justify-self:start;margin-top:0;margin-bottom:24px}
-  .chap .more-link{order:7;justify-self:start;margin:-14px 0 24px}
+  .chap .ver-acts{order:6;margin:0 0 -18px}
   .chap-intro .txt{display:grid}
   .fig{position:relative;top:auto;height:auto;flex-direction:column;gap:18px;padding-bottom:44px}
   .fig figcaption{bottom:8px}
