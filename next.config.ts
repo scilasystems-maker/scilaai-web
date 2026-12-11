@@ -112,6 +112,12 @@ const nextConfig: NextConfig = {
         source: "/agente-whatsapp-ia",
         destination: "/agente-whatsapp-ia/index.html",
       },
+      // Demo del restaurante inteligente (carta QR, cocina, sala y gestión):
+      // mismo sistema que el edificio, HTML independiente en public/
+      {
+        source: "/restaurante-inteligente",
+        destination: "/restaurante-inteligente/index.html",
+      },
     ];
   },
   // Los textos legales se leen de docs/legal: viajan con el servidor

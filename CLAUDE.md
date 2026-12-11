@@ -2,7 +2,7 @@
 
 Web de **Scila AI** (la marca se escribe así, con espacio; «ScilaAI», junto, solo como nombre comercial en los textos legales). Es una agencia de Lorca (Murcia) que crea agentes de inteligencia artificial para negocios: un agente de WhatsApp, uno de llamadas (cada uno con 2 o 3 versiones) y agentes a medida.
 
-Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo) dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`) y la página de Hermes, el agente de WhatsApp (`/agente-whatsapp-ia`), ver más abajo. Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
+Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo), la demo del restaurante inteligente (`/restaurante-inteligente`, ver más abajo), dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`) y la página de Hermes, el agente de WhatsApp (`/agente-whatsapp-ia`), ver más abajo. Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
 
 Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salvo la familia de colores violeta, la infraestructura (despliegue, formulario por SMTP, cabeceras de seguridad) y los datos legales. El diseño aprobado está en `docs/DESIGN.md` y el contexto de producto en `docs/PRODUCT.md`.
 
@@ -66,6 +66,17 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 - **No guarda nada en el navegador** (sus preferencias viven en memoria): la política de cookies dice que solo se guarda el tema.
 - Va siempre de noche, con su propio día/noche del edificio; no usa el modo oscuro de la web. Los datos de ejemplo están marcados («Modo demo: no se envía nada de verdad», «Datos de ejemplo» y el pie).
 - Imagen para compartir: `og.jpg` (1200×630, captura del edificio sobre el papel de la web). Si el edificio cambia mucho, rehacerla.
+
+---
+
+## Demo del restaurante inteligente (`/restaurante-inteligente`, desde el 11-12-2026)
+
+- Producto para restaurantes (inspirado en un anuncio de TikTok): el móvil del cliente (QR de la mesa, carta con fotos y alérgenos, asistente que recomienda platos, pedido, «Llamar», pago con propina y puntos, reseña en Google) conectado en la misma pantalla con **Cocina** (tickets Nuevo → Preparando → Listo), **Sala** (plano de 8 mesas y avisos) y **Gestión** (cifras del día, aviso de subida del proveedor con precios propuestos que mantienen el margen y interruptores de platos agotados). «Demo guiada» de 11 pasos (flechas del teclado). Restaurante ficticio: Taberna El Candil, mesa 7.
+- Mismo sistema que el edificio: **HTML independiente** en `public/restaurante-inteligente/index.html` (CSS y JavaScript en línea, sin `globals.css`, React ni el motor), *rewrite* en `next.config.ts` y en `sitemap.ts`. Familjen Grotesk y Onest copiadas de `src/app/fuentes` en `fuentes/`; logo de `public/marca/logo.png`; las fotos de los platos son SVG dibujados en el propio archivo. Rutas absolutas. Siempre de noche.
+- **Sin IA en el servidor:** el asistente contesta con respuestas preparadas a partir de la carta (función `local`), como la fase 1 de la portada. Si se activa `/api/scila`, se podría conectar aquí.
+- **No guarda nada en el navegador:** todo vive en memoria y al recargar empieza de cero.
+- Todo es de ejemplo y va marcado («Modo demo: no se envía nada de verdad», «Ejemplo con datos inventados», «datos de ejemplo» en Gestión y el pie). Pago y reseña simulados.
+- Imagen para compartir: `og.jpg` (1200×630). Si la demo cambia mucho, rehacerla.
 
 ---
 

@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${URL_SITIO}/`, changeFrequency: "monthly", priority: 1 },
     // Demo del edificio de agentes (HTML independiente en public/)
     { url: `${URL_SITIO}/edificio-de-agentes`, changeFrequency: "monthly", priority: 0.7 },
+    // Demo del restaurante inteligente (HTML independiente en public/)
+    { url: `${URL_SITIO}/restaurante-inteligente`, changeFrequency: "monthly", priority: 0.7 },
     // Páginas de servicio (HTML independiente en public/)
     { url: `${URL_SITIO}/optimizacion-de-procesos-con-ia`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${URL_SITIO}/ia-para-concesionarios`, changeFrequency: "monthly", priority: 0.8 },
