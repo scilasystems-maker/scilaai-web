@@ -2,7 +2,7 @@
 
 Web de **Scila AI** (la marca se escribe así, con espacio; «ScilaAI», junto, solo como nombre comercial en los textos legales). Es una agencia de Lorca (Murcia) que crea agentes de inteligencia artificial para negocios: un agente de WhatsApp, uno de llamadas (cada uno con 2 o 3 versiones) y agentes a medida.
 
-Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo), la demo de fichajes, cuadrantes y nóminas (`/fichaje-y-nominas`), dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`) y la página de Hermes, el agente de WhatsApp (`/agente-whatsapp-ia`), ver más abajo. Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
+Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo), la demo de fichajes, cuadrantes y nóminas (`/fichaje-y-nominas`), la demo del restaurante inteligente (`/ia-para-restaurantes`, ver más abajo), dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`) y la página de Hermes, el agente de WhatsApp (`/agente-whatsapp-ia`), ver más abajo. Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
 
 Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salvo la familia de colores violeta, la infraestructura (despliegue, formulario por SMTP, cabeceras de seguridad) y los datos legales. El diseño aprobado está en `docs/DESIGN.md` y el contexto de producto en `docs/PRODUCT.md`.
 
@@ -81,6 +81,28 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 
 ---
 
+## Demo del restaurante inteligente (`/ia-para-restaurantes`, desde el 11-12-2026)
+
+- **Dirección:** `/ia-para-restaurantes` (publicada el 11-12-2026; la eligió la empresa, por el SEO, como `/ia-para-concesionarios`). `/restaurante-inteligente`, su primer nombre, redirige aquí (308). Enlazada desde el pie de la portada (`.foot-more`, «IA para restaurantes»).
+- Producto para restaurantes (inspirado en un anuncio de TikTok): el móvil del cliente (QR de la mesa, carta con fotos y alérgenos, asistente que recomienda platos, pedido, «Llamar», pago con propina y puntos, reseña en Google) conectado en la misma pantalla con **Cocina** (tickets por pases —entrantes, principales, postres— y **cada plato por separado**: «Listo» por plato o «Pase listo», y sala marca «Servido» solo lo que ha llevado; las bebidas van directas a sala; el cliente ve en el móvil el estado de cada plato), **Sala** (plano de 8 mesas y avisos) y **Gestión** (cifras del día, aviso de subida del proveedor con precios propuestos que mantienen el margen y interruptores de platos agotados). «Demo guiada» de 16 pasos (flechas del teclado). Restaurante ficticio: Taberna El Candil, mesa 7.
+- **Plan de 3 visitas («servilleta roja» digital, 11-12-2026, de un vídeo de YouTube):** la carta pregunta «¿Es tu primera vez?»; si dice que sí, la mesa sale con servilleta roja en Sala y el encargado recibe el aviso para saludar. Al pagar se lleva un vale para la 2ª visita (con recordatorio por WhatsApp si lo acepta); al volver («Volver otro día»), la app lo reconoce, le enseña su regalo y lo descuenta, y la mesa sale en ámbar (2ª), verde (3ª) o con estrella (cliente fijo, doble de puntos). En Gestión: el embudo del mes (datos de ejemplo), los regalos de la 2ª y la 3ª visita y los interruptores del aviso y del WhatsApp. Las cifras del vídeo (58 %, 72 %…) no se publican: no están comprobadas.
+- Mismo sistema que el edificio: **HTML independiente** en `public/ia-para-restaurantes/index.html` (CSS y JavaScript en línea, sin `globals.css`, React ni el motor), *rewrite* en `next.config.ts` y en `sitemap.ts`. Familjen Grotesk y Onest copiadas de `src/app/fuentes` en `fuentes/`; logo de `public/marca/logo.png`; las fotos de los platos son SVG dibujados en el propio archivo; la carta lo avisa («Dibujos de ejemplo: en tu carta saldrán fotos reales de tus platos», 11-12-2026), y también la demo guiada y el contacto. Rutas absolutas. Siempre de noche.
+- Arriba, junto al titular, un bloque con un QR dice que **el cliente no descarga nada**: escanea el QR de su mesa y la carta se abre en el navegador (lo pidió la empresa el 11-12-2026). Es un **QR de verdad** (SVG en el archivo, `QRSVG`) que apunta a `https://scilaai.com/ia-para-restaurantes#mesa`: con `#mesa` la página enseña solo el móvil del cliente (`body.solo`), sin cocina ni gestión. Lo que se pide desde el móvil no llega al ordenador (no hay servidor). Si cambia la dirección, rehacer el QR.
+- **Mejoras del 11-12-2026:**
+  - **«Pruébala con tu restaurante»:** nombre y tipo de local (bar de tapas, pizzería, hamburguesería, cafetería), cada uno con su carta, sus dibujos y su aviso de proveedor (`TYPES`, `useType`, `setBiz`). El nombre que escribe el visitante se escapa siempre (`nm`, `sh`, `ini`).
+  - **Inglés:** botón «EN» en el móvil; carta, asistente y cuenta pasan a inglés (diccionario `TX`, `t()`), y cocina lo ve en español («cliente en inglés»).
+  - **Alergias:** el cliente se las dice al asistente; la carta avisa en los platos que las llevan y el ticket de cocina sale con la franja «Alergia: …» y «lleva …» en cada plato. El aviso al camarero se mantiene.
+  - **Sugerencias:** al pedir un plato, el móvil propone la bebida que mejor le va; antes de pagar, un postre. Gestión cuenta las aceptadas y lo que suman (datos de ejemplo).
+  - **Dividir la cuenta:** a partes iguales o cada uno lo suyo, con pagos parciales.
+  - **«Tu asistente» (Gestión):** el dueño elige plato estrella, qué recomendar hoy, bebida de la casa y con qué va, postre que ofrece, un plato que no recomiende nunca, el tono (de tú o de usted) y si sugiere bebida y postre. El asistente lo aplica al momento y nunca recomienda lo agotado.
+  - **Resumen diario por WhatsApp** para el dueño (ejemplo) en Gestión.
+- **Sin IA en el servidor:** el asistente contesta con respuestas preparadas a partir de la carta (función `local`), como la fase 1 de la portada. Si se activa `/api/scila`, se podría conectar aquí.
+- **No guarda nada en el navegador:** todo vive en memoria y al recargar empieza de cero.
+- Todo es de ejemplo y va marcado («Modo demo: no se envía nada de verdad», «Ejemplo con datos inventados», «datos de ejemplo» en Gestión y el pie). Pago y reseña simulados.
+- Imagen para compartir: `og.jpg` (1200×630). Si la demo cambia mucho, rehacerla.
+
+---
+
 ## Páginas de servicio (desde el 9-12-2026)
 
 - **`/optimizacion-de-procesos-con-ia`** y **`/ia-para-concesionarios`**: recuperan dos direcciones antiguas que Google seguía enseñando en sus resultados y daban 404. Textos, title y meta del plan SEO (Claude Doc «Plan SEO de scilaai.com», pestañas de cada página).
@@ -89,7 +111,7 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 - Llevan datos estructurados (Service, BreadcrumbList y FAQPage solo con las preguntas visibles) y no guardan nada en el navegador.
 - **Faltan datos de la empresa** y por eso no salen: precio, plazos, dónde se guardan los datos, programas ya conectados, un caso real y el permiso de Huertas Motor para nombrarlos. No inventarlos; al tenerlos, añadirlos en la página y, si es una pregunta frecuente, también en su FAQPage.
 - Las capturas y conversaciones son de ejemplo y van marcadas («Ejemplo con datos inventados»).
-- Se enlazan desde el pie de la portada (`.foot-more`, con el edificio y la ficha de Google Maps).
+- Se enlazan desde el pie de la portada (`.foot-more`, con IA para restaurantes, el edificio y la ficha de Google Maps).
 
 ## Página de Hermes (`/agente-whatsapp-ia`, desde el 10-12-2026)
 

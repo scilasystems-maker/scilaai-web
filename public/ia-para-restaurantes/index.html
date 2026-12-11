@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA para restaurantes: carta QR, pedidos a cocina y pago — Scila AI</title>
+<!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /ia-para-restaurantes).
+     Demo independiente, con su CSS y su JavaScript en línea (sin globals.css ni el motor).
+     Todo sale de nuestro dominio (fuentes y logo): nada de CDN ni de Google Fonts.
+     No guarda nada en el navegador: al recargar, la demo empieza de cero. -->
+<meta name="description" content="Toca el móvil del cliente y mira cómo llega todo a cocina y sala: carta QR con fotos, asistente que recomienda platos, pago desde la mesa y avisos cuando el proveedor sube un precio. Demo con datos de ejemplo.">
+<link rel="canonical" href="https://scilaai.com/ia-para-restaurantes">
+<meta name="theme-color" content="#0B0920">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-icon">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Scila AI">
+<meta property="og:url" content="https://scilaai.com/ia-para-restaurantes">
+<meta property="og:title" content="IA para restaurantes: del QR de la mesa a la cocina — Scila AI">
+<meta property="og:description" content="Carta QR con fotos, asistente de IA que recomienda platos, pedidos directos a cocina, pago desde el móvil y avisos de subidas del proveedor. Pruébalo con datos de ejemplo.">
+<meta property="og:image" content="https://scilaai.com/ia-para-restaurantes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El móvil de un cliente con la carta QR de un restaurante y la pantalla de cocina recibiendo el pedido">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IA para restaurantes: del QR de la mesa a la cocina — Scila AI">
+<meta name="twitter:description" content="Carta QR con fotos, asistente de IA que recomienda platos, pedidos directos a cocina, pago desde el móvil y avisos de subidas del proveedor. Pruébalo con datos de ejemplo.">
+<meta name="twitter:image" content="https://scilaai.com/ia-para-restaurantes/og.jpg">
+<link rel="preload" href="/ia-para-restaurantes/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ia-para-restaurantes/fuentes/onest.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://scilaai.com/ia-para-restaurantes#pagina","url":"https://scilaai.com/ia-para-restaurantes","name":"IA para restaurantes: carta QR, pedidos a cocina y pago","description":"Demo interactiva de un sistema para restaurantes: carta QR con fotos y alérgenos, asistente que recomienda platos, pedidos directos a cocina, avisos a sala, pago desde el móvil y panel del dueño. Datos de ejemplo.","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","url":"https://scilaai.com/","name":"Scila AI"},"publisher":{"@id":"https://scilaai.com/#empresa"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://scilaai.com/"},{"@type":"ListItem","position":2,"name":"IA para restaurantes","item":"https://scilaai.com/ia-para-restaurantes"}]}]}</script>
+<style>
+/* Fuentes de la web (Fontsource, licencia OFL), servidas desde scilaai.com (RGPD) */
+@font-face{font-family:"Familjen Grotesk";src:url(/ia-para-restaurantes/fuentes/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Onest;src:url(/ia-para-restaurantes/fuentes/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+</style>
+<style>
+/* VOICE everyday product demo: confident, warm, clear enough to sell across a table
+   IDEA a restaurant's control room: the guest's phone beside the kitchen screen, the floor plan and the owner's office
+   PICTURE the live phone app, real and tappable, whose every tap lands on the other screens
+   COLOUR Scila night #0B0920 with panels #17122F, violet #7865FF/#6A55F5 for guidance and buttons, paper #F4F2FA for the tour; paprika #d9462b inside the guest app; amber, blue, green as kitchen states
+   TYPE Familjen Grotesk for headings and numbers, Onest for everything else (same as the website)
+   LAYOUT laptop: phone column + kitchen/floor + management; 780px: phone + one tabbed staff pane; phone: tabs, one screen at a time */
+:root{color-scheme:dark;--bg:#0B0920;--pn:#17122F;--pn2:#1E1840;--ln:#2D2656;--ink:#EEEBFF;--mu:#A9A3D3;--br:#7865FF;--vio2:#6A55F5;--am:#f5a524;--bl:#5b95ff;--ok:#2fbf71;--rd:#ff5a4f;--r:#d9462b;--rk:#1d1a17;--rs:#f5f1ec;--rl:#e6ded5;--rm:#776d65}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Familjen Grotesk",Onest,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #39D8F0;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);border:1px solid var(--ln);background:var(--pn2);border-radius:12px;padding:9px 16px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:#5B5296}
+.btn.pri{background:var(--vio2);border-color:var(--vio2);color:#fff;box-shadow:0 10px 30px rgba(106,85,245,.4)}
+.btn.pri:hover{background:var(--br)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:13px}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#06140c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="cliente">
+
+<style>
+.top{background:#120E2B;border-bottom:1px solid var(--ln)}
+.top .in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:12px max(2vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px "Familjen Grotesk",Onest,sans-serif}
+.brand span{width:40px;height:40px;border-radius:11px;background:#F4F2FA;display:grid;place-items:center}
+.brand img{height:28px;width:auto}
+.top nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.top nav a{color:var(--mu);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.hb{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:860px){.top nav{display:none}.hb{margin-left:auto}}
+@media(max-width:420px){.hb{margin-left:0;width:100%}.hb .btn{flex:1}}
+.wrap{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px) 28px}
+.intro{display:flex;gap:16px 32px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:22px 0 16px}
+.il{display:grid;gap:14px;flex:1 1 380px;max-width:560px}
+.il .safe{justify-self:start}
+.intro h1{font-size:clamp(28px,3vw,40px);text-wrap:balance;max-width:20ch}
+.intro p{color:var(--mu);margin:0;max-width:60ch;font-size:16px}
+.ir{display:grid;gap:12px;flex:1 1 380px;max-width:620px}
+.qrx{display:flex;gap:14px;align-items:center;background:#F4F2FA;color:#17142E;border-radius:16px;padding:12px 16px 12px 12px}
+.qri{width:84px;height:84px;flex:none;background:#fff;border-radius:10px;padding:7px;box-shadow:0 0 0 1px #E2DDF2}
+.qri svg{display:block;width:100%;height:100%}
+.intro .qrx p{color:#3A3560;font-size:15px;margin:0}
+.qrx b{color:#17142E}
+.biz{display:grid;gap:6px}
+.biz label{font-weight:600;font-size:15px}
+.bzr{display:flex;gap:8px;flex-wrap:wrap}
+.bzr input,.bzr select{font:inherit;font-size:16px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;min-height:44px}
+.bzr input{flex:1 1 180px}
+.bzr select{flex:0 1 auto}
+.lnkd{justify-self:start;border:0;background:none;color:var(--mu);text-decoration:underline;font-size:14px;padding:4px 0;min-height:32px}
+.safe{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#D9FFF0;background:rgba(45,179,122,.16);border:1px solid rgba(45,179,122,.45);padding:6px 12px;border-radius:999px}
+.safe i{width:9px;height:9px;border-radius:50%;background:#2DB37A}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="/" aria-label="Scila AI, ir al inicio"><span><img src="/marca/logo.png" alt="" width="24" height="28"></span>Scila AI</a>
+  <nav aria-label="Principal"><a href="/">Inicio</a><a href="/edificio-de-agentes">Edificio de agentes</a><a href="#contacto">Lo quiero</a></nav>
+  <div class="hb"><button class="btn pri" data-act="tour">Demo guiada</button><button class="btn" data-act="reset">Reiniciar</button></div>
+</div></header>
+
+<div class="wrap">
+<div class="intro">
+  <div class="il"><span class="safe"><i></i>Modo demo: no se envía nada de verdad</span><h1>Del QR de la mesa a la cocina, en tiempo real</h1>
+    <form class="biz" id="bizf"><label for="bn">Pruébala con tu restaurante</label><div class="bzr"><input id="bn" maxlength="32" placeholder="Nombre de tu local" autocomplete="off"><select id="bt" aria-label="Tipo de local"><option value="tapas">Bar de tapas</option><option value="pizza">Pizzería</option><option value="burger">Hamburguesería</option><option value="cafe">Cafetería</option></select><button class="btn pri">Probar</button></div><button type="button" class="lnkd" data-act="sample">Volver al restaurante de ejemplo</button></form></div>
+  <div class="ir">
+    <div class="qrx"><div class="qri" id="qri" aria-hidden="true"></div><p><b>El cliente no descarga nada.</b> En cada mesa hay un QR: lo escanea con la cámara del móvil y la carta se abre al momento en su navegador. Pruébalo: escanea este con tu móvil y verás lo que ve tu cliente.</p></div>
+    <p>Toca el móvil del cliente y mira cómo llega cada pedido a cocina, sala y gestión. O pulsa «Demo guiada» y te lo enseñamos paso a paso. Ejemplo con datos inventados.</p>
+
+  </div>
+</div>
+<div class="tour" id="tour" hidden role="region" aria-label="Demo guiada"></div>
+
+<style>
+.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+.tab{position:relative;border:1px solid var(--ln);background:var(--pn);border-radius:99px;padding:8px 16px;min-height:42px;font-weight:600;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab i{font-style:normal;margin-left:6px;background:var(--rd);color:#fff;border-radius:99px;padding:0 7px;font-size:13px}
+.grid{display:grid;gap:16px;align-items:start}
+.pane{display:none}
+body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-view=sala] #p-sala,body[data-view=gestion] #p-gestion{display:block}
+@media(min-width:780px){.grid{grid-template-columns:380px minmax(0,1fr)}#p-cliente{display:block;grid-row:1;position:sticky;top:12px}body[data-view=cliente] #p-cocina{display:block}.tab[data-v=cliente]{display:none}}
+@media(min-width:1240px){.grid{grid-template-columns:380px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}.pane{display:block!important}#p-cliente{grid-row:1/span 2}#p-cocina,#p-sala{grid-column:2}#p-gestion{grid-column:3;grid-row:1/span 2}.tabs{display:none}}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:16px}
+.ph{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:20px}
+.ph .cnt{color:var(--mu);font-size:14px;flex:1;white-space:nowrap}
+.empty{color:var(--mu);font-size:14px;margin:6px 0}
+</style>
+<nav class="tabs" aria-label="Pantallas">
+  <button class="tab" data-act="view" data-v="cliente">Móvil cliente<i hidden></i></button>
+  <button class="tab" data-act="view" data-v="cocina">Cocina<i hidden></i></button>
+  <button class="tab" data-act="view" data-v="sala">Sala<i hidden></i></button>
+  <button class="tab" data-act="view" data-v="gestion">Gestión<i hidden></i></button>
+</nav>
+
+<main class="grid">
+
+<style>
+.device{position:relative;width:min(380px,100%);height:clamp(640px,calc(100svh - 110px),800px);margin:0 auto;border-radius:52px;background:linear-gradient(145deg,#2c2d35,#101116);padding:11px;box-shadow:inset 0 0 0 1px #3b3c47,0 30px 60px -30px #000}
+.screen{position:relative;height:100%;border-radius:42px;overflow:hidden;background:#fff;color:var(--rk)}
+#phone{height:100%;display:flex;flex-direction:column;font-size:14px}
+.island{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:12}
+.cap{text-align:center;color:var(--mu);font-size:13px;margin:10px 0 0}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:16px 28px 4px;font-size:14px;font-weight:600;height:48px;flex:none}
+.sb svg{fill:currentColor}
+.ah{display:flex;align-items:center;gap:10px;padding:6px 16px 8px;flex:none}
+.lg{width:38px;height:38px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font:700 15px "Familjen Grotesk",Onest,sans-serif}
+.an{flex:1;line-height:1.2}
+.an b{display:block;font-size:16px}
+.an small{color:var(--rm);font-size:13px}
+.pts{font-size:13px;font-weight:700;background:var(--rs);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.nodl{margin:0;padding:6px 16px;font-size:13px;color:#2f7a4c;background:#eaf6ee;display:flex;align-items:center;gap:6px;flex:none}
+.nodl i{width:7px;height:7px;border-radius:50%;background:#2fbf71}
+.phn{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#ECE6FF;color:#3B2F86;font-size:12.5px;line-height:1.35}
+.phn svg{flex:none;width:16px;height:16px}
+.scr{flex:1;overflow-y:auto;position:relative;background:var(--rs)}
+.cats{position:sticky;top:0;display:flex;gap:6px;padding:10px 12px;background:var(--rs);overflow-x:auto;z-index:2}
+.chip{border:1px solid var(--rl);background:#fff;border-radius:99px;padding:7px 13px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--rk)}
+.chip.on{background:var(--rk);color:#fff;border-color:var(--rk)}
+.list{padding:0 12px 14px;display:grid;gap:10px}
+.dish{display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 1px 0 var(--rl)}
+.art{width:84px;height:84px;border-radius:12px;flex:none}
+.art svg{display:block;width:100%;height:100%}
+.art.sm{width:46px;height:46px;border-radius:10px}
+.t-Tapas{background:#fbe5d8}.t-Raciones{background:#f0e6d2}.t-Bebidas{background:#dcebf5}.t-Postres{background:#f7e1e9}
+.di{flex:1;display:flex;flex-direction:column}
+.di h4{font:600 15px/1.25 Onest,sans-serif;letter-spacing:0}
+.di p{margin:2px 0 0;font-size:13px;color:var(--rm);line-height:1.35}
+.di .al{color:#a0958b}
+.pr{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.pr b{font-size:16px;white-space:nowrap}
+.pr s{font-size:13px;color:#a0958b;white-space:nowrap}
+.pr .chg{color:var(--r);animation:flash 1s 3}
+@keyframes flash{50%{opacity:.25}}
+.add{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--r);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.stp{margin-left:auto;display:flex;align-items:center;gap:4px;background:var(--rs);border-radius:99px;padding:2px}
+.stp button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;font-weight:700;color:var(--rk)}
+.stp span{min-width:18px;text-align:center;font-weight:700}
+.cbar{position:sticky;bottom:10px;display:flex;justify-content:space-between;width:calc(100% - 24px);margin:0 12px 10px;border:0;border-radius:16px;background:var(--rk);color:#fff;padding:14px 16px;font-weight:600;box-shadow:0 10px 24px -10px #0008}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rl);background:#fff;padding:6px 4px 16px;flex:none}
+.nav button{position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;font-weight:600;color:#9a9089;min-height:44px}
+.nav button.on{color:var(--r)}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav em{position:absolute;top:0;right:calc(50% - 22px);font-style:normal;background:var(--r);color:#fff;font-size:13px;line-height:18px;min-width:18px;border-radius:9px;padding:0 4px}
+.sec{padding:14px 14px 18px}
+.st{font-size:20px;margin-bottom:2px}
+.mut{color:var(--rm);margin:0 0 12px;font-size:13px}
+.line{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px;margin-bottom:8px}
+.line span{flex:1;font-weight:600;line-height:1.25}
+.line span small{display:block;font-weight:400;color:var(--rm);font-size:13px}
+.nl{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+.fld{width:100%;font-size:16px;border:1px solid var(--rl);border-radius:12px;padding:10px 12px;background:#fff;color:var(--rk)}
+.cta{display:block;width:100%;border:0;border-radius:14px;background:var(--r);color:#fff;padding:14px;font-weight:700;font-size:16px;margin-top:14px}
+.cta:disabled{opacity:.4}
+.lnk{display:block;margin:12px auto 0;border:0;background:none;color:var(--rm);text-decoration:underline;font-size:14px;min-height:40px}
+.trk{background:#fff;border-radius:14px;padding:12px;margin-top:10px}
+.trk header{display:flex;justify-content:space-between;font-size:14px}
+.trk header small{color:var(--rm);font-size:13px}
+.its{list-style:none;margin:8px 0 0;padding:0}
+.its li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--rs);font-size:14px}
+.its em{font-style:normal;font-size:13px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap;flex:none}
+.p-cola{background:#FFF1D6;color:#8A5A00}.p-listo{background:#E3F7EC;color:#1F7A47}.p-servido{background:var(--rs);color:var(--rm)}
+.trk p{margin:0;font-size:13px;color:var(--rm)}
+.chat{padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{display:flex;flex-direction:column;align-items:flex-start}
+.msg p{margin:0;padding:9px 12px;border-radius:16px;max-width:86%;white-space:pre-wrap;font-size:14px;line-height:1.45;background:#fff;border-bottom-left-radius:4px}
+.msg.u{align-items:flex-end}
+.msg.u p{background:var(--r);color:#fff;border-radius:16px;border-bottom-right-radius:4px}
+.sug{display:grid;gap:6px;margin-top:6px;width:90%}
+.sg{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--rl);border-radius:12px;padding:6px}
+.sg span{flex:1;font-size:13px;line-height:1.3;font-weight:600}
+.sg span b{display:block;font-weight:500;color:var(--rm)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.dots{display:flex;gap:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#b9afa6;animation:bl 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.ask{display:flex;gap:8px;padding:8px 12px;background:#fff;border-top:1px solid var(--rl);flex:none}
+.ask input{flex:1;font-size:16px;border:1px solid var(--rl);border-radius:99px;padding:9px 14px;background:var(--rs);color:var(--rk)}
+.ask button{width:42px;height:42px;border-radius:50%;border:0;background:var(--r);color:#fff;display:grid;place-items:center;flex:none}
+.bill{background:#fff;border-radius:14px;padding:4px 12px}
+.brw{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--rs);font-size:14px}
+.brw b{white-space:nowrap}
+.brw.tot{font-size:18px;font-weight:700;border:0;padding:12px 2px 0}
+.tips{display:flex;gap:6px;flex-wrap:wrap}
+.club{display:flex;flex-direction:column;background:#fdeee8;border-radius:14px;padding:10px 12px;margin-top:12px;font-size:13px}
+.club b{font-size:15px;color:var(--r)}
+.fine{text-align:center;color:var(--rm);font-size:13px;margin:8px 0 0}
+.done{padding:28px 18px;text-align:center}
+.okc{width:64px;height:64px;border-radius:50%;background:#2fbf71;display:grid;place-items:center;margin:0 auto 12px}
+.done h3{font-size:22px}
+.done p{color:var(--rm);margin:6px 0 0}
+.stars{display:flex;justify-content:center;gap:6px;margin:14px 0}
+.star{border:0;background:none;width:48px;height:48px;padding:4px}
+.star svg{width:100%;height:100%;fill:#e3dad1}
+.star.on svg{fill:#f5b301}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.qrs{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:var(--rs)}
+.qk{margin:0;font:700 15px "Familjen Grotesk",Onest,sans-serif;background:var(--rk);color:#fff;border-radius:99px;padding:6px 14px}
+.qrb{position:relative;width:200px;height:200px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 12px 30px -16px #0006;overflow:hidden}
+.qrb svg{width:100%;height:100%}
+.scan{position:absolute;left:10px;right:10px;height:3px;background:var(--r);box-shadow:0 0 12px var(--r);top:12px;animation:scan 1.4s ease-in-out infinite alternate}
+@keyframes scan{to{top:184px}}
+.qrs h3{font-size:20px;max-width:16ch}
+.qrs p{margin:0;color:var(--rm)}
+.ov{position:absolute;inset:0;background:#0007;z-index:8;border:0;width:100%;padding:0}
+.sh{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px 26px;z-index:9;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh h4{font-size:18px;margin-bottom:12px}
+.opt{display:flex;width:100%;align-items:center;gap:12px;border:1px solid var(--rl);background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;text-align:left;font-weight:600;min-height:50px;color:var(--rk)}
+.opt svg{width:22px;height:22px;fill:none;stroke:var(--r);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.opt small{display:block;font-weight:400;color:var(--rm);font-size:13px}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--rl);border-top-color:var(--r);margin:10px auto;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(1turn)}}
+.vb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 12px 0;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--rl);font-size:13px;line-height:1.35}
+.vb span{flex:1 1 180px}
+.vb b{font-size:14px}
+.vb.vq{background:#FFF3EE;border-color:#F6C9B9}
+.vb.vq .vba{display:flex;gap:6px;flex-wrap:wrap}
+.vb .nap{width:22px;height:22px;flex:none}
+.nap{display:inline-block;border-radius:4px;background:linear-gradient(135deg,var(--n) 0 50%,color-mix(in srgb,var(--n) 72%,#000) 50%)}
+.n1{--n:#E5484D}.n2{--n:#F5A524}.n3{--n:#2FBF71}.n4{--n:#7865FF}
+.gift{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px dashed #E5484D;border-radius:16px;padding:10px;margin-top:14px}
+.gift small{display:block;font-size:13px;color:var(--rm)}
+.gift b{display:block;font-size:16px;line-height:1.2}
+.gift span{display:block;font-size:13px;color:var(--rm)}
+.wa{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:14px}
+.wa input{width:20px;height:20px;accent-color:var(--r)}
+.cta2{display:block;width:100%;border:1px solid var(--rl);border-radius:14px;background:#fff;color:var(--rk);padding:13px;font-weight:700;font-size:15px;margin-top:10px}
+.fijo{background:#EFEBFF;border-radius:14px;padding:12px;margin-top:14px;font-size:14px}
+.fijo b{display:block;font-size:16px;color:#5A45E0}
+.brw.gf{color:#C53A1F}
+.bdg{display:inline-block;align-self:flex-start;font-style:normal;font-size:13px;font-weight:700;color:#5A45E0;background:#ECE6FF;border-radius:99px;padding:1px 8px;margin-bottom:3px}
+.bdg.hot{color:#B4361C;background:#FDE3DA}
+.alw{margin:2px 0 0;font-size:13px;color:#C53A1F;font-weight:600;font-style:normal}
+.algs{display:flex;flex-wrap:wrap;gap:6px}
+.algs .chip{font-size:13px;padding:6px 11px}
+.algs .chip.on{background:#C53A1F;border-color:#C53A1F}
+.lng{border:1px solid var(--rl);background:#fff;color:var(--rk);border-radius:99px;font-size:13px;font-weight:700;padding:4px 10px;min-height:32px}
+.ups{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 12px 10px;padding:10px;background:#FFF8E8;border:1px solid #F3DDA4;border-radius:14px;font-size:14px;line-height:1.35}
+.cuenta-ups{margin:12px 0 0}
+.ups p{flex:1 1 170px;margin:0}
+.upa{display:flex;gap:6px;flex-wrap:wrap}
+.sec .ups{margin:12px 0 0}
+button.brw{display:flex;width:100%;background:none;border:0;border-bottom:1px solid var(--rs);font:inherit;color:inherit;text-align:left;cursor:pointer;padding:10px 0}
+button.brw.pick span::before{content:"";display:inline-block;width:16px;height:16px;border:2px solid var(--rl);border-radius:5px;margin-right:8px;vertical-align:-3px}
+button.brw.pick.on span::before{background:var(--r);border-color:var(--r)}
+button.brw.done{opacity:.5}
+.spl{margin-top:12px}
+.ppl{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:14px}
+.ppl b{margin-left:auto;font-size:15px;white-space:nowrap}
+.prog{height:8px;border-radius:4px;background:var(--rs);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;background:#2fbf71}
+.solobar{display:none}
+body.solo{background:#fff}
+body.solo .top,body.solo .intro,body.solo .tour,body.solo .tabs,body.solo #p-cocina,body.solo #p-sala,body.solo #p-gestion,body.solo .contact,body.solo .foot,body.solo .cap,body.solo .toast,body.solo .island,body.solo .sb{display:none!important}
+body.solo .wrap{padding:0;max-width:none}
+body.solo .grid{display:block}
+body.solo #p-cliente{display:block!important;position:static}
+body.solo .solobar{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#17142E;color:#EEEBFF;font-size:13px;padding:8px 14px}
+body.solo .solobar a{color:#B9AEFF;white-space:nowrap}
+body.solo .device{width:100%;height:calc(100svh - 36px);border-radius:0;padding:0;background:none;box-shadow:none}
+body.solo .screen{border-radius:0}
+body.solo .ah{padding-top:12px}
+.ptoast{position:absolute;top:56px;left:50%;transform:translate(-50%,-14px);opacity:0;background:var(--rk);color:#fff;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;transition:.25s;pointer-events:none;z-index:11;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.ptoast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="pane" id="p-cliente" aria-label="Móvil del cliente">
+  <div class="solobar"><span>Así lo ve tu cliente · demo de Scila AI</span><a href="#completa">Ver la demo completa</a></div>
+  <div class="device"><div class="island"></div><div class="screen"><div id="phone"></div><div class="ptoast" id="pt"></div></div></div>
+  <p class="cap" id="cap">Móvil del cliente · Mesa 7 · Taberna El Candil (ejemplo)</p>
+</section>
+
+<style>
+.kds{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.tk{background:var(--pn2);border:1px solid var(--ln);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tk header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 12px;background:var(--c);color:#0b0c11}
+.s-nuevo{--c:var(--am)}.s-prep{--c:var(--bl)}.s-listo{--c:var(--ok)}
+.tk header b{font:700 17px "Familjen Grotesk",Onest,sans-serif}
+.tk header span{font-size:13px;font-weight:600;white-space:nowrap}
+.tk.late header span{background:#0b0c11;color:#ffb3ad;border-radius:6px;padding:0 6px}
+.tk .ch{margin:8px 12px 0;font-size:13px;color:var(--mu)}
+.tk ul{list-style:none;margin:0;padding:0}
+.tk li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--ln);font-size:15px;min-height:42px}
+.tk li span{flex:1}
+.tk li>i{font-style:normal;font-size:13px;color:var(--mu);white-space:nowrap}
+.tk li>i.ok{color:#8be3b0;font-weight:600}
+.tk li.it-servido span{text-decoration:line-through;color:#6b7083}
+.pg{margin:4px 12px 6px}
+.pgh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;font-weight:600;color:var(--mu);min-height:32px}
+.lk{border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:8px;padding:4px 12px;font-size:13px;font-weight:600;min-height:34px;flex:none}
+.lk:hover{border-color:var(--ok);color:#8be3b0}
+.tk li em{font-style:normal;color:#ff9b8f;font-size:13px}
+.kalg{margin:0;padding:6px 12px;background:#C53A1F;color:#fff;font-size:14px;font-weight:700}
+.tk li em.kal{color:#ff8f80;font-weight:600}
+.tk .nt{margin:0 12px 8px;font-size:13px;color:var(--am)}
+.tk .btn{margin:auto 12px 12px}
+.tk .wt{margin:auto 12px 12px;font-size:13px;color:#8be3b0}
+.tk.new{animation:glow 1.5s 2}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--am)}}
+</style>
+<section class="pane box" id="p-cocina" aria-label="Pantalla de cocina">
+  <div class="ph"><h2>Cocina</h2><span class="cnt" id="kc"></span><button class="btn sm" data-act="fake">Pedido de otra mesa</button></div>
+  <div class="kds" id="kds"></div>
+</section>
+
+<style>
+.floor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+@media(max-width:440px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tb{background:var(--pn2);border:1px solid var(--ln);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.tb{position:relative}
+.tb .nap{position:absolute;top:7px;right:7px;width:24px;height:24px;display:grid;place-items:center;font:700 13px Onest,sans-serif;color:#fff}
+.tb .n2{color:#2A1A00}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-6px 0 16px;font-size:13px;color:var(--mu)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .nap{width:14px;height:14px}
+.tb .tn{width:46px;height:46px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font:700 16px "Familjen Grotesk",Onest,sans-serif}
+.tb .tl{font-size:13px;color:var(--mu);line-height:1.2}
+.tb.me{border-color:var(--br);background:color-mix(in srgb,var(--br) 10%,var(--pn2))}
+.tb.pulse .tn{animation:pu 1s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--rd) 35%,transparent)}}
+.alh{font-size:15px;margin:0 0 8px}
+.ali{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--ln);border-radius:12px;margin-bottom:8px;background:var(--pn2)}
+.ali .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.ali div{flex:1}
+.ali b{display:block;font-size:14px}
+.ali small{color:var(--mu);font-size:13px}
+</style>
+<section class="pane box" id="p-sala" aria-label="Sala y camareros">
+  <div class="ph"><h2>Sala</h2><span class="cnt">La mesa 7 es el móvil de la demo</span></div>
+  <div class="floor" id="floor"></div>
+  <div class="legend"><span><i class="nap n1"></i>1ª visita</span><span><i class="nap n2"></i>2ª visita</span><span><i class="nap n3"></i>3ª visita</span><span><i class="nap n4"></i>Cliente fijo</span></div>
+  <h3 class="alh">Avisos para camareros</h3>
+  <div id="alerts"></div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.kp{background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kp small{color:var(--mu);font-size:13px;display:block}
+.kp b{font:700 clamp(19px,2vw,24px) "Familjen Grotesk",Onest,sans-serif;white-space:nowrap;display:block;margin:2px 0}
+.kp span{font-size:13px;color:var(--mu)}
+.sup{border:1px solid color-mix(in srgb,var(--am) 55%,var(--ln));background:color-mix(in srgb,var(--am) 8%,var(--pn2));border-radius:14px;padding:14px;margin-bottom:16px}
+.sup.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--ln));background:color-mix(in srgb,var(--ok) 7%,var(--pn2))}
+.sup .sl{color:var(--am);font-weight:600;font-size:13px;margin:0}
+.sup.ok .sl{color:#8be3b0}
+.sup h3{font-size:21px;margin:4px 0}
+.sup .sp{margin:0;font-size:16px}
+.sup .sp b{color:var(--rd);white-space:nowrap}
+.sup .sv{margin:2px 0 0;color:var(--mu);font-size:13px}
+.tw{overflow-x:auto}
+.sup table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:14px}
+.sup th{text-align:left;color:var(--mu);font-weight:500;font-size:13px;padding:6px 4px;border-bottom:1px solid var(--ln)}
+.sup td{padding:7px 4px;border-bottom:1px solid var(--ln)}
+.sup .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sup td.up{color:#8be3b0;font-weight:600}
+.hint{font-size:13px;color:var(--mu);margin:8px 0 0}
+.sa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sync{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sync span{font-size:13px;padding:5px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:#8be3b0;opacity:0;animation:pop .35s forwards}
+.sync span:nth-child(2){animation-delay:.25s}.sync span:nth-child(3){animation-delay:.5s}.sync span:nth-child(4){animation-delay:.75s}
+@keyframes pop{to{opacity:1}}
+.calm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px dashed var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.calm p{margin:0;font-size:14px;color:var(--mu);flex:1 1 220px}
+.hist{margin:0 0 16px;padding:0;list-style:none;font-size:13px;color:var(--mu)}
+.hist li{padding:4px 0}
+.plan{border:1px solid var(--ln);background:var(--pn2);border-radius:14px;padding:14px;margin-bottom:16px}
+.plan h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.plan h3 .nap{width:20px;height:20px}
+.plan .pp{margin:4px 0 12px;font-size:14px;color:var(--mu)}
+.fun{display:grid;gap:8px;margin-bottom:14px}
+.fr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em 3.4em;gap:8px;align-items:center;font-size:14px}
+.fb{height:12px;border-radius:6px;background:#2A2350;overflow:hidden}
+.fb i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.fr b{text-align:right;font-variant-numeric:tabular-nums}
+.fr em{font-style:normal;color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.fr{grid-template-columns:minmax(0,1fr) auto 3.4em;row-gap:4px}.fr .fb{grid-column:1/-1;grid-row:2}}
+.pcfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}
+.pcfg label span{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+.pcfg select{width:100%;font:inherit;font-size:16px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px}
+.pcfg .avr{grid-column:1/-1}
+.wab{margin-top:12px;max-width:430px;background:#0E2A1F;border:1px solid #1F5A40;border-radius:14px 14px 14px 4px;padding:10px 12px}
+.wab small{display:block;font-size:13px;color:#8BD9B0;margin-bottom:2px}
+.wab p{margin:0;font-size:14px;color:#E6FFF1}
+.upk{margin:12px 0 0;font-size:14px;color:var(--mu)}
+.upk b{color:var(--ink)}
+.wab.day{margin:0 0 16px;max-width:none}
+.avs h3{font-size:17px;margin-bottom:2px}
+.avs>p{margin:0 0 6px;font-size:13px;color:var(--mu)}
+.avg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 20px}
+.avg h4{margin:12px 0 2px;font:600 13px Onest,sans-serif;color:var(--mu)}
+.avr{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--ln)}
+.avr span{flex:1;font-size:14px;line-height:1.25}
+.avr .pz{flex:none;white-space:nowrap;color:var(--mu);font-variant-numeric:tabular-nums}
+.avr .pz.chg{color:#8be3b0}
+.avr.off span{color:#666b7d;text-decoration:line-through}
+.sw{width:46px;height:28px;border-radius:99px;border:0;background:#3B335F;position:relative;flex:none}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--ok)}
+.sw.on i{transform:translateX(18px)}
+</style>
+<section class="pane box" id="p-gestion" aria-label="Panel de gestión">
+  <div class="ph"><h2>Gestión</h2><span class="cnt">Panel del dueño · datos de ejemplo</span></div>
+  <div class="kpis" id="kpis"></div>
+  <div id="sumw"></div>
+  <div id="supw"></div>
+  <div id="planw"></div>
+  <div id="recw"></div>
+  <div class="avs"><h3>Carta y disponibilidad</h3><p>Apaga un plato agotado y desaparece al momento de la carta QR, del comandero y del asistente.</p><div class="avg" id="avl"></div></div>
+</section>
+
+</main>
+
+<style>
+.tour{margin:18px 0 14px;background:#F4F2FA;color:#17142E;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
+.tour[hidden]{display:none}
+.tour .tn{font-size:13px;color:#5A45E0;font-weight:600}
+.tbar{height:4px;background:#dcd8f7;border-radius:4px;margin:4px 0 8px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--br);transition:width .3s}
+.tour h3{font-size:19px;margin-bottom:3px}
+.tour p{margin:0;font-size:14px;color:#3a3650;max-width:72ch}
+.ta{display:flex;gap:6px;flex-wrap:wrap}
+.tour .btn{background:#fff;border-color:#d6d2ee;color:#17142E;box-shadow:none}
+.tour .btn.pri{background:#17142E;color:#fff;border-color:#17142E}
+@media(max-width:640px){.tour{grid-template-columns:minmax(0,1fr)}}
+body.touring .intro{display:none}
+.toast{position:fixed;right:16px;top:16px;z-index:70;background:var(--pn2);border:1px solid var(--ln);padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;transform:translateY(-8px);transition:.25s;pointer-events:none;max-width:min(360px,calc(100% - 32px));box-shadow:0 12px 30px -10px #000a}
+.toast.show{opacity:1;transform:none}
+</style>
+</div>
+
+<style>
+.contact{background:var(--vio2);color:#fff;margin-top:12px}
+.contact .cw{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;padding:clamp(28px,4vw,56px) max(2vw,16px)}
+@media(max-width:760px){.contact .cw{grid-template-columns:minmax(0,1fr)}}
+.contact h2{font-size:clamp(28px,3.6vw,42px)}
+.contact p{margin:10px 0 0;color:#ECE8FF;max-width:56ch;font-size:16px}
+.ways{display:grid;gap:10px}
+.ways a{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px;color:#fff;text-decoration:none;font-weight:600;min-height:48px;align-items:center}
+.ways a:hover{background:rgba(255,255,255,.2)}
+.ways small{font-weight:400;color:#E2DCFF;font-size:14px;white-space:nowrap}
+.foot{padding:26px 0 34px;color:var(--mu);font-size:14px}
+.foot .fw{max-width:1500px;margin:0 auto;padding:0 max(2vw,16px);display:flex;gap:14px 28px;flex-wrap:wrap;justify-content:space-between}
+.foot span{max-width:70ch}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--mu)}
+</style>
+<section class="contact" id="contacto"><div class="cw">
+  <div><h2>¿Lo quieres en tu restaurante?</h2><p>Lo montamos con tu carta (con fotos reales de tus platos), tus mesas y tu forma de trabajar: carta QR con asistente, pedidos directos a cocina, avisos a sala y pago desde el móvil. Cuéntanos cómo trabajas y te decimos cómo quedaría en tu local.</p></div>
+  <div class="ways">
+    <a href="https://wa.me/34641429738?text=Hola%2C%20he%20visto%20la%20demo%20del%20restaurante%20inteligente">WhatsApp o llamada <small>641 42 97 38</small></a>
+    <a href="mailto:info@scilaai.com">Correo <small>info@scilaai.com</small></a>
+    <a href="/#contacto">Formulario <small>scilaai.com</small></a>
+  </div>
+</div></section>
+<footer class="foot"><div class="fw">
+  <span>Demo de Scila AI. Los restaurantes, sus cartas, los precios, los proveedores y las cifras son de ejemplo. El pago, la reseña y las respuestas del asistente están simulados: nada de lo que pulses se envía a nadie.</span>
+  <nav aria-label="Más de Scila"><a href="/">Inicio</a><a href="/agente-whatsapp-ia">Hermes, agente de WhatsApp</a><a href="/edificio-de-agentes">Edificio de agentes</a></nav>
+  <nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const fmt=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+const eur=v=>fmt.format(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const r2=v=>Math.round(v*100)/100;
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'ahora':'hace '+m+' min'};
+const pct=v=>Math.round(v*100)+' %';
+const CATS=['Tapas','Raciones','Bebidas','Postres'];
+const ALG=['Gluten','Lácteos','Huevo','Pescado','Moluscos','Frutos secos','Soja','Sésamo','Sulfitos'];
+const ALG_EN={Gluten:'Gluten','Lácteos':'Dairy',Huevo:'Egg',Pescado:'Fish',Moluscos:'Molluscs','Frutos secos':'Nuts',Soja:'Soy','Sésamo':'Sesame',Sulfitos:'Sulphites'};
+
+/* ---------- tipos de local: carta, proveedores y recomendaciones de cada uno ----------
+   Los ids se repiten en todos (t = para empezar, r = principales, b = bebidas, p = postres)
+   para que la demo guiada, el plan de visitas y los pedidos de ejemplo valgan para cualquiera. */
+const D=(id,c,n,ne,d,de,p,k,al,tg,a,u)=>({id,c,n,ne,d,de,p,k,al,tg,a,u});
+const TYPES={
+ tapas:{label:'Bar de tapas',name:'Taberna El Candil',cats:{Tapas:['Tapas','Tapas'],Raciones:['Raciones','Main plates'],Bebidas:['Bebidas','Drinks'],Postres:['Postres','Desserts']},
+  rec:{star:'t3',drink:'b2',pair:'r3',dessert:'p1'},plan:{r2:'t1',r3:'p1'},push:'r2',
+  sup:[{g:'salmon',n:'Salmón fresco',u:'kg',pc:.194,pv:'Pescados del Puerto',f:18},{g:'aceite',n:'Aceite de oliva virgen extra',u:'l',pc:.188,pv:'Aceites La Sierra',f:6.4},{g:'pulpo',n:'Pulpo cocido',u:'kg',pc:.158,pv:'Mariscos Bahía',f:24}],
+  menu:[
+   D('t1','Tapas','Croquetas caseras de jamón','Homemade ham croquettes','Seis unidades, bechamel de leche fresca','Six pieces, creamy fresh-milk béchamel',7.5,2.3,['Gluten','Lácteos','Huevo'],['compartir','top'],'balls',{aceite:.03}),
+   D('t2','Tapas','Patatas bravas','Patatas bravas','Salsa brava de la casa y alioli','Spicy house sauce and garlic aioli',6,1.5,['Huevo'],['veg','compartir','picante'],'cubes',{aceite:.06}),
+   D('t3','Tapas','Pulpo a la gallega','Galician-style octopus','Sobre cachelos, pimentón de la Vera y aceite','On boiled potatoes with smoked paprika and olive oil',14.5,5.1,['Moluscos'],['compartir','top','pescado'],'octo',{pulpo:.18}),
+   D('t4','Tapas','Tortilla de patata','Spanish omelette','Jugosa, con cebolla, recién hecha','Juicy, with onion, freshly made',6.5,1.6,['Huevo'],['veg','compartir'],'tortilla',{aceite:.05}),
+   D('t5','Tapas','Tartar de salmón','Salmon tartare','Con aguacate, sésamo y lima','With avocado, sesame and lime',14.9,4.8,['Pescado','Sésamo','Soja'],['pescado','ligero'],'tartar',{salmon:.13}),
+   D('t6','Tapas','Jamón ibérico de cebo','Iberian ham','Cortado a cuchillo, con picos','Hand-carved, with breadsticks',16,6.4,['Gluten'],['compartir','carne'],'ham'),
+   D('r1','Raciones','Calamares a la andaluza','Fried squid rings','Con alioli y limón','With aioli and lemon',12.5,3.6,['Gluten','Moluscos','Huevo'],['compartir','pescado'],'rings',{aceite:.08}),
+   D('r2','Raciones','Salmón a la plancha','Grilled salmon','Con verduras de temporada','With seasonal vegetables',16.9,5.9,['Pescado'],['pescado','ligero'],'fillet',{salmon:.2}),
+   D('r3','Raciones','Secreto ibérico','«Secreto» Iberian pork','Con patatas a lo pobre','With sautéed potatoes and peppers',16.9,5.4,[],['carne','top'],'steak'),
+   D('r4','Raciones','Ensalada murciana','Murcian salad','Tomate, atún, huevo duro, cebolla y olivas','Tomato, tuna, boiled egg, onion and olives',8.5,2.4,['Pescado','Huevo'],['tipico','ligero'],'salad'),
+   D('r5','Raciones','Poke de salmón','Salmon poke','Arroz, edamame, mango y salsa de soja','Rice, edamame, mango and soy sauce',12.8,4.1,['Pescado','Soja','Sésamo'],['pescado','ligero'],'bowl',{salmon:.11}),
+   D('r6','Raciones','Michirones','Michirones bean stew','Habas secas guisadas con chorizo y laurel','Dried broad beans stewed with chorizo and bay leaf',7.9,2.1,[],['tipico','carne'],'stew'),
+   D('b1','Bebidas','Caña','Draught beer','Cerveza de barril bien fría','Ice-cold draught beer',2.5,.7,['Gluten'],['bebida'],'beer'),
+   D('b2','Bebidas','Copa de tinto D.O. Jumilla','Glass of Jumilla red wine','Monastrell joven de la zona','Young local Monastrell',3.5,1,['Sulfitos'],['bebida','tipico'],'wine'),
+   D('b3','Bebidas','Agua mineral','Mineral water','Botella de 50 cl','50 cl bottle',2,.4,[],['bebida'],'water'),
+   D('b4','Bebidas','Limonada casera','Homemade lemonade','Limón y hierbabuena','Lemon and mint',3.2,.8,[],['bebida'],'lemon'),
+   D('p1','Postres','Tarta de queso','Cheesecake','Al horno, cremosa por dentro','Baked, creamy inside',6,1.7,['Lácteos','Huevo','Gluten'],['dulce','top'],'cake'),
+   D('p2','Postres','Paparajotes','Paparajotes','Hoja de limonero rebozada con azúcar y canela (la hoja no se come)','Battered lemon leaf with sugar and cinnamon (you don\'t eat the leaf)',5.5,1.2,['Gluten','Huevo','Lácteos'],['dulce','tipico'],'leaf')]},
+ pizza:{label:'Pizzería',name:'Pizzería Da Marco',cats:{Tapas:['Entrantes','Starters'],Raciones:['Pizzas y pasta','Pizza & pasta'],Bebidas:['Bebidas','Drinks'],Postres:['Postres','Desserts']},
+  rec:{star:'r3',drink:'b2',pair:'r3',dessert:'p1'},plan:{r2:'t2',r3:'p1'},push:'r4',
+  sup:[{g:'mozza',n:'Mozzarella fior di latte',u:'kg',pc:.17,pv:'Lácteos del Valle',f:9.8},{g:'harina',n:'Harina de trigo tipo 00',u:'kg',pc:.15,pv:'Harinas del Sur',f:.9}],
+  menu:[
+   D('t1','Tapas','Burrata con tomates','Burrata with tomatoes','Tomate de temporada, albahaca y aceite','Seasonal tomatoes, basil and olive oil',9.5,3.1,['Lácteos'],['compartir','veg','top'],'burrata'),
+   D('t2','Tapas','Pan de ajo con mozzarella','Garlic bread with mozzarella','Recién horneado en el horno de leña','Freshly baked in the wood oven',5.5,1.3,['Gluten','Lácteos'],['compartir','veg'],'pizza4',{mozza:.06,harina:.1}),
+   D('t3','Tapas','Ensalada César','Caesar salad','Pollo, parmesano, picatostes y salsa César','Chicken, parmesan, croutons and Caesar dressing',8.9,2.6,['Gluten','Lácteos','Huevo','Pescado'],['ligero'],'greens'),
+   D('t4','Tapas','Alitas de pollo','Chicken wings','Al horno, con salsa barbacoa','Oven-baked, with BBQ sauce',7.5,2.2,[],['compartir','carne','picante'],'wings'),
+   D('r1','Raciones','Pizza margarita','Margherita pizza','Tomate, mozzarella fior di latte y albahaca','Tomato, fior di latte mozzarella and basil',9.5,2.4,['Gluten','Lácteos'],['veg','top'],'pizza',{mozza:.12,harina:.25}),
+   D('r2','Raciones','Pizza cuatro quesos','Four-cheese pizza','Mozzarella, gorgonzola, parmesano y cabra','Mozzarella, gorgonzola, parmesan and goat cheese',11.9,3.3,['Gluten','Lácteos'],['veg'],'pizza4',{mozza:.1,harina:.25}),
+   D('r3','Raciones','Pizza diavola','Diavola pizza','Salami picante, tomate y mozzarella','Spicy salami, tomato and mozzarella',12.5,3.4,['Gluten','Lácteos'],['carne','picante','top'],'pizzad',{mozza:.12,harina:.25}),
+   D('r4','Raciones','Espaguetis carbonara','Spaghetti carbonara','Yema, guanciale y pecorino, como en Roma','Egg yolk, guanciale and pecorino, Roman style',11.5,2.9,['Gluten','Lácteos','Huevo'],['carne'],'pasta'),
+   D('b1','Bebidas','Cerveza','Beer','Caña de barril','Draught beer',2.8,.8,['Gluten'],['bebida'],'beer'),
+   D('b2','Bebidas','Copa de vino tinto','Glass of red wine','Chianti joven','Young Chianti',3.8,1.1,['Sulfitos'],['bebida'],'wine'),
+   D('b3','Bebidas','Agua mineral','Mineral water','Botella de 50 cl','50 cl bottle',2,.4,[],['bebida'],'water'),
+   D('p1','Postres','Tiramisú','Tiramisu','Casero, con café y mascarpone','Homemade, with coffee and mascarpone',5.5,1.5,['Gluten','Lácteos','Huevo'],['dulce','top'],'tiramisu'),
+   D('p2','Postres','Helado artesano','Artisan gelato','Pistacho o chocolate','Pistachio or chocolate',4.5,1.1,['Lácteos','Frutos secos'],['dulce'],'icecream')]},
+ burger:{label:'Hamburguesería',name:'Smash Burger Lorca',cats:{Tapas:['Para picar','Starters'],Raciones:['Hamburguesas','Burgers'],Bebidas:['Bebidas','Drinks'],Postres:['Postres','Desserts']},
+  rec:{star:'r3',drink:'b1',pair:'r1',dessert:'p1'},plan:{r2:'t1',r3:'p1'},push:'r4',
+  sup:[{g:'vacuno',n:'Carne de vacuno picada',u:'kg',pc:.16,pv:'Cárnicas del Campo',f:9.5},{g:'aceite',n:'Aceite de girasol',u:'l',pc:.2,pv:'Distribuciones Oliva Sur',f:2.1}],
+  menu:[
+   D('t1','Tapas','Patatas fritas caseras','Homemade fries','Cortadas a mano, con salsa de la casa','Hand-cut, with house sauce',4.5,1,[],['veg','compartir','top'],'fries',{aceite:.05}),
+   D('t2','Tapas','Nachos con queso','Cheesy nachos','Guacamole, pico de gallo y jalapeños','Guacamole, pico de gallo and jalapeños',7.9,2.1,['Lácteos'],['veg','compartir','picante'],'nachos'),
+   D('t3','Tapas','Alitas BBQ','BBQ wings','Con salsa barbacoa ahumada','With smoky BBQ sauce',8.5,2.4,[],['carne','compartir'],'wings'),
+   D('t4','Tapas','Aros de cebolla','Onion rings','Rebozados y crujientes','Battered and crispy',5.5,1.2,['Gluten','Huevo'],['veg','compartir'],'rings',{aceite:.04}),
+   D('r1','Raciones','Hamburguesa clásica','Classic burger','Ternera, cheddar, lechuga, tomate y pepinillo','Beef, cheddar, lettuce, tomato and pickles',11.5,3.3,['Gluten','Lácteos','Sésamo'],['carne','top'],'burger',{vacuno:.18}),
+   D('r2','Raciones','Hamburguesa de pollo crujiente','Crispy chicken burger','Pollo rebozado, mayonesa de lima y lechuga','Crispy chicken, lime mayo and lettuce',10.9,2.9,['Gluten','Huevo','Sésamo'],['carne'],'burgerc'),
+   D('r3','Raciones','Doble con bacon','Double bacon burger','Doble de ternera, bacon y cheddar fundido','Double beef, bacon and melted cheddar',13.9,4.2,['Gluten','Lácteos','Sésamo'],['carne','top'],'burger2',{vacuno:.3}),
+   D('r4','Raciones','Hamburguesa vegetal','Veggie burger','Garbanzos, remolacha y aguacate','Chickpeas, beetroot and avocado',11.9,3,['Gluten','Soja','Sésamo'],['veg','ligero'],'burgerv'),
+   D('b1','Bebidas','Cerveza','Beer','Caña de barril bien fría','Ice-cold draught beer',2.8,.8,['Gluten'],['bebida'],'beer'),
+   D('b2','Bebidas','Batido de chocolate','Chocolate milkshake','Con nata montada','With whipped cream',4.5,1.2,['Lácteos'],['bebida','dulce'],'shake'),
+   D('b3','Bebidas','Refresco','Soft drink','Cola, naranja o limón','Cola, orange or lemon',2.5,.6,[],['bebida'],'soda'),
+   D('p1','Postres','Brownie con helado','Brownie with ice cream','Chocolate caliente y helado de vainilla','Warm chocolate with vanilla ice cream',5.9,1.6,['Gluten','Lácteos','Huevo'],['dulce','top'],'brownie'),
+   D('p2','Postres','Tarta de queso con galleta','Biscuit cheesecake','Base de galleta caramelizada','Caramelised biscuit base',5.9,1.7,['Gluten','Lácteos','Huevo'],['dulce'],'cake')]},
+ cafe:{label:'Cafetería',name:'Café La Plaza',cats:{Tapas:['Desayunos','Breakfast'],Raciones:['Para comer','Lunch'],Bebidas:['Cafés y bebidas','Coffee & drinks'],Postres:['Dulces','Sweets']},
+  rec:{star:'t2',drink:'b2',pair:'t1',dessert:'p1'},plan:{r2:'t3',r3:'p1'},push:'r3',
+  sup:[{g:'cafe',n:'Café en grano',u:'kg',pc:.22,pv:'Tostadero Levante',f:18},{g:'aceite',n:'Aceite de oliva virgen extra',u:'l',pc:.188,pv:'Aceites La Sierra',f:6.4}],
+  menu:[
+   D('t1','Tapas','Tostada con tomate y aceite','Toast with tomato and olive oil','Pan de pueblo y tomate rallado','Country bread with grated tomato',2.8,.6,['Gluten'],['veg','top'],'toast',{aceite:.015}),
+   D('t2','Tapas','Tostada de aguacate','Avocado toast','Con huevo poché y semillas','With poached egg and seeds',5.5,1.6,['Gluten','Huevo','Sésamo'],['veg','ligero'],'avotoast'),
+   D('t3','Tapas','Croissant a la plancha','Grilled croissant','Con mantequilla y mermelada','With butter and jam',2.5,.6,['Gluten','Lácteos','Huevo'],['dulce'],'croissant'),
+   D('t4','Tapas','Tostada de jamón','Ham toast','Jamón serrano, tomate y aceite','Serrano ham, tomato and olive oil',4.2,1.3,['Gluten'],['carne'],'hamtoast',{aceite:.01}),
+   D('r1','Raciones','Bocadillo de tortilla','Spanish omelette sandwich','Tortilla de patata en pan crujiente','Spanish omelette in crusty bread',5.5,1.4,['Gluten','Huevo'],['veg'],'bocata'),
+   D('r2','Raciones','Sándwich mixto','Ham and cheese toastie','Jamón york y queso fundido','Ham and melted cheese',4.5,1.1,['Gluten','Lácteos'],['carne','top'],'sandwich'),
+   D('r3','Raciones','Bowl de yogur y fruta','Yogurt and fruit bowl','Granola casera, fruta de temporada y miel','Homemade granola, seasonal fruit and honey',5.9,1.7,['Lácteos','Frutos secos'],['veg','ligero','top'],'yogurt'),
+   D('r4','Raciones','Ensalada de la casa','House salad','Lechuga, tomate, atún, huevo y maíz','Lettuce, tomato, tuna, egg and sweetcorn',7.5,2,['Huevo','Pescado'],['ligero'],'salad'),
+   D('b1','Bebidas','Café con leche','White coffee','Café de especialidad','Specialty coffee',1.8,.35,['Lácteos'],['bebida','top'],'coffee',{cafe:.009}),
+   D('b2','Bebidas','Zumo de naranja natural','Fresh orange juice','Recién exprimido','Freshly squeezed',3.2,.9,[],['bebida'],'juice'),
+   D('b3','Bebidas','Agua mineral','Mineral water','Botella de 50 cl','50 cl bottle',1.5,.3,[],['bebida'],'water'),
+   D('p1','Postres','Tarta de zanahoria','Carrot cake','Con crema de queso','With cream cheese frosting',4.5,1.2,['Gluten','Lácteos','Huevo','Frutos secos'],['dulce','top'],'carrot'),
+   D('p2','Postres','Napolitana de chocolate','Chocolate pastry','Hojaldre recién horneado','Freshly baked puff pastry',2.2,.5,['Gluten','Lácteos','Huevo'],['dulce'],'croissant')]}
+};
+let TYPE='tapas',TY=TYPES.tapas,MENU=TY.menu,M={},SUP=TY.sup;
+function useType(k){TYPE=TYPES[k]?k:'tapas';TY=TYPES[TYPE];MENU=TY.menu;M=Object.fromEntries(MENU.map(d=>[d.id,d]));SUP=TY.sup}
+useType('tapas');
+
+/* ---------- idiomas del móvil del cliente (cocina, sala y gestión siguen en español) ---------- */
+const TX={
+ mesa:['Mesa 7 · Sala','Table 7 · Dining room'],nodl:['Sin descargar nada: abierto con el QR de tu mesa','Nothing to download: opened from your table’s QR'],
+ empty_cat:['Ahora mismo no queda nada en esta sección.','Nothing left in this section right now.'],no_al:['Sin alérgenos principales','No major allergens'],has_al:['Lleva {0}','Contains {0}'],
+ see_order:['Ver pedido','View order'],photos:['Dibujos de ejemplo: en tu carta saldrán fotos reales de tus platos.','Sample drawings: your menu will show real photos of your own dishes.'],star_b:['Estrella de la casa','House favourite'],push_b:['Hoy recomendamos','Today’s pick'],
+ your_order:['Tu pedido','Your order'],order_sub:['Mesa 7 · llega directo a cocina','Table 7 · goes straight to the kitchen'],
+ note_l:['Nota para cocina','Note for the kitchen'],note_ph:['Ej.: sin cebolla, la carne al punto','E.g. no onion, meat medium'],
+ alg_l:['¿Alguna alergia o intolerancia?','Any allergies or intolerances?'],alg_h:['Cocina lo verá en tu pedido.','The kitchen will see it on your order.'],
+ send:['Enviar a cocina · {0}','Send to kitchen · {0}'],nothing:['Aún no has añadido nada.','You haven’t added anything yet.'],see_menu:['Ver la carta','See the menu'],
+ more:['Pedir algo más','Order something else'],paid_note:['Cuenta pagada. ¡Gracias por venir!','Bill paid. Thanks for coming!'],
+ order_n:['Pedido {0}','Order {0}'],served_of:['{0} de {1} servidos','{0} of {1} served'],st_s:['Servido','Served'],st_w:['De camino','On its way'],st_r:['Recibido','Received'],st_k:['En cocina','In the kitchen'],
+ now:['ahora','now'],mins:['hace {0} min','{0} min ago'],ask_ph:['Escribe tu pregunta…','Type your question…'],ask_send:['Enviar','Send'],
+ bill_t:['Tu cuenta','Your bill'],bill_e:['Cuando pidas, verás aquí tu cuenta al momento y podrás pagar sin esperar.','Once you order, your bill appears here and you can pay without waiting.'],
+ gift_line:['Regalo de tu {0} visita · {1}','Your {0} visit gift · {1}'],subtotal:['Subtotal','Subtotal'],tip_l:['Propina para el equipo','Tip for the team'],no_tip:['Sin propina','No tip'],total:['Total','Total'],
+ club_pts:['Tienes {0} puntos · con este pago sumas {1}','You have {0} points · this payment adds {1}'],pay:['Pagar {0}','Pay {0}'],pay_all:['Pagar todo · {0}','Pay it all · {0}'],
+ methods:['Tarjeta, Apple Pay, Google Pay o Bizum','Card, Apple Pay, Google Pay or Bizum'],house:['Cerrar la cuenta: invita la casa','Close the bill: it’s on the house'],
+ split:['Dividir la cuenta','Split the bill'],split_eq:['A partes iguales','Equal shares'],split_it:['Cada uno lo suyo','Pay for your own'],we_are:['Sois','People'],each:['Cada uno','Each'],
+ pay_part:['Pagar mi parte · {0}','Pay my share · {0}'],paid_sf:['Pagado {0} de {1}','Paid {0} of {1}'],pay_sel:['Pagar lo marcado · {0}','Pay selected · {0}'],
+ line_paid:['Pagado','Paid'],back_all:['Pagar todo junto','Pay all together'],pick:['Marca lo que pagas tú','Tick what you are paying for'],
+ up_d:['¿Lo acompañas con {0}? Va muy bien con {1}.','Fancy {0} with it? It goes great with {1}.'],up_ds:['¿Lo acompaña con {0}? Va muy bien con {1}.','Fancy {0} with it? It goes great with {1}.'],
+ add_x:['Añadir · {0}','Add · {0}'],no_th:['No, gracias','No, thanks'],up_p:['¿Un postre antes de pagar?','A dessert before you pay?'],up_po:['Pedir {0} · {1}','Order {0} · {1}'],
+ paid_t:['Pago completado','Payment complete'],with_m:['{0} con {1}','{0} with {1}'],split_by:['pagada entre {0}','split between {0}'],pts_p:['+{0} puntos','+{0} points'],pts_h:['Ya tienes {0} en el {1}','You now have {0} at {1}'],
+ closed:['Cuenta cerrada','Bill closed'],house_t:['Hoy invita la casa. ¡Que lo disfrutes!','It’s on the house today. Enjoy!'],
+ gift_for:['Tu regalo para la {0} visita','Your gift for your {0} visit'],gift_free:['{0} gratis','Free {0}'],valid:['Válido hasta el {0} · entra por el QR y se descuenta solo','Valid until {0} · scan the QR and it’s applied automatically'],
+ remind:['Recuérdamelo por WhatsApp','Remind me on WhatsApp'],save:['Guardar en mi móvil','Save to my phone'],fijo_t:['¡Ya eres cliente fijo!','You’re now a regular!'],fijo_2:['Cliente fijo','Regular'],
+ fijo_p:['Desde tu próxima visita sumas el doble de puntos en el {0}.','From your next visit you earn double points at {0}.'],rate:['Valorar la visita','Rate your visit'],
+ back_day:['Volver otro día · {0}','Come back another day · {0}'],regular:['cliente fijo','regular'],visit_n:['{0} visita','{0} visit'],new_cli:['Dejar la mesa a un cliente nuevo','Give the table to a new customer'],
+ rv_t:['¿Qué tal todo?','How was everything?'],rv_p:['Tu opinión ayuda a otros a descubrirnos en Google.','Your review helps others find us on Google.'],publish:['Publicar en Google','Post on Google'],
+ thx_t:['¡Gracias por tu reseña!','Thanks for your review!'],thx_p:['Se abriría Google con tus {0} estrellas listas para publicar. En esta demo no se publica nada.','Google would open with your {0} stars ready to post. Nothing is posted in this demo.'],
+ stars:['{0} estrellas','{0} stars'],call_t:['¿Qué necesitas?','What do you need?'],pay_t:['Elige cómo pagar · {0}','Choose how to pay · {0}'],card:['Tarjeta','Card'],sim:['Pago simulado en esta demo','Simulated payment in this demo'],proc:['Procesando el pago…','Processing payment…'],
+ table:['Mesa 7','Table 7'],qr_h:['Escanea y pide desde la mesa','Scan and order from your table'],qr_p:['Abriendo la carta de {0}…','Opening the menu of {0}…'],
+ b_paid:['<b>Cuenta pagada.</b> ¡Gracias por venir! Si quieres algo más, llama al camarero.','<b>Bill paid.</b> Thanks for coming! If you need anything else, call the waiter.'],
+ b_first:['¿Es tu primera vez en {0}?','Is this your first time at {0}?'],yes_first:['Sí, primera vez','Yes, first time'],been:['Ya he venido','I’ve been before'],
+ b_welcome:['<b>¡Bienvenido!</b> Al pagar te llevas un regalo para tu próxima visita.','<b>Welcome!</b> When you pay you’ll get a gift for your next visit.'],
+ b_again:['<b>¡Hola de nuevo! Es tu {0} visita.</b> Tu regalo: {1}','<b>Welcome back! This is your {0} visit.</b> Your gift: {1}'],sold:[' (hoy se ha acabado, te lo guardamos)',' (sold out today, we’ll keep it for you)'],ask_gift:['Pedir mi regalo','Get my gift'],
+ b_reg:['<b>Cliente fijo de {0}.</b> Gracias por volver: hoy sumas el doble de puntos.','<b>Regular at {0}.</b> Thanks for coming back: double points today.'],
+ added:['{0}, añadido al pedido','{0} added to your order'],gift_add:['Tu regalo, añadido al pedido','Your gift was added to the order'],need:['Añade algo de la carta primero','Add something from the menu first'],
+ sent:['Pedido enviado a cocina','Order sent to the kitchen'],blocked:['Tu cuenta ya está pagada: para algo más, llama al camarero','Your bill is paid: for anything else, call the waiter'],
+ k_out:['Sale de cocina: {0}','Coming out of the kitchen: {0}'],all_s:['Ya tienes todo en la mesa. ¡Que aproveche!','Everything is on your table. Enjoy!'],at_t:['En tu mesa: {0}','On your table: {0}'],
+ mgr:['El encargado viene a saludarte','The manager is coming to say hello'],w_way:['El camarero va de camino','The waiter is on the way'],bill_soon:['Te traen la cuenta enseguida','Your bill is on its way'],
+ called:['Avisado. Alguien del equipo viene a tu mesa','Done. Someone from the team is coming to your table'],wel:['¡Bienvenido! Que lo disfrutes','Welcome! Enjoy'],wel2:['¡Bienvenido de nuevo!','Welcome back!'],
+ saved:['Guardado en tu móvil','Saved to your phone'],saved_wa:['Guardado · te lo recordamos por WhatsApp','Saved · we’ll remind you on WhatsApp'],prices:['Precios de la carta actualizados','Menu prices updated'],
+ replied:['El asistente te ha respondido','The assistant has replied'],part_ok:['Parte pagada · quedan {0}','Share paid · {0} left'],alg_ok:['Cocina sabrá que no puedes tomar: {0}','The kitchen will know you can’t have: {0}'],
+ up_ok:['Añadido. ¡Buena elección!','Added. Good choice!'],dessert_sent:['Postre pedido: sale enseguida','Dessert ordered: coming right up'],
+ nav:[['Carta','Pedido','Asistente','Llamar','Cuenta'],['Menu','Order','Assistant','Call','Bill']],
+ rtags:[['Riquísimo','Rápido','Buen trato','Volveré'],['Delicious','Quick','Friendly staff','Will come back']],
+ calls:[[['camarero','Llamar al camarero','Viene a tu mesa'],['cuenta','Traer la cuenta a la mesa','Si prefieres pagar con el camarero'],['pan','Pan, cubiertos o servilletas',''],['alergia','Consultar una alergia','Te atiende alguien del equipo']],
+        [['camarero','Call the waiter','They’ll come to your table'],['cuenta','Bring the bill to the table','If you prefer to pay the waiter'],['pan','Bread, cutlery or napkins',''],['alergia','Ask about an allergy','Someone from the team will help you']]],
+ chips:[['¿Qué me recomiendas?','Algo para compartir entre dos','Soy celíaco','Opciones vegetarianas','¿Qué bebida me recomiendas?'],['What do you recommend?','Something to share for two','I’m coeliac','Vegetarian options','What drink do you recommend?']]
+};
+let S;
+const EN=()=>S&&S.lang==='en';
+const t=(k,...a)=>{const v=TX[k];let s=Array.isArray(v)?v[EN()?1:0]:k;a.forEach((x,i)=>{s=s.split('{'+i+'}').join(x)});return s};
+const tv=k=>TX[k][EN()?1:0];
+const dn=id=>EN()?M[id].ne:M[id].n;
+/* minúscula solo la primera letra: «Copa de tinto D.O. Jumilla» → «copa de tinto D.O. Jumilla» */
+const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+const dd=id=>EN()?M[id].de:M[id].d;
+const an=a=>EN()?ALG_EN[a]:a;
+const ord=n=>EN()?(n===2?'2nd':n===3?'3rd':n+'th'):n+'ª';
+const agoL=x=>{const m=Math.floor((Date.now()-x)/60000);return m<1?t('now'):t('mins',m)};
+const joinL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(EN()?' and ':' y ')+a[a.length-1];
+const catL=c=>TY.cats[c][EN()?1:0];
+const until=()=>new Intl.DateTimeFormat(EN()?'en-GB':'es-ES',{day:'numeric',month:'long'}).format(new Date(Date.now()+30*864e5));
+/* nombre del local: viene del formulario, así que siempre se escapa antes de pintarlo */
+const bizName=()=>S.biz.name;
+const nm=()=>esc(S.biz.name);
+const sh=()=>esc(S.biz.name.replace(/^(taberna|bar|restaurante|pizzería|pizzeria|cafetería|cafeteria|café|cafe|hamburguesería|hamburgueseria|mesón|meson|casa|cervecería|cerveceria)\s+/i,'')||S.biz.name);
+const ini=()=>esc((S.biz.name.replace(/[^\p{L}\s]/gu,'').split(/\s+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('')||S.biz.name[0]||'R').toUpperCase());
+const club=()=>'Club '+sh();
+/* ---------- dish pictures ---------- */
+function seeded(n,seed,f){let s=seed,o='';const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n;i++){const a=R()*6.283,d=Math.sqrt(R())*15;o+=f(32+Math.cos(a)*d,33+Math.sin(a)*d*.9,R())}return o}
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const E=(x,y,rx,ry,f,rt=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" transform="rotate(${rt} ${x} ${y})"/>`;
+const PL='<ellipse cx="32" cy="56" rx="21" ry="3.5" fill="#000" opacity=".1"/><circle cx="32" cy="33" r="25" fill="#fff" stroke="#e7ded4"/><circle cx="32" cy="33" r="18" fill="#f8f3ed"/>';
+const BW='<ellipse cx="32" cy="56" rx="19" ry="3.5" fill="#000" opacity=".1"/><path d="M7 29h50c0 14-11 24-25 24S7 43 7 29z" fill="#fff" stroke="#e7ded4"/><ellipse cx="32" cy="29" rx="25" ry="8" fill="#fff" stroke="#e7ded4"/>';
+const ART={
+ balls:()=>PL+[[22,31,-20],[32,26,10],[42,31,-30],[27,40,15],[38,40,-10]].map(([x,y,r])=>E(x,y,7,5,'#b86a2c',r)+E(x-2,y-2,3,1.4,'#e0a463',r)).join('')+C(32,34,1.6,'#4f8a2b')+C(35,32,1.2,'#4f8a2b'),
+ cubes:()=>PL+[[22,30,12],[31,25,-8],[41,29,20],[25,39,-15],[35,38,5],[43,37,-25]].map(([x,y,r])=>`<rect x="${x-4.5}" y="${y-4.5}" width="9" height="9" rx="2" fill="#f0c04a" stroke="#d9a432" transform="rotate(${r} ${x} ${y})"/>`).join('')+'<path d="M21 31c5-6 16-7 21-1-2 5-8 6-11 5-4 1-8-1-10-4z" fill="#d1381c" opacity=".92"/>'+C(27,36,1.7,'#fffbe9')+C(33,31,1.5,'#fffbe9')+C(38,37,1.7,'#fffbe9')+C(30,28,1.3,'#fffbe9'),
+ octo:()=>PL+E(24,36,8,5,'#f1d38c',-10)+E(40,37,8,5,'#f1d38c',15)+E(32,27,8,5,'#f1d38c',5)+[[23,30],[31,34],[39,29],[34,41],[25,41],[42,36]].map(([x,y])=>C(x,y,4.4,'#c86a78')+C(x,y,1.7,'#f6d6da')).join('')+seeded(18,11,(x,y)=>C(x.toFixed(1),y.toFixed(1),.8,'#b8321e')),
+ tortilla:()=>PL+C(32,33,16,'#f2c64c','stroke="#d29a26" stroke-width="2"')+'<path d="M32 33L47 28M32 33L40 47" stroke="#d29a26" stroke-width="1.6"/>'+E(26,30,3,1.5,'#e3a93a',20)+E(30,40,2.5,1.3,'#e3a93a',-10)+E(38,36,2,1,'#e3a93a',30),
+ tartar:()=>PL+E(32,41,14,4.6,'#7db248')+'<rect x="21" y="25" width="22" height="15" fill="#ef7d4f"/>'+E(32,40,11,3.6,'#e2683c')+E(32,25,11,3.6,'#f69a70')+C(28,24,.9,'#fff')+C(33,26,.9,'#fff')+C(36,24,.9,'#fff')+C(30,26,1,'#4f8a2b')+C(35,25,1,'#4f8a2b')+E(46,30,4,2.4,'#9bd04f',30),
+ ham:()=>PL+[[0,27],[2,33],[-1,39]].map(([d,y])=>`<path d="M${18+d} ${y}c5-5 9-5 14 0s9 5 14 0c-5 6-9 6-14 1s-9-6-14-1z" fill="#b3283f"/><path d="M${21+d} ${y}c4-3 8-3 11 0" stroke="#f3d3da" stroke-width="1.3" fill="none"/>`).join('')+'<rect x="36" y="44" width="11" height="3" rx="1.5" fill="#e3b870" transform="rotate(-18 41 45)"/><rect x="34" y="47" width="11" height="3" rx="1.5" fill="#d8a85c" transform="rotate(-8 39 48)"/>',
+ rings:()=>PL+[[23,30],[33,26],[41,33],[28,39],[37,41]].map(([x,y])=>C(x,y,5.4,'none','stroke="#e1aa48" stroke-width="3.6"')).join('')+E(45,24,6,3.4,'#f4d43c',35),
+ fillet:()=>PL+'<path d="M19 41l13-5M21 45l15-6M26 47l13-5" stroke="#4f8f34" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(-12 32 28)"><rect x="19" y="21" width="26" height="14" rx="6" fill="#f2875f"/><path d="M25 22l-2 12M31 22l-2 12M37 22l-2 12M43 23l-2 10" stroke="#b5532c" stroke-width="1.6"/></g>'+C(46,40,4,'#f6dc46','stroke="#e2c02e"'),
+ steak:()=>PL+[[19,27,-20],[23,25,-35],[21,33,-5],[25,38,-25]].map(([x,y,r])=>`<rect x="${x-1.5}" y="${y-6.5}" width="3" height="13" rx="1" fill="#f2c14e" transform="rotate(${r} ${x} ${y})"/>`).join('')+[[33,32],[39,33],[45,34]].map(([x,y])=>`<g transform="rotate(-10 ${x} ${y})"><rect x="${x-3}" y="${y-8}" width="6" height="17" rx="2" fill="#7a3d22"/><rect x="${x-1.6}" y="${y-6}" width="3.2" height="13" rx="1.5" fill="#c97a68"/></g>`).join(''),
+ salad:()=>PL+[[24,29],[36,27],[30,39],[41,37]].map(([x,y])=>C(x,y,6.4,'#e0412f')+C(x,y,4.4,'#ef6b52')+C(x-1.5,y,.9,'#f6d27a')+C(x+1.5,y+1,.9,'#f6d27a')).join('')+C(21,39,4.5,'#fff','stroke="#ece6de"')+C(21,39,2,'#f5c23e')+E(32,32,5,3,'#c4a07c',-15)+C(44,28,1.8,'#2b2a26')+C(28,22,1.8,'#2b2a26')+C(43,44,3,'none','stroke="#d9b7d8" stroke-width="1.4"'),
+ bowl:()=>BW+E(32,29,21,6,'#f7f3ea')+[[19,28],[24,31],[22,26]].map(([x,y])=>`<rect x="${x-2.5}" y="${y-2}" width="5" height="4" rx="1" fill="#ef7d4f"/>`).join('')+[[33,26],[36,28],[31,30],[34,31]].map(([x,y])=>C(x,y,1.8,'#7fb34a')).join('')+[[42,30],[45,27],[40,26]].map(([x,y])=>`<rect x="${x-2}" y="${y-2}" width="4" height="4" rx="1" fill="#f5b83d"/>`).join('')+C(28,29,.7,'#2b2a26')+C(30,27,.7,'#2b2a26'),
+ stew:()=>BW+E(32,29,22,6.5,'#8c4b25')+[[22,28,10],[27,31,-20],[35,27,30],[41,31,0],[30,26,-5],[45,28,20]].map(([x,y,r])=>E(x,y,2.6,1.6,'#c48b55',r)).join('')+C(25,26,2.6,'#b13a26')+C(38,30,2.6,'#b13a26')+C(33,32,2.4,'#b13a26')+E(42,25,5.5,1.8,'#5e8c3a',-25),
+ beer:()=>'<ellipse cx="32" cy="57" rx="14" ry="3.5" fill="#000" opacity=".12"/><path d="M21 14h22l-3 41H24z" fill="#f2b632"/><path d="M21 14h22l-.7 8H21.7z" fill="#fffaf0"/><path d="M20 13c2-5 22-5 24 0 1 3-1 4-2 4H22c-1 0-3-1-2-4z" fill="#fffaf0"/><path d="M26 27l1 24" stroke="#fff" stroke-width="2" opacity=".5"/>',
+ wine:()=>'<ellipse cx="32" cy="57" rx="11" ry="3" fill="#000" opacity=".12"/><path d="M22 10h20c0 14-4 22-10 22s-10-8-10-22z" fill="#eef2f5" stroke="#cfd8df"/><path d="M22.6 18h18.8c-1 9-4.6 14-9.4 14s-8.4-5-9.4-14z" fill="#7b1e3a"/><path d="M32 32v20" stroke="#cfd8df" stroke-width="2"/><ellipse cx="32" cy="53" rx="9" ry="2.5" fill="#eef2f5" stroke="#cfd8df"/>',
+ water:()=>'<ellipse cx="32" cy="58" rx="11" ry="3" fill="#000" opacity=".12"/><path d="M28 9h8v5c5 3 7 7 7 12v28a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3V26c0-5 2-9 7-12z" fill="#cbe7f7" stroke="#8fc5e4"/><rect x="27" y="5" width="10" height="5" rx="1.5" fill="#2f6fb0"/><rect x="21" y="32" width="22" height="11" fill="#fff"/><path d="M25 37.5h14" stroke="#2f6fb0" stroke-width="2"/>',
+ lemon:()=>'<ellipse cx="32" cy="58" rx="12" ry="3" fill="#000" opacity=".12"/><path d="M21 14h22l-2 42H23z" fill="#f7ec9f" stroke="#e5d56a"/><rect x="25" y="24" width="7" height="7" rx="1.5" fill="#fff" opacity=".75" transform="rotate(12 28 27)"/><rect x="31" y="35" width="7" height="7" rx="1.5" fill="#fff" opacity=".75"/>'+C(42,15,7,'#f4d43c','stroke="#e1b92a"')+C(42,15,4.5,'#fbe98a')+'<path d="M23 15c2-5 7-6 9-4-2 3-6 5-9 4z" fill="#4f8f34"/>',
+ cake:()=>PL+'<path d="M17 37L49 32V40L17 45z" fill="#f6e3b6"/><path d="M17 37L42 25L49 32z" fill="#8a5427"/><path d="M17 45L49 40" stroke="#c99a5c" stroke-width="2.2"/><path d="M20 39.5L46 35.5" stroke="#efd59c" stroke-width="1"/>',
+ leaf:()=>PL+'<path d="M17 40c4-12 15-18 27-16-3 12-14 19-27 16z" fill="#e2b45c"/><path d="M43 24c3-1 6-1 8 1-2 3-5 3-8 2z" fill="#5b8c3a"/><path d="M21 31c5-10 15-13 25-10-4 9-13 13-25 10z" fill="#e8bf6a"/><path d="M45 21c3-1 5 0 7 2-2 2-5 2-7 1z" fill="#5b8c3a"/>'+seeded(16,7,(x,y,r)=>C(x.toFixed(1),y.toFixed(1),.7,r>.5?'#fff':'#9a5a2a'))
+};
+const art=a=>`<svg viewBox="0 0 64 64" aria-hidden="true">${(ART[a]||ART.balls)()}</svg>`;
+const QRSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#1d1a17" d="M1 1.5h7m1 0h1m2 0h5m2 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m2 0h3m5 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m3 0h6m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h7m3 0h1m1 0h2m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h1m3 0h1m3 0h1m1 0h2m1 0h1m-24 1h7m3 0h1m2 0h2m1 0h2m3 0h1m1 0h1m2 0h2m3 0h1m-31 1h3m2 0h1m2 0h1m7 0h4m1 0h1m2 0h2m1 0h4m-30 1h1m2 0h2m1 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h2m-30 1h1m1 0h1m2 0h2m4 0h1m2 0h1m1 0h4m3 0h2m1 0h4m-31 1h1m4 0h1m1 0h2m1 0h6m1 0h3m1 0h4m2 0h2m-27 1h3m1 0h1m2 0h1m1 0h1m3 0h5m2 0h1m1 0h2m3 0h3m-33 1h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m2 0h3m4 0h1m-27 1h1m1 0h1m3 0h1m2 0h1m5 0h7m2 0h2m-27 1h1m1 0h1m1 0h2m1 0h1m4 0h2m6 0h2m1 0h2m3 0h1m-33 1h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-31 1h2m1 0h4m2 0h7m2 0h3m2 0h1m1 0h2m1 0h2m-30 1h2m1 0h1m5 0h3m1 0h2m3 0h3m1 0h1m2 0h4m-31 1h1m2 0h1m2 0h1m2 0h1m2 0h3m2 0h3m2 0h2m1 0h1m1 0h3m-30 1h2m2 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h2m2 0h1m3 0h1m1 0h1m-33 1h1m5 0h2m3 0h4m1 0h3m1 0h1m1 0h1m4 0h5m-32 1h1m1 0h4m1 0h1m1 0h1m1 0h3m2 0h1m3 0h2m3 0h3m2 0h2m-32 1h1m4 0h6m1 0h2m3 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h2m1 0h1m1 0h2m1 0h1m1 0h4m2 0h1m3 0h1m1 0h3m-33 1h7m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m1 0h2m3 0h1m2 0h6m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h2m1 0h2m4 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m1 0h4m1 0h1m1 0h1m2 0h2m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h2m1 0h2m1 0h1m3 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h3m4 0h3m-31 1h7m4 0h3m1 0h1m2 0h1m3 0h4m1 0h1m1 0h1m1 0h1"/></svg>';
+const IC={carta:'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z',pedido:'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2',asis:'M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',call:'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0',cuenta:'M3 6h18v12H3zM3 10h18M7 15h4'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+const STARP='<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/>',STAR=`<svg viewBox="0 0 24 24">${STARP}</svg>`;
+
+/* Más dibujos para los otros tipos de local (pizzería, hamburguesería, cafetería) */
+const SH='<ellipse cx="32" cy="57" rx="20" ry="3.5" fill="#000" opacity=".1"/>';
+const pz=inner=>SH+C(32,33,25,'#fff','stroke="#e7ded4"')+C(32,33,21,'#dfa04a')+C(32,33,18,'#d4432c')+inner;
+const bun=(patty,extra='')=>SH+'<path d="M12 44h40c0 6-6 9-20 9s-20-3-20-9z" fill="#d9954a"/>'+patty+'<path d="M11 33c2-2 40-2 42 0l-3 4H14z" fill="#5fa83a"/>'+extra+'<path d="M12 31c0-12 9-19 20-19s20 7 20 19z" fill="#e0a24f"/>'+C(24,20,.9,'#fff6dc')+C(31,17,.9,'#fff6dc')+C(38,20,.9,'#fff6dc')+C(28,24,.9,'#fff6dc')+C(36,25,.9,'#fff6dc');
+const slab=(c)=>`<rect x="12" y="37" width="40" height="7" rx="3.5" fill="${c}"/>`;
+const tst=top=>PL+'<path d="M16 22c0-6 5-8 9-6 2-3 12-3 14 0 4-2 9 0 9 6v22H16z" fill="#c98a43"/><path d="M19 25c0-4 3-5 6-4 2-2 10-2 12 0 3-1 7 0 7 4v17H19z" fill="#f0cf8c"/>'+top;
+const glass=(fill,top='')=>'<ellipse cx="32" cy="58" rx="12" ry="3" fill="#000" opacity=".12"/><path d="M21 14h22l-2 42H23z" fill="'+fill+'" stroke="#d9dee3"/>'+top;
+Object.assign(ART,{
+ pizza:()=>pz([[24,28],[38,26],[31,38],[22,40],[42,38]].map(([x,y])=>E(x,y,4.5,3.5,'#fff3d6')).join('')+E(29,26,3,1.4,'#3f8f2e',30)+E(39,35,3,1.4,'#3f8f2e',-20)+E(25,36,3,1.4,'#3f8f2e',10)),
+ pizza4:()=>pz([[24,27,'#fff3d6'],[37,26,'#f2d36b'],[31,37,'#fff3d6'],[22,39,'#e8e2c9'],[42,38,'#f2d36b'],[33,30,'#cfd6e6']].map(([x,y,c])=>E(x,y,4.5,3.5,c)).join('')),
+ pizzad:()=>pz([[24,28],[38,27],[31,38],[42,38],[23,39]].map(([x,y])=>E(x,y,4,3,'#fff3d6')).join('')+[[29,25],[40,31],[25,34],[34,43],[35,32]].map(([x,y])=>C(x,y,3.4,'#9c2a2a')+C(x-1,y-1,.7,'#e8b2a6')).join('')),
+ pasta:()=>PL+[0,1,2,3,4,5].map(i=>`<ellipse cx="${30+i%3*2}" cy="${31+i%2*3}" rx="${13-i}" ry="${9-i*.8}" fill="none" stroke="#f0cb6a" stroke-width="2.3" transform="rotate(${i*30} 32 33)"/>`).join('')+C(32,32,3.4,'#f5b724')+[[24,30],[39,36],[28,40],[40,27]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="3" rx="1" fill="#a6512c"/>`).join('')+C(36,29,.8,'#222')+C(27,35,.8,'#222'),
+ burrata:()=>PL+[[21,33,'#e0412f'],[43,33,'#f2b632'],[32,45,'#e0412f'],[24,43,'#f2b632'],[41,43,'#e0412f']].map(([x,y,c])=>C(x,y,4.6,c)+C(x,y,2.6,'#f7d36b')).join('')+C(32,30,10,'#fbfaf5','stroke="#ebe6d6"')+E(29,26,3,1.6,'#fff')+E(38,22,3.5,1.6,'#3f8f2e',-30)+E(25,22,3,1.4,'#3f8f2e',20),
+ greens:()=>PL+[[24,30,-30],[38,28,20],[31,37,60],[41,38,-10],[23,40,40],[32,26,0]].map(([x,y,r])=>E(x,y,7,3.6,'#6fae3e',r)+E(x,y,4,1.2,'#a5d46a',r)).join('')+[[28,32],[36,34],[33,41]].map(([x,y])=>`<rect x="${x}" y="${y}" width="5" height="5" rx="1" fill="#e2b56a"/>`).join('')+E(40,30,4,1.3,'#fff6dc',30)+E(26,37,4,1.3,'#fff6dc',-20),
+ wings:()=>PL+[[24,29,-30],[38,27,20],[30,38,10],[41,39,-40]].map(([x,y,r])=>E(x,y,7,4.6,'#a8401f',r)+E(x-2,y-1.5,3,1.4,'#d07a4a',r)).join('')+C(32,33,1.2,'#3f8f2e')+C(26,40,1,'#3f8f2e'),
+ fries:()=>SH+'<path d="M18 28h28l-4 28H22z" fill="#d93b2b"/>'+[[21,16],[25,12],[29,15],[33,11],[37,14],[41,17],[27,19],[35,18]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3.4" height="18" rx="1" fill="#f2c14e" stroke="#d9a432" stroke-width=".6"/>`).join('')+'<path d="M18 28h28l-1 6H19z" fill="#b52a1d"/>',
+ nachos:()=>PL+[[22,30,10],[34,26,-20],[40,36,40],[26,40,-50],[33,36,70]].map(([x,y,r])=>`<path d="M${x-6} ${y+4}L${x} ${y-7}L${x+6} ${y+4}z" fill="#f0c24e" stroke="#d9a432" stroke-width=".6" transform="rotate(${r} ${x} ${y})"/>`).join('')+'<path d="M20 32c6-4 12 2 18-3 4-3 8 2 6 6" stroke="#ffd34d" stroke-width="3" fill="none" stroke-linecap="round"/>'+C(40,28,4,'#7fb34a')+C(25,38,1.3,'#d93b2b')+C(36,40,1.3,'#d93b2b')+C(31,30,1.2,'#3f8f2e'),
+ burger:()=>bun(slab('#6b3a22'),'<path d="M12 36h40l-3 4H15z" fill="#f5c542"/>'),
+ burgerc:()=>bun(slab('#d9a04a')+'<path d="M14 36c6 2 30 2 36 0" stroke="#fff6dc" stroke-width="2"/>'),
+ burger2:()=>bun('<rect x="12" y="40" width="40" height="5" rx="2.5" fill="#6b3a22"/><rect x="12" y="35" width="40" height="5" rx="2.5" fill="#5a2f1b"/>','<path d="M13 39h38" stroke="#f5c542" stroke-width="2"/><path d="M15 34c5-2 9 2 14 0s9-2 14 0" stroke="#c0392b" stroke-width="2.2" fill="none"/>'),
+ burgerv:()=>bun(slab('#7a3b54'),'<path d="M14 37c4-2 8 1 12-1s8 1 12-1 8 1 12-1" stroke="#a5d46a" stroke-width="2" fill="none"/>'),
+ shake:()=>glass('#8a5530','<path d="M20 15c0-6 24-6 24 0-2 3-22 3-24 0z" fill="#fffaf0"/>'+C(26,11,3,'#fffaf0')+C(33,9,3.5,'#fffaf0')+C(39,11,3,'#fffaf0')+'<path d="M37 2l-3 14" stroke="#e0412f" stroke-width="2.4"/>'),
+ soda:()=>glass('#4a2412','<rect x="25" y="20" width="6" height="6" rx="1.5" fill="#fff" opacity=".55"/><rect x="31" y="27" width="6" height="6" rx="1.5" fill="#fff" opacity=".55"/><path d="M37 4l-3 16" stroke="#2f6fb0" stroke-width="2.4"/>'),
+ juice:()=>glass('#f59a1d','<rect x="24" y="22" width="6" height="6" rx="1.5" fill="#fff" opacity=".45"/>'+C(42,15,7,'#f59a1d','stroke="#e07f10"')+C(42,15,4.5,'#ffc46b')),
+ coffee:()=>'<ellipse cx="32" cy="50" rx="22" ry="6" fill="#fff" stroke="#e7ded4"/><path d="M18 26h26v12c0 7-6 11-13 11s-13-4-13-11z" fill="#fff" stroke="#e7ded4"/><path d="M44 30c6 0 6 9 0 9" fill="none" stroke="#e7ded4" stroke-width="3"/><ellipse cx="31" cy="26" rx="13" ry="3.6" fill="#b5783f"/><path d="M27 26c2-2 6-2 8 0-2 1.6-6 1.6-8 0z" fill="#f3dcc0"/>',
+ brownie:()=>PL+'<path d="M18 30l12-6 16 6v10l-12 6-16-6z" fill="#4a2a17"/><path d="M18 30l12-6 16 6-12 6z" fill="#6b3d22"/>'+C(36,24,7,'#fbf3df')+C(34,22,2,'#fff'),
+ tiramisu:()=>PL+'<rect x="18" y="24" width="28" height="20" rx="3" fill="#f3e3c3"/><rect x="18" y="30" width="28" height="4" fill="#8a5a33"/><rect x="18" y="38" width="28" height="4" fill="#8a5a33"/><rect x="18" y="24" width="28" height="3" rx="1.5" fill="#6b3d22"/>',
+ carrot:()=>PL+'<path d="M17 37L49 32V40L17 45z" fill="#d97a2b"/><path d="M17 37L42 25L49 32z" fill="#fbf3df"/><path d="M17 41L49 36" stroke="#fbf3df" stroke-width="2"/>'+C(40,28,1.3,'#7fb34a')+C(34,30,1.1,'#d97a2b'),
+ icecream:()=>SH+'<path d="M18 34h28l-4 18H22z" fill="#fff" stroke="#e7ded4"/>'+C(25,30,7,'#f2a3b6')+C(39,30,7,'#7a4a2a')+C(32,24,7,'#a5d46a')+C(30,22,1.6,'#fff')+C(23,28,1.4,'#fff'),
+ toast:()=>tst('<path d="M21 27c4-2 20-2 22 0v12c-4 2-18 2-22 0z" fill="#d8402c" opacity=".85"/>'+C(27,31,1,'#3f8f2e')+C(36,34,1,'#3f8f2e')),
+ avotoast:()=>tst([[25,32,-20],[32,30,-20],[39,32,-20]].map(([x,y,r])=>E(x,y,4,6,'#8cc152',r)+E(x,y,2.2,4,'#c9e27a',r)).join('')+C(32,38,5,'#fff')+C(32,38,2.4,'#f5b724')),
+ hamtoast:()=>tst('<path d="M21 28c4-2 20-2 22 0v10c-4 2-18 2-22 0z" fill="#d8402c" opacity=".6"/>'+[[0,30],[0,36]].map(([d,y])=>`<path d="M20 ${y}c5-4 9-4 12 0s8 4 12 0" stroke="#b3283f" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')),
+ croissant:()=>PL+'<path d="M14 38c2-12 12-18 18-18s16 6 18 18c-4-3-8-4-10-3-2-5-6-6-8-6s-6 1-8 6c-2-1-6 0-10 3z" fill="#e0a24f"/><path d="M24 35c1-5 4-8 8-8s7 3 8 8" stroke="#b8732e" stroke-width="1.6" fill="none"/><path d="M19 37c1-4 3-6 5-7M45 37c-1-4-3-6-5-7" stroke="#b8732e" stroke-width="1.4" fill="none"/>',
+ bocata:()=>PL+'<rect x="10" y="25" width="44" height="14" rx="7" fill="#d9954a"/><rect x="12" y="31" width="40" height="5" fill="#f5cf55"/><rect x="10" y="25" width="44" height="6" rx="3" fill="#e9b26a"/>'+[16,24,32,40,48].map(x=>`<path d="M${x} 26l3 3" stroke="#b8732e" stroke-width="1.2"/>`).join(''),
+ sandwich:()=>PL+'<path d="M14 42L32 16L50 42z" fill="#e9b26a"/><path d="M17 40L32 19L47 40z" fill="#f8e6bf"/><path d="M16 42h32" stroke="#f5c542" stroke-width="3"/><path d="M18 38h28" stroke="#e48a8a" stroke-width="2.4"/>',
+ yogurt:()=>BW+E(32,29,21,6,'#fbfaf5')+[[22,28,'#e0412f'],[27,31,'#4f6fd8'],[40,27,'#e0412f'],[36,31,'#f5b83d'],[30,26,'#4f6fd8']].map(([x,y,c])=>C(x,y,1.8,c)).join('')+[[42,31],[44,28],[18,29],[24,26]].map(([x,y])=>`<rect x="${x-1.5}" y="${y-1}" width="3" height="2" rx=".8" fill="#c08a4a"/>`).join('')
+});
+
+/* ---------- estado ---------- */
+function fresh(biz){const now=Date.now();return{
+ biz:biz||{name:TY.name,type:TYPE},lang:'es',
+ pr:Object.fromEntries(MENU.map(d=>[d.id,d.p])),ck:Object.fromEntries(MENU.map(d=>[d.id,d.k])),old:{},av:Object.fromEntries(MENU.map(d=>[d.id,true])),
+ ing:Object.fromEntries(SUP.map(x=>[x.g,x.f])),cart:{},note:'',alg:[],
+ orders:[{id:'o1',m:3,ch:'Comandero',it:[['r4',1,M.r4.p,'servido'],['r1',2,M.r1.p,'cola'],['p1',2,M.p1.p,'cola'],['b1',3,M.b1.p,'servido']],t:now-14*60000,st:'prep',al:[]},
+  {id:'o2',m:5,ch:'Carta QR',it:[['t4',1,M.t4.p,'cola'],['r3',1,M.r3.p,'cola'],['b2',2,M.b2.p,'listo']],t:now-2*60000,st:'nuevo',al:['Gluten']}],
+ alerts:[{id:'a2',m:5,k:'bebidas',ref:'o2',ix:[2],x:'2× '+M.b2.n,t:now-2*60000},{id:'a1',m:6,k:'cuenta',t:now-3*60000}],base:{1:'libre',2:'comiendo',4:'libre',6:'comiendo',8:'comiendo'},
+ scr:'carta',cat:'Tapas',sheet:null,tip:0,paid:null,rv:{s:0,tg:[],sent:false},pts:120,split:null,payAmt:0,up:{drink:false,dessert:false,show:null},
+ kpi:{v:1284.5,n:37,r:4.7,rn:212,soc:386,up:23,upv:96.5},sup:null,supI:0,hist:[],chat:[],typing:false,
+ view:'cliente',bd:{cliente:0,cocina:0,sala:0,gestion:0},seq:10,tour:-1,
+ cli:{v:1,first:null,saved:false,wa:true},plan:{...TY.plan,saludo:true,wa:true},funnel:{v1:214,v2:71,v3:39,fijo:31},marks:{2:2,8:4},
+ rec:{...TY.rec,push:'',never:'',tone:'tu',up:true}}}
+const U=()=>!EN()&&S.rec.tone==='usted';
+const tw=(tu,ud)=>U()?ud:tu;
+const greet=()=>[{r:'a',x:EN()?`Hi! I’m the assistant at ${bizName()}. I can recommend dishes, tell you what’s in each one or help if you have an allergy. What do you fancy?`:tw(`¡Hola! Soy el asistente de ${bizName()}. Te recomiendo platos, te cuento qué lleva cada uno o te ayudo si tienes alguna alergia. ¿Qué te apetece?`,`Buenas. Soy el asistente de ${bizName()}. Le recomiendo platos, le cuento qué lleva cada uno o le ayudo si tiene alguna alergia. ¿Qué le apetece?`)}];
+const mine=()=>S.orders.filter(o=>o.m===7);
+const cartN=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const cartT=()=>Object.entries(S.cart).reduce((a,[id,q])=>a+q*S.pr[id],0);
+/* Plan de 3 visitas (la «servilleta roja» digital) */
+const gift=v=>v===2?S.plan.r2:v===3?S.plan.r3:null;
+const stage=()=>S.cli.v>1?Math.min(S.cli.v,4):(S.cli.first?1:0);
+const getsCard=()=>S.cli.v<3&&!(S.cli.v===1&&S.cli.first===false);
+function bill(){const agg={};mine().forEach(o=>o.it.forEach(([id,q,p])=>{agg[id]=agg[id]||{q:0,t:0,p};agg[id].q+=q;agg[id].t+=q*p}));
+ const sub=r2(Object.values(agg).reduce((a,b)=>a+b.t,0)),g=gift(S.cli.v),disc=g&&agg[g]?r2(agg[g].p):0,tip=r2((sub-disc)*S.tip/100),tot=r2(sub-disc+tip);
+ return{agg,sub,g,disc,tip,tot,pts:Math.floor(tot)*(S.cli.v>=4?2:1)}}
+/* lo que paga cada línea al dividir «cada uno lo suyo» (con su parte de propina y el regalo descontado) */
+const lineAmt=(b,id)=>r2((b.agg[id].t-(id===b.g?b.disc:0))*(1+S.tip/100));
+const paidSoFar=()=>S.split?S.split.paid:0;
+
+/* ---------- móvil del cliente ---------- */
+const badge=id=>id===S.rec.push?`<i class="bdg hot">${t('push_b')}</i>`:id===S.rec.star?`<i class="bdg">${t('star_b')}</i>`:'';
+const algHit=id=>M[id].al.filter(a=>S.alg.includes(a));
+const V={
+ carta(){const cats=CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-act="cat" data-v="${c}">${catL(c)}</button>`).join('');
+  const list=MENU.filter(d=>d.c===S.cat&&S.av[d.id]).map(d=>{const q=S.cart[d.id]||0,o=S.old[d.id],hit=algHit(d.id);
+   return `<article class="dish"><div class="art t-${d.c}">${art(d.a)}</div><div class="di">${badge(d.id)}<h4>${dn(d.id)}</h4><p>${dd(d.id)}</p><p class="al">${d.al.length?d.al.map(an).join(' · '):t('no_al')}</p>${hit.length?`<p class="alw">${t('has_al',hit.map(an).join(', ').toLowerCase())}</p>`:''}<div class="pr"><b class="${o?'chg':''}">${eur(S.pr[d.id])}</b>${o?`<s>${eur(o)}</s>`:''}${q?stp(d.id,q):`<button class="add" data-act="add" data-id="${d.id}" aria-label="+ ${dn(d.id)}">+</button>`}</div></div></article>`}).join('')||`<p class="mut" style="padding:8px 4px">${t('empty_cat')}</p>`;
+  const n=cartN();return `${banner()}<div class="cats">${cats}</div>${upDrink()}<p class="phn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${t('photos')}</p><div class="list">${list}</div>${n?`<button class="cbar" data-act="scr" data-v="pedido"><span>${t('see_order')} · ${n}</span><span>${eur(cartT())}</span></button>`:''}`},
+ pedido(){const lines=Object.entries(S.cart);let h=`<div class="sec"><h3 class="st">${t('your_order')}</h3><p class="mut">${t('order_sub')}</p>`;
+  if(lines.length){h+=lines.map(([id,q])=>`<div class="line"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${dn(id)}<small>${eur(S.pr[id])}${algHit(id).length?' · <em class="alw">'+t('has_al',algHit(id).map(an).join(', ').toLowerCase())+'</em>':''}</small></span>${stp(id,q)}</div>`).join('')
+   +`<p class="nl">${t('alg_l')}</p><div class="algs">${ALG.slice(0,8).map(a=>`<button class="chip ${S.alg.includes(a)?'on':''}" data-act="alg" data-v="${a}">${an(a)}</button>`).join('')}</div><p class="fine" style="text-align:left">${t('alg_h')}</p>`
+   +`<label class="nl" for="note">${t('note_l')}</label><input class="fld" id="note" value="${esc(S.note)}" placeholder="${t('note_ph')}" autocomplete="off"><button class="cta" data-act="send">${t('send',eur(cartT()))}</button>`}
+  else if(!mine().length)h+=`<p class="mut">${t('nothing')}</p><button class="cta" data-act="scr" data-v="carta">${t('see_menu')}</button>`;
+  else if(!S.paid)h+=`<button class="cta" data-act="scr" data-v="carta" style="margin-top:0">${t('more')}</button>`;
+  else h+=`<p class="mut">${t('paid_note')}</p>`;
+  h+=mine().slice().reverse().map(o=>`<div class="trk"><header><b>${t('order_n',o.id.toUpperCase())}</b><small>${agoL(o.t)} · ${t('served_of',o.it.filter(x=>x[3]==='servido').length,o.it.length)}</small></header><ul class="its">${o.it.map(([id,q,,x])=>`<li><span>${q}× ${dn(id)}</span><em class="p-${x}">${x==='servido'?t('st_s'):x==='listo'?t('st_w'):o.st==='nuevo'?t('st_r'):t('st_k')}</em></li>`).join('')}</ul></div>`).join('');
+  return h+'</div>'},
+ asis(){let h='<div class="chat">'+S.chat.map(m=>{const ids=(m.ids||[]).filter(id=>M[id]&&S.av[id]);return `<div class="msg ${m.r}"><p>${esc(m.x)}</p>${ids.length?`<div class="sug">${ids.map(id=>`<div class="sg"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${dn(id)}<b>${eur(S.pr[id])}</b></span><button class="add" data-act="add" data-id="${id}" aria-label="+ ${dn(id)}">+</button></div>`).join('')}</div>`:''}</div>`}).join('');
+  if(S.typing)h+='<div class="msg a"><p class="dots"><i></i><i></i><i></i></p></div>';
+  h+='</div>';if(S.chat.length<=1&&!S.typing)h+='<div class="chips">'+tv('chips').map(c=>`<button class="chip" data-act="chip" data-v="${esc(c)}">${esc(c)}</button>`).join('')+'</div>';return h},
+ cuenta(){if(S.paid){const p=S.paid;return `<div class="done"><div class="okc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>${p.tot>0?`<h3>${t('paid_t')}</h3><p>${t('with_m',eur(p.tot),p.met)}${p.n?' · '+t('split_by',p.n):''}</p><div class="club"><b>${t('pts_p',p.pts)}</b><span>${t('pts_h',S.pts,club())}</span></div>`:`<h3>${t('closed')}</h3><p>${t('house_t')}</p>`}${afterPay()}</div>`}
+  if(!mine().length)return `<div class="sec"><h3 class="st">${t('bill_t')}</h3><p class="mut">${t('bill_e')}</p><button class="cta" data-act="scr" data-v="carta">${t('see_menu')}</button></div>`;
+  const b=bill(),sp=S.split;
+  let h=`<div class="sec"><h3 class="st">${t('bill_t')}</h3><p class="mut">${nm()} · ${t('table')}</p><div class="bill">${Object.entries(b.agg).map(([id,x])=>{const pl=sp&&sp.mode==='items'?sp.paidIds.includes(id):false,sel=sp&&sp.mode==='items'&&sp.sel.includes(id);
+   return sp&&sp.mode==='items'?`<button class="brw pick${sel?' on':''}${pl?' done':''}" data-act="pick" data-v="${id}" ${pl?'disabled':''}><span>${x.q}× ${dn(id)}</span><b>${pl?t('line_paid'):eur(lineAmt(b,id))}</b></button>`:`<div class="brw"><span>${x.q}× ${dn(id)}</span><b>${eur(x.t)}</b></div>`}).join('')}${b.disc&&!(sp&&sp.mode==='items')?`<div class="brw gf"><span>${t('gift_line',ord(S.cli.v),dn(b.g))}</span><b>−${eur(b.disc)}</b></div>`:''}${sp&&sp.mode==='items'?'':`<div class="brw"><span>${t('subtotal')}</span><b>${eur(b.sub-b.disc)}</b></div>`}</div>`;
+  if(!sp||!sp.paid)h+=`<p class="nl">${t('tip_l')}</p><div class="tips">${[0,5,10].map(x=>`<button class="chip ${S.tip===x?'on':''}" data-act="tip" data-v="${x}">${x?x+' %':t('no_tip')}</button>`).join('')}</div>`;
+  h+=`<div class="brw tot"><span>${t('total')}</span><b>${eur(b.tot)}</b></div>${upDessert()}<div class="club"><b>${club()}</b><span>${t('club_pts',S.pts,b.pts)}</span></div>`;
+  if(b.tot<=0)return h+`<button class="cta" data-act="met" data-v="${EN()?'on the house':'invitación de la casa'}">${t('house')}</button></div>`;
+  if(!sp)return h+`<button class="cta" data-act="pay">${t('pay_all',eur(b.tot))}</button><button class="cta2" data-act="split" data-v="eq">${t('split')}</button><p class="fine">${t('methods')}</p></div>`;
+  const left=r2(b.tot-sp.paid);
+  h+=`<div class="spl"><div class="tips"><button class="chip ${sp.mode==='eq'?'on':''}" data-act="split" data-v="eq" ${sp.paid?'disabled':''}>${t('split_eq')}</button><button class="chip ${sp.mode==='items'?'on':''}" data-act="split" data-v="items" ${sp.paid?'disabled':''}>${t('split_it')}</button></div>`;
+  if(sp.paid)h+=`<div class="prog"><i style="width:${Math.min(100,sp.paid/b.tot*100)}%"></i></div><p class="fine">${t('paid_sf',eur(sp.paid),eur(b.tot))}</p>`;
+  if(sp.mode==='eq'){const part=r2(Math.min(left,b.tot/sp.n));h+=`<div class="ppl"><span>${t('we_are')}</span><div class="stp"><button data-act="ppl" data-v="-1" aria-label="−" ${sp.paid?'disabled':''}>−</button><span>${sp.n}</span><button data-act="ppl" data-v="1" aria-label="+" ${sp.paid?'disabled':''}>+</button></div><b>${t('each')}: ${eur(b.tot/sp.n)}</b></div><button class="cta" data-act="paypart" data-v="${part}">${t('pay_part',eur(part))}</button>`}
+  else{const sum=r2(sp.sel.reduce((a,id)=>a+lineAmt(b,id),0)),rest=Object.keys(b.agg).filter(id=>!sp.paidIds.includes(id)),last=rest.length&&rest.every(id=>sp.sel.includes(id)),amt=last?left:Math.min(sum,left);
+   h+=`<p class="fine" style="text-align:left">${t('pick')}</p><button class="cta" data-act="paypart" data-v="${amt}" ${sum?'':'disabled'}>${t('pay_sel',eur(amt))}</button>`}
+  if(!sp.paid)h+=`<button class="lnk" data-act="split" data-v="off">${t('back_all')}</button>`;
+  return h+`</div><p class="fine">${t('methods')}</p></div>`},
+ resena(){const r=S.rv;if(r.sent)return `<div class="done"><div class="okc"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff">${STARP}</svg></div><h3>${t('thx_t')}</h3><p>${t('thx_p',r.s)}</p>${nextBtns()}</div>`;
+  return `<div class="sec" style="text-align:center"><h3 class="st">${t('rv_t')}</h3><p class="mut">${t('rv_p')}</p><div class="stars">${[1,2,3,4,5].map(n=>`<button class="star ${n<=r.s?'on':''}" data-act="star" data-v="${n}" aria-label="${t('stars',n)}">${STAR}</button>`).join('')}</div><div class="rtags">${tv('rtags').map((x,i)=>`<button class="chip ${r.tg.includes(i)?'on':''}" data-act="rtag" data-v="${i}">${x}</button>`).join('')}</div><button class="cta" data-act="review" ${r.s?'':'disabled'}>${t('publish')}</button></div>`}
+};
+/* Sugerencias para vender más, sin molestar: una vez la bebida y una vez el postre */
+function upDrink(){const r=S.rec,d=r.drink;if(!r.up||S.up.show!=='drink'||!S.av[d]||S.paid)return '';const pair=S.up.main||r.pair;
+ return `<div class="ups"><div class="art sm t-Bebidas">${art(M[d].a)}</div><p>${t(U()?'up_ds':'up_d',lc(dn(d)),lc(dn(pair)))}</p><div class="upa"><button class="chip on" data-act="upyes" data-v="${d}">${t('add_x',eur(S.pr[d]))}</button><button class="chip" data-act="upno">${t('no_th')}</button></div></div>`}
+function upDessert(){const r=S.rec,d=r.dessert;if(!r.up||S.up.dessert||S.paid||(S.split&&S.split.paid)||!S.av[d]||mine().some(o=>o.it.some(x=>M[x[0]].c==='Postres')))return '';
+ return `<div class="ups"><div class="art sm t-Postres">${art(M[d].a)}</div><p><b>${t('up_p')}</b></p><div class="upa"><button class="chip on" data-act="updes" data-v="${d}">${t('up_po',dn(d),eur(S.pr[d]))}</button><button class="chip" data-act="upno2">${t('no_th')}</button></div></div>`}
+function banner(){const c=S.cli,g=gift(c.v);
+ if(S.paid)return `<div class="vb"><i class="nap n${stage()||4}"></i><span>${t('b_paid')}</span></div>`;
+ if(c.v===1&&c.first===null)return `<div class="vb vq"><span><b>${t('b_first',sh())}</b></span><div class="vba"><button class="chip" data-act="first" data-v="1">${t('yes_first')}</button><button class="chip" data-act="first" data-v="0">${t('been')}</button></div></div>`;
+ if(c.v===1&&c.first)return `<div class="vb"><i class="nap n1"></i><span>${t('b_welcome')}</span></div>`;
+ if(g){const has=S.cart[g]||mine().some(o=>o.it.some(x=>x[0]===g));return `<div class="vb"><i class="nap n${c.v}"></i><span>${t('b_again',ord(c.v),dn(g))}${S.av[g]?'':t('sold')}.</span>${S.av[g]&&!has?`<button class="chip on" data-act="gift">${t('ask_gift')}</button>`:''}</div>`}
+ if(c.v>=4)return `<div class="vb"><i class="nap n4"></i><span>${t('b_reg',sh())}</span></div>`;
+ return ''}
+const stp=(id,q)=>`<div class="stp"><button data-act="dec" data-id="${id}" aria-label="−">−</button><span>${q}</span><button data-act="add" data-id="${id}" aria-label="+">+</button></div>`;
+function nextBtns(){const c=S.cli;return (c.saved?`<button class="cta" data-act="again" data-v="vuelve">${t('back_day',c.v>=3?t('regular'):t('visit_n',ord(c.v+1)))}</button>`:'')+`<button class="lnk" data-act="again" data-v="nuevo">${t('new_cli')}</button>`}
+function afterPay(){const c=S.cli,nv=c.v+1,g=gift(nv);let h='';
+ if(getsCard()&&g)h+=`<div class="gift"><div class="art sm t-${M[g].c}">${art(M[g].a)}</div><div><small>${t('gift_for',ord(nv))}</small><b>${t('gift_free',dn(g))}</b><span>${t('valid',until())}</span></div></div>`+(c.saved?'':`<label class="wa"><input type="checkbox" id="wa" ${c.wa?'checked':''}> ${t('remind')}</label><button class="cta" data-act="save">${t('save')}</button>`);
+ else if(c.v>=3)h+=`<div class="fijo"><b>${c.v===3?t('fijo_t'):t('fijo_2')}</b>${t('fijo_p',club())}</div>`;
+ const saved=c.saved||!getsCard();
+ h+=`<button class="${saved?'cta':'cta2'}" data-act="scr" data-v="resena">${t('rate')}</button>`;
+ if(saved)h+=nextBtns();else h+=`<button class="lnk" data-act="again" data-v="nuevo">${t('new_cli')}</button>`;
+ return h}
+function sheet(){if(!S.sheet)return '';let h='';
+ if(S.sheet==='call')h=`<h4>${t('call_t')}</h4>`+tv('calls').map(([k,x,s])=>`<button class="opt" data-act="callk" data-v="${k}">${ico('call')}<span>${x}${s?`<small>${s}</small>`:''}</span></button>`).join('');
+ if(S.sheet==='pay')h=`<h4>${t('pay_t',eur(S.payAmt))}</h4>`+[t('card'),'Apple Pay','Google Pay','Bizum'].map(m=>`<button class="opt" data-act="met" data-v="${m}">${ico('cuenta')}<span>${m}</span></button>`).join('')+`<p class="fine">${t('sim')}</p>`;
+ if(S.sheet==='proc')return `<div class="ov"></div><div class="sh" style="text-align:center"><div class="spin"></div><h4>${t('proc')}</h4></div>`;
+ return `<button class="ov" data-act="close" aria-label="×"></button><div class="sh">${h}</div>`}
+function phone(){const el=$('#phone'),old=el.querySelector('.scr'),same=el.dataset.s===S.scr,top=old?old.scrollTop:0,qi=$('#q'),qv=qi?qi.value:'',qf=qi&&document.activeElement===qi;
+ const d=new Date(),clk=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ let h=`<div class="sb"><b id="clk">${clk}</b><svg width="54" height="12" viewBox="0 0 54 12" aria-hidden="true"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y=".5" width="3" height="11.5" rx="1"/><rect x="26.5" y="1" width="23" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="28.5" y="3" width="16" height="6" rx="1.5"/><rect x="51" y="4" width="2" height="4" rx="1"/></svg></div>`;
+ if(S.scr==='qr')h+=`<div class="qrs"><p class="qk">${t('table')}</p><div class="qrb">${QRSVG}<i class="scan"></i></div><h3>${t('qr_h')}</h3><p>${t('qr_p',nm())}</p></div>`;
+ else{const n=cartN();h+=`<div class="ah"><div class="lg">${ini()}</div><div class="an"><b>${nm()}</b><small>${t('mesa')}</small></div><button class="lng" data-act="lang" aria-label="${EN()?'Ver en español':'View in English'}">${EN()?'ES':'EN'}</button><span class="pts">${S.pts} pts</span></div><p class="nodl"><i></i>${t('nodl')}</p><div class="scr">${(V[S.scr]||V.carta)()}</div>`;
+  if(S.scr==='asis')h+=`<form class="ask" id="askf"><input id="q" placeholder="${t('ask_ph')}" autocomplete="off" aria-label="${t('ask_ph')}"><button aria-label="${t('ask_send')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
+  h+='<nav class="nav">'+['carta','pedido','asis','call','cuenta'].map((k,i)=>`<button class="${S.scr===k||(k==='cuenta'&&S.scr==='resena')||(k==='call'&&S.sheet==='call')?'on':''}" data-act="${k==='call'?'call':'scr'}" data-v="${k}">${ico(k)}<span>${tv('nav')[i]}</span>${k==='pedido'&&n?`<em>${n}</em>`:''}</button>`).join('')+'</nav>'}
+ el.innerHTML=h+sheet();el.dataset.s=S.scr;
+ const sc=el.querySelector('.scr');if(sc){if(S.scr==='asis')sc.scrollTop=sc.scrollHeight;else if(same)sc.scrollTop=top}
+ const nq=$('#q');if(nq){nq.value=qv;if(qf)nq.focus({preventScroll:true})}
+ const cap=$('#cap');if(cap)cap.textContent='Móvil del cliente · Mesa 7 · '+bizName()+' (ejemplo)'}
+let pt;function ptoast(m){const e=$('#pt');e.textContent=m;e.classList.add('show');clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('show'),2400)}
+let gt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(gt);gt=setTimeout(()=>e.classList.remove('show'),2800)}
+
+/* ---------- cocina, sala y gestión (en español: es lo que ve el equipo) ---------- */
+const PASES=[['Tapas','Entrantes'],['Raciones','Principales'],['Postres','Postres'],['Bebidas','Bebidas · las sirve sala']];
+const isBar=id=>M[id].c==='Bebidas';
+const lines=(o,ix)=>ix.map(i=>o.it[i][1]+'× '+M[o.it[i][0]].n).join(', ');
+const linesL=(o,ix)=>ix.map(i=>o.it[i][1]+'× '+dn(o.it[i][0])).join(', ');
+const done=o=>o.it.every(x=>x[3]==='servido');
+function kitchen(){const act=S.orders.filter(o=>!done(o)&&o.it.some(x=>!isBar(x[0])&&x[3]!=='servido')).sort((a,b)=>a.t-b.t);
+ $('#kc').textContent=act.length?act.length+(act.length>1?' mesas en marcha':' mesa en marcha'):'Sin pedidos';
+ $('#kds').innerHTML=act.map(o=>{const kit=o.it.filter(x=>!isBar(x[0])),cola=kit.filter(x=>x[3]==='cola').length,sv=o.it.filter(x=>x[3]==='servido').length,al=o.al||[];
+  const st=o.st==='nuevo'?'nuevo':cola?'prep':'listo',late=Date.now()-o.t>12*60000&&cola,lbl={nuevo:'Nuevo',prep:'En marcha',listo:'Todo hecho'}[st];
+  const g=PASES.map(([c,l])=>{const ix=o.it.map((x,i)=>i).filter(i=>M[o.it[i][0]].c===c);if(!ix.length)return '';const bar=c==='Bebidas',pend=ix.filter(i=>o.it[i][3]==='cola').length;
+   return `<div class="pg"><p class="pgh"><span>${l}</span>${!bar&&pend>1?`<button class="lk" data-act="kpase" data-id="${o.id}" data-v="${c}">Pase listo</button>`:''}</p><ul>${ix.map(i=>{const[id,q,,x]=o.it[i],hit=M[id].al.filter(a=>al.includes(a));
+    const r=bar?`<i>${x==='servido'?'Servido':'Pendiente'}</i>`:x==='cola'?`<button class="lk" data-act="kit" data-id="${o.id}" data-v="${i}" aria-label="${M[id].n} listo">Listo</button>`:x==='listo'?'<i class="ok">Para servir</i>':'<i>Servido</i>';
+    return `<li class="it-${x}"><span><b>${q}×</b> ${M[id].n}${o.m===7&&gift(S.cli.v)===id?' <em>· regalo de su '+S.cli.v+'ª visita</em>':''}${hit.length?` <em class="kal">· lleva ${hit.join(', ').toLowerCase()}</em>`:''}</span>${r}</li>`}).join('')}</ul></div>`}).join('');
+  const b=st==='nuevo'?`<button class="btn sm" data-act="kst" data-id="${o.id}">Empezar</button>`:st==='listo'?'<p class="wt">Todo hecho · lo está sirviendo sala</p>':'';
+  return `<article class="tk s-${st}${o.fresh?' new':''}${late?' late':''}"><header><b>Mesa ${o.m}</b><span>${ago(o.t)}</span></header>${al.length?`<p class="kalg">Alergia: ${al.join(', ')}</p>`:''}<p class="ch">${o.ch}${o.lang==='en'?' · cliente en inglés':''} · ${lbl} · ${sv} de ${o.it.length} servidos</p>${g}${o.nt?`<p class="nt">Nota: ${esc(o.nt)}</p>`:''}${b}</article>`}).join('')||'<p class="empty">Cocina al día. Los pedidos de la carta QR aparecen aquí al momento.</p>'}
+const AK={camarero:['Llama al camarero','var(--rd)'],cuenta:['Pide la cuenta','var(--rd)'],pan:['Pide pan, cubiertos o servilletas','var(--am)'],alergia:['Quiere consultar una alergia','var(--rd)'],listo:['Listo para servir','var(--ok)'],bebidas:['Bebidas para servir','#39D8F0'],pagado:['Ha pagado desde el móvil','var(--br)'],primera:['Primera visita: que pase el encargado a saludar','#E5484D'],vuelve:['Vuelve: que pase el encargado','#F5A524']};
+const TS={libre:['Libre','#4A4275'],carta:['Viendo la carta','var(--bl)'],pidiendo:['Pidiendo','var(--br)'],cocina:['En cocina','var(--am)'],servir:['Para servir','var(--ok)'],comiendo:['Comiendo','#6b7286'],llama:['Llama','var(--rd)'],cuenta:['Pide la cuenta','var(--rd)'],pagada:['Pagada','var(--ok)']};
+function tstat(m){const al=S.alerts.filter(a=>a.m===m&&!['pagado','listo','bebidas','primera','vuelve'].includes(a.k)),os=S.orders.filter(o=>o.m===m),its=os.flatMap(o=>o.it);
+ if(al.some(a=>a.k==='cuenta'))return 'cuenta';if(al.length)return 'llama';
+ if(its.some(x=>x[3]==='listo'))return 'servir';if(its.some(x=>x[3]==='cola'))return 'cocina';
+ if(m===7){if(S.paid)return 'pagada';if(os.length)return 'comiendo';return cartN()?'pidiendo':'carta'}
+ return os.length?'comiendo':S.base[m]||'libre'}
+function sala(){$('#floor').innerHTML=[1,2,3,4,5,6,7,8].map(m=>{const s=tstat(m),[l,c]=TS[s];const k=m===7?stage():S.marks[m]||0,nap=k&&s!=='libre'?`<i class="nap n${k}" title="${k>=4?'Cliente fijo':k+'ª visita'}">${k>=4?'★':k}</i>`:'';return `<div class="tb${m===7?' me':''}${s==='llama'||s==='cuenta'?' pulse':''}" style="--c:${c}">${nap}<span class="tn">${m}</span><span class="tl">${l}</span></div>`}).join('');
+ $('#alerts').innerHTML=S.alerts.map(a=>{const[x,c]=AK[a.k];const bt=a.k==='listo'||a.k==='bebidas'?'Servido':a.k==='pagado'?'Visto':a.k==='primera'||a.k==='vuelve'?'Saludado':'Atendido';return `<div class="ali" style="--c:${c}"><span class="dot"></span><div><b>Mesa ${a.m} · ${x}</b><small>${a.x?esc(a.x)+' · ':''}${ago(a.t)}</small></div><button class="btn sm" data-act="done" data-id="${a.id}">${bt}</button></div>`}).join('')||'<p class="empty">Sin avisos pendientes.</p>'}
+const opt=(list,sel,none)=>(none?`<option value=""${sel?'':' selected'}>${none}</option>`:'')+list.map(d=>`<option value="${d.id}"${d.id===sel?' selected':''}>${d.n}</option>`).join('');
+function admin(){const k=S.kpi;
+ $('#kpis').innerHTML=`<div class="kp"><small>Ventas de hoy</small><b>${eur(k.v)}</b><span>${k.n} mesas cobradas</span></div><div class="kp"><small>Ticket medio</small><b>${eur(k.v/k.n)}</b><span>por mesa</span></div><div class="kp"><small>Valoración en Google</small><b>${k.r.toFixed(1).replace('.',',')} de 5</b><span>${k.rn} reseñas</span></div><div class="kp"><small>Club de clientes</small><b>${k.soc} socios</b><span>suman puntos al pagar</span></div>`;
+ /* resumen que le llegaría al dueño por WhatsApp al cerrar */
+ const cnt={};S.orders.forEach(o=>o.it.forEach(([id,q])=>{if(!isBar(id))cnt[id]=(cnt[id]||0)+q}));const topId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||S.rec.star;
+ const off=MENU.filter(d=>!S.av[d.id]).map(d=>lc(d.n)),h0=S.hist[0];
+ $('#sumw').innerHTML=`<div class="wab day"><small>Te llega cada noche al cerrar, por WhatsApp (ejemplo)</small><p>Resumen de hoy en ${nm()}: ${eur(k.v)} en ${k.n} mesas, ticket medio de ${eur(k.v/k.n)}. Lo más pedido: ${esc(lc(M[topId].n))}. Google: ${k.r.toFixed(1).replace('.',',')} de 5 con ${k.rn} reseñas. El asistente vendió ${eur(k.upv)} extra con sus sugerencias.${h0?` Ojo: el precio de «${esc(lc(h0.n))}» ha subido un ${pct(h0.to/h0.f-1)}${h0.ok?' y ya has ajustado los precios':''}.`:''}${off.length?` Agotado hoy: ${esc(off.join(', '))}.`:''}</p></div>`;
+ let h='';const s=S.sup;
+ if(s){const avg=f=>s.rows.reduce((a,r)=>a+r[f],0)/s.rows.length;
+  h=`<div class="sup${s.ok?' ok':''}" id="supc"><p class="sl">${s.ok?'Precios actualizados':'Tu proveedor ha subido un precio'}</p><h3>${s.n}</h3><p class="sp">${eur(s.f)} → ${eur(s.to)}/${s.u} <b>+${pct(s.to/s.f-1)}</b></p><p class="sv">${s.pv} · factura de hoy (ejemplo)</p>
+  <div class="tw"><table><thead><tr><th>${s.rows.length} ${s.rows.length===1?'plato lo lleva':'platos lo llevan'}</th><th class="n">Ahora</th><th class="n">Propuesto</th><th class="n">Margen</th></tr></thead><tbody>${s.rows.map(r=>`<tr><td>${M[r.id].n}</td><td class="n">${eur(r.p)}</td><td class="n up">${eur(r.np)}</td><td class="n">${pct(r.m0)}</td></tr>`).join('')}</tbody></table></div>
+  ${s.ok?'<div class="sync"><span>✓ Carta QR</span><span>✓ Comandero</span><span>✓ Caja</span><span>✓ Para llevar</span></div><div class="sa"><button class="btn sm" data-act="supclose">Cerrar aviso</button></div>':`<p class="hint">Si mantienes los precios, el margen de estos platos baja de media del ${pct(avg('m0'))} al ${pct(avg('m1'))}.</p><div class="sa"><button class="btn pri" data-act="apply">Aplicar precios nuevos</button><button class="btn" data-act="keep">Mantener precios</button></div>`}</div>`}
+ else h=`<div class="calm"><p>Sin avisos de proveedores. En cuanto una factura traiga una subida, te avisamos con los platos afectados.</p><button class="btn sm" data-act="supsim">Simular factura de proveedor</button></div>`;
+ if(S.hist.length)h+='<ul class="hist">'+S.hist.slice(0,3).map(x=>`<li>${x.n}: ${eur(x.f)} → ${eur(x.to)}/${x.u} · ${x.ok?x.k+(x.k===1?' plato actualizado':' platos actualizados'):'precios mantenidos'}</li>`).join('')+'</ul>';
+ $('#supw').innerHTML=h;
+ const f=S.funnel,P=S.plan,food=MENU.filter(d=>d.c!=='Bebidas'),drinks=MENU.filter(d=>d.c==='Bebidas'),des=MENU.filter(d=>d.c==='Postres');
+ $('#planw').innerHTML=`<div class="plan" id="planc"><h3><i class="nap n1"></i>Plan de 3 visitas</h3><p class="pp">La servilleta roja, en digital: marca a quien viene por primera vez, le da un motivo para volver y te dice cuántos repiten. Datos de ejemplo de este mes.</p>
+ <div class="fun">${[['Primera visita',f.v1,'#E5484D'],['Volvieron una 2ª vez',f.v2,'#F5A524'],['Vinieron una 3ª vez',f.v3,'#2FBF71'],['Clientes fijos',f.fijo,'#7865FF']].map(([l,n,c],i)=>`<div class="fr"><span>${l}</span><div class="fb"><i style="width:${Math.max(3,n/f.v1*100).toFixed(1)}%;background:${c}"></i></div><b>${n}</b><em>${i?pct(n/f.v1):''}</em></div>`).join('')}</div>
+ <div class="pcfg"><label><span>Regalo para volver la 2ª vez</span><select id="r2">${opt(food,P.r2)}</select></label><label><span>Regalo de la 3ª visita</span><select id="r3">${opt(food,P.r3)}</select></label>
+ <div class="avr"><span>Avisar al encargado cuando alguien viene por primera vez</span><button class="sw${P.saludo?' on':''}" role="switch" aria-checked="${P.saludo}" aria-label="Avisar al encargado" data-act="psw" data-v="saludo"><i></i></button></div>
+ <div class="avr"><span>Recordatorio por WhatsApp si no vuelve en 10 días (solo si lo acepta)</span><button class="sw${P.wa?' on':''}" role="switch" aria-checked="${P.wa}" aria-label="Recordatorio por WhatsApp" data-act="psw" data-v="wa"><i></i></button></div></div>
+ ${P.wa?`<div class="wab"><small>Así le llegaría por WhatsApp</small><p>Hola, en ${nm()} te guardamos un regalo para tu próxima visita: ${esc(lc(M[P.r2].n))} gratis. Tu vale es válido hasta el ${new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long'}).format(new Date(Date.now()+30*864e5))}. ¡Te esperamos!</p></div>`:''}</div>`;
+ const R=S.rec;
+ $('#recw').innerHTML=`<div class="plan" id="recc"><h3>Tu asistente</h3><p class="pp">Tú decides qué recomienda y cómo habla. Cambia algo y pregúntale en el móvil: lo sigue al momento. Nunca recomienda lo que está agotado.</p>
+ <div class="pcfg"><label><span>Plato estrella</span><select id="rec-star">${opt(food,R.star)}</select></label><label><span>Hoy recomienda especialmente</span><select id="rec-push">${opt(food,R.push,'Nada en especial')}</select></label>
+ <label><span>Bebida de la casa</span><select id="rec-drink">${opt(drinks,R.drink)}</select></label><label><span>Va muy bien con</span><select id="rec-pair">${opt(food,R.pair)}</select></label>
+ <label><span>Postre que ofrece antes de pagar</span><select id="rec-dessert">${opt(des,R.dessert)}</select></label><label><span>No recomendar nunca</span><select id="rec-never">${opt(MENU,R.never,'Ninguno')}</select></label>
+ <label><span>Cómo habla</span><select id="rec-tone"><option value="tu"${R.tone==='tu'?' selected':''}>Cercano, de tú</option><option value="usted"${R.tone==='usted'?' selected':''}>Formal, de usted</option></select></label>
+ <div class="avr"><span>Sugerir la bebida y el postre en el móvil</span><button class="sw${R.up?' on':''}" role="switch" aria-checked="${R.up}" aria-label="Sugerencias" data-act="rsw"><i></i></button></div></div>
+ <p class="upk">Sugerencias aceptadas hoy: <b>${k.up}</b> · <b>+${eur(k.upv)}</b> en ventas extra (datos de ejemplo)</p></div>`;
+ $('#avl').innerHTML=CATS.map(c=>`<div><h4>${TY.cats[c][0]}</h4>${MENU.filter(d=>d.c===c).map(d=>`<div class="avr${S.av[d.id]?'':' off'}"><span>${d.n}</span><b class="pz${S.old[d.id]?' chg':''}">${eur(S.pr[d.id])}</b><button class="sw${S.av[d.id]?' on':''}" role="switch" aria-checked="${S.av[d.id]}" aria-label="${d.n} disponible" data-act="av" data-id="${d.id}"><i></i></button></div>`).join('')}</div>`).join('')}
+function tabs(){document.querySelectorAll('.tab').forEach(b=>{const v=b.dataset.v,n=S.bd[v]||0,i=b.querySelector('i');b.classList.toggle('on',S.view===v);i.textContent=n;i.hidden=!n})}
+function all(){phone();kitchen();sala();admin();tabs();tourUI()}
+function setView(v){S.view=v;document.body.dataset.view=v;S.bd[v]=0;tabs()}
+function bump(p){const el=$('#p-'+p);if(getComputedStyle(el).display==='none'){S.bd[p]++;tabs()}}
+
+/* ---------- acciones ---------- */
+function addAlert(m,k,ref,x,ix){S.alerts.unshift({id:'a'+(++S.seq),m,k,ref,x,ix,t:Date.now()});bump('sala')}
+function mkOrder(m,ch,entries,nt,al,lang){const o={id:'p'+(++S.seq),m,ch,it:entries.map(([id,q])=>[id,q,S.pr[id],isBar(id)?'listo':'cola']),t:Date.now(),st:'nuevo',nt:nt||'',al:al||[],lang:lang||'es',fresh:true};S.orders.push(o);
+ const bar=o.it.map((x,i)=>i).filter(i=>isBar(o.it[i][0]));if(bar.length)addAlert(m,'bebidas',o.id,lines(o,bar),bar);
+ if(o.it.some(x=>x[3]==='cola'))bump('cocina');setTimeout(()=>{o.fresh=false;kitchen()},3500);return o}
+function markReady(o,ix){ix=ix.filter(i=>o.it[i]&&o.it[i][3]==='cola');if(!ix.length)return;ix.forEach(i=>{o.it[i][3]='listo'});o.st='prep';
+ addAlert(o.m,'listo',o.id,lines(o,ix),ix);if(o.m===7)ptoast(t('k_out',linesL(o,ix)));toast('Mesa '+o.m+' · listo para servir: '+lines(o,ix));all()}
+const pase=(o,c)=>o.it.map((x,i)=>i).filter(i=>M[o.it[i][0]].c===c&&o.it[i][3]==='cola');
+function sendOrder(){const it=Object.entries(S.cart).filter(([id])=>S.av[id]);if(!it.length){ptoast(t('need'));return}
+ if(S.paid){ptoast(t('blocked'));return}
+ mkOrder(7,'Carta QR',it,S.note.trim(),S.alg.slice(),S.lang);S.cart={};S.note='';S.up.show=null;all();ptoast(S.alg.length?t('alg_ok',S.alg.map(an).join(', ').toLowerCase()):t('sent'));toast('Nuevo pedido · Mesa 7 por carta QR'+(S.alg.length?' · alergia: '+S.alg.join(', '):''))}
+function finishPay(met){const b=bill();if(S.cli.v>=3)S.cli.saved=true;S.paid={tot:b.tot,pts:b.pts,met,n:S.split&&S.split.mode==='eq'&&S.split.paid?S.split.n:0};S.pts+=b.pts;S.kpi.v=r2(S.kpi.v+b.tot);S.kpi.n++;S.sheet=null;S.scr='cuenta';S.split=null;addAlert(7,'pagado',null,eur(b.tot)+' con '+met);toast('Mesa 7 ha pagado '+eur(b.tot)+' desde el móvil');all()}
+/* pago de una parte (cuenta dividida): cuando no queda nada, se cierra la cuenta */
+function payPart(met){const b=bill(),sp=S.split,amt=S.payAmt;if(!sp){finishPay(met);return}
+ sp.paid=r2(sp.paid+amt);if(sp.mode==='items'){sp.paidIds=sp.paidIds.concat(sp.sel);sp.sel=[]}
+ if(b.tot-sp.paid<=.009){finishPay(met);return}
+ S.sheet=null;phone();ptoast(t('part_ok',eur(r2(b.tot-sp.paid))));toast('Mesa 7 · ha pagado su parte: '+eur(amt))}
+function newVisit(kind){const back=kind==='vuelve'&&S.cli.saved;S.cart={};S.note='';S.orders=S.orders.filter(o=>o.m!==7);S.alerts=S.alerts.filter(a=>a.m!==7);S.paid=null;S.rv={s:0,tg:[],sent:false};S.tip=0;S.old={};S.sheet=null;S.cat='Tapas';S.split=null;S.alg=[];S.up={drink:false,dessert:false,show:null};
+ if(back){const c=S.cli,v=c.v+1,g=gift(v),f=S.funnel;S.cli={v,first:false,saved:v>=3,wa:c.wa};if(v===2)f.v2++;else if(v===3)f.v3++;else if(v===4)f.fijo++;
+  addAlert(7,'vuelve',null,v>=4?'Cliente fijo: trátalo como de casa':v+'ª visita · trae su vale: '+M[g].n);toast('Mesa 7 · '+(v>=4?'vuelve un cliente fijo':'vuelve en su '+v+'ª visita'))}
+ else{S.cli={v:1,first:null,saved:false,wa:true};S.lang='es'}
+ S.chat=greet();S.scr='qr';all();setTimeout(()=>{if(S.scr==='qr'){S.scr='carta';phone()}},1600)}
+function setFirst(yes){S.cli.first=yes;if(yes){S.funnel.v1++;if(S.plan.saludo){addAlert(7,'primera');toast('Mesa 7 · primera visita')}}all();ptoast(yes?t('wel'):t('wel2'))}
+function setAv(id,on){S.av[id]=on;if(!on)delete S.cart[id];all();toast(on?M[id].n+' vuelve a la carta':M[id].n+' agotado: ya no aparece en la carta')}
+function trigger(g){const e=g?SUP.find(x=>x.g===g):SUP[S.supI++%SUP.length],f=S.ing[e.g],to=Math.round(f*(1+e.pc)*20)/20,dl=to-f;
+ const rows=MENU.filter(d=>d.u&&d.u[e.g]).map(d=>{const k=S.ck[d.id],nk=k+d.u[e.g]*dl,p=S.pr[d.id],np=r2(Math.max(p+.1,Math.ceil(p*nk/k*10-1e-9)/10));return{id:d.id,p,np,nk,m0:1-k/p,m1:1-nk/p}});
+ S.sup={g:e.g,n:e.n,u:e.u,pv:e.pv,f,to,rows,ok:false};bump('gestion');toast('Aviso: '+e.n+' sube un '+pct(to/f-1));admin()}
+function apply(){const s=S.sup;if(!s||s.ok)return;s.rows.forEach(r=>{S.old[r.id]=S.pr[r.id];S.pr[r.id]=r.np;S.ck[r.id]=r.nk});S.ing[s.g]=s.to;s.ok=true;S.hist.unshift({n:s.n,f:s.f,to:s.to,u:s.u,k:s.rows.length,ok:true});all();ptoast(t('prices'))}
+function keep(){const s=S.sup;if(!s)return;s.rows.forEach(r=>{S.ck[r.id]=r.nk});S.ing[s.g]=s.to;S.hist.unshift({n:s.n,f:s.f,to:s.to,u:s.u,k:0,ok:false});S.sup=null;admin()}
+function fake(){const busy=new Set(S.orders.filter(o=>!done(o)).map(o=>o.m)),free=[1,2,4,8].filter(m=>!busy.has(m)),m=free.length?free[Math.floor(Math.random()*free.length)]:2;
+ const av=MENU.filter(d=>S.av[d.id]),it=[];if(!av.length)return;while(it.length<Math.min(3,av.length)){const d=av[Math.floor(Math.random()*av.length)];if(!it.some(x=>x[0]===d.id))it.push([d.id,1+Math.floor(Math.random()*2)])}
+ mkOrder(m,'Comandero',it);kitchen();sala();toast('Nuevo pedido · Mesa '+m+' desde el comandero')}
+/* «Tu restaurante en la demo»: cambia el nombre y la carta, y empieza de cero */
+function setBiz(name,type){name=String(name||'').replace(/\s+/g,' ').trim().slice(0,32);useType(type);tok++;S=fresh({name:name||TY.name,type:TYPE});S.chat=greet();setView('cliente');all();toast('Demo montada para '+S.biz.name+' ('+TY.label.toLowerCase()+')')}
+
+/* ---------- asistente: respuestas preparadas a partir de la carta y de lo que decide el dueño ---------- */
+function local(q){const qq=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),has=(...w)=>w.some(x=>qq.includes(x));
+ const R=S.rec,bad=id=>id===R.never||M[id].al.some(a=>S.alg.includes(a));
+ const av=MENU.filter(d=>S.av[d.id]&&!bad(d.id)),food=av.filter(d=>d.c!=='Bebidas'),drinks=av.filter(d=>d.c==='Bebidas');
+ const top=arr=>arr.slice().sort((x,y)=>(y.id===R.push)-(x.id===R.push)||(y.id===R.star)-(x.id===R.star)||y.tg.includes('top')-x.tg.includes('top'));
+ const L=(es,ud,en)=>EN()?en:(U()?ud:es);
+ const fm=d=>`${dn(d.id)} (${eur(S.pr[d.id])})`;
+ const out=(intro,ds,end='')=>ds.length?{x:`${intro} ${joinL(ds.slice(0,3).map(fm))}.${end?' '+end:''}`,ids:ds.slice(0,3).map(d=>d.id)}:{x:L('Ahora mismo no tengo nada en carta que encaje con eso, pero el camarero te puede proponer alguna alternativa.','Ahora mismo no tengo nada en carta que encaje con eso, pero el camarero le puede proponer alguna alternativa.','I don’t have anything on the menu that fits right now, but the waiter can suggest an alternative.'),ids:[]};
+ const AW={gluten:'Gluten',celia:'Gluten',coeliac:'Gluten',celiac:'Gluten',lactos:'Lácteos',leche:'Lácteos',lacteo:'Lácteos',dairy:'Lácteos',milk:'Lácteos',lactose:'Lácteos',huevo:'Huevo',egg:'Huevo',pescado:'Pescado',fish:'Pescado',marisco:'Moluscos',molusc:'Moluscos',shellfish:'Moluscos','frutos secos':'Frutos secos',nuez:'Frutos secos',nueces:'Frutos secos',almendra:'Frutos secos',cacahuete:'Frutos secos',nuts:'Frutos secos',peanut:'Frutos secos',sesamo:'Sésamo',sesame:'Sésamo',soja:'Soja',soya:'Soja',sulfit:'Sulfitos',sulphite:'Sulfitos'};
+ const found=[...new Set(Object.keys(AW).filter(x=>new RegExp('(^|[^a-z])'+x).test(qq)).map(x=>AW[x]))];
+ if(found.length&&has('alerg','intoler','celia','coeliac','celiac','sin ','no puedo','no tomo','no como','allerg','free','can\'t','cannot','can’t','no ')){
+  found.forEach(a=>{if(!S.alg.includes(a))S.alg.push(a)});
+  const ok=top(food.filter(d=>!d.al.some(a=>S.alg.includes(a)))),al=found.map(an).join(', ').toLowerCase();
+  return out(L(`Apuntado: sin ${al}. Te recomiendo`,`Apuntado: sin ${al}. Le recomiendo`,`Noted: no ${al}. I’d recommend`),ok,L('Te aviso en los platos que lo llevan y cocina lo verá en tu pedido. Si es una alergia seria, díselo también al camarero.','Le aviso en los platos que lo llevan y cocina lo verá en su pedido. Si es una alergia seria, dígaselo también al camarero.','I’ll flag the dishes that contain it and the kitchen will see it on your order. If it’s a serious allergy, please tell your waiter too.'))}
+ if(has('alerg','intoler','allerg'))return{x:L('Dime a qué eres alérgico y te digo qué platos puedes tomar. En la carta cada plato lleva sus alérgenos indicados.','Dígame a qué es alérgico y le digo qué platos puede tomar. En la carta cada plato lleva sus alérgenos indicados.','Tell me what you’re allergic to and I’ll tell you which dishes you can have. Every dish on the menu shows its allergens.'),ids:[]};
+ if((qq.length<25&&has('hola','buenas','buenos dias','hello','hey'))||/^hi\b/.test(qq))return{x:L('¡Hola! ¿Te apetece algo para compartir, algo ligero o prefieres que te diga lo que más se pide?','Buenas. ¿Le apetece algo para compartir, algo ligero o prefiere que le diga lo que más se pide?','Hi! Would you like something to share, something light, or shall I tell you what’s most popular?'),ids:[]};
+ if(has('vegetar','vegan','sin carne','verdura','veggie','meat-free','meat free'))return out(L('Para ti van perfectos','Para usted van perfectos','These are perfect for you:'),top(food.filter(d=>d.tg.includes('veg'))),has('vegan')?L('Si eres vegano, pregúntame por los ingredientes de cada plato.','Si es vegano, pregúnteme por los ingredientes de cada plato.','If you’re vegan, ask me about the ingredients of each dish.'):'');
+ if(has('postre','dulce','dessert','sweet')){const pp=av.filter(d=>d.c==='Postres'),tp=pp.filter(d=>d.tg.includes('tipico'));
+  if(tp.length&&has('tipic','tierra','de aqui','local','typical'))return{x:L(`El postre típico de aquí: ${fm(tp[0])}. ${dd(tp[0].id)}.`,`El postre típico de aquí: ${fm(tp[0])}. ${dd(tp[0].id)}.`,`Our local dessert: ${fm(tp[0])}. ${dd(tp[0].id)}.`),ids:[tp[0].id]};
+  return out(L('De postre, la casa recomienda','De postre, la casa le recomienda','For dessert, we recommend'),pp.slice().sort((x,y)=>(y.id===R.dessert)-(x.id===R.dessert)))}
+ if(has('vino','tinto','wine','beber','bebida','drink','cerveza','beer','refresco','zumo','cafe','coffee','juice')){
+  const isW=has('vino','tinto','wine'),wine=drinks.find(d=>d.a==='wine'),hd=S.av[R.drink]&&!bad(R.drink)?M[R.drink]:drinks[0];
+  if(isW&&!wine)return hd?{x:L('Hoy no tenemos vino, lo siento. ¿Te apetece','Hoy no tenemos vino, lo siento. ¿Le apetece','We don’t have wine today, sorry. How about')+' '+fm(hd)+'?',ids:[hd.id]}:out('',[]);
+  const d=isW?wine:hd;if(!d)return out('',[]);const pair=M[R.pair],pok=S.av[pair.id]&&!bad(pair.id)&&pair.id!==d.id;
+  return{x:L(`Te recomiendo ${fm(d)}.`,`Le recomiendo ${fm(d)}.`,`I’d recommend ${fm(d)}.`)+(pok?L(` Va muy bien con ${lc(dn(pair.id))}.`,` Va muy bien con ${lc(dn(pair.id))}.`,` It goes really well with ${lc(dn(pair.id))}.`):''),ids:[d.id].concat(pok?[pair.id]:[])}}
+ if(has('tipic','tierra','de aqui','regional','local','typical'))return out(L('Lo más de aquí:','Lo más de aquí:','Our local specialities:'),av.filter(d=>d.tg.includes('tipico')));
+ if(has('compart','picar','entre dos','grupo','amigos','share','sharing'))return out(L('Para compartir, triunfan','Para compartir, triunfan','For sharing, people love'),top(food.filter(d=>d.tg.includes('compartir'))),L('Con tres platos, dos personas vais bien servidas.','Con tres platos, dos personas van bien servidas.','Three dishes are plenty for two.'));
+ if(has('pescado','marisco','salmon','del mar','fish','seafood'))return out(L('Si te apetece algo del mar:','Si le apetece algo del mar:','If you fancy something from the sea:'),top(food.filter(d=>d.tg.includes('pescado'))));
+ if(has('carne','meat'))return out(L('De carne te recomiendo','De carne le recomiendo','For meat lovers:'),top(food.filter(d=>d.tg.includes('carne'))));
+ if(has('barato','economic','precio','presupuesto','cheap','budget'))return out(L('Lo más económico y rico:','Lo más económico y rico:','Great value:'),food.slice().sort((x,y)=>S.pr[x.id]-S.pr[y.id]));
+ if(has('ligero','sano','dieta','light','healthy'))return out(L('Si buscas algo ligero:','Si busca algo ligero:','If you want something light:'),top(food.filter(d=>d.tg.includes('ligero'))));
+ if(has('picante','spicy'))return out(L('Con un toque picante:','Con un toque picante:','With a spicy kick:'),food.filter(d=>d.tg.includes('picante')));
+ /* por defecto: lo que el dueño quiere sacar hoy, su plato estrella y lo más pedido */
+ const p=R.push&&S.av[R.push]&&!bad(R.push)?M[R.push]:null,st=S.av[R.star]&&!bad(R.star)?M[R.star]:null;
+ const ids=[p,st,...top(food.filter(d=>d.tg.includes('top')&&d!==p&&d!==st))].filter((d,i,a)=>d&&a.indexOf(d)===i).slice(0,3);
+ if(p&&st&&p!==st)return{x:L(`Hoy te recomendamos especialmente ${fm(p)}. Y nuestro plato estrella es ${fm(st)}. ¿Te añado alguno al pedido?`,`Hoy le recomendamos especialmente ${fm(p)}. Y nuestro plato estrella es ${fm(st)}. ¿Le añado alguno a su pedido?`,`Today we especially recommend ${fm(p)}. And our house favourite is ${fm(st)}. Shall I add one to your order?`),ids:ids.map(d=>d.id)};
+ if(p){const more=ids.filter(d=>d!==p).slice(0,2);return{x:L(`Hoy te recomendamos especialmente ${fm(p)}.`,`Hoy le recomendamos especialmente ${fm(p)}.`,`Today we especially recommend ${fm(p)}.`)+(more.length?L(` También gustan mucho ${joinL(more.map(fm))}.`,` También gustan mucho ${joinL(more.map(fm))}.`,` People also love ${joinL(more.map(fm))}.`):'')+L(' ¿Te añado alguno al pedido?',' ¿Le añado alguno a su pedido?',' Shall I add one to your order?'),ids:ids.map(d=>d.id)}}
+ return out(L('Lo que más se pide en la casa:','Lo que más se pide en la casa:','Our most popular dishes:'),ids.length?ids:top(food),L('¿Te añado alguno al pedido?','¿Le añado alguno a su pedido?','Shall I add one to your order?'))}
+// En la web no hay IA en el servidor: el asistente contesta con respuestas preparadas
+// a partir de la carta y de lo que decide el dueño (como la fase 1 de la portada).
+async function ask(q){q=(q||'').trim();if(!q||S.typing)return;S.chat.push({r:'u',x:q});S.typing=true;phone();
+ await wait(850);const r=local(q);S.chat.push({r:'a',x:r.x,ids:r.ids});S.typing=false;all();if(S.scr!=='asis')ptoast(t('replied'))}
+
+/* ---------- demo guiada ---------- */
+let tok=0;const later=(f,ms)=>{const k=tok;setTimeout(()=>{if(k===tok)f()},ms)};
+const ensureOrder=()=>{if(!mine().length){S.cart={t1:1,t3:1,r3:1,p1:1,b1:2};sendOrder()}return mine()[mine().length-1]};
+const payNow=()=>{if(!S.paid){ensureOrder();S.split=null;finishPay('Apple Pay')}};
+const STEPS=[
+ {h:'Un QR en cada mesa, nada que descargar',p:'El cliente escanea el QR de su mesa con la cámara del móvil y la carta se abre en el navegador. No instala ninguna app ni se registra, y no espera a que le traigan la carta.',v:'cliente',run(){newVisit('nuevo')}},
+ {h:'¿Primera vez? Todo el equipo lo sabe',p:'El cliente toca «Sí, primera vez» y su mesa queda marcada con la servilleta roja digital. La sala lo ve y el encargado recibe el aviso para pasar a saludar, sin que el cliente note nada.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';if(S.cli.v!==1||S.cli.first!==null)S.cli={v:1,first:null,saved:false,wa:true};later(()=>{setFirst(true);later(()=>setView('sala'),1200)},1000)}},
+ {h:'Carta con fotos, precios y alérgenos',p:'Cada plato con su foto, su precio al día y sus alérgenos. Aquí son dibujos de ejemplo: en tu carta irán fotos reales de tus platos. El plato estrella y la recomendación del día salen destacados. Se pide con un toque, sin papel ni comandas a mano.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';S.lang='es'}},
+ {h:'La carta, en el idioma del cliente',p:'Un toque en «EN» y la carta, el asistente y la cuenta pasan a inglés. El cliente pide en inglés y a cocina el pedido le llega en español.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';S.lang='es';later(()=>{S.lang='en';S.chat=greet();phone()},900)}},
+ {h:'El asistente recomienda y apunta alergias',p:'Resuelve dudas y sugiere platos de la carta. Si el cliente dice que es celíaco, lo apunta: le avisa en los platos que llevan gluten y cocina lo verá en su pedido.',v:'cliente',run(){S.lang='es';S.chat=greet();S.scr='asis';later(()=>ask(TX.chips[0][2]),500)}},
+ {h:'El pedido va directo a cocina',p:'Sin pasar por la libreta del camarero. Cocina lo ve al instante, con las notas del cliente y, en rojo, su alergia y los platos que la llevan.',v:'cliente',run(){S.lang='es';S.cart={t1:1,t3:1,r3:1,p1:1,b1:2};S.note='El segundo, al punto';S.scr='pedido';later(()=>{sendOrder();later(()=>setView('cocina'),900)},1200)}},
+ {h:'Cocina marca cada plato cuando sale',p:'No hace falta acabar toda la mesa: cocina marca un plato o un pase entero (entrantes, principales o postres) y el camarero recibe el aviso de lo que tiene que llevar. Las bebidas van directas a sala. El cliente ve en su móvil qué le falta.',v:'cocina',run(){const o=ensureOrder();o.st='prep';later(()=>{markReady(o,pase(o,'Tapas'));later(()=>setView('sala'),1000)},1200)}},
+ {h:'Llamar al camarero con un toque',p:'Camarero, la cuenta, pan o una consulta de alergia: el aviso llega a la sala al momento, sin levantar la mano.',v:'cliente',run(){S.scr='carta';S.sheet='call';later(()=>{S.sheet=null;addAlert(7,'camarero');all();ptoast(t('called'));later(()=>setView('sala'),900)},1500)}},
+ {h:'Paga desde el móvil, o dividid la cuenta',p:'Ve su cuenta al momento, deja propina si quiere y paga con tarjeta, Apple Pay, Google Pay o Bizum. También podéis dividirla a partes iguales o pagar cada uno lo suyo. Cada euro suma puntos en el club.',v:'cliente',run(){ensureOrder();S.orders.forEach(o=>{if(o.m===7)o.it.forEach(x=>{x[3]='servido'})});S.alerts=S.alerts.filter(a=>a.m!==7);S.paid=null;S.tip=5;S.split={mode:'eq',n:3,paid:0,sel:[],paidIds:[]};S.scr='cuenta'}},
+ {h:'Se lleva un regalo para volver',p:'Al pagar recibe un vale para su 2ª visita: la tarjeta del encargado, pero en el móvil. Si quiere, se lo recordamos por WhatsApp antes de que caduque.',v:'cliente',run(){payNow();S.scr='cuenta';later(()=>H.save(),1400)}},
+ {h:'Y deja su reseña en Google',p:'Justo después de pagar, con la experiencia fresca. Más reseñas significa más visibilidad en Google Maps.',v:'cliente',run(){payNow();S.cli.saved=true;S.sheet=null;S.scr='resena';S.rv={s:5,tg:[0,3],sent:false}}},
+ {h:'Vuelve otro día y la app lo reconoce',p:'Entra por el QR y sabe que es su 2ª visita: le enseña su regalo y se lo descuenta. Su mesa sale con la servilleta ámbar y el encargado vuelve a pasar. En Gestión ves cuántos repiten una 2ª y una 3ª vez.',v:'cliente',run(){if(!S.cli.saved){payNow();S.cli.saved=true}newVisit('vuelve');later(()=>setView('sala'),3000)}},
+ {h:'Si el proveedor sube un precio, te avisa',p:'Detecta los platos afectados y propone precios que mantienen tu margen. Pulsa «Aplicar precios nuevos»: se actualiza en la carta QR, el comandero, la caja y para llevar.',v:'gestion',run(){if(S.paid)newVisit('vuelve');S.scr='carta';S.cat='Tapas';trigger(SUP[0].g);later(()=>{const c=$('#supc');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},300)}},
+ {h:'¿Se acaba un plato? Desaparece de todo',p:'Un interruptor y deja de mostrarse en la carta, el comandero y el asistente. Nadie pide lo que ya no queda.',v:'cliente',run(){if(S.paid)newVisit('vuelve');if(S.sup&&!S.sup.ok)apply();S.scr='carta';S.cat='Postres';later(()=>setAv('p2',false),1400)}},
+ {h:'Tú decides qué recomienda el asistente',p:'Eliges el plato estrella, la bebida de la casa y con qué va, el postre que ofrece, lo que quieres sacar hoy, lo que no debe recomendar nunca y si habla de tú o de usted. Lo sigue al momento.',v:'gestion',run(){S.rec.push=TY.push;S.lang='es';S.chat=greet();S.scr='asis';later(()=>{ask(TX.chips[0][0]);const c=$('#recc');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},600)}},
+ {h:'Todo el restaurante, conectado y con IA',p:'Carta, asistente, cocina, sala, pago y gestión trabajando juntos. Escribe arriba el nombre de tu local y elige el tipo para verlo con una carta como la tuya, o escríbenos y te contamos cómo quedaría.',v:'cliente',run(){S.scr='carta';S.cat='Raciones'}}
+];
+function go(i){tok++;if(i<0||i>=STEPS.length){S.tour=-1;all();return}S.tour=i;S.sheet=null;const st=STEPS[i];setView(st.v);st.run();all();scrollTo({top:0,behavior:'smooth'})}
+function tourUI(){const el=$('#tour');if(S.tour<0){el.hidden=true;document.body.classList.remove('touring');return}const i=S.tour,st=STEPS[i],last=i===STEPS.length-1;
+ el.hidden=false;document.body.classList.add('touring');
+ el.innerHTML=`<div><span class="tn">Paso ${i+1} de ${STEPS.length}</span><div class="tbar"><i style="width:${(i+1)/STEPS.length*100}%"></i></div><h3>${st.h}</h3><p>${st.p}</p></div><div class="ta">${i?'<button class="btn" data-act="tprev">Anterior</button>':''}<button class="btn pri" data-act="${last?'tend':'tnext'}">${last?'Terminar':'Siguiente'}</button>${last?'<a class="btn" href="#contacto">Lo quiero en mi restaurante</a>':'<button class="btn" data-act="tend">Salir</button>'}</div>`}
+
+/* ---------- eventos ---------- */
+const H={
+ cat:(id,v)=>{S.cat=v;phone()},
+ add:id=>{if(!S.av[id])return;if(S.paid){ptoast(t('blocked'));return}S.cart[id]=(S.cart[id]||0)+1;
+  if(S.rec.up&&!S.up.drink&&M[id].c==='Raciones'&&!Object.keys(S.cart).some(x=>isBar(x))&&!mine().some(o=>o.it.some(x=>isBar(x[0])))){S.up.show='drink';S.up.main=id}
+  phone();sala();if(S.scr==='asis')ptoast(t('added',dn(id)))},
+ dec:id=>{if(S.cart[id]>1)S.cart[id]--;else delete S.cart[id];phone();sala()},
+ scr:(id,v)=>{S.scr=v;S.sheet=null;phone()},
+ call:()=>{S.sheet='call';phone()},
+ close:()=>{S.sheet=null;phone()},
+ callk:(id,v)=>{S.sheet=null;addAlert(7,v);all();ptoast(v==='cuenta'?t('bill_soon'):t('called'));toast('Mesa 7 · '+AK[v][0])},
+ send:()=>sendOrder(),
+ tip:(id,v)=>{S.tip=+v;phone()},
+ pay:()=>{S.payAmt=bill().tot;S.sheet='pay';phone()},
+ paypart:(id,v)=>{const x=+v;if(!(x>0))return;S.payAmt=x;S.sheet='pay';phone()},
+ split:(id,v)=>{if(v==='off'){S.split=null}else if(!S.split){S.split={mode:v,n:2,paid:0,sel:[],paidIds:[]}}else if(!S.split.paid){S.split.mode=v;S.split.sel=[]}phone()},
+ ppl:(id,v)=>{if(S.split&&!S.split.paid){S.split.n=Math.max(2,Math.min(12,S.split.n+(+v)))}phone()},
+ pick:(id,v)=>{const sp=S.split;if(!sp||sp.paidIds.includes(v))return;sp.sel=sp.sel.includes(v)?sp.sel.filter(x=>x!==v):sp.sel.concat(v);phone()},
+ met:(id,v)=>{S.sheet='proc';phone();const k=tok;setTimeout(()=>{if(S.sheet==='proc'&&k===tok){if(S.split)payPart(v);else finishPay(v)}},1300)},
+ star:(id,v)=>{S.rv.s=+v;phone()},
+ rtag:(id,v)=>{const i=+v,x=S.rv.tg;S.rv.tg=x.includes(i)?x.filter(y=>y!==i):x.concat(i);phone()},
+ review:()=>{if(!S.rv.s)return;S.rv.sent=true;const k=S.kpi;k.r=(k.r*k.rn+S.rv.s)/(k.rn+1);k.rn++;all();toast('Nueva reseña de '+S.rv.s+' estrellas para Google')},
+ again:(id,v)=>newVisit(v||'nuevo'),
+ first:(id,v)=>setFirst(v==='1'),
+ gift:()=>{const g=gift(S.cli.v);if(!g||!S.av[g]||S.paid)return;S.cart[g]=(S.cart[g]||0)+1;phone();sala();ptoast(t('gift_add'))},
+ save:()=>{S.cli.saved=true;phone();ptoast(S.cli.wa?t('saved_wa'):t('saved'))},
+ lang:()=>{S.lang=EN()?'es':'en';if(S.chat.length<=1)S.chat=greet();phone()},
+ alg:(id,v)=>{S.alg=S.alg.includes(v)?S.alg.filter(x=>x!==v):S.alg.concat(v);phone()},
+ upyes:(id,v)=>{if(S.paid||!S.av[v])return;S.cart[v]=(S.cart[v]||0)+1;S.up.drink=true;S.up.show=null;S.kpi.up++;S.kpi.upv=r2(S.kpi.upv+S.pr[v]);all();ptoast(t('up_ok'))},
+ upno:()=>{S.up.drink=true;S.up.show=null;phone()},
+ updes:(id,v)=>{if(S.paid||!S.av[v])return;mkOrder(7,'Carta QR',[[v,1]],'',S.alg.slice(),S.lang);S.up.dessert=true;S.kpi.up++;S.kpi.upv=r2(S.kpi.upv+S.pr[v]);all();ptoast(t('dessert_sent'));toast('Mesa 7 · pide postre desde la sugerencia: '+M[v].n)},
+ upno2:()=>{S.up.dessert=true;phone()},
+ psw:(id,v)=>{S.plan[v]=!S.plan[v];admin()},
+ rsw:()=>{S.rec.up=!S.rec.up;all()},
+ chip:(id,v)=>{S.scr='asis';ask(v)},
+ kst:id=>{const o=S.orders.find(x=>x.id===id);if(!o)return;o.st='prep';all()},
+ kit:(id,v)=>{const o=S.orders.find(x=>x.id===id);if(o)markReady(o,[+v])},
+ kpase:(id,v)=>{const o=S.orders.find(x=>x.id===id);if(o)markReady(o,pase(o,v))},
+ done:id=>{const a=S.alerts.find(x=>x.id===id);if(!a)return;S.alerts=S.alerts.filter(x=>x!==a);
+  if(a.k==='listo'||a.k==='bebidas'){const o=S.orders.find(x=>x.id===a.ref);if(o){(a.ix||[]).forEach(i=>{if(o.it[i])o.it[i][3]='servido'});if(o.m===7)ptoast(done(o)?t('all_s'):t('at_t',linesL(o,a.ix||[])))}}
+  else if(a.m===7&&(a.k==='primera'||a.k==='vuelve'))ptoast(t('mgr'))
+  else if(a.k==='cuenta'&&a.m!==7)S.base[a.m]='libre';else if(a.m===7&&a.k!=='pagado')ptoast(t('w_way'));all()},
+ fake:()=>fake(),
+ supsim:()=>trigger(),
+ apply:()=>apply(),
+ keep:()=>keep(),
+ supclose:()=>{S.sup=null;admin()},
+ av:id=>setAv(id,!S.av[id]),
+ view:(id,v)=>setView(v),
+ sample:()=>{$('#bn').value='';$('#bt').value='tapas';setBiz('','tapas')},
+ tour:()=>go(0),tnext:()=>go(S.tour+1),tprev:()=>go(S.tour-1),tend:()=>go(-1),
+ reset:()=>{tok++;useType(S.biz.type);S=fresh(S.biz);S.chat=greet();setView('cliente');all();toast('Demo reiniciada')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=H[b.dataset.act];if(f)f(b.dataset.id,b.dataset.v,b)});
+document.addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault();const i=$('#q');const q=i.value;i.value='';ask(q)}
+ if(e.target.id==='bizf'){e.preventDefault();setBiz($('#bn').value,$('#bt').value);if(innerWidth<780)$('#p-cliente').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('input',e=>{if(e.target.id==='note')S.note=e.target.value});
+document.addEventListener('change',e=>{const x=e.target;if(x.id==='r2'||x.id==='r3'){S.plan[x.id]=x.value;all()}if(x.id==='wa')S.cli.wa=x.checked;
+ if(x.id&&x.id.startsWith('rec-')){const k=x.id.slice(4);S.rec[k]=x.value;if(k==='tone'&&S.chat.length<=1)S.chat=greet();all()}});
+document.addEventListener('keydown',e=>{if(S.tour<0||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(S.tour+1);if(e.key==='ArrowLeft'&&S.tour>0)go(S.tour-1);if(e.key==='Escape')go(-1)});
+const tick=setInterval(()=>{kitchen();sala();const c=$('#clk');if(c){const d=new Date();c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}},15000);
+
+/* ---------- arranque ---------- */
+// Sin almacenamiento: la demo vive en memoria y empieza de cero al recargar.
+// Con #mesa (el QR de arriba) se abre solo el móvil del cliente, como lo vería en su teléfono.
+const solo=()=>{document.body.classList.toggle('solo',location.hash==='#mesa')};
+addEventListener('hashchange',solo);solo();
+S=fresh();S.chat=greet();document.body.dataset.view='cliente';$('#qri').innerHTML=QRSVG;all();
+}
+
+</script>
+</body>
+</html>

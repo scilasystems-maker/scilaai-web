@@ -84,6 +84,8 @@ const nextConfig: NextConfig = {
       },
       // Dirección corta para compartir (tarjetas, redes): lleva a la página de Hermes
       { source: "/hermes", destination: "/agente-whatsapp-ia", permanent: true },
+      // Primer nombre de la demo del restaurante (se enseñó antes de publicarla)
+      { source: "/restaurante-inteligente", destination: "/ia-para-restaurantes", permanent: true },
     ];
   },
   // Demo del edificio de agentes: es una página HTML independiente (su propio
@@ -116,6 +118,13 @@ const nextConfig: NextConfig = {
       {
         source: "/fichaje-y-nominas",
         destination: "/fichaje-y-nominas/index.html",
+      },
+      // IA para restaurantes: demo del restaurante inteligente (carta QR,
+      // cocina, sala y gestión). Mismo sistema que el edificio, HTML
+      // independiente en public/
+      {
+        source: "/ia-para-restaurantes",
+        destination: "/ia-para-restaurantes/index.html",
       },
     ];
   },
