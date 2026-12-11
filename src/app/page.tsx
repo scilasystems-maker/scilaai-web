@@ -400,7 +400,7 @@ export default async function Inicio() {
           <p>Agentes de IA desde Lorca para negocios de cualquier país.</p>
           <nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></nav>
           <p className="copy">© {anio} Scila AI</p>
-          <nav className="foot-more" aria-label="Más de Scila"><a href="/agente-whatsapp-ia">Hermes, agente de WhatsApp</a><a href="/posicionamiento-seo">Posicionamiento SEO</a><a href="/gestion-de-redes-sociales">Redes sociales</a><a href="/optimizacion-de-procesos-con-ia">Procesos con IA</a><a href="/ia-para-concesionarios">IA para concesionarios</a><a href="/ia-para-restaurantes">IA para restaurantes</a><a href="/cocinas">IA para cocinas</a><a href="/edificio-de-agentes">Edificio de agentes</a><a href="https://www.google.com/maps?cid=10371347366928195483" target="_blank" rel="noopener">Google Maps</a></nav>
+          <nav className="foot-more" aria-label="Más de Scila"><a href="/agente-whatsapp-ia">Hermes, agente de WhatsApp</a><a href="/posicionamiento-seo">Posicionamiento SEO</a><a href="/gestion-de-redes-sociales">Redes sociales</a><a href="/paginas-web-3d">Webs 3D</a><a href="/optimizacion-de-procesos-con-ia">Procesos con IA</a><a href="/ia-para-concesionarios">IA para concesionarios</a><a href="/ia-para-restaurantes">IA para restaurantes</a><a href="/cocinas">IA para cocinas</a><a href="/edificio-de-agentes">Edificio de agentes</a><a href="https://www.google.com/maps?cid=10371347366928195483" target="_blank" rel="noopener">Google Maps</a></nav>
         </footer>
       </section>
       </main>

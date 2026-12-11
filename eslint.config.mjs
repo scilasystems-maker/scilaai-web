@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     ".playwright-mcp/**",
     // three.js ya compilado (copia de node_modules) para la demo del edificio
     "public/edificio-de-agentes/three.min.js",
+    // y la misma copia para la página de webs 3D
+    "public/paginas-web-3d/three.min.js",
   ]),
 ]);
 

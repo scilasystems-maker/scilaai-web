@@ -146,6 +146,13 @@ const nextConfig: NextConfig = {
         source: "/gestion-de-redes-sociales",
         destination: "/gestion-de-redes-sociales/index.html",
       },
+      // Páginas web 3D: la portada es una escena 3D con la web del visitante
+      // (three.js 0.128.0 copiado en la carpeta) y «Así se monta tu web» en 3D
+      // con el scroll. Mismo sistema que el edificio, HTML independiente en public/
+      {
+        source: "/paginas-web-3d",
+        destination: "/paginas-web-3d/index.html",
+      },
     ];
   },
   // Los textos legales se leen de docs/legal: viajan con el servidor
