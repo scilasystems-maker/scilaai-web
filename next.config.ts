@@ -139,6 +139,13 @@ const nextConfig: NextConfig = {
         source: "/posicionamiento-seo",
         destination: "/posicionamiento-seo/index.html",
       },
+      // Gestión de redes sociales: los cinco planes, agente de IA, packs,
+      // extras y condiciones. Mismo sistema que el edificio, HTML
+      // independiente en public/
+      {
+        source: "/gestion-de-redes-sociales",
+        destination: "/gestion-de-redes-sociales/index.html",
+      },
     ];
   },
   // Los textos legales se leen de docs/legal: viajan con el servidor
