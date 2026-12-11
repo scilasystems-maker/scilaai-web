@@ -232,6 +232,24 @@ body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-vi
 .opt small{display:block;font-weight:400;color:var(--rm);font-size:13px}
 .spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--rl);border-top-color:var(--r);margin:10px auto;animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(1turn)}}
+.vb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 12px 0;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--rl);font-size:13px;line-height:1.35}
+.vb span{flex:1 1 180px}
+.vb b{font-size:14px}
+.vb.ask{background:#FFF3EE;border-color:#F6C9B9}
+.vb.ask .vba{display:flex;gap:6px;flex-wrap:wrap}
+.vb .nap{width:22px;height:22px;flex:none}
+.nap{display:inline-block;border-radius:4px;background:linear-gradient(135deg,var(--n) 0 50%,color-mix(in srgb,var(--n) 72%,#000) 50%)}
+.n1{--n:#E5484D}.n2{--n:#F5A524}.n3{--n:#2FBF71}.n4{--n:#7865FF}
+.gift{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px dashed #E5484D;border-radius:16px;padding:10px;margin-top:14px}
+.gift small{display:block;font-size:13px;color:var(--rm)}
+.gift b{display:block;font-size:16px;line-height:1.2}
+.gift span{display:block;font-size:13px;color:var(--rm)}
+.wa{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:14px}
+.wa input{width:20px;height:20px;accent-color:var(--r)}
+.cta2{display:block;width:100%;border:1px solid var(--rl);border-radius:14px;background:#fff;color:var(--rk);padding:13px;font-weight:700;font-size:15px;margin-top:10px}
+.fijo{background:#EFEBFF;border-radius:14px;padding:12px;margin-top:14px;font-size:14px}
+.fijo b{display:block;font-size:16px;color:#5A45E0}
+.brw.gf{color:#C53A1F}
 .ptoast{position:absolute;top:56px;left:50%;transform:translate(-50%,-14px);opacity:0;background:var(--rk);color:#fff;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;transition:.25s;pointer-events:none;z-index:11;max-width:90%;overflow:hidden;text-overflow:ellipsis}
 .ptoast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -251,6 +269,7 @@ body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-vi
 .tk .ch{margin:8px 12px 0;font-size:13px;color:var(--mu)}
 .tk ul{list-style:none;margin:6px 12px 8px;padding:0}
 .tk li{padding:4px 0;border-bottom:1px dashed var(--ln);font-size:15px}
+.tk li em{font-style:normal;color:#ff9b8f;font-size:13px}
 .tk .nt{margin:0 12px 8px;font-size:13px;color:var(--am)}
 .tk .btn{margin:auto 12px 12px}
 .tk .wt{margin:auto 12px 12px;font-size:13px;color:#8be3b0}
@@ -266,6 +285,12 @@ body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-vi
 .floor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
 @media(max-width:440px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tb{background:var(--pn2);border:1px solid var(--ln);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.tb{position:relative}
+.tb .nap{position:absolute;top:7px;right:7px;width:24px;height:24px;display:grid;place-items:center;font:700 13px Onest,sans-serif;color:#fff}
+.tb .n2{color:#2A1A00}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-6px 0 16px;font-size:13px;color:var(--mu)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .nap{width:14px;height:14px}
 .tb .tn{width:46px;height:46px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font:700 16px "Familjen Grotesk",Onest,sans-serif}
 .tb .tl{font-size:13px;color:var(--mu);line-height:1.2}
 .tb.me{border-color:var(--br);background:color-mix(in srgb,var(--br) 10%,var(--pn2))}
@@ -281,6 +306,7 @@ body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-vi
 <section class="pane box" id="p-sala" aria-label="Sala y camareros">
   <div class="ph"><h2>Sala</h2><span class="cnt">La mesa 7 es el móvil de la demo</span></div>
   <div class="floor" id="floor"></div>
+  <div class="legend"><span><i class="nap n1"></i>1ª visita</span><span><i class="nap n2"></i>2ª visita</span><span><i class="nap n3"></i>3ª visita</span><span><i class="nap n4"></i>Cliente fijo</span></div>
   <h3 class="alh">Avisos para camareros</h3>
   <div id="alerts"></div>
 </section>
@@ -315,6 +341,24 @@ body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-vi
 .calm p{margin:0;font-size:14px;color:var(--mu);flex:1 1 220px}
 .hist{margin:0 0 16px;padding:0;list-style:none;font-size:13px;color:var(--mu)}
 .hist li{padding:4px 0}
+.plan{border:1px solid var(--ln);background:var(--pn2);border-radius:14px;padding:14px;margin-bottom:16px}
+.plan h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.plan h3 .nap{width:20px;height:20px}
+.plan .pp{margin:4px 0 12px;font-size:14px;color:var(--mu)}
+.fun{display:grid;gap:8px;margin-bottom:14px}
+.fr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em 3.4em;gap:8px;align-items:center;font-size:14px}
+.fb{height:12px;border-radius:6px;background:#2A2350;overflow:hidden}
+.fb i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.fr b{text-align:right;font-variant-numeric:tabular-nums}
+.fr em{font-style:normal;color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.fr{grid-template-columns:minmax(0,1fr) auto 3.4em;row-gap:4px}.fr .fb{grid-column:1/-1;grid-row:2}}
+.pcfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}
+.pcfg label span{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+.pcfg select{width:100%;font:inherit;font-size:16px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px}
+.pcfg .avr{grid-column:1/-1}
+.wab{margin-top:12px;max-width:430px;background:#0E2A1F;border:1px solid #1F5A40;border-radius:14px 14px 14px 4px;padding:10px 12px}
+.wab small{display:block;font-size:13px;color:#8BD9B0;margin-bottom:2px}
+.wab p{margin:0;font-size:14px;color:#E6FFF1}
 .avs h3{font-size:17px;margin-bottom:2px}
 .avs>p{margin:0 0 6px;font-size:13px;color:var(--mu)}
 .avg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 20px}
@@ -333,6 +377,7 @@ body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-vi
   <div class="ph"><h2>Gestión</h2><span class="cnt">Panel del dueño · datos de ejemplo</span></div>
   <div class="kpis" id="kpis"></div>
   <div id="supw"></div>
+  <div id="planw"></div>
   <div class="avs"><h3>Carta y disponibilidad</h3><p>Apaga un plato agotado y desaparece al momento de la carta QR, del comandero y del asistente.</p><div class="avg" id="avl"></div></div>
 </section>
 
@@ -426,7 +471,7 @@ const SUP=[
  {g:'aceite',n:'Aceite de oliva virgen extra',u:'l',pc:.188,pv:'Aceites La Sierra'},
  {g:'pulpo',n:'Pulpo cocido',u:'kg',pc:.158,pv:'Mariscos Bahía'}
 ];
-const AK={camarero:['Llama al camarero','var(--rd)'],cuenta:['Pide la cuenta','var(--rd)'],pan:['Pide pan, cubiertos o servilletas','var(--am)'],alergia:['Quiere consultar una alergia','var(--rd)'],listo:['Pedido listo para servir','var(--ok)'],pagado:['Ha pagado desde el móvil','var(--br)']};
+const AK={camarero:['Llama al camarero','var(--rd)'],cuenta:['Pide la cuenta','var(--rd)'],pan:['Pide pan, cubiertos o servilletas','var(--am)'],alergia:['Quiere consultar una alergia','var(--rd)'],listo:['Pedido listo para servir','var(--ok)'],pagado:['Ha pagado desde el móvil','var(--br)'],primera:['Primera visita: que pase el encargado a saludar','#E5484D'],vuelve:['Vuelve: que pase el encargado','#F5A524']};
 const TS={libre:['Libre','#4A4275'],carta:['Viendo la carta','var(--bl)'],pidiendo:['Pidiendo','var(--br)'],cocina:['En cocina','var(--am)'],servir:['Para servir','var(--ok)'],comiendo:['Comiendo','#6b7286'],llama:['Llama','var(--rd)'],cuenta:['Pide la cuenta','var(--rd)'],pagada:['Pagada','var(--ok)']};
 
 /* ---------- dish pictures ---------- */
@@ -470,19 +515,25 @@ function fresh(){const now=Date.now();return{
  alerts:[{id:'a1',m:6,k:'cuenta',t:now-3*60000}],base:{1:'libre',2:'comiendo',4:'libre',6:'comiendo',8:'comiendo'},
  scr:'carta',cat:'Tapas',sheet:null,tip:0,paid:null,rv:{s:0,tg:[],sent:false},pts:120,
  kpi:{v:1284.5,n:37,r:4.7,rn:212,soc:386},sup:null,supI:0,hist:[],chat:[],typing:false,stream:'',
- view:'cliente',bd:{cliente:0,cocina:0,sala:0,gestion:0},seq:10,tour:-1}}
+ view:'cliente',bd:{cliente:0,cocina:0,sala:0,gestion:0},seq:10,tour:-1,
+ cli:{v:1,first:null,saved:false,wa:true},plan:{r2:'t1',r3:'p1',saludo:true,wa:true},funnel:{v1:214,v2:71,v3:39,fijo:31},marks:{2:2,8:4}}}
 const greet=()=>[{r:'a',x:'¡Hola! Soy el asistente de Taberna El Candil. Te recomiendo platos, te cuento qué lleva cada uno o te ayudo si tienes alguna alergia. ¿Qué te apetece?'}];
 const mine=()=>S.orders.filter(o=>o.m===7);
 const cartN=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
 const cartT=()=>Object.entries(S.cart).reduce((a,[id,q])=>a+q*S.pr[id],0);
-function bill(){const agg={};mine().forEach(o=>o.it.forEach(([id,q,p])=>{agg[id]=agg[id]||{q:0,t:0};agg[id].q+=q;agg[id].t+=q*p}));const sub=r2(Object.values(agg).reduce((a,b)=>a+b.t,0)),tip=r2(sub*S.tip/100),tot=r2(sub+tip);return{agg,sub,tip,tot,pts:Math.floor(tot)}}
+/* Plan de 3 visitas (la «servilleta roja» digital) */
+const gift=v=>v===2?S.plan.r2:v===3?S.plan.r3:null;
+const stage=()=>S.cli.v>1?Math.min(S.cli.v,4):(S.cli.first?1:0);
+const getsCard=()=>S.cli.v<3&&!(S.cli.v===1&&S.cli.first===false);
+const until=()=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long'}).format(new Date(Date.now()+30*864e5));
+function bill(){const agg={};mine().forEach(o=>o.it.forEach(([id,q,p])=>{agg[id]=agg[id]||{q:0,t:0,p};agg[id].q+=q;agg[id].t+=q*p}));const sub=r2(Object.values(agg).reduce((a,b)=>a+b.t,0)),g=gift(S.cli.v),disc=g&&agg[g]?r2(agg[g].p):0,tip=r2((sub-disc)*S.tip/100),tot=r2(sub-disc+tip);return{agg,sub,g,disc,tip,tot,pts:Math.floor(tot)*(S.cli.v>=4?2:1)}}
 
 /* ---------- phone ---------- */
 const V={
  carta(){const cats=CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-act="cat" data-v="${c}">${c}</button>`).join('');
   const list=MENU.filter(d=>d.c===S.cat&&S.av[d.id]).map(d=>{const q=S.cart[d.id]||0,o=S.old[d.id];
    return `<article class="dish"><div class="art t-${d.c}">${art(d.a)}</div><div class="di"><h4>${d.n}</h4><p>${d.d}</p><p class="al">${d.al.length?d.al.join(' · '):'Sin alérgenos principales'}</p><div class="pr"><b class="${o?'chg':''}">${eur(S.pr[d.id])}</b>${o?`<s>${eur(o)}</s>`:''}${q?stp(d.id,q):`<button class="add" data-act="add" data-id="${d.id}" aria-label="Añadir ${d.n}">+</button>`}</div></div></article>`}).join('')||'<p class="mut" style="padding:8px 4px">Ahora mismo no queda nada en esta sección.</p>';
-  const n=cartN();return `<div class="cats">${cats}</div><div class="list">${list}</div>${n?`<button class="cbar" data-act="scr" data-v="pedido"><span>Ver pedido · ${n}</span><span>${eur(cartT())}</span></button>`:''}`},
+  const n=cartN();return `${banner()}<div class="cats">${cats}</div><div class="list">${list}</div>${n?`<button class="cbar" data-act="scr" data-v="pedido"><span>Ver pedido · ${n}</span><span>${eur(cartT())}</span></button>`:''}`},
  pedido(){const lines=Object.entries(S.cart);let h='<div class="sec"><h3 class="st">Tu pedido</h3><p class="mut">Mesa 7 · llega directo a cocina</p>';
   if(lines.length){h+=lines.map(([id,q])=>`<div class="line"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${M[id].n}<small>${eur(S.pr[id])}</small></span>${stp(id,q)}</div>`).join('')+`<label class="nl" for="note">Nota para cocina</label><input class="fld" id="note" value="${esc(S.note)}" placeholder="Ej.: sin cebolla, la carne al punto" autocomplete="off"><button class="cta" data-act="send">Enviar a cocina · ${eur(cartT())}</button>`}
   else if(!mine().length)h+=`<p class="mut">Aún no has añadido nada.</p><button class="cta" data-act="scr" data-v="carta">Ver la carta</button>`;
@@ -493,13 +544,27 @@ const V={
  asis(){let h='<div class="chat">'+S.chat.map(m=>{const ids=(m.ids||[]).filter(id=>M[id]&&S.av[id]);return `<div class="msg ${m.r}"><p>${esc(m.x)}</p>${ids.length?`<div class="sug">${ids.map(id=>`<div class="sg"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${M[id].n}<b>${eur(S.pr[id])}</b></span><button class="add" data-act="add" data-id="${id}" aria-label="Añadir ${M[id].n}">+</button></div>`).join('')}</div>`:''}</div>`}).join('');
   if(S.typing)h+=S.stream?`<div class="msg a"><p id="stream">${esc(S.stream)}</p></div>`:'<div class="msg a"><p class="dots" id="stream"><i></i><i></i><i></i></p></div>';
   h+='</div>';if(S.chat.length<=1&&!S.typing)h+='<div class="chips">'+['¿Qué me recomiendas?','Algo para compartir entre dos','Soy celíaco','Opciones vegetarianas','Un postre típico de aquí'].map(t=>`<button class="chip" data-act="chip" data-v="${t}">${t}</button>`).join('')+'</div>';return h},
- cuenta(){if(S.paid){const p=S.paid;return `<div class="done"><div class="okc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>Pago completado</h3><p>${eur(p.tot)} con ${p.met}</p><div class="club"><b>+${p.pts} puntos</b><span>Ya tienes ${S.pts} en el Club El Candil</span></div><button class="cta" data-act="scr" data-v="resena">Valorar la visita</button><button class="lnk" data-act="again">Nueva visita (dejar la mesa libre)</button></div>`}
+ cuenta(){if(S.paid){const p=S.paid;return `<div class="done"><div class="okc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>Pago completado</h3><p>${eur(p.tot)} con ${p.met}</p><div class="club"><b>+${p.pts} puntos</b><span>Ya tienes ${S.pts} en el Club El Candil</span></div>${afterPay()}</div>`}
   if(!mine().length)return `<div class="sec"><h3 class="st">Tu cuenta</h3><p class="mut">Cuando pidas, verás aquí tu cuenta al momento y podrás pagar sin esperar.</p><button class="cta" data-act="scr" data-v="carta">Ver la carta</button></div>`;
-  const b=bill();return `<div class="sec"><h3 class="st">Tu cuenta</h3><p class="mut">Taberna El Candil · Mesa 7</p><div class="bill">${Object.entries(b.agg).map(([id,x])=>`<div class="brw"><span>${x.q}× ${M[id].n}</span><b>${eur(x.t)}</b></div>`).join('')}<div class="brw"><span>Subtotal</span><b>${eur(b.sub)}</b></div></div><p class="nl">Propina para el equipo</p><div class="tips">${[0,5,10].map(t=>`<button class="chip ${S.tip===t?'on':''}" data-act="tip" data-v="${t}">${t?t+' %':'Sin propina'}</button>`).join('')}</div><div class="brw tot"><span>Total</span><b>${eur(b.tot)}</b></div><div class="club"><b>Club El Candil</b><span>Tienes ${S.pts} puntos · con este pago sumas ${b.pts}</span></div><button class="cta" data-act="pay">Pagar ${eur(b.tot)}</button><p class="fine">Tarjeta, Apple Pay, Google Pay o Bizum</p></div>`},
- resena(){const r=S.rv;if(r.sent)return `<div class="done"><div class="okc"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff">${STARP}</svg></div><h3>¡Gracias por tu reseña!</h3><p>Se abriría Google con tus ${r.s} estrellas listas para publicar. En esta demo no se publica nada.</p><button class="cta" data-act="again">Nueva visita</button></div>`;
+  const b=bill();return `<div class="sec"><h3 class="st">Tu cuenta</h3><p class="mut">Taberna El Candil · Mesa 7</p><div class="bill">${Object.entries(b.agg).map(([id,x])=>`<div class="brw"><span>${x.q}× ${M[id].n}</span><b>${eur(x.t)}</b></div>`).join('')}${b.disc?`<div class="brw gf"><span>Regalo de tu ${S.cli.v}ª visita · ${M[b.g].n}</span><b>−${eur(b.disc)}</b></div>`:''}<div class="brw"><span>Subtotal</span><b>${eur(b.sub-b.disc)}</b></div></div><p class="nl">Propina para el equipo</p><div class="tips">${[0,5,10].map(t=>`<button class="chip ${S.tip===t?'on':''}" data-act="tip" data-v="${t}">${t?t+' %':'Sin propina'}</button>`).join('')}</div><div class="brw tot"><span>Total</span><b>${eur(b.tot)}</b></div><div class="club"><b>Club El Candil</b><span>Tienes ${S.pts} puntos · con este pago sumas ${b.pts}</span></div>${b.tot>0?`<button class="cta" data-act="pay">Pagar ${eur(b.tot)}</button><p class="fine">Tarjeta, Apple Pay, Google Pay o Bizum</p>`:'<button class="cta" data-act="met" data-v="la invitación de la casa">Cerrar la cuenta: invita la casa</button>'}</div>`},
+ resena(){const r=S.rv;if(r.sent)return `<div class="done"><div class="okc"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff">${STARP}</svg></div><h3>¡Gracias por tu reseña!</h3><p>Se abriría Google con tus ${r.s} estrellas listas para publicar. En esta demo no se publica nada.</p>${nextBtns()}</div>`;
   return `<div class="sec" style="text-align:center"><h3 class="st">¿Qué tal todo?</h3><p class="mut">Tu opinión ayuda a otros a descubrirnos en Google.</p><div class="stars">${[1,2,3,4,5].map(n=>`<button class="star ${n<=r.s?'on':''}" data-act="star" data-v="${n}" aria-label="${n} estrellas">${STAR}</button>`).join('')}</div><div class="rtags">${['Riquísimo','Rápido','Buen trato','Volveré'].map(t=>`<button class="chip ${r.tg.includes(t)?'on':''}" data-act="rtag" data-v="${t}">${t}</button>`).join('')}</div><button class="cta" data-act="review" ${r.s?'':'disabled'}>Publicar en Google</button></div>`}
 };
+function banner(){const c=S.cli,g=gift(c.v);
+ if(c.v===1&&c.first===null)return '<div class="vb ask"><span><b>¿Es tu primera vez en El Candil?</b></span><div class="vba"><button class="chip" data-act="first" data-v="1">Sí, primera vez</button><button class="chip" data-act="first" data-v="0">Ya he venido</button></div></div>';
+ if(c.v===1&&c.first)return '<div class="vb"><i class="nap n1"></i><span><b>¡Bienvenido!</b> Al pagar te llevas un regalo para tu próxima visita.</span></div>';
+ if(g){const has=S.cart[g]||mine().some(o=>o.it.some(x=>x[0]===g));return `<div class="vb"><i class="nap n${c.v}"></i><span><b>¡Hola de nuevo! Es tu ${c.v}ª visita.</b> Tu regalo: ${M[g].n}${S.av[g]?'':' (hoy se ha acabado, te lo guardamos)'}.</span>${S.av[g]&&!has?'<button class="chip on" data-act="gift">Pedir mi regalo</button>':''}</div>`}
+ if(c.v>=4)return '<div class="vb"><i class="nap n4"></i><span><b>Cliente fijo del Candil.</b> Gracias por volver: hoy sumas el doble de puntos.</span></div>';
+ return ''}
 const stp=(id,q)=>`<div class="stp"><button data-act="dec" data-id="${id}" aria-label="Quitar uno">−</button><span>${q}</span><button data-act="add" data-id="${id}" aria-label="Añadir uno">+</button></div>`;
+function nextBtns(){const c=S.cli;return (c.saved?`<button class="cta" data-act="again" data-v="vuelve">Volver otro día · ${c.v>=3?'cliente fijo':(c.v+1)+'ª visita'}</button>`:'')+'<button class="lnk" data-act="again" data-v="nuevo">Dejar la mesa a un cliente nuevo</button>'}
+function afterPay(){const c=S.cli,nv=c.v+1,g=gift(nv);let h='';
+ if(getsCard()&&g)h+=`<div class="gift"><div class="art sm t-${M[g].c}">${art(M[g].a)}</div><div><small>Tu regalo para la ${nv}ª visita</small><b>${M[g].n} gratis</b><span>Válido hasta el ${until()} · entra por el QR y se descuenta solo</span></div></div>`+(c.saved?'':`<label class="wa"><input type="checkbox" id="wa" ${c.wa?'checked':''}> Recuérdamelo por WhatsApp</label><button class="cta" data-act="save">Guardar en mi móvil</button>`);
+ else if(c.v>=3)h+=`<div class="fijo"><b>${c.v===3?'¡Ya eres cliente fijo!':'Cliente fijo'}</b>Desde tu próxima visita sumas el doble de puntos en el Club El Candil.</div>`;
+ const saved=c.saved||!getsCard();
+ h+=`<button class="${saved?'cta':'cta2'}" data-act="scr" data-v="resena">Valorar la visita</button>`;
+ if(saved)h+=nextBtns();else h+='<button class="lnk" data-act="again" data-v="nuevo">Dejar la mesa a un cliente nuevo</button>';
+ return h}
 function sheet(){if(!S.sheet)return '';let h='';
  if(S.sheet==='call')h='<h4>¿Qué necesitas?</h4>'+[['camarero','Llamar al camarero','Viene a tu mesa'],['cuenta','Traer la cuenta a la mesa','Si prefieres pagar con el camarero'],['pan','Pan, cubiertos o servilletas',''],['alergia','Consultar una alergia','Te atiende alguien del equipo']].map(([k,t,s])=>`<button class="opt" data-act="callk" data-v="${k}">${ico('call')}<span>${t}${s?`<small>${s}</small>`:''}</span></button>`).join('');
  if(S.sheet==='pay')h=`<h4>Elige cómo pagar · ${eur(bill().tot)}</h4>`+['Tarjeta','Apple Pay','Google Pay','Bizum'].map(m=>`<button class="opt" data-act="met" data-v="${m}">${ico('cuenta')}<span>${m}</span></button>`).join('')+'<p class="fine">Pago simulado en esta demo</p>';
@@ -523,14 +588,14 @@ function kitchen(){const act=S.orders.filter(o=>o.st!=='servido').sort((a,b)=>a.
  $('#kc').textContent=act.length?act.length+(act.length>1?' pedidos en marcha':' pedido en marcha'):'Sin pedidos';
  $('#kds').innerHTML=act.map(o=>{const late=Date.now()-o.t>12*60000&&o.st!=='listo';const lbl={nuevo:'Nuevo',prep:'Preparando',listo:'Listo'}[o.st];
   const b=o.st==='nuevo'?`<button class="btn sm" data-act="kst" data-id="${o.id}">Empezar</button>`:o.st==='prep'?`<button class="btn sm ok" data-act="kst" data-id="${o.id}">Marcar listo</button>`:'<p class="wt">Avisado al camarero</p>';
-  return `<article class="tk s-${o.st}${o.fresh?' new':''}${late?' late':''}"><header><b>Mesa ${o.m}</b><span>${ago(o.t)}</span></header><p class="ch">${o.ch} · ${lbl}</p><ul>${o.it.map(([id,q])=>`<li><b>${q}×</b> ${M[id].n}</li>`).join('')}</ul>${o.nt?`<p class="nt">Nota: ${esc(o.nt)}</p>`:''}${b}</article>`}).join('')||'<p class="empty">Cocina al día. Los pedidos de la carta QR aparecen aquí al momento.</p>'}
-function tstat(m){const al=S.alerts.filter(a=>a.m===m&&a.k!=='pagado'&&a.k!=='listo'),os=S.orders.filter(o=>o.m===m);
+  return `<article class="tk s-${o.st}${o.fresh?' new':''}${late?' late':''}"><header><b>Mesa ${o.m}</b><span>${ago(o.t)}</span></header><p class="ch">${o.ch} · ${lbl}</p><ul>${o.it.map(([id,q])=>`<li><b>${q}×</b> ${M[id].n}${o.m===7&&gift(S.cli.v)===id?' <em>· regalo de su '+S.cli.v+'ª visita</em>':''}</li>`).join('')}</ul>${o.nt?`<p class="nt">Nota: ${esc(o.nt)}</p>`:''}${b}</article>`}).join('')||'<p class="empty">Cocina al día. Los pedidos de la carta QR aparecen aquí al momento.</p>'}
+function tstat(m){const al=S.alerts.filter(a=>a.m===m&&!['pagado','listo','primera','vuelve'].includes(a.k)),os=S.orders.filter(o=>o.m===m);
  if(al.some(a=>a.k==='cuenta'))return 'cuenta';if(al.length)return 'llama';
  if(os.some(o=>o.st==='listo'))return 'servir';if(os.some(o=>o.st==='nuevo'||o.st==='prep'))return 'cocina';
  if(m===7){if(S.paid)return 'pagada';if(os.length)return 'comiendo';return cartN()?'pidiendo':'carta'}
  return os.length?'comiendo':S.base[m]||'libre'}
-function sala(){$('#floor').innerHTML=[1,2,3,4,5,6,7,8].map(m=>{const s=tstat(m),[l,c]=TS[s];return `<div class="tb${m===7?' me':''}${s==='llama'||s==='cuenta'?' pulse':''}" style="--c:${c}"><span class="tn">${m}</span><span class="tl">${l}</span></div>`}).join('');
- $('#alerts').innerHTML=S.alerts.map(a=>{const[t,c]=AK[a.k];const bt=a.k==='listo'?'Servido':a.k==='pagado'?'Visto':'Atendido';return `<div class="ali" style="--c:${c}"><span class="dot"></span><div><b>Mesa ${a.m} · ${t}</b><small>${a.x?esc(a.x)+' · ':''}${ago(a.t)}</small></div><button class="btn sm" data-act="done" data-id="${a.id}">${bt}</button></div>`}).join('')||'<p class="empty">Sin avisos pendientes.</p>'}
+function sala(){$('#floor').innerHTML=[1,2,3,4,5,6,7,8].map(m=>{const s=tstat(m),[l,c]=TS[s];const k=m===7?stage():S.marks[m]||0,nap=k&&s!=='libre'?`<i class="nap n${k}" title="${k>=4?'Cliente fijo':k+'ª visita'}">${k>=4?'★':k}</i>`:'';return `<div class="tb${m===7?' me':''}${s==='llama'||s==='cuenta'?' pulse':''}" style="--c:${c}">${nap}<span class="tn">${m}</span><span class="tl">${l}</span></div>`}).join('');
+ $('#alerts').innerHTML=S.alerts.map(a=>{const[t,c]=AK[a.k];const bt=a.k==='listo'?'Servido':a.k==='pagado'?'Visto':a.k==='primera'||a.k==='vuelve'?'Saludado':'Atendido';return `<div class="ali" style="--c:${c}"><span class="dot"></span><div><b>Mesa ${a.m} · ${t}</b><small>${a.x?esc(a.x)+' · ':''}${ago(a.t)}</small></div><button class="btn sm" data-act="done" data-id="${a.id}">${bt}</button></div>`}).join('')||'<p class="empty">Sin avisos pendientes.</p>'}
 function admin(){const k=S.kpi;
  $('#kpis').innerHTML=`<div class="kp"><small>Ventas de hoy</small><b>${eur(k.v)}</b><span>${k.n} mesas cobradas</span></div><div class="kp"><small>Ticket medio</small><b>${eur(k.v/k.n)}</b><span>por mesa</span></div><div class="kp"><small>Valoración en Google</small><b>${k.r.toFixed(1).replace('.',',')} de 5</b><span>${k.rn} reseñas</span></div><div class="kp"><small>Club de clientes</small><b>${k.soc} socios</b><span>suman puntos al pagar</span></div>`;
  let h='';const s=S.sup;
@@ -541,6 +606,13 @@ function admin(){const k=S.kpi;
  else h=`<div class="calm"><p>Sin avisos de proveedores. En cuanto una factura traiga una subida, te avisamos con los platos afectados.</p><button class="btn sm" data-act="supsim">Simular factura de proveedor</button></div>`;
  if(S.hist.length)h+='<ul class="hist">'+S.hist.slice(0,3).map(x=>`<li>${x.n}: ${eur(x.f)} → ${eur(x.to)}/${x.u} · ${x.ok?x.k+' platos actualizados':'precios mantenidos'}</li>`).join('')+'</ul>';
  $('#supw').innerHTML=h;
+ const f=S.funnel,P=S.plan,opts=sel=>MENU.filter(d=>d.c!=='Bebidas').map(d=>`<option value="${d.id}"${d.id===sel?' selected':''}>${d.n} (${eur(S.pr[d.id])})</option>`).join('');
+ $('#planw').innerHTML=`<div class="plan" id="planc"><h3><i class="nap n1"></i>Plan de 3 visitas</h3><p class="pp">La servilleta roja, en digital: marca a quien viene por primera vez, le da un motivo para volver y te dice cuántos repiten. Datos de ejemplo de este mes.</p>
+ <div class="fun">${[['Primera visita',f.v1,'#E5484D'],['Volvieron una 2ª vez',f.v2,'#F5A524'],['Vinieron una 3ª vez',f.v3,'#2FBF71'],['Clientes fijos',f.fijo,'#7865FF']].map(([l,n,c],i)=>`<div class="fr"><span>${l}</span><div class="fb"><i style="width:${Math.max(3,n/f.v1*100).toFixed(1)}%;background:${c}"></i></div><b>${n}</b><em>${i?pct(n/f.v1):''}</em></div>`).join('')}</div>
+ <div class="pcfg"><label><span>Regalo para volver la 2ª vez</span><select id="r2">${opts(P.r2)}</select></label><label><span>Regalo de la 3ª visita</span><select id="r3">${opts(P.r3)}</select></label>
+ <div class="avr"><span>Avisar al encargado cuando alguien viene por primera vez</span><button class="sw${P.saludo?' on':''}" role="switch" aria-checked="${P.saludo}" aria-label="Avisar al encargado" data-act="psw" data-v="saludo"><i></i></button></div>
+ <div class="avr"><span>Recordatorio por WhatsApp si no vuelve en 10 días (solo si lo acepta)</span><button class="sw${P.wa?' on':''}" role="switch" aria-checked="${P.wa}" aria-label="Recordatorio por WhatsApp" data-act="psw" data-v="wa"><i></i></button></div></div>
+ ${P.wa?`<div class="wab"><small>Así le llegaría por WhatsApp</small><p>Hola, en Taberna El Candil te guardamos ${M[P.r2].n.toLowerCase()} gratis para tu próxima visita. Tu vale es válido hasta el ${until()}. ¡Te esperamos!</p></div>`:''}</div>`;
  $('#avl').innerHTML=CATS.map(c=>`<div><h4>${c}</h4>${MENU.filter(d=>d.c===c).map(d=>`<div class="avr${S.av[d.id]?'':' off'}"><span>${d.n}</span><b class="pz${S.old[d.id]?' chg':''}">${eur(S.pr[d.id])}</b><button class="sw${S.av[d.id]?' on':''}" role="switch" aria-checked="${S.av[d.id]}" aria-label="${d.n} disponible" data-act="av" data-id="${d.id}"><i></i></button></div>`).join('')}</div>`).join('')}
 function tabs(){document.querySelectorAll('.tab').forEach(b=>{const v=b.dataset.v,n=S.bd[v]||0,i=b.querySelector('i');b.classList.toggle('on',S.view===v);i.textContent=n;i.hidden=!n})}
 function all(){phone();kitchen();sala();admin();tabs();tourUI()}
@@ -553,8 +625,13 @@ function sendOrder(){const it=Object.entries(S.cart).filter(([id])=>S.av[id]);if
  const o={id:'p'+(++S.seq),m:7,ch:'Carta QR',it:it.map(([id,q])=>[id,q,S.pr[id]]),t:Date.now(),st:'nuevo',nt:S.note.trim(),fresh:true};
  S.orders.push(o);S.cart={};S.note='';bump('cocina');all();ptoast('Pedido enviado a cocina');toast('Nuevo pedido · Mesa 7 por carta QR');setTimeout(()=>{o.fresh=false;kitchen()},3500)}
 function setSt(o,st){o.st=st;if(st==='listo'){addAlert(o.m,'listo',o.id);if(o.m===7)ptoast('¡Tu pedido ya sale de cocina!');toast('Mesa '+o.m+' · pedido listo para servir')}}
-function finishPay(met){const b=bill();S.paid={tot:b.tot,pts:b.pts,met};S.pts+=b.pts;S.kpi.v=r2(S.kpi.v+b.tot);S.kpi.n++;S.sheet=null;S.scr='cuenta';addAlert(7,'pagado',null,eur(b.tot)+' con '+met);toast('Mesa 7 ha pagado '+eur(b.tot)+' desde el móvil');all()}
-function newVisit(){S.cart={};S.note='';S.orders=S.orders.filter(o=>o.m!==7);S.alerts=S.alerts.filter(a=>a.m!==7);S.paid=null;S.rv={s:0,tg:[],sent:false};S.tip=0;S.chat=greet();S.old={};S.sheet=null;S.scr='carta';S.cat='Tapas';all()}
+function finishPay(met){const b=bill();if(S.cli.v>=3)S.cli.saved=true;S.paid={tot:b.tot,pts:b.pts,met};S.pts+=b.pts;S.kpi.v=r2(S.kpi.v+b.tot);S.kpi.n++;S.sheet=null;S.scr='cuenta';addAlert(7,'pagado',null,eur(b.tot)+' con '+met);toast('Mesa 7 ha pagado '+eur(b.tot)+' desde el móvil');all()}
+function newVisit(kind){const back=kind==='vuelve'&&S.cli.saved;S.cart={};S.note='';S.orders=S.orders.filter(o=>o.m!==7);S.alerts=S.alerts.filter(a=>a.m!==7);S.paid=null;S.rv={s:0,tg:[],sent:false};S.tip=0;S.chat=greet();S.old={};S.sheet=null;S.cat='Tapas';
+ if(back){const c=S.cli,v=c.v+1,g=gift(v),f=S.funnel;S.cli={v,first:false,saved:v>=3,wa:c.wa};if(v===2)f.v2++;else if(v===3)f.v3++;else if(v===4)f.fijo++;
+  addAlert(7,'vuelve',null,v>=4?'Cliente fijo: trátalo como de casa':v+'ª visita · trae su vale: '+M[g].n);toast('Mesa 7 · '+(v>=4?'vuelve un cliente fijo':'vuelve en su '+v+'ª visita'))}
+ else S.cli={v:1,first:null,saved:false,wa:true};
+ S.scr='qr';all();setTimeout(()=>{if(S.scr==='qr'){S.scr='carta';phone()}},1600)}
+function setFirst(yes){S.cli.first=yes;if(yes){S.funnel.v1++;if(S.plan.saludo){addAlert(7,'primera');toast('Mesa 7 · primera visita')}}all();ptoast(yes?'¡Bienvenido! Que lo disfrutes':'¡Bienvenido de nuevo!')}
 function setAv(id,on){S.av[id]=on;if(!on)delete S.cart[id];all();toast(on?M[id].n+' vuelve a la carta':M[id].n+' agotado: ya no aparece en la carta')}
 function trigger(g){const e=g?SUP.find(x=>x.g===g):SUP[S.supI++%SUP.length],f=S.ing[e.g],to=Math.round(f*(1+e.pc)*20)/20,dl=to-f;
  const rows=MENU.filter(d=>d.u&&d.u[e.g]).map(d=>{const k=S.ck[d.id],nk=k+d.u[e.g]*dl,p=S.pr[d.id],np=r2(Math.max(p+.1,Math.ceil(p*nk/k*10-1e-9)/10));return{id:d.id,p,np,nk,m0:1-k/p,m1:1-nk/p}});
@@ -592,16 +669,19 @@ async function ask(q){q=(q||'').trim();if(!q||S.typing)return;S.chat.push({r:'u'
 let tok=0;const later=(f,ms)=>{const k=tok;setTimeout(()=>{if(k===tok)f()},ms)};
 const ensureOrder=()=>{if(!mine().length){S.cart={t1:1,t3:1,b1:2};sendOrder()}return mine()[mine().length-1]};
 const STEPS=[
- {h:'La mesa tiene un código QR',p:'El cliente lo escanea con la cámara y la carta se abre en su navegador. Nada que descargar y nadie esperando a que le traigan la carta.',v:'cliente',run(){newVisit();S.scr='qr';later(()=>{S.scr='carta';S.cat='Tapas';phone()},1800)}},
+ {h:'La mesa tiene un código QR',p:'El cliente lo escanea con la cámara y la carta se abre en su navegador. Nada que descargar y nadie esperando a que le traigan la carta.',v:'cliente',run(){newVisit('nuevo')}},
+ {h:'¿Primera vez? Todo el equipo lo sabe',p:'El cliente toca «Sí, primera vez» y su mesa queda marcada con la servilleta roja digital. La sala lo ve y el encargado recibe el aviso para pasar a saludar, sin que el cliente note nada.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';if(S.cli.v!==1||S.cli.first!==null)S.cli={v:1,first:null,saved:false,wa:true};later(()=>{setFirst(true);later(()=>setView('sala'),1200)},1000)}},
  {h:'Carta con fotos, precios y alérgenos',p:'Cada plato con su foto, su precio al día y sus alérgenos. Se pide con un toque, sin papel ni comandas a mano.',v:'cliente',run(){S.scr='carta';S.cat='Tapas'}},
  {h:'El asistente de IA recomienda',p:'Resuelve dudas, sugiere platos y filtra por alergias o gustos. Solo recomienda lo que hay en carta y está disponible.',v:'cliente',run(){S.scr='asis';later(()=>ask('¿Qué me recomiendas para compartir entre dos?'),500)}},
  {h:'El pedido va directo a cocina',p:'Sin pasar por la libreta del camarero. Cocina lo ve en su pantalla al instante, con las notas del cliente.',v:'cliente',run(){S.cart={t1:1,t3:1,b1:2};S.note='Las croquetas, primero';S.scr='pedido';later(()=>{sendOrder();later(()=>setView('cocina'),900)},1000)}},
  {h:'Cocina avisa y la sala se entera',p:'Al marcar el pedido como listo, el camarero recibe el aviso con el número de mesa y el cliente ve el estado en su móvil.',v:'cocina',run(){const o=ensureOrder();o.st='prep';later(()=>{setSt(o,'listo');all();later(()=>setView('sala'),900)},1100)}},
  {h:'Llamar al camarero con un toque',p:'Camarero, la cuenta, pan o una consulta de alergia: el aviso llega a la sala al momento, sin levantar la mano.',v:'cliente',run(){S.scr='carta';S.sheet='call';later(()=>{S.sheet=null;addAlert(7,'camarero');all();ptoast('Avisado. El camarero viene a tu mesa');later(()=>setView('sala'),900)},1500)}},
  {h:'Paga desde el móvil y suma puntos',p:'Ve su cuenta al momento, deja propina si quiere y paga con tarjeta, Apple Pay, Google Pay o Bizum. Cada euro suma puntos en el club del restaurante.',v:'cliente',run(){ensureOrder();S.orders.forEach(o=>{if(o.m===7)o.st='servido'});S.alerts=S.alerts.filter(a=>a.m!==7);S.paid=null;S.tip=5;S.scr='cuenta';S.sheet='pay'}},
- {h:'Y deja su reseña en Google',p:'Justo después de pagar, con la experiencia fresca. Más reseñas significa más visibilidad en Google Maps.',v:'cliente',run(){if(!S.paid){ensureOrder();finishPay('Apple Pay')}S.sheet=null;S.scr='resena';S.rv={s:5,tg:['Riquísimo','Volveré'],sent:false}}},
- {h:'Si el proveedor sube un precio, te avisa',p:'Detecta los platos afectados y propone precios que mantienen tu margen. Pulsa «Aplicar precios nuevos»: se actualiza en la carta QR, el comandero, la caja y para llevar.',v:'gestion',run(){if(S.paid)newVisit();S.scr='carta';S.cat='Tapas';trigger('salmon');later(()=>{const c=$('#supc');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},300)}},
- {h:'¿Se acaba un plato? Desaparece de todo',p:'Un interruptor y deja de mostrarse en la carta, el comandero y el asistente. Nadie pide lo que ya no queda.',v:'cliente',run(){if(S.paid)newVisit();if(S.sup&&!S.sup.ok)apply();S.scr='carta';S.cat='Postres';later(()=>setAv('p1',false),1400)}},
+ {h:'Se lleva un regalo para volver',p:'Al pagar recibe un vale para su 2ª visita: la tarjeta del encargado, pero en el móvil. Si quiere, se lo recordamos por WhatsApp antes de que caduque.',v:'cliente',run(){if(!S.paid){ensureOrder();finishPay('Apple Pay')}S.scr='cuenta';later(()=>H.save(),1400)}},
+ {h:'Y deja su reseña en Google',p:'Justo después de pagar, con la experiencia fresca. Más reseñas significa más visibilidad en Google Maps.',v:'cliente',run(){if(!S.paid){ensureOrder();finishPay('Apple Pay')}S.cli.saved=true;S.sheet=null;S.scr='resena';S.rv={s:5,tg:['Riquísimo','Volveré'],sent:false}}},
+ {h:'Vuelve otro día y la app lo reconoce',p:'Entra por el QR y sabe que es su 2ª visita: le enseña su regalo y se lo descuenta. Su mesa sale con la servilleta ámbar y el encargado vuelve a pasar. En Gestión ves cuántos repiten una 2ª y una 3ª vez.',v:'cliente',run(){if(!S.cli.saved){if(!S.paid){ensureOrder();finishPay('Apple Pay')}S.cli.saved=true}newVisit('vuelve');later(()=>setView('sala'),3000)}},
+ {h:'Si el proveedor sube un precio, te avisa',p:'Detecta los platos afectados y propone precios que mantienen tu margen. Pulsa «Aplicar precios nuevos»: se actualiza en la carta QR, el comandero, la caja y para llevar.',v:'gestion',run(){if(S.paid)newVisit('vuelve');S.scr='carta';S.cat='Tapas';trigger('salmon');later(()=>{const c=$('#supc');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},300)}},
+ {h:'¿Se acaba un plato? Desaparece de todo',p:'Un interruptor y deja de mostrarse en la carta, el comandero y el asistente. Nadie pide lo que ya no queda.',v:'cliente',run(){if(S.paid)newVisit('vuelve');if(S.sup&&!S.sup.ok)apply();S.scr='carta';S.cat='Postres';later(()=>setAv('p2',false),1400)}},
  {h:'Todo el restaurante, conectado y con IA',p:'Carta, asistente, cocina, sala, pago y gestión trabajando juntos. Lo montamos con tu carta y tu forma de trabajar: escríbenos y te contamos cómo quedaría en tu local.',v:'cliente',run(){S.scr='carta';S.cat='Raciones'}}
 ];
 function go(i){tok++;if(i<0||i>=STEPS.length){S.tour=-1;all();return}S.tour=i;S.sheet=null;const st=STEPS[i];setView(st.v);st.run();all();scrollTo({top:0,behavior:'smooth'})}
@@ -625,11 +705,16 @@ const H={
  star:(id,v)=>{S.rv.s=+v;phone()},
  rtag:(id,v)=>{const t=S.rv.tg;S.rv.tg=t.includes(v)?t.filter(x=>x!==v):t.concat(v);phone()},
  review:()=>{if(!S.rv.s)return;S.rv.sent=true;const k=S.kpi;k.r=(k.r*k.rn+S.rv.s)/(k.rn+1);k.rn++;all();toast('Nueva reseña de '+S.rv.s+' estrellas para Google')},
- again:()=>newVisit(),
+ again:(id,v)=>newVisit(v||'nuevo'),
+ first:(id,v)=>setFirst(v==='1'),
+ gift:()=>{const g=gift(S.cli.v);if(!g||!S.av[g])return;S.cart[g]=(S.cart[g]||0)+1;phone();sala();ptoast('Tu regalo, añadido al pedido')},
+ save:()=>{S.cli.saved=true;phone();ptoast(S.cli.wa?'Guardado · te lo recordamos por WhatsApp':'Guardado en tu móvil')},
+ psw:(id,v)=>{S.plan[v]=!S.plan[v];admin()},
  chip:(id,v)=>{S.scr='asis';ask(v)},
  kst:id=>{const o=S.orders.find(x=>x.id===id);if(!o)return;setSt(o,o.st==='nuevo'?'prep':'listo');all()},
  done:id=>{const a=S.alerts.find(x=>x.id===id);if(!a)return;S.alerts=S.alerts.filter(x=>x!==a);
   if(a.k==='listo'){const o=S.orders.find(x=>x.id===a.ref);if(o){o.st='servido';if(o.m===7)ptoast('Tu pedido está en la mesa. ¡Que aproveche!')}}
+  else if(a.m===7&&(a.k==='primera'||a.k==='vuelve'))ptoast('El encargado viene a saludarte')
   else if(a.k==='cuenta'&&a.m!==7)S.base[a.m]='libre';else if(a.m===7&&a.k!=='pagado')ptoast('El camarero va de camino');all()},
  fake:()=>fake(),
  supsim:()=>trigger(),
@@ -644,6 +729,7 @@ const H={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=H[b.dataset.act];if(f)f(b.dataset.id,b.dataset.v,b)});
 document.addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault();const i=$('#q');const q=i.value;i.value='';ask(q)}});
 document.addEventListener('input',e=>{if(e.target.id==='note')S.note=e.target.value});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='r2'||t.id==='r3'){S.plan[t.id]=t.value;all()}if(t.id==='wa')S.cli.wa=t.checked});
 document.addEventListener('keydown',e=>{if(S.tour<0||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(S.tour+1);if(e.key==='ArrowLeft'&&S.tour>0)go(S.tour-1);if(e.key==='Escape')go(-1)});
 const tick=setInterval(()=>{kitchen();sala();const c=$('#clk');if(c){const d=new Date();c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}},15000);
 
