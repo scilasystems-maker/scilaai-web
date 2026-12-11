@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Restaurante inteligente: carta QR con IA, pedidos y pago — Scila AI</title>
-<!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /restaurante-inteligente).
+<title>IA para restaurantes: carta QR, pedidos a cocina y pago — Scila AI</title>
+<!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /ia-para-restaurantes).
      Demo independiente, con su CSS y su JavaScript en línea (sin globals.css ni el motor).
      Todo sale de nuestro dominio (fuentes y logo): nada de CDN ni de Google Fonts.
      No guarda nada en el navegador: al recargar, la demo empieza de cero. -->
 <meta name="description" content="Toca el móvil del cliente y mira cómo llega todo a cocina y sala: carta QR con fotos, asistente que recomienda platos, pago desde la mesa y avisos cuando el proveedor sube un precio. Demo con datos de ejemplo.">
-<link rel="canonical" href="https://scilaai.com/restaurante-inteligente">
+<link rel="canonical" href="https://scilaai.com/ia-para-restaurantes">
 <meta name="theme-color" content="#0B0920">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon" type="image/png" sizes="32x32">
@@ -17,24 +17,24 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Scila AI">
-<meta property="og:url" content="https://scilaai.com/restaurante-inteligente">
-<meta property="og:title" content="Restaurante inteligente: del QR de la mesa a la cocina — Scila AI">
+<meta property="og:url" content="https://scilaai.com/ia-para-restaurantes">
+<meta property="og:title" content="IA para restaurantes: del QR de la mesa a la cocina — Scila AI">
 <meta property="og:description" content="Carta QR con fotos, asistente de IA que recomienda platos, pedidos directos a cocina, pago desde el móvil y avisos de subidas del proveedor. Pruébalo con datos de ejemplo.">
-<meta property="og:image" content="https://scilaai.com/restaurante-inteligente/og.jpg">
+<meta property="og:image" content="https://scilaai.com/ia-para-restaurantes/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="El móvil de un cliente con la carta QR de un restaurante y la pantalla de cocina recibiendo el pedido">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Restaurante inteligente: del QR de la mesa a la cocina — Scila AI">
+<meta name="twitter:title" content="IA para restaurantes: del QR de la mesa a la cocina — Scila AI">
 <meta name="twitter:description" content="Carta QR con fotos, asistente de IA que recomienda platos, pedidos directos a cocina, pago desde el móvil y avisos de subidas del proveedor. Pruébalo con datos de ejemplo.">
-<meta name="twitter:image" content="https://scilaai.com/restaurante-inteligente/og.jpg">
-<link rel="preload" href="/restaurante-inteligente/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/restaurante-inteligente/fuentes/onest.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://scilaai.com/restaurante-inteligente#pagina","url":"https://scilaai.com/restaurante-inteligente","name":"Restaurante inteligente: carta QR con IA, pedidos y pago","description":"Demo interactiva de un sistema para restaurantes: carta QR con fotos y alérgenos, asistente que recomienda platos, pedidos directos a cocina, avisos a sala, pago desde el móvil y panel del dueño. Datos de ejemplo.","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","url":"https://scilaai.com/","name":"Scila AI"},"publisher":{"@id":"https://scilaai.com/#empresa"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://scilaai.com/"},{"@type":"ListItem","position":2,"name":"Restaurante inteligente","item":"https://scilaai.com/restaurante-inteligente"}]}]}</script>
+<meta name="twitter:image" content="https://scilaai.com/ia-para-restaurantes/og.jpg">
+<link rel="preload" href="/ia-para-restaurantes/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ia-para-restaurantes/fuentes/onest.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://scilaai.com/ia-para-restaurantes#pagina","url":"https://scilaai.com/ia-para-restaurantes","name":"IA para restaurantes: carta QR, pedidos a cocina y pago","description":"Demo interactiva de un sistema para restaurantes: carta QR con fotos y alérgenos, asistente que recomienda platos, pedidos directos a cocina, avisos a sala, pago desde el móvil y panel del dueño. Datos de ejemplo.","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","url":"https://scilaai.com/","name":"Scila AI"},"publisher":{"@id":"https://scilaai.com/#empresa"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://scilaai.com/"},{"@type":"ListItem","position":2,"name":"IA para restaurantes","item":"https://scilaai.com/ia-para-restaurantes"}]}]}</script>
 <style>
 /* Fuentes de la web (Fontsource, licencia OFL), servidas desde scilaai.com (RGPD) */
-@font-face{font-family:"Familjen Grotesk";src:url(/restaurante-inteligente/fuentes/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:Onest;src:url(/restaurante-inteligente/fuentes/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(/ia-para-restaurantes/fuentes/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Onest;src:url(/ia-para-restaurantes/fuentes/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
 </style>
 <style>
 /* VOICE everyday product demo: confident, warm, clear enough to sell across a table
@@ -698,7 +698,7 @@ const ART={
  leaf:()=>PL+'<path d="M17 40c4-12 15-18 27-16-3 12-14 19-27 16z" fill="#e2b45c"/><path d="M43 24c3-1 6-1 8 1-2 3-5 3-8 2z" fill="#5b8c3a"/><path d="M21 31c5-10 15-13 25-10-4 9-13 13-25 10z" fill="#e8bf6a"/><path d="M45 21c3-1 5 0 7 2-2 2-5 2-7 1z" fill="#5b8c3a"/>'+seeded(16,7,(x,y,r)=>C(x.toFixed(1),y.toFixed(1),.7,r>.5?'#fff':'#9a5a2a'))
 };
 const art=a=>`<svg viewBox="0 0 64 64" aria-hidden="true">${(ART[a]||ART.balls)()}</svg>`;
-const QRSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#1d1a17" d="M1 1.5h7m2 0h4m1 0h1m1 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h2m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h3m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h2m4 0h1m2 0h6m-25 1h1m1 0h5m5 0h3m2 0h1m1 0h2m1 0h1m1 0h1m1 0h5m-26 1h1m5 0h1m1 0h1m2 0h2m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h1m2 0h3m2 0h7m2 0h3m1 0h2m2 0h1m1 0h2m-27 1h1m3 0h2m1 0h2m1 0h1m1 0h6m2 0h2m1 0h4m-32 1h7m1 0h1m1 0h3m1 0h3m2 0h2m1 0h4m1 0h3m2 0h1m-33 1h2m2 0h1m5 0h1m4 0h1m2 0h1m3 0h3m1 0h1m2 0h1m1 0h2m-31 1h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h2m3 0h2m4 0h1m-31 1h2m2 0h1m1 0h2m1 0h3m2 0h1m5 0h2m2 0h6m-31 1h1m1 0h1m3 0h4m2 0h1m1 0h2m1 0h1m6 0h2m1 0h3m2 0h1m-32 1h5m1 0h2m2 0h1m4 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-30 1h4m2 0h1m5 0h1m2 0h1m1 0h1m4 0h1m1 0h2m1 0h2m-30 1h1m4 0h2m1 0h4m6 0h3m1 0h2m1 0h5m-30 1h1m1 0h6m1 0h1m1 0h3m2 0h2m2 0h4m1 0h3m1 0h2m-33 1h1m3 0h1m2 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m2 0h1m2 0h2m1 0h1m-33 1h1m2 0h1m2 0h1m4 0h1m7 0h1m2 0h1m1 0h1m2 0h1m2 0h2m-32 1h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h4m3 0h2m1 0h3m-31 1h1m5 0h1m1 0h5m3 0h2m1 0h1m2 0h1m1 0h5m-21 1h7m1 0h6m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m7 0h4m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m1 0h1m1 0h13m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m2 0h1m1 0h1m2 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h3m1 0h1m5 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m3 0h1m3 0h2m5 0h3m1 0h2m1 0h3m-31 1h7m1 0h2m1 0h1m1 0h1m1 0h3m4 0h3m1 0h2m3 0h1"/></svg>';
+const QRSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#1d1a17" d="M1 1.5h7m1 0h1m2 0h5m2 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m2 0h3m5 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m3 0h6m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h7m3 0h1m1 0h2m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h1m3 0h1m3 0h1m1 0h2m1 0h1m-24 1h7m3 0h1m2 0h2m1 0h2m3 0h1m1 0h1m2 0h2m3 0h1m-31 1h3m2 0h1m2 0h1m7 0h4m1 0h1m2 0h2m1 0h4m-30 1h1m2 0h2m1 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h2m-30 1h1m1 0h1m2 0h2m4 0h1m2 0h1m1 0h4m3 0h2m1 0h4m-31 1h1m4 0h1m1 0h2m1 0h6m1 0h3m1 0h4m2 0h2m-27 1h3m1 0h1m2 0h1m1 0h1m3 0h5m2 0h1m1 0h2m3 0h3m-33 1h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h2m2 0h3m4 0h1m-27 1h1m1 0h1m3 0h1m2 0h1m5 0h7m2 0h2m-27 1h1m1 0h1m1 0h2m1 0h1m4 0h2m6 0h2m1 0h2m3 0h1m-33 1h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-31 1h2m1 0h4m2 0h7m2 0h3m2 0h1m1 0h2m1 0h2m-30 1h2m1 0h1m5 0h3m1 0h2m3 0h3m1 0h1m2 0h4m-31 1h1m2 0h1m2 0h1m2 0h1m2 0h3m2 0h3m2 0h2m1 0h1m1 0h3m-30 1h2m2 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h3m1 0h2m2 0h1m3 0h1m1 0h1m-33 1h1m5 0h2m3 0h4m1 0h3m1 0h1m1 0h1m4 0h5m-32 1h1m1 0h4m1 0h1m1 0h1m1 0h3m2 0h1m3 0h2m3 0h3m2 0h2m-32 1h1m4 0h6m1 0h2m3 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h2m1 0h1m1 0h2m1 0h1m1 0h4m2 0h1m3 0h1m1 0h3m-33 1h7m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m1 0h2m3 0h1m2 0h6m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h2m1 0h2m4 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m1 0h4m1 0h1m1 0h1m2 0h2m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h2m1 0h2m1 0h1m3 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h3m4 0h3m-31 1h7m4 0h3m1 0h1m2 0h1m3 0h4m1 0h1m1 0h1m1 0h1"/></svg>';
 const IC={carta:'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z',pedido:'M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2',asis:'M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',call:'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0',cuenta:'M3 6h18v12H3zM3 10h18M7 15h4'};
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 const STARP='<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/>',STAR=`<svg viewBox="0 0 24 24">${STARP}</svg>`;
