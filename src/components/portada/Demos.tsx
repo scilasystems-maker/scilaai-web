@@ -1,18 +1,15 @@
-import Image, { type StaticImageData } from "next/image";
-import { FlechasDemos } from "./FlechasDemos";
+import { Carrusel3D, type DemoTarjeta } from "./Carrusel3D";
 import edificio from "./demos/edificio-de-agentes.webp";
 import fichaje from "./demos/fichaje-y-nominas.webp";
 import restaurante from "./demos/ia-para-restaurantes.webp";
 import cocinas from "./demos/cocinas.webp";
 
-// «Demos para tocar»: el escaparate de las demos que viven en su propia página.
-// Para añadir una demo nueva basta con una entrada más aquí y su captura en
-// ./demos (840 × 525, .webp, del propio negocio de ejemplo). La fila crece a lo
-// ancho, no a lo largo: en ordenador se ven tres y salen flechas; en el móvil
-// se desliza con el dedo.
-type Demo = { href: string; titulo: string; texto: string; img: StaticImageData; alt: string };
-
-const DEMOS: Demo[] = [
+// «Demos para tocar»: el escaparate de las demos que viven en su propia página,
+// en un carrusel 3D sobre un escenario de noche (Carrusel3D.tsx). Para añadir
+// una demo nueva basta con una entrada más aquí y su captura en ./demos
+// (840 × 525, .webp, del propio negocio de ejemplo). Con más demos el
+// escenario no crece: al frente va una y las demás esperan a los lados.
+const DEMOS: DemoTarjeta[] = [
   {
     href: "/edificio-de-agentes",
     titulo: "Edificio de agentes",
@@ -51,25 +48,8 @@ export function Demos() {
           <h3 className="demos-t" id="t-demos">Demos para tocar</h3>
           <p>Negocios de ejemplo con Scila trabajando. Entra y pruébalas tú.</p>
         </div>
-        <FlechasDemos fila="demos-fila" />
       </div>
-      <ul className="demos-fila" id="demos-fila">
-        {DEMOS.map((d) => (
-          <li key={d.href}>
-            <a className="demo" href={d.href}>
-              <span className="demo-pic">
-                <Image src={d.img} alt={d.alt} sizes="(max-width: 860px) 80vw, 420px" />
-                <span className="demo-tag">Datos de ejemplo</span>
-              </span>
-              <span className="demo-tx">
-                <b>{d.titulo}</b>
-                <span>{d.texto}</span>
-                <span className="demo-go">Ver la demo</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <Carrusel3D demos={DEMOS} />
     </div>
   );
 }
