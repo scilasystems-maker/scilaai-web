@@ -270,9 +270,9 @@ export default async function Inicio() {
               <li>Te pasa lo que necesita a una persona, con todo el contexto.</li>
             </ul>
             <div className="vers" aria-label="Planes de Hermes, el agente de WhatsApp">
-              <div className="ver-row"><b>Hermes Go</b><span className="pr">49€<small>/mes</small></span><span className="inc">Contesta dudas a cualquier hora, entiende audios y te avisa cuando hace falta. 1.000 mensajes al mes.</span></div>
-              <div className="ver-row"><b>Hermes Pro</b><span className="pr">89€<small>/mes</small></span><span className="inc">Todo lo de Go, y además da, cambia y anula citas, con recordatorio. 2.000 mensajes al mes.</span></div>
-              <div className="ver-row"><b>Hermes Max</b><span className="pr">149€<small>/mes</small></span><span className="inc">Todo lo de Pro, y además promociones, seguimiento de presupuestos y recupera clientes. 4.000 mensajes al mes.</span></div>
+              <div className="ver-row"><b>Hermes Go</b><span className="pr">59€<small>/mes</small></span><span className="inc">Tu agenda en WhatsApp: contesta dudas a cualquier hora, entiende audios, da, cambia y anula citas, reservas o encargos y recuerda la cita el día antes. 1.000 mensajes al mes.</span></div>
+              <div className="ver-row"><b>Hermes Pro</b><span className="pr">99€<small>/mes</small></span><span className="inc">Agenda llena, sin plantones: todo lo de Go, y además confirma la asistencia, ofrece los huecos libres a tu lista de espera y pide reseñas en Google. 2.000 mensajes al mes.</span></div>
+              <div className="ver-row"><b>Hermes Max</b><span className="pr">169€<small>/mes</small></span><span className="inc">Vende mientras trabajas: todo lo de Pro, y además promociones, seguimiento de presupuestos y recupera clientes. 4.000 mensajes al mes.</span></div>
               <p className="ver-note">Precios sin IVA.</p>
             </div>
             <div className="ver-acts">
@@ -361,7 +361,7 @@ export default async function Inicio() {
           <details><summary>¿Qué pasa si le preguntan algo que no sabe?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>No se lo inventa. Le dice al cliente que lo consulta y te lo pasa a ti con la conversación entera, para que contestes sin preguntar dos veces.</p></details>
           <details><summary>¿Tengo que saber de tecnología?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>No. La preparamos nosotros con la información de tu negocio. Tú nos cuentas cómo trabajas y nos dices qué cambiar.</p></details>
           <details><summary>¿Trabajáis con negocios de fuera de Murcia o de España?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Sí. En Lorca y la Región de Murcia podemos ir en persona. Con el resto de España y con otros países lo hacemos todo en remoto: videollamada, WhatsApp y correo.</p></details>
-          <details><summary>¿Cuánto cuesta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Hermes, el agente de WhatsApp, va desde <span className="num">49€</span> al mes, sin IVA y sin permanencia. El agente de llamadas y los agentes a medida se presupuestan según lo que necesites.</p></details>
+          <details><summary>¿Cuánto cuesta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Hermes, el agente de WhatsApp, va desde <span className="num">59€</span> al mes, sin IVA y sin permanencia, y puedes probarlo 15 días gratis si ya usas WhatsApp Business. El agente de llamadas y los agentes a medida se presupuestan según lo que necesites.</p></details>
           <details><summary>¿Puedo verla funcionar antes?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></summary><p>Ahora mismo: <a href="#scila" className="tolink">cuéntale a Scila a qué te dedicas</a>. Te enseña cómo lo haría en tu negocio.</p></details>
         </div>
       </section>
