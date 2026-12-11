@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atrio Inmobiliaria — Web de ejemplo en 3D · Scila AI</title>
-<meta name="description" content="Web de ejemplo en 3D para una inmobiliaria inventada: la casa en 3D de día y de noche, viviendas destacadas y valoración. Hecha por Scila AI.">
+<meta name="description" content="Web de ejemplo en 3D para una inmobiliaria inventada: fotos con profundidad, la casa de día y de noche, viviendas destacadas y valoración. Hecha por Scila AI.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://scilaai.com/paginas-web-3d/ejemplos/inmobiliaria">
 <meta property="og:title" content="Web de ejemplo en 3D para una inmobiliaria · Scila AI">
-<meta property="og:description" content="Una inmobiliaria inventada con sus casas en 3D, de día y de noche. Así podría ser la web de tu negocio.">
+<meta property="og:description" content="Una inmobiliaria inventada con sus casas en fotos con efecto 3D, de día y de noche. Así podría ser la web de tu negocio.">
 <meta property="og:image" content="https://scilaai.com/paginas-web-3d/ejemplos/inmobiliaria/og.jpg">
 <meta name="theme-color" content="#23382C">
 <link rel="icon" href="/favicon.ico">
+<link rel="preload" as="image" href="/paginas-web-3d/ejemplos/inmobiliaria/img/hero-800.webp" imagesrcset="/paginas-web-3d/ejemplos/inmobiliaria/img/hero-800.webp 800w, /paginas-web-3d/ejemplos/inmobiliaria/img/hero.webp 1600w" imagesizes="(max-width:600px) 100vw, 1240px">
 <link rel="stylesheet" href="/paginas-web-3d/ejemplos/comun.css">
 <style>
 @font-face{font-family:"Instrument Serif";src:url(/paginas-web-3d/ejemplos/fuentes/instrument-serif.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -20,7 +21,7 @@
 :root{--hueso:#F4F2EC;--hueso2:#EAE6DB;--tinta:#1B1F1C;--suave:#5F665F;--verde:#23382C;--salvia:#6F7F68;--laton:#B08D57;--linea:rgba(27,31,28,.13)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--hueso);color:var(--tinta);font:400 17px/1.6 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:hidden;background:var(--hueso);color:var(--tinta);font:400 17px/1.6 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em;margin:0}
 h1 em,h2 em{font-style:italic;color:var(--salvia)}
 a{color:inherit}
@@ -54,34 +55,59 @@ a{color:inherit}
 .campo label{font:700 11.5px "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
 .campo input,.campo select{border:0;background:transparent;font:600 16px "Manrope",sans-serif;color:var(--tinta);padding:2px 0;min-height:28px;outline:none;width:100%}
 .campo input:focus-visible,.campo select:focus-visible{box-shadow:0 2px 0 var(--verde)}
-.escenario{position:relative;height:clamp(520px,64vh,700px);border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#B9D6EA 0%,#DCE9EE 55%,#EEF0E8 100%);transition:background 1s}
-.escenario[data-hora="tarde"]{background:linear-gradient(180deg,#E9A57A 0%,#F2CDA6 50%,#F6E7D2 100%)}
-.escenario[data-hora="noche"]{background:linear-gradient(180deg,#0B1526 0%,#1B2A44 60%,#2B3A55 100%)}
-.escenario::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:12%;top:14%;background:radial-gradient(circle,#FFF8E1 0%,rgba(255,248,225,.5) 40%,transparent 70%);transition:all 1s}
-.escenario[data-hora="tarde"]::before{top:40%;right:20%;background:radial-gradient(circle,#FFD7A0 0%,rgba(255,170,100,.45) 40%,transparent 70%)}
-.escenario[data-hora="noche"]::before{width:70px;height:70px;top:12%;right:16%;background:radial-gradient(circle,#F3F1E6 0%,#E6E3D3 45%,rgba(230,227,211,.15) 60%,transparent 72%)}
-.horas{position:absolute;right:20px;bottom:20px;z-index:3;display:flex;gap:4px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;padding:5px}
-.horas button{border:0;background:transparent;font:700 14px "Manrope",sans-serif;color:var(--tinta);padding:9px 13px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:7px}
-.horas button[aria-pressed="true"]{background:var(--verde);color:#fff}
-.ficha{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:14px 18px;max-width:330px;text-align:left}
-.ficha b{display:block;font:400 26px/1.05 "Instrument Serif",serif}
+/* La casa: foto en un escenario con profundidad, de día, al atardecer o de noche */
+.escenario{height:clamp(520px,72vh,740px);container-type:size}
+.casa-foto{inset:0;border-radius:30px;background:#1B2A3A;box-shadow:0 60px 110px -50px rgba(27,31,28,.65)}
+.lamina{position:absolute;left:50%;top:50%;width:max(100cqw,149.95cqh);aspect-ratio:1600/1067;translate:-50% -50%}
+.casa-foto .lamina{width:max(100%,149.95cqh)}
+.lamina img{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter 1.1s ease}
+.tono{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.tono.tarde{background:radial-gradient(70% 90% at 92% 8%,rgba(255,150,60,.75),transparent 60%),linear-gradient(180deg,rgba(255,110,40,.5),rgba(255,170,90,.2) 55%,rgba(90,40,20,.35));mix-blend-mode:soft-light}
+.tono.noche{background:linear-gradient(180deg,rgba(6,14,40,.62),rgba(10,24,52,.38) 60%,rgba(4,8,20,.55));mix-blend-mode:multiply}
+.luz{position:absolute;opacity:0;transition:opacity 1.3s ease .2s;mix-blend-mode:screen;pointer-events:none}
+.luz.v{border-radius:3px;background:linear-gradient(180deg,rgba(255,214,140,.78),rgba(255,172,84,.6));filter:blur(4px);box-shadow:0 0 46px 14px rgba(255,170,80,.32)}
+.luz.p{border-radius:50%;background:radial-gradient(closest-side,rgba(80,230,255,.85),rgba(40,170,255,.3) 60%,transparent)}
+[data-hora="tarde"] .lamina img{filter:saturate(1.3) sepia(.38) hue-rotate(-12deg) brightness(.9) contrast(1.06)}
+[data-hora="tarde"] .tono.tarde{opacity:1}
+[data-hora="noche"] .lamina img{filter:brightness(.42) saturate(.7) contrast(1.08)}
+[data-hora="noche"] .tono.noche,[data-hora="noche"] .luz{opacity:1}
+.pines{left:50%;top:50%;width:max(100cqw,149.95cqh);aspect-ratio:1600/1067;translate:-50% -50%;pointer-events:none}
+.pin{position:absolute;display:flex;align-items:center;gap:8px;transform:translate(-7px,-50%)}
+.pin i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.32),0 4px 12px rgba(0,0,0,.3);flex:none;animation:late 2.4s ease-in-out infinite}
+.pin span{background:rgba(27,31,28,.88);color:#fff;font:700 13.5px/1.2 "Manrope",sans-serif;border-radius:10px;padding:8px 11px;white-space:nowrap;box-shadow:0 12px 24px -8px rgba(0,0,0,.45)}
+.pin.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),-50%)}
+@keyframes late{50%{box-shadow:0 0 0 11px rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.3)}}
+.ficha{left:24px;bottom:24px;background:rgba(255,255,255,.94);border-radius:18px;padding:15px 19px;max-width:340px;text-align:left;box-shadow:0 26px 50px -20px rgba(0,0,0,.45)}
+.ficha b{display:block;font:400 27px/1.05 "Instrument Serif",serif}
 .ficha span{display:block;color:var(--suave);font-size:14px;margin-top:4px}
 .ficha strong{display:block;font:800 19px "Manrope",sans-serif;margin-top:8px;color:var(--verde)}
-.punto{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;gap:8px;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .3s;will-change:transform}
-.punto i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.25);flex:none}
-.punto span{background:rgba(27,31,28,.86);color:#fff;font:700 13px/1.2 "Manrope",sans-serif;border-radius:10px;padding:7px 10px;white-space:nowrap}
-.sin3d .punto{display:none}
-.pista3d{position:absolute;left:50%;top:62px;transform:translateX(-50%);z-index:3;background:rgba(27,31,28,.7);color:#fff;font:600 13px "Manrope",sans-serif;padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;white-space:nowrap;pointer-events:none}
-.tocada .pista3d{opacity:0;transition:opacity .4s}
+.horas{right:24px;bottom:24px;display:flex;gap:4px;background:rgba(255,255,255,.9);border-radius:15px;padding:5px;box-shadow:0 26px 50px -20px rgba(0,0,0,.45)}
+.horas button{border:0;background:transparent;font:700 14px "Manrope",sans-serif;color:var(--tinta);padding:9px 13px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.horas button[aria-pressed="true"]{background:var(--verde);color:#fff}
+/* Viviendas: tarjetas con foto que se inclinan */
+.casa{background:#fff;border:1px solid var(--linea);border-radius:24px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(27,31,28,.45)}
+.casa .img{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:23px 23px 0 0;background:#DCE3DE}
+.casa .img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.casa:hover .img img{transform:scale(1.06)}
+.casa .et{position:absolute;left:14px;top:14px;z-index:2;background:rgba(255,255,255,.95);font:800 12px "Manrope",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:9px;padding:6px 10px;box-shadow:0 10px 20px -8px rgba(0,0,0,.35)}
+/* Por dentro: la foto se abre al llegar */
+.dentro .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.dentro h2{font-size:clamp(42px,5.2vw,72px);margin:12px 0 18px}
+.dentro p{color:var(--suave);margin:0 0 22px;max-width:40ch}
+.dentro ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dentro li{display:flex;gap:12px;align-items:center;font-weight:600}
+.dentro li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--laton);flex:none}
+.abre{position:relative;border-radius:28px;box-shadow:0 60px 100px -50px rgba(27,31,28,.6)}
+.abre .ft{border-radius:28px;overflow:hidden;aspect-ratio:3/2}
+.abre .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.abre .eti{position:absolute;background:rgba(27,31,28,.88);color:#fff;font:700 13.5px "Manrope",sans-serif;border-radius:10px;padding:8px 12px;white-space:nowrap}
+.abre .e1{left:6%;top:56%}.abre .e2{right:5%;top:14%}.abre .e3{right:16%;bottom:-16px;background:var(--laton);color:#1B1F1C}
 /* Secciones */
 section.b{padding:clamp(70px,9vw,120px) 0}
 .cab{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:36px}
 .cab h2{font-size:clamp(42px,5.2vw,72px);margin-top:12px}
 .cab p{max-width:40ch;color:var(--suave);margin:0}
 .casas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.casa{background:#fff;border:1px solid var(--linea);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.casa .img{position:relative;aspect-ratio:4/3;overflow:hidden}
-.casa .img svg{width:100%;height:100%;display:block}
 .casa .et{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);font:800 12px "Manrope",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:5px 9px}
 .casa .tx{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .casa h3{font-size:30px}
@@ -114,6 +140,7 @@ footer b{font:400 26px "Instrument Serif",serif;color:var(--tinta)}
 .wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.25);border:0;cursor:pointer}
 .wa svg{width:28px;height:28px}
 @media (max-width:980px){
+  .dentro .wrap{grid-template-columns:minmax(0,1fr)}
   .nav nav{display:none}.nav .btn{margin-left:auto}
   .busca{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:-30px}
   .busca .seg{grid-column:1/-1}.busca .campo{border-left:0;background:var(--hueso);border-radius:12px;padding:8px 12px}
@@ -126,12 +153,13 @@ footer b{font:400 26px "Instrument Serif",serif;color:var(--tinta)}
   .nav .btn{white-space:nowrap;padding:0 14px}.marca small{display:none}
   .busca{margin-bottom:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .busca .campo:nth-of-type(3){display:none}
-  .escenario{height:540px;border-radius:22px}
-  .ficha{left:12px;right:12px;top:12px;bottom:auto;max-width:none;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}.ficha b{font-size:22px}.ficha span{order:3;width:100%;margin-top:2px}.ficha strong{margin:0 0 0 auto;font-size:17px}
-  .pista3d{top:auto;bottom:70px}
-  .horas{left:12px;right:12px;bottom:12px;justify-content:space-between}.horas button{flex:1;justify-content:center;padding:9px 6px}
-  .punto span{font-size:11.5px;padding:5px 8px;white-space:normal;max-width:118px}
   .dos{grid-template-columns:minmax(0,1fr)}
+  .escenario{height:auto;aspect-ratio:1.5;margin-bottom:150px}
+  .casa-foto{border-radius:22px}
+  .pin span{font-size:11.5px;padding:6px 8px}
+  .ficha{left:10px;right:10px;top:calc(100% + 16px);bottom:auto;max-width:none;padding:12px 15px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}.ficha b{font-size:23px}.ficha span{order:3;width:100%;margin-top:2px}.ficha strong{margin:0 0 0 auto;font-size:17px}
+  .horas{right:10px;left:10px;top:calc(100% + 98px);bottom:auto;justify-content:space-between}.horas button{flex:1;justify-content:center;padding:10px 4px;white-space:nowrap;font-size:13.5px}.horas svg{display:none}
+  .abre .e3{bottom:-14px}
 }
 </style>
 </head>
@@ -149,9 +177,9 @@ footer b{font:400 26px "Instrument Serif",serif;color:var(--tinta)}
 <main id="inicio">
 <section class="hero">
   <div class="wrap">
-    <span class="kick">Inmobiliaria · Casas con visita en 3D</span>
+    <span class="kick">Inmobiliaria · Casas con fotos de verdad</span>
     <h1>Mira la casa <em>antes</em> de ir a verla.</h1>
-    <p class="lead">Gírala, mírala de día y de noche y ve a visitarla solo si te encaja. Tu próxima casa, sin perder tardes.</p>
+    <p class="lead">Mírala de día y de noche, fíjate en cada rincón y ve a visitarla solo si te encaja. Tu próxima casa, sin perder tardes.</p>
     <form class="busca" data-demo="Es un ejemplo: en tu web, aquí se filtran tus viviendas por zona, tipo y precio.">
       <div class="seg" data-elige role="group" aria-label="Operación"><button type="button" aria-pressed="true">Comprar</button><button type="button" aria-pressed="false">Alquilar</button></div>
       <div class="campo"><label for="b-zona">Zona</label><input id="b-zona" autocomplete="off" placeholder="Barrio, pueblo o código postal"></div>
@@ -161,37 +189,67 @@ footer b{font:400 26px "Instrument Serif",serif;color:var(--tinta)}
     </form>
   </div>
   <div class="wrap">
-    <div class="escenario" id="escena" data-hora="dia">
-      <canvas class="lienzo3d" tabindex="0" aria-label="Casa en 3D. Arrástrala o usa las flechas para girarla."></canvas>
-      <img class="foto3d" src="/paginas-web-3d/ejemplos/inmobiliaria/foto.webp" alt="Una casa moderna de dos plantas con piscina y jardín" width="1240" height="660">
-      <div class="punto" data-p="0"><i></i><span></span></div>
-      <div class="punto" data-p="1"><i></i><span></span></div>
-      <div class="punto" data-p="2"><i></i><span></span></div>
-      <div class="pista3d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Arrastra para girarla</div>
-      <div class="ficha" aria-live="polite"><b id="f-nombre">Villa con piscina</b><span id="f-datos">4 habitaciones · 3 baños · 260 m²</span><strong id="f-precio">485.000 €</strong></div>
-      <div class="horas" data-elige role="group" aria-label="Hora del día"><button type="button" aria-pressed="true" data-hora="dia"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Mañana</button><button type="button" aria-pressed="false" data-hora="tarde"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 18a5 5 0 0 0-10 0M12 3v6M4.2 10.2l1.4 1.4M2 18h2M20 18h2M18.4 11.6l1.4-1.4M2 22h20"/></svg>Tarde</button><button type="button" aria-pressed="false" data-hora="noche"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Noche</button></div>
+    <div class="escenario" id="escena" data-prof="4.5" data-hora="dia">
+      <div class="mundo">
+        <div class="capa foto casa-foto" style="--z:0">
+          <div class="lamina">
+            <img src="/paginas-web-3d/ejemplos/inmobiliaria/img/hero-800.webp" srcset="/paginas-web-3d/ejemplos/inmobiliaria/img/hero-800.webp 800w, /paginas-web-3d/ejemplos/inmobiliaria/img/hero.webp 1600w" sizes="(max-width:600px) 100vw, 1240px" alt="Casa moderna de dos plantas con piscina, porche de madera con pérgola y jardín" width="1600" height="1067" fetchpriority="high">
+            <div class="tono tarde"></div><div class="tono noche"></div>
+            <i class="luz v" style="left:17.6%;top:37%;width:19.2%;height:17.2%"></i>
+            <i class="luz v" style="left:55.2%;top:16.6%;width:17.6%;height:9%"></i>
+            <i class="luz v" style="left:49.6%;top:40.7%;width:25.6%;height:16.7%"></i>
+            <i class="luz v" style="left:86.1%;top:20.7%;width:6.1%;height:16.7%"></i>
+            <i class="luz p" style="left:2%;top:56%;width:74%;height:30%"></i>
+          </div>
+        </div>
+        <div class="capa pines" style="--z:70;--py:-18" aria-hidden="true">
+          <div class="pin" style="left:38%;top:68%"><i></i><span>Piscina de 9 × 4 m</span></div>
+          <div class="pin" style="left:20%;top:30%"><i></i><span>Porche con pérgola</span></div>
+          <div class="pin izq" style="left:80%;top:74%"><i></i><span>Jardín de 400 m²</span></div>
+        </div>
+        <div class="capa ficha" style="--z:120;--py:-26"><b>La casa de la pérgola</b><span>4 habitaciones · 3 baños · 280 m²</span><strong>620.000 €</strong></div>
+        <div class="capa horas" style="--z:120;--py:-26" role="group" aria-label="Ver la casa"><button type="button" aria-pressed="true" data-hora="dia"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>De día</button><button type="button" aria-pressed="false" data-hora="tarde"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M17 18a5 5 0 0 0-10 0M12 3v6M4.2 10.2l1.4 1.4M2 18h2M20 18h2M18.4 11.6l1.4-1.4M2 22h20"/></svg>Al atardecer</button><button type="button" aria-pressed="false" data-hora="noche"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>De noche</button></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="b" id="casas">
   <div class="wrap">
-    <div class="cab" data-rev><div><span class="kick">Viviendas destacadas</span><h2>Para entrar <em>a vivir</em></h2></div><p>Pulsa «Verla en 3D» y la casa aparece arriba, lista para girarla.</p></div>
+    <div class="cab" data-rev><div><span class="kick">Viviendas destacadas</span><h2>Para entrar <em>a vivir</em></h2></div><p>Pasa el ratón por encima: cada ficha se mueve contigo. En tu web, cada una abre su página con todas las fotos y el plano.</p></div>
     <div class="casas">
-      <article class="casa" data-tilt data-rev>
-        <div class="img"><svg viewBox="0 0 400 300" aria-hidden="true"><defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BBD7EA"/><stop offset="1" stop-color="#EEF0E8"/></linearGradient></defs><rect width="400" height="300" fill="url(#c1)"/><rect y="220" width="400" height="80" fill="#9DB97A"/><rect x="70" y="120" width="190" height="100" fill="#F3F1EC"/><rect x="150" y="62" width="160" height="58" fill="#F3F1EC"/><rect x="62" y="114" width="206" height="8" fill="#2B2F2C"/><rect x="142" y="56" width="176" height="8" fill="#2B2F2C"/><rect x="84" y="140" width="120" height="70" fill="#3C4A55"/><rect x="166" y="74" width="100" height="40" fill="#3C4A55"/><g fill="#9A6B43"><rect x="216" y="132" width="5" height="88"/><rect x="226" y="132" width="5" height="88"/><rect x="236" y="132" width="5" height="88"/><rect x="246" y="132" width="5" height="88"/></g><rect x="240" y="232" width="140" height="34" rx="3" fill="#F3F1EC"/><rect x="246" y="237" width="128" height="24" fill="#47B7D6"/><path d="M330 222l14-80 14 80z" fill="#3B5A36"/><circle cx="40" cy="190" r="28" fill="#6E8E4F"/><rect x="37" y="200" width="6" height="22" fill="#6B4B30"/></svg><span class="et">Con piscina</span></div>
-        <div class="tx"><h3>Villa con piscina</h3><span class="zona">Urbanización de ejemplo</span><div class="datos"><span>4 hab.</span><span>3 baños</span><span>260 m²</span></div><div class="pie"><span class="precio">485.000 €</span><button class="btn s" type="button" data-casa="0">Verla en 3D</button></div></div>
+      <article class="casa" data-tilt="6" data-rev>
+        <div class="img"><img src="/paginas-web-3d/ejemplos/inmobiliaria/img/villa.webp" alt="Casa de dos plantas con piscina, jardín y sombrilla" width="800" height="450" loading="lazy" decoding="async"></div>
+        <span class="et z">Con piscina</span>
+        <div class="tx"><h3>Villa con jardín</h3><span class="zona">Urbanización de ejemplo</span><div class="datos"><span>4 hab.</span><span>3 baños</span><span>260 m²</span></div><div class="pie"><span class="precio">485.000 €</span><button class="btn s" type="button" data-ejemplo="En tu web, este botón pide una visita y te llega por WhatsApp con la casa elegida.">Pedir visita</button></div></div>
       </article>
-      <article class="casa" data-tilt data-rev>
-        <div class="img"><svg viewBox="0 0 400 300" aria-hidden="true"><defs><linearGradient id="c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A57A"/><stop offset="1" stop-color="#F6E7D2"/></linearGradient></defs><rect width="400" height="300" fill="url(#c2)"/><circle cx="300" cy="150" r="34" fill="#FFD7A0" opacity=".8"/><rect y="220" width="400" height="80" fill="#8FA76A"/><rect x="90" y="118" width="200" height="102" fill="#DCC6A4"/><rect x="150" y="66" width="150" height="52" fill="#DCC6A4"/><rect x="82" y="112" width="216" height="8" fill="#3A2E25"/><rect x="142" y="60" width="166" height="8" fill="#3A2E25"/><rect x="104" y="138" width="110" height="72" fill="#5A4A3C"/><rect x="104" y="138" width="110" height="72" fill="#FFC97A" opacity=".35"/><rect x="168" y="78" width="90" height="36" fill="#5A4A3C"/><path d="M40 222l12-70 12 70zM350 222l12-64 12 64z" fill="#3B5A36"/></svg><span class="et">Jardín</span></div>
-        <div class="tx"><h3>Casa de diseño</h3><span class="zona">Afueras, zona de ejemplo</span><div class="datos"><span>3 hab.</span><span>2 baños</span><span>190 m²</span></div><div class="pie"><span class="precio">349.000 €</span><button class="btn s" type="button" data-casa="1">Verla en 3D</button></div></div>
+      <article class="casa" data-tilt="6" data-rev>
+        <div class="img"><img src="/paginas-web-3d/ejemplos/inmobiliaria/img/diseno.webp" alt="Casa blanca de líneas rectas con piscina y setos redondos" width="600" height="600" loading="lazy" decoding="async"></div>
+        <span class="et z">Diseño</span>
+        <div class="tx"><h3>Casa minimalista</h3><span class="zona">Afueras, zona de ejemplo</span><div class="datos"><span>3 hab.</span><span>2 baños</span><span>190 m²</span></div><div class="pie"><span class="precio">349.000 €</span><button class="btn s" type="button" data-ejemplo="En tu web, este botón pide una visita y te llega por WhatsApp con la casa elegida.">Pedir visita</button></div></div>
       </article>
-      <article class="casa" data-tilt data-rev>
-        <div class="img"><svg viewBox="0 0 400 300" aria-hidden="true"><defs><linearGradient id="c3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1526"/><stop offset="1" stop-color="#2B3A55"/></linearGradient></defs><rect width="400" height="300" fill="url(#c3)"/><circle cx="320" cy="60" r="16" fill="#F3F1E6"/><rect y="220" width="400" height="80" fill="#2E3D2C"/><rect x="60" y="116" width="220" height="104" fill="#8C918F"/><rect x="140" y="62" width="170" height="54" fill="#8C918F"/><rect x="52" y="110" width="236" height="8" fill="#1A1D1C"/><rect x="132" y="56" width="186" height="8" fill="#1A1D1C"/><rect x="74" y="136" width="130" height="74" fill="#FFC56B"/><rect x="160" y="74" width="110" height="36" fill="#FFC56B"/><rect x="250" y="234" width="130" height="30" rx="3" fill="#4ED4F0" opacity=".85"/></svg><span class="et">Nueva</span></div>
-        <div class="tx"><h3>Chalet junto al campo</h3><span class="zona">Zona de ejemplo</span><div class="datos"><span>5 hab.</span><span>3 baños</span><span>310 m²</span></div><div class="pie"><span class="precio">560.000 €</span><button class="btn s" type="button" data-casa="2">Verla en 3D</button></div></div>
+      <article class="casa" data-tilt="6" data-rev>
+        <div class="img"><img src="/paginas-web-3d/ejemplos/inmobiliaria/img/campo.webp" alt="Vista desde el aire de un chalet con piscina junto a huertos y campo" width="800" height="600" loading="lazy" decoding="async"></div>
+        <span class="et z">Nueva</span>
+        <div class="tx"><h3>Chalet junto al campo</h3><span class="zona">Zona de ejemplo</span><div class="datos"><span>5 hab.</span><span>3 baños</span><span>310 m²</span></div><div class="pie"><span class="precio">560.000 €</span><button class="btn s" type="button" data-ejemplo="En tu web, este botón pide una visita y te llega por WhatsApp con la casa elegida.">Pedir visita</button></div></div>
       </article>
     </div>
-    <p class="nota">Viviendas, precios y zonas de ejemplo: en tu web irían las tuyas, con sus fotos y su visita en 3D.</p>
+    <p class="nota">Viviendas, precios y zonas de ejemplo: en tu web irían las tuyas, con sus fotos.</p>
+  </div>
+</section>
+
+<section class="b dentro" id="dentro">
+  <div class="wrap">
+    <div data-rev>
+      <span class="kick">Por dentro</span>
+      <h2>Que se vea cómo se <em>vive</em> en ella</h2>
+      <p>Las fotos van en el orden de una visita: entrada, salón, cocina y habitaciones. Con los metros de cada estancia y hacia dónde da.</p>
+      <ul><li>Fotos con luz natural</li><li>Medidas de cada estancia</li><li>Plano de la vivienda</li></ul>
+    </div>
+    <div class="abre" data-abre>
+      <div class="ft"><img src="/paginas-web-3d/ejemplos/inmobiliaria/img/salon.webp" alt="Salón luminoso con sofá gris, butaca mostaza y ventanales" width="800" height="534" loading="lazy" decoding="async"></div>
+      <span class="eti e1">Salón de 38 m²</span><span class="eti e2">Da al sur</span><span class="eti e3">Ejemplo de ficha</span>
+    </div>
   </div>
 </section>
 
@@ -199,8 +257,8 @@ footer b{font:400 26px "Instrument Serif",serif;color:var(--tinta)}
   <div class="wrap">
     <div class="cab" data-rev><div><span class="kick">Cómo trabajamos</span><h2>Menos visitas, <em>mejores</em> visitas</h2></div></div>
     <div class="tres">
-      <div data-rev><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m12 12 8-4.5M12 12v9M12 12 4 7.5"/></svg></span><h3>Visita en 3D</h3><p>Cada casa se puede girar y ver de día y de noche desde el móvil.</p></div>
-      <div data-rev><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><h3>Planos y fotos</h3><p>Con medidas reales y fotos hechas con buena luz.</p></div>
+      <div data-rev><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3>Fotos de verdad</h3><p>Cada casa con fotos hechas con buena luz, también al caer el sol.</p></div>
+      <div data-rev><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><h3>Planos y medidas</h3><p>El plano de cada casa, con los metros de cada estancia.</p></div>
       <div data-rev><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Hasta la firma</h3><p>Te acompañamos con la hipoteca, los papeles y la notaría.</p></div>
     </div>
   </div>
@@ -224,111 +282,19 @@ footer b{font:400 26px "Instrument Serif",serif;color:var(--tinta)}
 <footer>
   <div class="wrap">
     <b>Atrio</b>
-    <span>Atrio Inmobiliaria es una inmobiliaria inventada para enseñar una web de ejemplo.</span>
+    <span>Atrio Inmobiliaria es una inmobiliaria inventada para enseñar una web de ejemplo. <span class="creditos">Fotos de Pexels.</span></span>
     <a data-fuera href="/paginas-web-3d">Web hecha por Scila AI</a>
   </div>
 </footer>
 <button class="wa" type="button" aria-label="WhatsApp (ejemplo)" data-ejemplo="En tu web, este botón abre un chat de WhatsApp contigo."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></button>
 
-<script src="/paginas-web-3d/three.min.js"></script>
 <script src="/paginas-web-3d/ejemplos/comun.js"></script>
 <script>
 (function(){
 "use strict";
+// De día, al atardecer o de noche (la misma foto con otra luz)
 var caja=document.getElementById("escena");
-var CASAS=[
-  {nombre:"Villa con piscina",datos:"4 habitaciones · 3 baños · 260 m²",precio:"485.000 €",pared:0xF1EFEA,hora:"dia",puntos:["Piscina de 8 × 4 m","Salón de 38 m² al jardín","Dormitorio con terraza"]},
-  {nombre:"Casa de diseño",datos:"3 habitaciones · 2 baños · 190 m²",precio:"349.000 €",pared:0xD9C3A0,hora:"tarde",puntos:["Piscina con solárium","Cocina abierta al salón","Suite de 22 m²"]},
-  {nombre:"Chalet junto al campo",datos:"5 habitaciones · 3 baños · 310 m²",precio:"560.000 €",pared:0x8F9593,hora:"noche",puntos:["Piscina iluminada","Salón con chimenea","Estudio en la planta alta"]}
-];
-var LUZ={dia:{sol:[0xfff1dc,2.0],pos:[10,14,8],cielo:[0xcfe3f0,0x6f7658,.6],ventana:0,agua:.05,farolas:0,exp:1},
-         tarde:{sol:[0xffa468,2.3],pos:[-12,5,6],cielo:[0xf3c6a0,0x6d5a48,.6],ventana:.35,agua:.08,farolas:.6,exp:1},
-         noche:{sol:[0x8aa4d6,.25],pos:[6,12,-6],cielo:[0x3a4a6e,0x0c1014,.4],ventana:1.6,agua:.9,farolas:1.4,exp:1.05}};
-var puntos=[].slice.call(caja.querySelectorAll(".punto"));
-var actual=0,objetivo=LUZ.dia,est=null;
-function rellenar(i){var c=CASAS[i];document.getElementById("f-nombre").textContent=c.nombre;document.getElementById("f-datos").textContent=c.datos;document.getElementById("f-precio").textContent=c.precio;puntos.forEach(function(p,k){p.querySelector("span").textContent=c.puntos[k];});}
-rellenar(0);
-function hora(h){caja.setAttribute("data-hora",h);objetivo=LUZ[h];caja.querySelectorAll(".horas button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-hora")===h));});}
-caja.querySelectorAll(".horas button").forEach(function(b){b.addEventListener("click",function(){hora(b.getAttribute("data-hora"));});});
-document.querySelectorAll("[data-casa]").forEach(function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-casa");actual=i;rellenar(i);hora(CASAS[i].hora);if(est)est.pared.color.copy(Ejemplo.color(CASAS[i].pared));caja.scrollIntoView({behavior:Ejemplo.rm?"auto":"smooth",block:"center"});});});
-
-function lienzo(w,h,dibuja){var c=document.createElement("canvas");c.width=w;c.height=h;dibuja(c.getContext("2d"),w,h);return c;}
-var ctxG=Ejemplo.escena({caja:caja,lienzo:caja.querySelector("canvas"),fov:26,camara:[15,10,17],mira:[0.4,1.6,-0.3],sombras:true,autogiro:0.07,inclinacion:0,
-encuadre:function(c){var a=c.ancho/c.alto;var k=a<1?1.85:a<1.5?1.55:1.32;c.camara.position.set(15*k,10*k,17*k);c.camara.lookAt(c.mira);},
-construir:function(T,g,ctx){
-  var env=ctx.entorno({fondo:0x5d6e78,luces:[[0xffffff,1.6,[0,8,0],[10,.2,10]],[0xffe6c8,.8,[-7,3,5],[.2,5,7]]]},false);
-  var cielo=new T.HemisphereLight(0xcfe3f0,0x6f7658,.6);ctx.scene.add(cielo);
-  var sol=new T.DirectionalLight(0xfff4e0,2.4);sol.position.set(10,14,8);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);
-  var sc=sol.shadow.camera;sc.left=-11;sc.right=11;sc.top=11;sc.bottom=-11;sc.near=1;sc.far=50;sol.shadow.bias=-0.0004;sol.shadow.normalBias=0.02;
-  ctx.scene.add(sol);ctx.scene.add(sol.target);
-  function caja3(w,h,d,col,x,y,z,o){o=o||{};var m=new T.Mesh(new T.BoxGeometry(w,h,d),o.mat||new T.MeshStandardMaterial({color:col,roughness:o.r==null?.85:o.r,metalness:o.m||0}));m.position.set(x,y,z);m.castShadow=o.sombra!==false;m.receiveShadow=true;g.add(m);return m;}
-  var pared=new T.MeshStandardMaterial({color:0xF1EFEA,roughness:.9});
-  var losa=new T.MeshStandardMaterial({color:0x2B2F2C,roughness:.7});
-  var vidrio=new T.MeshStandardMaterial({color:0x2E3B45,roughness:.08,metalness:.6,envMap:env,emissive:0xffb35c,emissiveIntensity:0});
-  var madera=new T.MeshStandardMaterial({color:0x9A6B43,roughness:.75});
-  // Parcela, césped y tarima
-  caja3(16,.3,12,0xD6CCB8,0,0,0,{sombra:false});
-  caja3(7.2,.04,5.2,0x6E9A45,-4.2,.17,2.9,{sombra:false});
-  var tarima=lienzo(256,256,function(x,w){x.fillStyle="#B98A5C";x.fillRect(0,0,w,w);x.strokeStyle="rgba(70,40,15,.35)";x.lineWidth=3;for(var i=0;i<w;i+=21){x.beginPath();x.moveTo(i,0);x.lineTo(i,w);x.stroke();}});
-  var tt=new T.CanvasTexture(tarima);tt.encoding=T.sRGBEncoding;tt.wrapS=tt.wrapT=T.RepeatWrapping;tt.repeat.set(3,2);
-  caja3(5.6,.06,2.2,0,2.6,.18,3.9,{mat:new T.MeshStandardMaterial({map:tt,roughness:.8}),sombra:false});
-  // Planta baja, forjado, planta alta y cubierta
-  caja3(7.4,2.8,4.4,0,-0.6,1.55,-2.4,{mat:pared});
-  caja3(7.9,.22,4.9,0,-0.6,3.05,-2.4,{mat:losa});
-  caja3(5.2,2.5,3.8,0,1.2,4.41,-2.7,{mat:pared});
-  caja3(5.7,.22,4.3,0,1.2,5.77,-2.7,{mat:losa});
-  // Cristaleras y listones
-  caja3(4.6,2.3,.06,0,-1.7,1.45,-0.17,{mat:vidrio,sombra:false});
-  for(var i=0;i<9;i++)caja3(.09,2.7,.09,0,1.05+i*.22,1.5,-0.12,{mat:madera});
-  caja3(3.4,1.9,.06,0,0.9,4.35,-0.77,{mat:vidrio,sombra:false});
-  caja3(.06,1.9,2.2,0,3.81,4.35,-2.6,{mat:vidrio,sombra:false});
-  caja3(.06,2.1,2.6,0,-4.31,1.45,-2.4,{mat:vidrio,sombra:false});
-  // Barandilla de cristal en la terraza
-  var bar=new T.MeshStandardMaterial({envMap:env,color:0xBFD7E2,roughness:.05,metalness:.1,transparent:true,opacity:.35});
-  caja3(2.4,.9,.04,0,-3.0,3.6,-0.05,{mat:bar,sombra:false});
-  // Piscina
-  caja3(5.8,.26,3.0,0xF4F2EC,2.9,.27,1.55,{r:.6});
-  var olas=lienzo(512,512,function(x,w){x.fillStyle="#3FB4D3";x.fillRect(0,0,w,w);x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=3;for(var i=0;i<60;i++){x.beginPath();var y0=Math.random()*w,x0=Math.random()*w;x.moveTo(x0,y0);x.bezierCurveTo(x0+30,y0-20,x0+60,y0+20,x0+90,y0);x.stroke();}});
-  var ot=new T.CanvasTexture(olas);ot.encoding=T.sRGBEncoding;ot.wrapS=ot.wrapT=T.RepeatWrapping;ot.repeat.set(2,1);
-  var agua=new T.MeshStandardMaterial({map:ot,roughness:.15,metalness:.1,envMap:env,emissive:0x2ad4f5,emissiveIntensity:.05});
-  caja3(5.3,.06,2.5,0,2.9,.38,1.55,{mat:agua,sombra:false});
-  // Tumbonas
-  [[1.5,2.3],[2.4,2.3]].forEach(function(p){var t=caja3(.6,.12,1.5,0xF7F6F2,p[0],.32,p[1]+1.65,{r:.7});t.rotation.x=-.05;caja3(.6,.5,.12,0xF7F6F2,p[0],.55,p[1]+.95,{r:.7}).rotation.x=-.5;});
-  // Árboles: olivos y cipreses
-  var hoja=new T.MeshStandardMaterial({color:0x5C7D3E,roughness:.9,flatShading:true});
-  var cipres=new T.MeshStandardMaterial({color:0x2F4A2B,roughness:.9,flatShading:true});
-  var tronco=new T.MeshStandardMaterial({color:0x6B4B30,roughness:.9});
-  [[-6.2,3.8,1],[-3.2,4.6,.8],[6.6,-3.6,1.1]].forEach(function(p){var tr=new T.Mesh(new T.CylinderGeometry(.09,.13,1,8),tronco);tr.position.set(p[0],.65,p[1]);tr.castShadow=true;g.add(tr);var co=new T.Mesh(new T.IcosahedronGeometry(p[2],1),hoja);co.position.set(p[0],1.45+p[2]*.5,p[1]);co.scale.y=.8;co.castShadow=true;g.add(co);});
-  [[6.9,4.6],[7.2,1.6],[-7.3,-4.6],[-6.4,-4.9]].forEach(function(p){var c=new T.Mesh(new T.ConeGeometry(.42,3.4,9),cipres);c.position.set(p[0],1.85,p[1]);c.castShadow=true;g.add(c);});
-  // Muro bajo y camino
-  caja3(16,.7,.2,0xEDEAE2,0,.5,-5.9,{r:.9});caja3(.2,.7,12,0xEDEAE2,-7.9,.5,0,{r:.9});
-  for(var k=0;k<5;k++)caja3(.9,.05,.6,0xD5CDBE,-1.6+k*.02,.18,.6+k*.95,{sombra:false});
-  // Farolas del jardín
-  var lamp=new T.MeshStandardMaterial({color:0xffe2a8,emissive:0xffc66b,emissiveIntensity:0});
-  var farolas=[];[[-5,1.2],[-1.8,5],[5.9,3.3]].forEach(function(p){caja3(.08,.6,.08,0x2B2F2C,p[0],.45,p[1],{sombra:false});var b=new T.Mesh(new T.SphereGeometry(.12,12,8),lamp);b.position.set(p[0],.82,p[1]);g.add(b);var pl=new T.PointLight(0xffc77a,0,5);pl.position.set(p[0],.9,p[1]);g.add(pl);farolas.push(pl);});
-  var interior=new T.PointLight(0xffb35c,0,10);interior.position.set(-1.5,1.6,-1.2);g.add(interior);
-  var arriba=new T.PointLight(0xffb35c,0,8);arriba.position.set(1,4.4,-1.5);g.add(arriba);
-  est={pared:pared,cielo:cielo,sol:sol,vidrio:vidrio,agua:agua,ot:ot,farolas:farolas,interior:interior,arriba:arriba,lamp:lamp,
-       actual:{s:Ejemplo.color(0xfff1dc),si:2.0,p:new T.Vector3(10,14,8),c1:Ejemplo.color(0xcfe3f0),c2:Ejemplo.color(0x6f7658),ci:.6,v:0,a:.05,f:0}};
-  g.position.y=-0.4;
-},
-cada:function(t,dt,ctx){
-  var o=objetivo,a=est.actual,k=ctx.rm?1:Math.min(1,dt*2.2),T=ctx.T;
-  a.s.lerp(Ejemplo.color(o.sol[0]),k);a.si+=(o.sol[1]-a.si)*k;a.p.lerp(new T.Vector3().fromArray(o.pos),k);
-  a.c1.lerp(Ejemplo.color(o.cielo[0]),k);a.c2.lerp(Ejemplo.color(o.cielo[1]),k);a.ci+=(o.cielo[2]-a.ci)*k;
-  a.v+=(o.ventana-a.v)*k;a.a+=(o.agua-a.a)*k;a.f+=(o.farolas-a.f)*k;
-  est.sol.color.copy(a.s);est.sol.intensity=a.si;est.sol.position.copy(a.p);
-  est.cielo.color.copy(a.c1);est.cielo.groundColor.copy(a.c2);est.cielo.intensity=a.ci;
-  est.vidrio.emissiveIntensity=a.v;est.agua.emissiveIntensity=a.a;est.lamp.emissiveIntensity=a.f;
-  est.interior.intensity=a.v*1.2;est.arriba.intensity=a.v*1;est.farolas.forEach(function(f){f.intensity=a.f;});
-  ctx.scene.environmentIntensity=1;
-  if(!ctx.rm){est.ot.offset.x=t*.02;est.ot.offset.y=Math.sin(t*.4)*.03;}
-  // Etiquetas sobre la casa
-  var P=[[2.9,.5,1.6],[-1.7,1.7,-.1],[0.9,4.5,-.7]];
-  var centro=ctx.proyectar(new T.Vector3(0,1.5,-1));
-  puntos.forEach(function(el,i){var p=ctx.proyectar(new T.Vector3().fromArray(P[i]));var atras=p.z>centro.z+0.0012;el.style.transform="translate("+p.x.toFixed(1)+"px,"+p.y.toFixed(1)+"px) translate(-7px,-50%)";el.style.opacity=atras?"0.18":"1";});
-}});
-if(!ctxG)puntos.forEach(function(p){p.style.display="none";});
+caja.querySelectorAll(".horas button").forEach(function(b){b.addEventListener("click",function(){var h=b.getAttribute("data-hora");caja.setAttribute("data-hora",h);caja.querySelectorAll(".horas button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});});});
 })();
 </script>
 </body>

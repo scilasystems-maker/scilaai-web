@@ -1,5 +1,6 @@
-/* Webs de ejemplo de Scila AI: la franja de aviso, el aviso pequeño, las
-   apariciones y lo que se ve sin 3D. Cada web pone sus colores y sus fuentes. */
+/* Webs de ejemplo de Scila AI: lo que comparten. La franja de aviso, el aviso
+   pequeño, las apariciones y los efectos 3D con fotos (todo CSS, sin WebGL).
+   Cada web pone sus colores y sus fuentes. */
 .ej-banda{position:fixed;top:0;left:0;right:0;z-index:90;height:34px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px;background:#17122F;color:#EEEBFF;font:500 12.5px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid rgba(120,101,255,.45)}
 .ej-banda b{font-weight:700;color:#fff}
 .ej-banda .ej-ok{display:inline-flex;align-items:center;gap:7px}
@@ -13,17 +14,64 @@
 body{padding-top:34px}
 #ej-aviso{position:fixed;left:50%;bottom:22px;z-index:95;transform:translate(-50%,24px);opacity:0;pointer-events:none;max-width:min(92vw,520px);background:#17122F;color:#EEEBFF;border:1px solid rgba(120,101,255,.5);border-radius:14px;padding:12px 16px;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:opacity .25s,transform .25s;text-align:center}
 #ej-aviso.on{opacity:1;transform:translate(-50%,0)}
+img{max-width:100%}
+main{overflow-x:clip}
+
+/* Apariciones al bajar */
 .js [data-rev]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .js [data-rev].rev{opacity:1;transform:none}
-[data-tilt]{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
-.lienzo3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline:none}
-.lienzo3d:active{cursor:grabbing}
-.lienzo3d:focus-visible{box-shadow:inset 0 0 0 3px #7865FF}
-.foto3d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
-.sin3d .foto3d{display:block}
-.sin3d .lienzo3d,.sin3d .pista3d{display:none}
-.vista .pista3d{display:none}
+
+/* Escenario con profundidad: capas a distinta distancia (--z) que se mueven
+   con el ratón; --py es lo que se desplaza cada capa al bajar. */
+[data-prof]{position:relative;perspective:1300px;perspective-origin:50% 45%}
+.mundo{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.capa{position:absolute;transform:translate3d(0,calc(var(--p,0) * var(--py,0) * 1px),calc(var(--z,0) * 1px))}
+.foto{overflow:hidden;background:#222}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+/* Chips en órbita: los coloca el script; sin script no se ven */
+[data-orbita]{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+[data-orbita]>*{position:absolute;left:50%;transition:opacity .4s}
+html:not(.js) [data-orbita]{display:none}
+
+/* Carrusel 3D: la del frente, de cara; las demás, giradas hacia atrás */
+.cf{position:relative}
+.cf-escena{padding:26px 0 34px}
+section:has(.cf){overflow-x:clip}
+.cf-pista{display:grid;perspective:1500px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.cf-pista:active{cursor:grabbing}
+.cf-item{grid-area:1/1;justify-self:center;width:min(var(--cf-w,440px),76%);transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .55s;will-change:transform;cursor:pointer;position:relative}
+.cf-item.on{cursor:auto}
+.cf-item img{-webkit-user-drag:none;pointer-events:none}
+.cf-item::after{content:"";position:absolute;inset:0;border-radius:var(--cf-r,24px);background:var(--cf-sombra,rgba(20,12,8,.32));opacity:1;transition:opacity .6s;pointer-events:none}
+.cf-item.on::after{opacity:0}
+.cf-item.lejos::after{background:var(--cf-sombra2,rgba(20,12,8,.55))}
+.cf-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.cf-ctrl .fl{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--cf-l,rgba(0,0,0,.2));background:transparent;color:var(--cf-c,#111);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cf-ctrl .fl:hover{background:var(--cf-c,#111);color:var(--cf-i,#fff);border-color:var(--cf-c,#111)}
+.cf-ctrl .fl svg{width:20px;height:20px}
+.cf-pausa{width:40px!important;height:40px!important}
+.cf-pausa svg{width:16px!important;height:16px!important}
+.cf-pausa .play,.cf-pausa[aria-pressed="true"] .stop{display:none}
+.cf-pausa[aria-pressed="true"] .play{display:block}
+.cf-puntos{display:flex;align-items:center;gap:2px;margin:0 6px}
+.cf-puntos button{width:24px;height:24px;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.cf-puntos button::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--cf-l,rgba(0,0,0,.25));transition:width .3s,background .3s}
+.cf-puntos button[aria-current="true"]::before{width:22px;background:var(--cf-c,#111)}
+.quieto .cf-pausa{display:none}
+
+/* Tarjetas que se inclinan, con brillo que sigue al ratón y piezas que salen (.z) */
+[data-tilt]{position:relative;transform-style:preserve-3d;transition:transform .3s ease-out}
+.js [data-tilt][data-rev].rev{transition:transform .3s ease-out,opacity .7s cubic-bezier(.2,.7,.2,1)}
+[data-tilt]>.brillo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.38),rgba(255,255,255,0) 52%);opacity:0;transition:opacity .35s;z-index:3}
+[data-tilt].brilla>.brillo{opacity:1}
+[data-tilt] .z{transform:translateZ(var(--tz,36px))}
+
+/* Fotos que se abren al llegar (--a de 0 a 1) y fotos con parallax (--py) */
+[data-abre]{transform-origin:50% 100%;transform:perspective(1400px) rotateX(calc((1 - var(--a,1)) * 26deg)) translateY(calc((1 - var(--a,1)) * 50px)) scale(calc(.9 + var(--a,1) * .1));opacity:calc(.25 + var(--a,1) * .75)}
+img[data-par]{transform:translate3d(0,var(--py,0px),0) scale(1.18);will-change:transform}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vista body{scrollbar-width:none}
 .vista ::-webkit-scrollbar{display:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.creditos{font-size:12.5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arrocería Azahar — Web de ejemplo en 3D · Scila AI</title>
-<meta name="description" content="Web de ejemplo en 3D para un restaurante inventado: carta, paellera en 3D que se gira y reservas. Hecha por Scila AI.">
+<meta name="description" content="Web de ejemplo en 3D para un restaurante inventado: fotos con profundidad, carta en carrusel 3D y reservas. Hecha por Scila AI.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://scilaai.com/paginas-web-3d/ejemplos/restaurante">
 <meta property="og:title" content="Web de ejemplo en 3D para un restaurante · Scila AI">
-<meta property="og:description" content="Un restaurante inventado con su paellera en 3D, la carta y las reservas. Así podría ser la web de tu negocio.">
+<meta property="og:description" content="Un restaurante inventado con sus arroces en un carrusel 3D, la carta y las reservas. Así podría ser la web de tu negocio.">
 <meta property="og:image" content="https://scilaai.com/paginas-web-3d/ejemplos/restaurante/og.jpg">
 <meta name="theme-color" content="#2A170E">
 <link rel="icon" href="/favicon.ico">
+<link rel="preload" as="image" href="/paginas-web-3d/ejemplos/restaurante/img/hero-800.webp" imagesrcset="/paginas-web-3d/ejemplos/restaurante/img/hero-800.webp 800w, /paginas-web-3d/ejemplos/restaurante/img/hero.webp 1600w" imagesizes="(max-width:900px) 92vw, 620px">
 <link rel="stylesheet" href="/paginas-web-3d/ejemplos/comun.css">
 <style>
 @font-face{font-family:"Fraunces";src:url(/paginas-web-3d/ejemplos/fuentes/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(/paginas-web-3d/ejemplos/fuentes/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-:root{--crema:#F6EFE4;--crema2:#EFE4D3;--tinta:#2A1A12;--suave:#6E5A4C;--teja:#C2502A;--teja2:#A8401F;--azafran:#E9A825;--oliva:#56663A;--brasa:#2A170E;--linea:rgba(42,26,18,.14)}
+:root{--crema:#F6EFE4;--crema2:#EFE4D3;--tinta:#2A1A12;--suave:#6E5A4C;--teja:#C2502A;--teja2:#A8401F;--azafran:#E9A825;--brasa:#2A170E;--linea:rgba(42,26,18,.14)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--crema);color:var(--tinta);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--crema);color:var(--tinta);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.01em;margin:0;font-variation-settings:"opsz" 144}
 a{color:inherit}
 .wrap{width:min(1180px,100% - 40px);margin:0 auto}
@@ -39,24 +40,34 @@ a{color:inherit}
 .nav nav a{text-decoration:none;font-weight:500;color:var(--suave)}
 .nav nav a:hover{color:var(--tinta)}
 .nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-/* Portada */
-.hero{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:center}
+/* Portada: la foto en un escenario con profundidad */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(46px,5.8vw,82px);margin:18px 0 22px}
 .hero h1 em{font-style:italic;color:var(--teja);font-weight:500}
 .hero p.lead{font-size:clamp(18px,1.6vw,21px);color:var(--suave);max-width:33ch;margin:0 0 30px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .hoy{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;color:var(--suave)}
 .hoy i{width:9px;height:9px;border-radius:50%;background:#3E9B4F;box-shadow:0 0 0 4px rgba(62,155,79,.18)}
-.plato{position:relative;aspect-ratio:1/1.02;border-radius:34px;overflow:hidden;background:radial-gradient(60% 50% at 50% 62%,#7A3414 0%,#3B1C0E 55%,var(--brasa) 100%);box-shadow:0 40px 80px -30px rgba(42,23,14,.55)}
-.plato::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 120%,rgba(255,140,60,.32),transparent 60%)}
-.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:9px;background:rgba(255,248,238,.94);color:var(--tinta);border-radius:16px;padding:10px 14px;font:600 14px/1.25 "DM Sans",sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.escena{aspect-ratio:1.1/1}
+.halo{inset:-12% -10%;border-radius:50%;background:radial-gradient(closest-side,rgba(233,140,50,.42),rgba(194,80,42,.16) 55%,transparent);filter:blur(8px)}
+.foto.p{inset:0;border-radius:34px;box-shadow:0 60px 100px -34px rgba(42,23,14,.7),0 0 0 1px rgba(42,23,14,.08)}
+.foto.p img{transform:scale(1.04)}
+.vapor{position:absolute;left:30%;right:30%;top:14%;height:50%;pointer-events:none}
+.vapor i{position:absolute;bottom:0;width:38%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,242,.55),transparent);filter:blur(14px);opacity:0;animation:vapor 6.5s ease-in infinite}
+.vapor i:nth-child(1){left:6%}
+.vapor i:nth-child(2){left:34%;animation-delay:2.2s}
+.vapor i:nth-child(3){left:60%;animation-delay:4.3s}
+@keyframes vapor{0%{transform:translateY(30%) scale(.7);opacity:0}30%{opacity:.75}100%{transform:translateY(-60%) scale(1.25);opacity:0}}
+.chip{display:flex;align-items:center;gap:10px;background:rgba(255,248,238,.96);color:var(--tinta);border-radius:18px;padding:11px 15px;font:600 14.5px/1.25 "DM Sans",sans-serif;box-shadow:0 22px 40px -10px rgba(30,14,6,.45);white-space:nowrap}
 .chip small{display:block;font-weight:500;color:var(--suave);font-size:12.5px}
-.chip .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--azafran);color:var(--brasa);flex:none}
-.chip.a{left:22px;top:22px}
-.chip.b{right:22px;bottom:64px}
-.pista3d{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;color:rgba(255,240,224,.82);font-size:13.5px;display:flex;align-items:center;gap:8px;white-space:nowrap;pointer-events:none}
-.tocada .pista3d{opacity:0;transition:opacity .4s}
+.chip .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--azafran);color:var(--brasa);flex:none}
+.chip.a{left:-5%;top:8%}
+.chip.b{right:-5%;bottom:13%}
+.sello{left:-4%;bottom:-6%;width:128px;height:128px;border-radius:50%;background:var(--brasa);color:#F7E6CF;display:grid;place-items:center;box-shadow:0 20px 40px -12px rgba(30,14,6,.6)}
+.sello svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 22s linear infinite}
+.sello b{font:italic 600 26px/1 "Fraunces",serif;color:var(--azafran)}
+@keyframes gira{to{transform:rotate(360deg)}}
 /* Franja */
 .franja{background:var(--brasa);color:#F7E6CF;overflow:hidden;padding:16px 0;font:500 clamp(20px,2.2vw,28px) "Fraunces",serif;font-style:italic}
 .franja .cinta{display:flex;gap:42px;width:max-content;animation:cinta 38s linear infinite}
@@ -65,25 +76,40 @@ a{color:inherit}
 @keyframes cinta{to{transform:translateX(-50%)}}
 /* Secciones */
 section.b{padding:clamp(64px,9vw,120px) 0}
-.cab{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.cab{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:10px}
 .cab h2{font-size:clamp(38px,4.8vw,64px);margin-top:12px}
-.pest{display:flex;gap:6px;background:var(--crema2);padding:5px;border-radius:999px}
-.pest button{border:0;background:transparent;font:600 15px "DM Sans",sans-serif;color:var(--suave);padding:10px 18px;border-radius:999px;cursor:pointer}
-.pest button[aria-selected="true"]{background:var(--tinta);color:var(--crema)}
-.platos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.platos[hidden]{display:none}
-.pl{background:#FFFBF4;border:1px solid var(--linea);border-radius:22px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:8px;min-height:190px}
-.pl .et{align-self:flex-start;font:600 12px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#FBE6C2;color:#8A4B12;border-radius:999px;padding:4px 10px}
-.pl h3{font-size:26px}
-.pl p{margin:0;color:var(--suave);font-size:15.5px}
-.pl .pr{margin-top:auto;padding-top:10px;font:600 20px "Fraunces",serif;color:var(--teja)}
-.pl .pr small{font:500 13px "DM Sans",sans-serif;color:var(--suave)}
-.nota{margin-top:18px;font-size:13.5px;color:var(--suave)}
+.cab p{margin:0;color:var(--suave);max-width:38ch}
+/* La carta: carrusel 3D de arroces */
+#carta{overflow:hidden}
+.cf{--cf-w:430px;--cf-r:28px;--cf-c:var(--tinta);--cf-i:var(--crema);--cf-l:rgba(42,26,18,.25);--cf-sombra:rgba(42,23,14,.38)}
+.plato{background:#FFFBF4;border-radius:28px;box-shadow:0 34px 60px -30px rgba(42,23,14,.55),0 0 0 1px var(--linea)}
+.plato .ft{position:relative;aspect-ratio:4/3;border-radius:28px 28px 0 0;overflow:hidden;background:#3B1C0E}
+.plato .ft img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.75,.2,1)}
+.plato:not(.on) .ft img{transform:scale(1.08)}
+.plato .et{position:absolute;left:14px;top:14px;font:600 12px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,248,238,.95);color:#8A4B12;border-radius:999px;padding:5px 11px}
+.plato .tx{padding:20px 24px 22px}
+.plato h3{font-size:clamp(24px,2.3vw,29px)}
+.plato p{margin:8px 0 12px;color:var(--suave);font-size:15.5px;line-height:1.5}
+.plato .pr{font:600 21px "Fraunces",serif;color:var(--teja2)}
+.plato .pr small{font:500 13px "DM Sans",sans-serif;color:var(--suave)}
+.mas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);margin-top:clamp(40px,6vw,70px)}
+.mas h3{font-size:30px;margin-bottom:10px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--linea)}
+.lista li span{flex:1}
+.lista li small{display:block;color:var(--suave);font-size:14.5px}
+.lista li b{font:600 18px "Fraunces",serif;color:var(--teja2);white-space:nowrap}
+.nota{margin-top:22px;font-size:13.5px;color:var(--suave)}
+/* Cómo lo hacemos */
 .como{background:var(--crema2)}
-.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:10px}
-.pasos div{border-top:2px solid var(--tinta);padding-top:20px}
-.pasos b{display:block;font:500 clamp(54px,6vw,84px)/1 "Fraunces",serif;font-style:italic;color:var(--teja)}
-.pasos h3{font-size:28px;margin:12px 0 8px}
+.como .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.marco{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:1/1.05;background:#2A170E;box-shadow:0 50px 90px -40px rgba(42,23,14,.6)}
+.marco img{width:100%;height:100%;object-fit:cover;object-position:50% 80%;display:block}
+.marco .chip{position:absolute;left:18px;bottom:18px}
+.pasos{display:grid;gap:26px;margin-top:28px}
+.pasos div{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;border-top:2px solid var(--tinta);padding-top:18px}
+.pasos b{grid-row:span 2;font:500 clamp(44px,4.6vw,64px)/1 "Fraunces",serif;font-style:italic;color:var(--teja)}
+.pasos h3{font-size:26px}
 .pasos p{margin:0;color:var(--suave)}
 /* Reservas */
 .res{background:var(--brasa);color:#F7E6CF;border-radius:36px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);position:relative;overflow:hidden}
@@ -104,9 +130,11 @@ form.rv{position:relative;display:grid;gap:18px;background:rgba(255,246,232,.06)
 .rv input::placeholder{color:#A88E73}
 .rv .btn{width:100%}
 /* Dónde */
-.donde .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:center}
-.mapa{border-radius:28px;overflow:hidden;border:1px solid var(--linea);background:#EADFCB}
-.mapa svg{display:block;width:100%;height:auto}
+.donde .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.terraza{border-radius:30px}
+.terraza .ft{border-radius:30px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 44px 80px -36px rgba(42,23,14,.55)}
+.terraza .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.terraza .chip{position:absolute;right:-14px;bottom:26px;--tz:60px}
 .donde h2{font-size:clamp(36px,4.2vw,56px);margin:12px 0 18px}
 .horas{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:0 0 26px;color:var(--suave)}
 .horas dt{font-weight:600;color:var(--tinta)}
@@ -118,19 +146,21 @@ footer b{font:600 22px "Fraunces",serif;color:var(--tinta)}
 .wa svg{width:28px;height:28px}
 @media (max-width:900px){
   .nav nav{display:none}.nav .btn{margin-left:auto}
-  .hero .wrap,.res,.donde .wrap{grid-template-columns:minmax(0,1fr)}
-  .plato{aspect-ratio:auto;height:min(108vw,470px)}
-  .platos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .pasos{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.res,.donde .wrap,.como .wrap{grid-template-columns:minmax(0,1fr)}
+  .escena{margin:10px 8px 0}
+  .mas{grid-template-columns:minmax(0,1fr)}
+  .marco{aspect-ratio:4/3}
 }
 @media (max-width:600px){
-  .platos{grid-template-columns:minmax(0,1fr)}
-  .pl{min-height:0}
-  .pest{width:100%}.pest button{flex:1;padding:10px 6px;font-size:14px;white-space:nowrap}
-  .pl{padding:18px 18px 16px;gap:6px}.pl h3{font-size:23px}.pl .pr{padding-top:4px}
-  .chip.a{left:12px;top:12px}.chip.b{right:12px;bottom:52px}
+  .escena{aspect-ratio:1/1;margin:6px 4px 0}
+  .chip{font-size:13.5px;padding:9px 12px;border-radius:15px}.chip .ic{width:30px;height:30px}
+  .chip.a{left:-3%;top:5%}.chip.b{right:-3%;bottom:10%}
+  .sello{width:96px;height:96px;left:-2%;bottom:-5%}.sello b{font-size:20px}
+  .cf{--cf-w:330px}
+  .plato .tx{padding:16px 18px 18px}
   .dos{grid-template-columns:minmax(0,1fr)}
   .res{border-radius:26px}
+  .terraza .chip{right:10px;bottom:14px}
 }
 </style>
 </head>
@@ -151,16 +181,21 @@ footer b{font:600 22px "Fraunces",serif;color:var(--tinta)}
     <div>
       <span class="kick">Arrocería · Cocina de leña</span>
       <h1>Arroces a la leña para compartir <em>sin prisa</em>.</h1>
-      <p class="lead">Paella valenciana, arroz del señoret y caldosos de temporada. Elige día y hora, y te guardamos la mesa.</p>
+      <p class="lead">Paella valenciana, de marisco y arroces de temporada. Elige día y hora, y te guardamos la mesa.</p>
       <div class="acts"><a class="btn p" href="#reservas">Reservar mesa</a><a class="btn s" href="#carta">Ver la carta</a></div>
       <div class="hoy"><i></i>Hoy abierto · 13:00–16:30 y 20:30–23:30</div>
     </div>
-    <div class="plato" id="plato">
-      <canvas class="lienzo3d" tabindex="0" aria-label="Paellera en 3D. Arrástrala o usa las flechas para girarla."></canvas>
-      <img class="foto3d" src="/paginas-web-3d/ejemplos/restaurante/foto.webp" alt="Una paellera con arroz, gambas y limón" width="900" height="918">
-      <div class="chip a"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3c2 3-1 4 1 7M8 6c1.5 2.5-1 3.5.5 6M16 6c1.5 2.5-1 3.5.5 6M4 15h16l-1.5 5h-13z"/></svg></span><span>Recién salida del fuego<small>Unos 25 minutos</small></span></div>
-      <div class="chip b"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 15.2c2.8-.4 5 1.4 5.6 4.8"/></svg></span><span>Para 2 a 8 personas<small>Pídela al reservar</small></span></div>
-      <div class="pista3d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Arrastra para girarla</div>
+    <div class="escena" data-prof="7">
+      <div class="mundo">
+        <div class="capa halo" style="--z:-180" aria-hidden="true"></div>
+        <div class="capa foto p" style="--z:0">
+          <img src="/paginas-web-3d/ejemplos/restaurante/img/hero-800.webp" srcset="/paginas-web-3d/ejemplos/restaurante/img/hero-800.webp 800w, /paginas-web-3d/ejemplos/restaurante/img/hero.webp 1600w" sizes="(max-width:900px) 92vw, 620px" alt="Paella de marisco con gambas, mejillones y pimiento rojo sobre una mesa de madera" width="1600" height="1060" fetchpriority="high">
+          <div class="vapor" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="capa chip a" style="--z:120;--py:-24"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2 3-1 4 1 7M8 6c1.5 2.5-1 3.5.5 6M16 6c1.5 2.5-1 3.5.5 6M4 15h16l-1.5 5h-13z"/></svg></span><span>Recién salida del fuego<small>Unos 25 minutos</small></span></div>
+        <div class="capa chip b" style="--z:170;--py:-40"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 15.2c2.8-.4 5 1.4 5.6 4.8"/></svg></span><span>Para 2 a 8 personas<small>Pídela al reservar</small></span></div>
+        <div class="capa sello" style="--z:80;--py:-14" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600" letter-spacing="4.4" fill="#F7E6CF"><textPath href="#circ">LEÑA DE NARANJO · ARROZ BOMBA ·</textPath></text></svg><b>Az</b></div>
+      </div>
     </div>
   </div>
 </section>
@@ -171,45 +206,46 @@ footer b{font:600 22px "Fraunces",serif;color:var(--tinta)}
   <div class="wrap">
     <div class="cab" data-rev>
       <div><span class="kick">La carta</span><h2>Lo que sale del fuego</h2></div>
-      <div class="pest" role="tablist" aria-label="Carta">
-        <button role="tab" aria-selected="true" aria-controls="c-arroces" id="t-arroces">Arroces</button>
-        <button role="tab" aria-selected="false" aria-controls="c-empezar" id="t-empezar" tabindex="-1">Para empezar</button>
-        <button role="tab" aria-selected="false" aria-controls="c-postres" id="t-postres" tabindex="-1">Postres</button>
-      </div>
+      <p>Pasa los arroces con las flechas o arrastrándolos. Todos se hacen al momento, para dos o más.</p>
     </div>
-    <div class="platos" id="c-arroces" role="tabpanel" aria-labelledby="t-arroces">
-      <article class="pl" data-tilt data-rev><span class="et">El de siempre</span><h3>Paella valenciana</h3><p>Pollo, conejo, garrofó y judía verde, con su socarrat.</p><span class="pr">16 € <small>por persona</small></span></article>
-      <article class="pl" data-tilt data-rev><h3>Arroz del señoret</h3><p>Todo pelado: gamba, sepia y rape. Para comer sin mancharse.</p><span class="pr">18 € <small>por persona</small></span></article>
-      <article class="pl" data-tilt data-rev><h3>Arroz negro</h3><p>Sepia y su tinta, con alioli de la casa aparte.</p><span class="pr">17 € <small>por persona</small></span></article>
-      <article class="pl" data-tilt data-rev><span class="et">Para dos o más</span><h3>Caldoso de bogavante</h3><p>Meloso, con bogavante entero y un toque de ñora.</p><span class="pr">26 € <small>por persona</small></span></article>
-      <article class="pl" data-tilt data-rev><h3>Arroz de verduras</h3><p>Alcachofa, pimiento, judía y lo que traiga la huerta esa semana.</p><span class="pr">14 € <small>por persona</small></span></article>
-      <article class="pl" data-tilt data-rev><h3>Fideuá</h3><p>Fideo fino tostado, gamba y sepia, con alioli suave.</p><span class="pr">16 € <small>por persona</small></span></article>
+    <div class="cf" data-carrusel data-que="plato" aria-label="Arroces de la carta">
+      <div class="cf-escena"><div class="cf-pista">
+        <div class="cf-item plato" data-nombre="Paella valenciana"><div class="ft"><img src="/paginas-web-3d/ejemplos/restaurante/img/valenciana.webp" alt="Paella valenciana en su paellera, con pollo y judía verde" width="700" height="533" loading="lazy" decoding="async"><span class="et">El de siempre</span></div><div class="tx"><h3>Paella valenciana</h3><p>Pollo, conejo, garrofó y judía verde, con su socarrat.</p><span class="pr">16 € <small>por persona</small></span></div></div>
+        <div class="cf-item plato" data-nombre="Paella de marisco"><div class="ft"><img src="/paginas-web-3d/ejemplos/restaurante/img/marisco.webp" alt="Paella de marisco con gambas, cigalas y mejillones" width="800" height="530" loading="lazy" decoding="async"></div><div class="tx"><h3>Paella de marisco</h3><p>Gambas, cigalas y mejillones, con caldo de pescado de roca.</p><span class="pr">19 € <small>por persona</small></span></div></div>
+        <div class="cf-item plato" data-nombre="Arroz de gamba roja y trigueros"><div class="ft"><img src="/paginas-web-3d/ejemplos/restaurante/img/trigueros.webp" alt="Arroz con gambas y espárragos trigueros en la paellera" width="800" height="600" loading="lazy" decoding="async"><span class="et">De temporada</span></div><div class="tx"><h3>Arroz de gamba roja y trigueros</h3><p>Gamba roja, trigueros a la brasa y un toque de limón.</p><span class="pr">21 € <small>por persona</small></span></div></div>
+        <div class="cf-item plato" data-nombre="Arroz con bogavante"><div class="ft"><img src="/paginas-web-3d/ejemplos/restaurante/img/bogavante.webp" alt="Arroz con bogavante visto desde arriba" width="800" height="600" loading="lazy" decoding="async"><span class="et">Para dos o más</span></div><div class="tx"><h3>Arroz con bogavante</h3><p>Bogavante entero, ñora y caldo de marisco hecho en casa.</p><span class="pr">26 € <small>por persona</small></span></div></div>
+        <div class="cf-item plato" data-nombre="Arroz de secreto ibérico y alcachofas"><div class="ft"><img src="/paginas-web-3d/ejemplos/restaurante/img/secreto.webp" alt="Arroz con alcachofas junto a una pieza de secreto ibérico y tomates" width="800" height="450" loading="lazy" decoding="async"></div><div class="tx"><h3>Arroz de secreto ibérico y alcachofas</h3><p>Secreto a la brasa, alcachofa de temporada y romero.</p><span class="pr">17 € <small>por persona</small></span></div></div>
+        <div class="cf-item plato" data-nombre="Arroz de la huerta"><div class="ft"><img src="/paginas-web-3d/ejemplos/restaurante/img/huerta.webp" alt="Arroz con verduras en la paellera, con tomates y pimientos al fondo" width="800" height="533" loading="lazy" decoding="async"></div><div class="tx"><h3>Arroz de la huerta</h3><p>Alcachofa, pimiento, tomate y lo que traiga la huerta esa semana.</p><span class="pr">14 € <small>por persona</small></span></div></div>
+      </div></div>
     </div>
-    <div class="platos" id="c-empezar" role="tabpanel" aria-labelledby="t-empezar" hidden>
-      <article class="pl" data-tilt><h3>Tomate de temporada</h3><p>Con ventresca, cebolla tierna y aceite de oliva virgen.</p><span class="pr">9 €</span></article>
-      <article class="pl" data-tilt><span class="et">Caseras</span><h3>Croquetas de jamón</h3><p>Seis unidades, cremosas por dentro.</p><span class="pr">8 €</span></article>
-      <article class="pl" data-tilt><h3>Pulpo a la brasa</h3><p>Sobre patata asada y pimentón de la Vera.</p><span class="pr">16 €</span></article>
-      <article class="pl" data-tilt><h3>Patatas bravas</h3><p>Con nuestra salsa picante y alioli.</p><span class="pr">6,50 €</span></article>
-      <article class="pl" data-tilt><h3>Calamares a la andaluza</h3><p>Fritos al momento, con limón.</p><span class="pr">12 €</span></article>
-      <article class="pl" data-tilt><h3>Pan de leña</h3><p>Con tomate rallado y aceite.</p><span class="pr">3 €</span></article>
+    <div class="mas">
+      <div data-rev><h3>Para empezar</h3><ul class="lista">
+        <li><span>Tomate de temporada<small>Con ventresca y cebolla tierna</small></span><b>9 €</b></li>
+        <li><span>Croquetas de jamón<small>Seis unidades, caseras</small></span><b>8 €</b></li>
+        <li><span>Pulpo a la brasa<small>Sobre patata asada y pimentón</small></span><b>16 €</b></li>
+        <li><span>Calamares a la andaluza<small>Fritos al momento, con limón</small></span><b>12 €</b></li>
+      </ul></div>
+      <div data-rev><h3>Postres</h3><ul class="lista">
+        <li><span>Tarta de queso<small>Al horno, con el centro cremoso</small></span><b>6 €</b></li>
+        <li><span>Torrija caramelizada<small>Con helado de vainilla</small></span><b>6 €</b></li>
+        <li><span>Flan de huevo<small>Como el de casa, con nata</small></span><b>5 €</b></li>
+        <li><span>Sorbete de limón<small>Para terminar ligero</small></span><b>4,50 €</b></li>
+      </ul></div>
     </div>
-    <div class="platos" id="c-postres" role="tabpanel" aria-labelledby="t-postres" hidden>
-      <article class="pl" data-tilt><span class="et">La más pedida</span><h3>Tarta de queso</h3><p>Al horno, con el centro cremoso.</p><span class="pr">6 €</span></article>
-      <article class="pl" data-tilt><h3>Torrija caramelizada</h3><p>Con helado de vainilla.</p><span class="pr">6 €</span></article>
-      <article class="pl" data-tilt><h3>Flan de huevo</h3><p>Como el de casa, con nata.</p><span class="pr">5 €</span></article>
-      <article class="pl" data-tilt><h3>Sorbete de limón</h3><p>Para terminar ligero.</p><span class="pr">4,50 €</span></article>
-    </div>
-    <p class="nota">Carta y precios de ejemplo: en tu web irían los tuyos, con fotos de tus platos.</p>
+    <p class="nota">Carta y precios de ejemplo: en tu web irían los tuyos, con las fotos de tus platos.</p>
   </div>
 </section>
 
 <section class="b como" id="como">
   <div class="wrap">
-    <div class="cab" data-rev><div><span class="kick">Cómo lo hacemos</span><h2>Tres cosas que no tienen atajo</h2></div></div>
-    <div class="pasos">
-      <div data-rev><b>01</b><h3>Sofrito lento</h3><p>Media hora a fuego bajo antes de que entre el caldo.</p></div>
-      <div data-rev><b>02</b><h3>Caldo de la casa</h3><p>Lo hacemos cada mañana con huesos y verduras.</p></div>
-      <div data-rev><b>03</b><h3>Leña de naranjo</h3><p>Le da el punto de humo y el socarrat del fondo.</p></div>
+    <div class="marco" data-rev><img data-par="70" src="/paginas-web-3d/ejemplos/restaurante/img/lena.webp" alt="Una paella de marisco cocinándose sobre el fuego de leña" width="800" height="530" loading="lazy" decoding="async"><div class="chip"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.4-2.5-5.4-4-8.4-1 2-2.2 3-3.5 3.4C12 7 11 4.5 9 2c0 4-4 6.6-4 11.4C5 19.3 8 22 12 22z"/></svg></span><span>Fuego de leña de naranjo<small>Así sale el socarrat</small></span></div></div>
+    <div>
+      <div data-rev><span class="kick">Cómo lo hacemos</span><h2 style="font-size:clamp(38px,4.8vw,64px);margin-top:12px">Tres cosas que no tienen atajo</h2></div>
+      <div class="pasos">
+        <div data-rev><b>01</b><h3>Sofrito lento</h3><p>Media hora a fuego bajo antes de que entre el caldo.</p></div>
+        <div data-rev><b>02</b><h3>Caldo de la casa</h3><p>Lo hacemos cada mañana con huesos y verduras.</p></div>
+        <div data-rev><b>03</b><h3>Leña de naranjo</h3><p>Le da el punto de humo y el socarrat del fondo.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -236,19 +272,9 @@ footer b{font:600 22px "Fraunces",serif;color:var(--tinta)}
 
 <section class="b donde" id="donde">
   <div class="wrap">
-    <div class="mapa" data-rev>
-      <svg viewBox="0 0 640 440" role="img" aria-label="Mapa de ejemplo con la ubicación del restaurante">
-        <rect width="640" height="440" fill="#EADFCB"/>
-        <path d="M-20 300C120 270 200 330 330 300S560 220 680 250" stroke="#B9D3D6" stroke-width="40" fill="none"/>
-        <g stroke="#FFF8EC" stroke-width="18" fill="none" stroke-linecap="round"><path d="M40 -10L120 460"/><path d="M-10 120H660"/><path d="M260 -10L300 460"/><path d="M460 -10L430 460"/><path d="M-10 380L660 360"/><path d="M120 220L460 160"/></g>
-        <g fill="#DCCDB2"><rect x="150" y="20" width="90" height="80" rx="8"/><rect x="320" y="20" width="110" height="80" rx="8"/><rect x="490" y="150" width="120" height="70" rx="8"/><rect x="60" y="150" width="50" height="60" rx="8"/><rect x="330" y="200" width="90" height="70" rx="8"/></g>
-        <rect x="490" y="20" width="130" height="90" rx="10" fill="#C8D7A8"/>
-        <circle cx="300" cy="190" r="46" fill="rgba(194,80,42,.16)"/>
-        <path d="M300 120c-24 0-42 18-42 41 0 31 42 69 42 69s42-38 42-69c0-23-18-41-42-41z" fill="#C2502A"/>
-        <circle cx="300" cy="161" r="14" fill="#FFF8EC"/>
-        <rect x="330" y="128" width="150" height="40" rx="12" fill="#2A1A12"/>
-        <text x="405" y="154" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="600" fill="#F6EFE4">Arrocería Azahar</text>
-      </svg>
+    <div class="terraza" data-tilt="7" data-rev>
+      <div class="ft"><img src="/paginas-web-3d/ejemplos/restaurante/img/terraza.webp" alt="Terraza cubierta con mesas de mantel blanco y sillas de madera" width="800" height="534" loading="lazy" decoding="async"></div>
+      <div class="chip z"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v10M19 10v10M8 14h8M8 14v6M16 14v6"/></svg></span><span>Terraza cubierta<small>Abierta todo el año</small></span></div>
     </div>
     <div data-rev>
       <span class="kick">Dónde estamos</span>
@@ -263,84 +289,12 @@ footer b{font:600 22px "Fraunces",serif;color:var(--tinta)}
 <footer>
   <div class="wrap">
     <b>Azahar</b>
-    <span>Arrocería Azahar es un restaurante inventado para enseñar una web de ejemplo.</span>
+    <span>Arrocería Azahar es un restaurante inventado para enseñar una web de ejemplo. <span class="creditos">Fotos de Pexels.</span></span>
     <a data-fuera href="/paginas-web-3d">Web hecha por Scila AI</a>
   </div>
 </footer>
-<button class="wa" type="button" aria-label="WhatsApp (ejemplo)" data-ejemplo="En tu web, este botón abre un chat de WhatsApp contigo."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></button>
+<button class="wa" type="button" aria-label="WhatsApp (ejemplo)" data-ejemplo="En tu web, este botón abre un chat de WhatsApp contigo."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></button>
 
-<script src="/paginas-web-3d/three.min.js"></script>
 <script src="/paginas-web-3d/ejemplos/comun.js"></script>
-<script>
-(function(){
-"use strict";
-// Pestañas de la carta (con flechas del teclado)
-var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
-function elegir(b,foco){tabs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});if(foco)b.focus();}
-tabs.forEach(function(b,i){b.addEventListener("click",function(){elegir(b);});b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();elegir(tabs[(i+d+tabs.length)%tabs.length],true);}});});
-
-// La paellera en 3D
-var caja=document.getElementById("plato");
-function lienzo(w,h,dibuja){var c=document.createElement("canvas");c.width=w;c.height=h;dibuja(c.getContext("2d"),w,h);return c;}
-function azar(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
-Ejemplo.escena({caja:caja,lienzo:caja.querySelector("canvas"),fov:30,camara:[0,6.1,9.1],mira:[0,0.1,0],exposicion:.9,autogiro:0.16,
-encuadre:function(c){var a=c.ancho/c.alto;var z=a<0.9?9.7:9.1;c.camara.position.set(0,6.1*z/9.1,z);c.camara.lookAt(c.mira);},
-construir:function(T,g,ctx){
-  ctx.entorno({fondo:0x1a0d06,luces:[[0xfff0dc,2.4,[0,7,2],[7,.2,5]],[0xffb070,1.6,[-6,3,4],[.2,4,5]],[0xd6e4ff,.6,[6,2,-4],[.2,3,3]]]});
-  ctx.scene.add(new T.HemisphereLight(0xffe7c8,0x3a1d0e,.35));
-  var key=new T.DirectionalLight(0xfff0dd,1.7);key.position.set(3,8,4);ctx.scene.add(key);
-  var rim=new T.PointLight(0xff8a3a,1.6,14);rim.position.set(-3,1.2,-3);ctx.scene.add(rim);
-  var r=azar(7);
-  // Sombra suave
-  var sombra=lienzo(256,256,function(x,w){var gr=x.createRadialGradient(w/2,w/2,10,w/2,w/2,w/2);gr.addColorStop(0,"rgba(0,0,0,.55)");gr.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=gr;x.fillRect(0,0,w,w);});
-  var sm=new T.Mesh(new T.PlaneGeometry(6.6,6.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(sombra),transparent:true,depthWrite:false}));
-  sm.rotation.x=-Math.PI/2;sm.position.y=-0.04;g.add(sm);
-  // Paellera (torno)
-  var perfil=[[0,0],[1.96,0],[2.12,0.17],[2.22,0.36],[2.3,0.41],[2.28,0.45],[2.17,0.42],[2.08,0.24],[1.93,0.09],[0,0.09]].map(function(p){return new T.Vector2(p[0],p[1]);});
-  var acero=new T.MeshStandardMaterial({color:0x2c2c30,metalness:.85,roughness:.34,side:T.DoubleSide});
-  var pan=new T.Mesh(new T.LatheGeometry(perfil,128),acero);g.add(pan);
-  // Asas planas
-  [-1,1].forEach(function(s){var a=new T.Mesh(new T.TorusGeometry(0.3,0.05,12,40),acero);a.rotation.x=Math.PI/2;a.position.set(s*2.52,0.4,0);g.add(a);});
-  // El arroz: textura dibujada (grano, socarrat, pimiento, judía y garrofó)
-  var arroz=lienzo(1024,1024,function(x,w){
-    var c=w/2,gr=x.createRadialGradient(c,c,40,c,c,c);gr.addColorStop(0,"#D9901F");gr.addColorStop(.6,"#CF8519");gr.addColorStop(.85,"#A85A16");gr.addColorStop(1,"#5E2E0E");
-    x.fillStyle=gr;x.fillRect(0,0,w,w);
-    var tonos=["#E9AE3E","#DF9F2E","#F2C25A","#C98320","#D9962A"];
-    for(var i=0;i<14000;i++){var a=r()*Math.PI*2,d=Math.sqrt(r())*c;var px=c+Math.cos(a)*d,py=c+Math.sin(a)*d;x.save();x.translate(px,py);x.rotate(r()*Math.PI);x.fillStyle=tonos[(r()*tonos.length)|0];x.globalAlpha=.85;x.beginPath();x.ellipse(0,0,6.5,2.6,0,0,Math.PI*2);x.fill();x.restore();}
-    x.globalAlpha=1;
-    function tira(col,sombra,n,l,gro,rmin,rmax){for(var i=0;i<n;i++){var a=r()*Math.PI*2,d=rmin+r()*(rmax-rmin);var px=c+Math.cos(a)*d*c,py=c+Math.sin(a)*d*c,ang=r()*Math.PI;x.save();x.translate(px,py);x.rotate(ang);x.lineCap="round";x.strokeStyle=sombra;x.lineWidth=gro+5;x.beginPath();x.moveTo(-l/2,0);x.quadraticCurveTo(0,(r()-.5)*l*.4,l/2,0);x.stroke();x.strokeStyle=col;x.lineWidth=gro;x.stroke();x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=gro*.25;x.beginPath();x.moveTo(-l/2+4,-gro*.2);x.quadraticCurveTo(0,(r()-.5)*l*.2-gro*.2,l/2-4,-gro*.2);x.stroke();x.restore();}}
-    tira("#C8321E","rgba(90,20,5,.45)",16,70,15,.12,.82);
-    tira("#5E8A2E","rgba(30,50,10,.45)",22,64,11,.1,.85);
-    for(var j=0;j<34;j++){var a2=r()*Math.PI*2,d2=(.1+r()*.75)*c;x.fillStyle="rgba(90,60,30,.35)";x.beginPath();x.ellipse(c+Math.cos(a2)*d2+2,c+Math.sin(a2)*d2+3,13,9,a2,0,Math.PI*2);x.fill();x.fillStyle="#EFE4C6";x.beginPath();x.ellipse(c+Math.cos(a2)*d2,c+Math.sin(a2)*d2,13,9,a2,0,Math.PI*2);x.fill();}
-    for(var k=0;k<260;k++){var a3=r()*Math.PI*2,d3=Math.sqrt(r())*c*.9;x.fillStyle=r()<.5?"#3F6B1F":"#2F5216";x.fillRect(c+Math.cos(a3)*d3,c+Math.sin(a3)*d3,3,3);}
-  });
-  var tex=new T.CanvasTexture(arroz);tex.encoding=T.sRGBEncoding;tex.anisotropy=8;
-  var arr=new T.Mesh(new T.CircleGeometry(1.98,128),new T.MeshStandardMaterial({map:tex,bumpMap:tex,bumpScale:.025,roughness:.78,metalness:0}));
-  arr.rotation.x=-Math.PI/2;arr.position.y=0.2;g.add(arr);
-  // Gambas
-  var gamba=new T.MeshStandardMaterial({color:0xD2431C,roughness:.42,emissive:0x2a0600,emissiveIntensity:.3});
-  for(var i=0;i<6;i++){var gm=new T.Group();var cuerpo=new T.Mesh(new T.TorusGeometry(0.27,0.085,12,28,Math.PI*1.2),gamba);var cab=new T.Mesh(new T.SphereGeometry(0.12,16,12),gamba);cab.scale.set(1.2,.85,.9);cab.position.set(0.27,0,0);gm.add(cuerpo,cab);
-    for(var s=0;s<5;s++){var anillo=new T.Mesh(new T.TorusGeometry(0.088,0.012,6,16),new T.MeshStandardMaterial({color:0xA92F10,roughness:.5}));var an=s/5*Math.PI*1.2+.1;anillo.position.set(Math.cos(an)*0.27,Math.sin(an)*0.27,0);anillo.rotation.y=Math.PI/2;anillo.rotation.x=an;gm.add(anillo);}
-    var ang=i/6*Math.PI*2+.3;gm.rotation.x=-Math.PI/2;gm.rotation.z=ang+1.2;gm.position.set(Math.cos(ang)*1.22,0.27,Math.sin(ang)*1.22);g.add(gm);}
-  // Limón
-  var limonT=lienzo(256,256,function(x,w){var c=w/2;x.fillStyle="#F4D23A";x.fillRect(0,0,w,w);x.fillStyle="#FFF6C8";x.beginPath();x.arc(c,c,c*.9,0,Math.PI*2);x.fill();x.fillStyle="#F2D648";for(var i=0;i<9;i++){x.beginPath();x.moveTo(c,c);x.arc(c,c,c*.82,i/9*Math.PI*2+.05,(i+1)/9*Math.PI*2-.05);x.closePath();x.fill();}x.fillStyle="#FFF6C8";x.beginPath();x.arc(c,c,c*.12,0,Math.PI*2);x.fill();});
-  var lt=new T.CanvasTexture(limonT);lt.encoding=T.sRGBEncoding;
-  var cara=new T.MeshStandardMaterial({map:lt,roughness:.4}),corteza=new T.MeshStandardMaterial({color:0xF0C623,roughness:.5});
-  [[0.18,0.12,.4],[-0.42,-0.22,-.5]].forEach(function(p){var l=new T.Mesh(new T.CylinderGeometry(0.34,0.34,0.07,40),[corteza,cara,cara]);l.position.set(p[0],0.3,p[1]);l.rotation.z=p[2]*.25;l.rotation.x=.18;g.add(l);});
-  // Romero
-  var verde=new T.MeshStandardMaterial({color:0x3E6B2A,roughness:.7});
-  var tallo=new T.Mesh(new T.CylinderGeometry(0.018,0.018,0.9,6),verde);tallo.rotation.z=Math.PI/2;tallo.rotation.y=.6;tallo.position.set(0.55,0.27,0.55);g.add(tallo);
-  for(var h=0;h<14;h++){var hoja=new T.Mesh(new T.CylinderGeometry(0.012,0.012,0.16,5),verde);hoja.position.set(0.55+Math.cos(.6)*(h/13-.5)*.85,0.27,0.55-Math.sin(.6)*(h/13-.5)*.85);hoja.rotation.set(Math.PI/2,0,(h%2?1:-1)*.9+.6);g.add(hoja);}
-  // Vapor
-  var vapT=lienzo(128,128,function(x,w){var gr=x.createRadialGradient(w/2,w/2,2,w/2,w/2,w/2);gr.addColorStop(0,"rgba(255,248,240,.9)");gr.addColorStop(1,"rgba(255,248,240,0)");x.fillStyle=gr;x.fillRect(0,0,w,w);});
-  var vt=new T.CanvasTexture(vapT);ctx.vapor=[];
-  for(var v=0;v<16;v++){var sp=new T.Sprite(new T.SpriteMaterial({map:vt,transparent:true,depthWrite:false,opacity:0}));var aa=r()*Math.PI*2,dd=r()*1.3;sp.userData={x:Math.cos(aa)*dd,z:Math.sin(aa)*dd,f:r(),v:.12+r()*.1};ctx.scene.add(sp);ctx.vapor.push(sp);}
-},
-cada:function(t,dt,ctx){
-  ctx.vapor.forEach(function(s){var u=s.userData;u.f=(u.f+dt*u.v)%1;var f=u.f;s.position.set(u.x+Math.sin(t*.6+u.x*3)*.25*f,0.4+f*2.6,u.z);var e=.4+f*1.2;s.scale.set(e,e,1);s.material.opacity=ctx.rm?0:Math.sin(f*Math.PI)*.16;});
-  var p=ctx.scroll;ctx.grupo.position.y=-p*0.6;
-}});
-})();
-</script>
 </body>
 </html>
