@@ -269,7 +269,7 @@ h1,h2,h3{font-family:"Familjen Grotesk",Onest,sans-serif;line-height:1.05;letter
 .pill.ok{background:#E3F6EC;color:#1E7A4F}
 .pill.need{background:#FFF1DA;color:#9A5B00}
 .pill.new{background:#ECE8FF;color:#4B37D6}
-.pill.can{background:#F1EFF5;color:#8A84A8}
+.pill.can{background:#FDE8EA;color:#B3261E}
 .conv{background:#fff;border:1px solid #E4E0F3;border-radius:14px;margin-bottom:8px;overflow:hidden}
 .ctop{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;background:none;border:0;text-align:left;color:inherit}
 .cav{width:36px;height:36px;border-radius:50%;background:#ECE8FF;color:#4B37D6;display:grid;place-items:center;font-weight:700}
@@ -286,6 +286,11 @@ h1,h2,h3{font-family:"Familjen Grotesk",Onest,sans-serif;line-height:1.05;letter
 .ag b{display:block;font-size:15px}
 .ag span{font-size:13px;color:#6E6890}
 .ag.past{opacity:.55}
+.ag.can{background:#FBFAFD;border-style:dashed}
+.ag.can time,.ag.can>div>b,.ag.can>div>span{text-decoration:line-through;text-decoration-thickness:1.5px;color:#A29DBB}
+.ag small{display:block;font-size:12px;color:#8A84A8;margin-top:3px}
+.ag small em{font-style:normal;font-weight:700;color:#1E7A4F}
+.vc{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .tcard{background:#fff;border:1px solid #E4E0F3;border-radius:14px;padding:12px;display:grid;gap:4px;text-align:left;color:inherit}
 .tcard b{font-size:15px}
@@ -477,11 +482,12 @@ const F={
   {id:'queja',t:'{n} se queja por WhatsApp de un retraso',ok:1,ch:'WhatsApp',d:'Hola {n}, sentimos mucho el retraso. Ya lo hemos revisado y mañana a primera hora lo tienes resuelto. Gracias por tu paciencia.',r:'Disculpa enviada a {n}',k:'msg',m:8}]},
  citas:{label:'CITAS',name:'Citas',prop:'calendar',desc:'Da citas, mueve las que se cambian y rellena los huecos con la lista de espera.',tools:['Google Calendar','WhatsApp'],ev:[
   {id:'pide',t:'{n} pide cita para el jueves por la tarde',r:'Cita dada: jueves a las 17:30',k:'cita',m:5},
-  {id:'cancela',t:'{n} cancela su cita de mañana',r:'Hueco ofrecido a la lista de espera: lo ha cogido {n2}',k:'cita',m:7},
+  {id:'cancela',t:'{n} anula su cita de las {hc}',r:'Hueco de las {hc} ofrecido a la lista de espera: lo ha cogido {n2}',k:'cita',m:7,x:'anula',lista:1},
   {id:'mueve',t:'{n} quiere pasar su cita al viernes',r:'Cita movida al viernes a las 10:00',k:'cita',m:4}]},
  recor:{label:'RECORDATORIOS',name:'Recordatorios',prop:'clock',desc:'Avisa el día antes de cada cita y confirma quién viene, para que no haya huecos vacíos.',tools:['WhatsApp','Calendario'],ev:[
   {id:'manana',t:'Mañana hay 11 citas',r:'11 recordatorios enviados: 10 confirman y 1 cambia de día',k:'cita',m:15},
-  {id:'noconf',t:'{n} no ha confirmado su cita',r:'Segundo aviso enviado: {n} confirma',k:'msg',m:3}]},
+  {id:'noconf',t:'{n} no ha confirmado su cita',r:'Segundo aviso enviado: {n} confirma',k:'msg',m:3},
+  {id:'anula',t:'{n} anula su cita de las {hc} desde el recordatorio',r:'Cita anulada: queda tachada en la agenda y el hueco, libre',k:'cita',m:3,x:'anula',via:'desde el recordatorio'}]},
  presu:{label:'PRESUPUESTOS',name:'Presupuestos',prop:'board',desc:'Prepara presupuestos con tus precios y te los deja listos para que solo tengas que revisarlos.',tools:['Holded','Gmail'],ev:[
   {id:'pide',t:'{n} pide presupuesto',ok:1,ch:'Correo',d:'Hola {n}, te adjunto el presupuesto: {imp} € con IVA incluido, válido 15 días. Si te encaja, te reservamos fecha esta misma semana.',r:'Presupuesto enviado a {n}',k:'otro',m:20}]},
  cobros:{label:'COBROS',name:'Cobros',prop:'safe',desc:'Vigila las facturas, reclama las vencidas con buenas palabras y te avisa de cada pago que entra.',tools:['Holded','Gmail','Banco'],ev:[
@@ -509,7 +515,7 @@ const F={
   {id:'revision',t:'8 pacientes llevan más de 6 meses sin revisión',ok:1,ch:'WhatsApp',d:'Hola, ¡ya toca tu revisión! Esta semana tenemos huecos el martes y el jueves por la tarde. ¿Te reservamos uno?',r:'Aviso de revisión enviado a 8 pacientes',k:'cita',m:25}]},
  reservas:{label:'RESERVAS',name:'Reservas',prop:'calendar',desc:'Coge reservas por WhatsApp y teléfono, las confirma y libera las mesas de quien no viene.',tools:['WhatsApp','Teléfono','Libro de reservas'],ev:[
   {id:'mesa',t:'{n} quiere mesa para 6 el sábado a las 21:30',r:'Reserva confirmada: sábado 21:30, mesa 12',k:'cita',m:4},
-  {id:'cancela',t:'{n} cancela su mesa de esta noche',r:'Mesa liberada y ofrecida a la lista de espera',k:'cita',m:3}]},
+  {id:'cancela',t:'{n} anula su mesa de las {hc}',r:'Mesa de las {hc} liberada y ofrecida a la lista de espera',k:'cita',m:3,x:'anula',obj:'mesa'}]},
  llevar:{label:'PARA LLEVAR',name:'Pedidos para llevar',prop:'bag',desc:'Toma los pedidos para llevar por WhatsApp, los pasa a cocina y avisa cuando están listos.',tools:['WhatsApp','Cocina'],ev:[
   {id:'pedido',t:'Pedido por WhatsApp de {n}: 2 menús del día',r:'Pedido pasado a cocina, recogida a las 14:15',k:'msg',m:5}]},
  grupos:{label:'GRUPOS',name:'Grupos y celebraciones',prop:'board',desc:'Prepara menús y presupuestos para comuniones, cumpleaños y comidas de empresa.',tools:['Correo','WhatsApp'],ev:[
@@ -587,8 +593,15 @@ let S, speed=1, sel=-1, tab='chat', uid=1, AT=0;
 function fill(ev){
   const n=pick(NAMES);let n2=pick(NAMES);if(n2===n)n2=pick(NAMES);
   const v={n,n2,h:hhmm(S?S.clock-30-Math.random()*200:600),imp:(Math.round(200+Math.random()*1800)).toLocaleString('es-ES'),imp2:(Math.round(40+Math.random()*600)).toLocaleString('es-ES'),emp:pick(COMPANIES),prov:pick(PROVS),car:pick(CARS),cli:pick(CLIS),prod:pick(PRODS)};
+  let tg=null,tc=0;
+  if(ev.x==='anula'&&S&&S.agenda){
+    const c=S.agenda.filter(a=>a.st!=='can'&&a.time>S.clock+30);
+    if(c.length){tg=pick(c);v.n=tg.who;if(v.n2===v.n)v.n2=pick(NAMES.filter(x=>x!==v.n));tc=tg.time;}
+    else tc=Math.min(20*60,Math.round((S.clock+60+Math.random()*180)/15)*15);
+    v.hc=hhmm(tc);
+  }
   const f=s=>s?s.replace(/\{(\w+)\}/g,(_,k)=>v[k]??''):s;
-  return {...ev,t:f(ev.t),r:f(ev.r),d:f(ev.d),_n:v.n,_cli:v.cli};
+  return {...ev,t:f(ev.t),r:f(ev.r),d:f(ev.d),_n:v.n,_n2:v.n2,_cli:v.cli,_tg:tg,_tc:tc};
 }
 function newState(sec,opt){
   const z=!!opt.zero,keys=opt.empty?[]:sec.fl;
@@ -632,7 +645,7 @@ function finishTask(fi){
   if(ev.ok&&f.ask){const ask=addAsk(f,ev);if(ev.k==='msg')addConv(fi,ev,'need',ask.id);addLog(fi,ev.t+'. Borrador listo, espera tu OK','wait');say(fi,'Te he dejado un borrador');forceBottom=!S.feed.some(x=>x.state==='edit');renderFeed();}
   else{
     count(ev);f.st=pending(fi)?'wait':'done';f.min=(f.min||0)+(ev.m||3);
-    if(ev.k==='msg')addConv(fi,ev,'ok');if(ev.k==='cita')addAgenda(ev);
+    if(ev.k==='msg')addConv(fi,ev,'ok');if(ev.x==='anula')anularCita(fi,ev);else if(ev.k==='cita')addAgenda(ev);
     const txt=ev.ok?ev.r+' (sin pedir permiso, lo configuraste así)':ev.r;
     addLog(fi,ev.t+'. '+txt,'done');say(fi,ev.r);
     if(tab==='act')renderFeed();
@@ -785,6 +798,7 @@ function renderFeed(){
   const nearBottom=feed.scrollHeight-feed.scrollTop-feed.clientHeight<90,top0=feed.scrollTop;
   feed.innerHTML=S.feed.map(it=>{
     if(it.type==='hello'&&S.zero)return '<div class="msg"><span class="fr"><i></i>Tu equipo</span>'+(S.fl.length<2?'Tu edificio está vacío. Añade departamentos con «+ Añadir departamento» y se pondrán a trabajar al momento.':'Empieza la jornada en '+esc(emp)+'. Tu equipo ya está en su puesto: te aviso aquí de todo lo que necesite tu OK.')+'<time>'+hhmm(it.time)+'</time></div>';
+    if(it.type==='note')return '<div class="msg"><span class="fr"><i></i>'+esc(it.fname)+'</span>'+esc(it.text)+'<time>'+hhmm(it.time)+'</time></div>';
     if(it.type==='hello')return '<div class="msg"><span class="fr"><i></i>Tu equipo</span>Buenos días. Mientras dormías, el equipo de '+esc(emp)+' ha atendido 9 mensajes y ha gestionado 3 '+S.sec.cw+'. Te dejo '+it.n+' cosas para que les des el OK.<time>'+hhmm(it.time)+'</time></div>';
     const f=S.fl[it.fi]||{def:{name:it.fname},st:'off',off:true};
     let h='<div class="msg ask">'+chip(f)+'<div>'+esc(it.ev.t)+'. ¿Lo envío?<span class="ch">'+esc(it.ev.ch)+'</span></div>';
@@ -1225,7 +1239,7 @@ $('#vista').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if
 ov3.addEventListener('click',e=>{const b=e.target.closest('.p3');if(b)openFloor(+b.dataset.i);});
 
 // ---------- SaaS panel for computers ----------
-let cview='movil',stab='home',ifilter='all',cfilter='all',openConv=-1,lastS=0;
+let cview='movil',stab='home',ifilter='all',cfilter='all',openConv=-1,lastS=0,verCan=true;
 const smain=$('#smain'),saasEl=$('#saas');
 const ST_TXT={work:'Trabajando ahora',done:'Al día',wait:'Esperando tu OK',off:'En pausa'};
 const TABN={home:'Inicio',inbox:'Bandeja',convs:'Conversaciones',agenda:'Agenda',agents:'Agentes',act:'Actividad',stats:'Informes',conn:'Conexiones',cfg:'Ajustes'};
@@ -1235,12 +1249,23 @@ function chanOf(ev,f){if(ev.ch)return ev.ch.split(' ')[0];const t=ev.t;if(/Whats
 function whoOf(ev){return ev._cli&&ev.t.includes(ev._cli)?ev._cli:(ev._n&&ev.t.includes(ev._n)?ev._n:(ev._n||'Cliente'));}
 function addConv(fi,ev,st,askId){const f=S.fl[fi];S.convs.unshift({id:uid++,time:S.clock,who:whoOf(ev),ch:chanOf(ev,f),ask:ev.t,did:st==='need'?'Ha preparado una respuesta y espera tu OK':ev.r,st,askId,fname:f?f.def.name:''});if(S.convs.length>60)S.convs.pop();}
 function addAgenda(ev){const sv=SERV[S.sec.id]||SERV.pyme;const t=Math.min(20*60,Math.round((S.clock+45+Math.random()*240)/15)*15);S.agenda.push({time:t,who:ev&&ev._n?ev._n:pick(NAMES),what:pick(sv),st:'nueva'});}
+// Una cita anulada no se borra: se queda en su hora, tachada, con quién y cuándo,
+// y el hueco queda libre (o lo coge alguien de la lista de espera).
+function anularCita(fi,ev){
+  const sv=SERV[S.sec.id]||SERV.pyme,f=S.fl[fi],obj=ev.obj||'cita';
+  let a=ev._tg&&S.agenda.includes(ev._tg)&&ev._tg.st!=='can'?ev._tg:null;
+  if(!a){a={time:ev._tc,who:ev._n,what:pick(sv),st:'ok'};S.agenda.push(a);}
+  a.st='can';a.canTxt='Cancelada por el cliente'+(ev.via?' '+ev.via:', por WhatsApp')+' · '+hhmm(S.clock);a.libre=!ev.lista;
+  if(ev.lista)S.agenda.push({time:a.time,who:ev._n2,what:a.what,st:'nueva',nota:'de la lista de espera'});
+  S.feed.push({type:'note',id:uid++,time:S.clock,fname:f?f.def.name:'Tu equipo',text:a.who+' ha anulado su '+obj+' de hoy a las '+hhmm(a.time)+'. '+(ev.lista?'He ofrecido el hueco a la lista de espera y lo ha cogido '+ev._n2+'.':'El hueco queda libre y lo he ofrecido a la lista de espera.')});
+  if(cview!=='pc'&&tab==='chat'){forceBottom=true;renderFeed();}
+}
 function seedSaas(zero){
   S.convs=[];S.agenda=[];S.cfg={tono:'cercano',h24:true,resumen:true,wa:true,mail:true,app:false,lang:'es'};
   const msgEvs=[];S.fl.forEach((f,i)=>{if(i)f.def.ev.forEach(e=>{if(e.k==='msg'&&!e.ok)msgEvs.push([i,e]);});});
   for(let k=0;k<6&&msgEvs.length&&!zero;k++){const [i,e]=msgEvs[k%msgEvs.length];addConv(i,fill(e),'ok');S.convs[0].time=S.clock-20-k*37;}
   S.convs.sort((a,b)=>b.time-a.time);
-  const sv=SERV[S.sec.id]||SERV.pyme;[570,615,660,720,780,990,1050,1110].forEach((t,k)=>S.agenda.push({time:t,who:NAMES[(k*5+3)%NAMES.length],what:sv[k%sv.length],st:k===3?'can':'ok'}));
+  const sv=SERV[S.sec.id]||SERV.pyme;[570,615,660,720,780,990,1050,1110].forEach((t,k)=>S.agenda.push(k===3?{time:t,who:NAMES[(k*5+3)%NAMES.length],what:sv[k%sv.length],st:'can',canTxt:'Cancelada ayer por el cliente, por WhatsApp',libre:true}:{time:t,who:NAMES[(k*5+3)%NAMES.length],what:sv[k%sv.length],st:'ok'}));
   S.fl.forEach(f=>{f.min=zero?0:f.done*6;});
 }
 function srow(it){
@@ -1285,9 +1310,13 @@ function sConvs(){
   return h;
 }
 function sAgenda(){
-  const cw=S.sec.cw,list=S.agenda.slice().sort((a,b)=>a.time-b.time),nuevas=list.filter(x=>x.st==='nueva').length;
-  let h='<h2>Agenda de hoy</h2><p class="sub">'+list.filter(x=>x.st!=='can').length+' '+cw+' para hoy'+(nuevas?', '+nuevas+' nuevas metidas por tus agentes':'')+'.</p><div class="agenda">';
-  h+=list.map(x=>'<div class="ag'+(x.time<S.clock?' past':'')+'"><time>'+hhmm(x.time)+'</time><div><b>'+esc(x.who)+'</b><span>'+esc(x.what)+'</span></div>'+(x.st==='nueva'?pill('Nueva','new'):x.st==='can'?pill('Cancelada','can'):pill('Confirmada','ok'))+'</div>').join('');
+  const cw=S.sec.cw,all=S.agenda.slice().sort((a,b)=>a.time-b.time||(a.st==='can'?-1:b.st==='can'?1:0));
+  const can=all.filter(x=>x.st==='can').length,nuevas=all.filter(x=>x.st==='nueva').length,list=verCan?all:all.filter(x=>x.st!=='can');
+  let h='<div class="shead"><div><h2>Agenda de hoy</h2><p class="sub">'+(all.length-can)+' '+cw+' para hoy'+(nuevas?', '+nuevas+(nuevas>1?' nuevas metidas':' nueva metida')+' por tus agentes':'')+(can?' · '+can+' cancelada'+(can>1?'s':''):'')+'.</p></div><label class="vc">Ver canceladas<input type="checkbox" class="sw" data-vc="1" '+(verCan?'checked':'')+'></label></div><div class="agenda">';
+  h+=list.map(x=>x.st==='can'
+    ?'<div class="ag can'+(x.time<S.clock?' past':'')+'"><time>'+hhmm(x.time)+'</time><div><b>'+esc(x.who)+'</b><span>'+esc(x.what)+'</span><small>'+esc(x.canTxt||'Cancelada por el cliente')+(x.libre?' · <em>Hueco libre</em>':'')+'</small></div>'+pill('Cancelada','can')+'</div>'
+    :'<div class="ag'+(x.time<S.clock?' past':'')+'"><time>'+hhmm(x.time)+'</time><div><b>'+esc(x.who)+'</b><span>'+esc(x.what)+(x.nota?' · '+esc(x.nota):'')+'</span></div>'+(x.st==='nueva'?pill('Nueva','new'):pill('Confirmada','ok'))+'</div>').join('');
+  if(!list.length)h+='<p class="sub">No hay '+cw+' para hoy.</p>';
   return h+'</div>';
 }
 function agentLine(f,i){const p=pending(i);return ST_TXT[f.off?'off':f.st]+' · '+f.done+' tareas hoy'+(p?' · '+p+' esperando tu OK':'');}
@@ -1377,6 +1406,7 @@ saasEl.addEventListener('click',e=>{
 });
 saasEl.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.vc){verCan=t.checked;renderSaas();return;}
   if(t.id==='slang'){S.cfg.lang=t.value;toast('Idioma guardado en la demo.');return;}
   if(t.dataset.cfg){S.cfg[t.dataset.cfg]=t.checked;toast('Guardado en la demo.');return;}
   const a=t.dataset.sa,i=+t.dataset.i,f=S.fl[i];if(!a||!f)return;
