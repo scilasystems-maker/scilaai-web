@@ -82,8 +82,9 @@ const nextConfig: NextConfig = {
         destination: `${URL_SITIO}/:path*`,
         statusCode: 301,
       },
-      // Dirección corta para compartir (tarjetas, redes): lleva a la página de Hermes
+      // Direcciones cortas para compartir (tarjetas, redes): Hermes y webs 3D
       { source: "/hermes", destination: "/agente-whatsapp-ia", permanent: true },
+      { source: "/webs", destination: "/paginas-web-3d", permanent: true },
       // Primer nombre de la demo del restaurante (se enseñó antes de publicarla)
       { source: "/restaurante-inteligente", destination: "/ia-para-restaurantes", permanent: true },
     ];
