@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Cabecera3D } from "@/components/portada/Cabecera3D";
 import { Demos } from "@/components/portada/Demos";
+import { Servicios } from "@/components/portada/Servicios";
 import { Motor } from "@/components/scila/Motor";
 import { anioActual } from "@/lib/anio";
 import { EMPRESA } from "@/lib/empresa";
@@ -336,6 +337,7 @@ export default async function Inicio() {
         </article>
 
         <Demos />
+        <Servicios />
       </section>
 
       <section className="sec limits" id="limites" aria-labelledby="t-lim">

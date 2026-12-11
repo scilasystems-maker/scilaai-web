@@ -486,6 +486,25 @@ body.hdr-violet .hablemos,body.hdr-night .hablemos{background:#fff;color:#17142E
 .demo-tx .demo-go{margin-top:auto;padding-top:10px;color:var(--acc);font-weight:600;font-size:15px}
 .demo-tx .demo-go::after{content:" →"}
 
+/* «Más servicios» (Servicios.tsx): SEO, redes… con su página. Tarjetas bajas (imagen al lado) para que ocupe poco; dos a la vista y flechas si hay más */
+.demos:has(+ .servicios){padding-bottom:clamp(28px,5vh,48px)}
+.servicios{position:relative;padding:0 5vw clamp(80px,12vh,128px)}
+.servicios-fila{list-style:none;margin:0;padding:4px 0 10px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 18px)/2);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.servicios-fila::-webkit-scrollbar{display:none}
+.servicios-fila li{scroll-snap-align:start;display:flex}
+.servicio{flex:1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--hair);border-radius:24px;overflow:hidden;transition:border-color .2s var(--ease),transform .25s var(--ease)}
+.servicio:hover{border-color:var(--violet);transform:translateY(-3px)}
+.servicio:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.servicio-pic{position:relative;display:block;min-height:236px;overflow:hidden;background:#0B0C1F}
+.servicio-pic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .4s var(--ease)}
+.servicio:hover .servicio-pic img{transform:scale(1.03)}
+.servicio-tx{display:flex;flex-direction:column;gap:6px;padding:22px 24px 24px}
+.servicio-tx b{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:.005em}
+.servicio-tx span{font-size:14.5px;line-height:1.45;color:var(--dim)}
+.servicio-tx .servicio-pr{margin-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--fg)}
+.servicio-tx .demo-go{margin-top:auto;padding-top:10px;color:var(--acc);font-weight:600;font-size:15px}
+.servicio-tx .demo-go::after{content:" →"}
+
 /* límites: el campo violeta */
 .limits{background:var(--fill);color:#fff}
 .limits ::selection{background:#fff;color:var(--fill)}
@@ -568,6 +587,12 @@ a.chan .cv{text-decoration:underline;text-decoration-color:rgba(156,140,255,.5);
   .demos-head{padding:0 16px;margin-bottom:18px}
   .demos-fila{grid-auto-columns:80%;gap:12px;padding:4px 16px 10px;scroll-padding:0 16px}
   .demo:hover{transform:none}
+  .demos:has(+ .servicios){padding-bottom:28px}
+  .servicios{padding:0 0 96px}
+  .servicios-fila{grid-auto-columns:80%;gap:12px;padding:4px 16px 10px;scroll-padding:0 16px}
+  .servicio{grid-template-columns:minmax(0,1fr)}
+  .servicio-pic{min-height:0;aspect-ratio:16/9}
+  .servicio:hover{transform:none}
   .chap-intro .txt{display:grid}
   .fig{position:relative;top:auto;height:auto;flex-direction:column;gap:18px;padding-bottom:44px}
   .fig figcaption{bottom:8px}
@@ -593,6 +618,9 @@ a.chan .cv{text-decoration:underline;text-decoration-color:rgba(156,140,255,.5);
   .net path.live{animation:none}
   .fi-c,.fi-pv .b,.ch-test li,.ch-tt b,.wk-rows li,.wk-days span,.nt-dst li{transition:none}
   .demo,.demo-pic img,.demos-fl button{transition:none}
+  .servicio,.servicio-pic img{transition:none}
+  .servicio:hover{transform:none}
+  .servicio:hover .servicio-pic img{transform:none}
   .demo:hover{transform:none}
   .demo:hover .demo-pic img{transform:none}
 }

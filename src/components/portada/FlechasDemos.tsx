@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-// Flechas de la fila de demos. Solo se ven cuando hay más demos de las que
-// caben (en ordenador caben tres): con tres no sale nada y, al añadir la
-// cuarta, aparecen solas. En el móvil la fila se desliza con el dedo.
-export function FlechasDemos({ fila }: { fila: string }) {
+// Flechas de una fila deslizable (demos, servicios). Solo se ven cuando hay más
+// tarjetas de las que caben: con las que caben no sale nada y, al añadir otra,
+// aparecen solas. En el móvil la fila se desliza con el dedo.
+export function FlechasDemos({ fila, antes = "Demos anteriores", despues = "Más demos" }: { fila: string; antes?: string; despues?: string }) {
   const [estado, setEstado] = useState({ hay: false, ini: true, fin: true });
 
   useEffect(() => {
@@ -37,10 +37,10 @@ export function FlechasDemos({ fila }: { fila: string }) {
   if (!estado.hay) return null;
   return (
     <div className="demos-fl">
-      <button type="button" aria-controls={fila} aria-label="Demos anteriores" disabled={estado.ini} onClick={() => mover(-1)}>
+      <button type="button" aria-controls={fila} aria-label={antes} disabled={estado.ini} onClick={() => mover(-1)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
-      <button type="button" aria-controls={fila} aria-label="Más demos" disabled={estado.fin} onClick={() => mover(1)}>
+      <button type="button" aria-controls={fila} aria-label={despues} disabled={estado.fin} onClick={() => mover(1)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
