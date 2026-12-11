@@ -112,6 +112,11 @@ const nextConfig: NextConfig = {
         source: "/agente-whatsapp-ia",
         destination: "/agente-whatsapp-ia/index.html",
       },
+      // Demo de fichajes, cuadrantes y nóminas con IA (HTML independiente)
+      {
+        source: "/fichaje-y-nominas",
+        destination: "/fichaje-y-nominas/index.html",
+      },
     ];
   },
   // Los textos legales se leen de docs/legal: viajan con el servidor

@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${URL_SITIO}/optimizacion-de-procesos-con-ia`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${URL_SITIO}/ia-para-concesionarios`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${URL_SITIO}/agente-whatsapp-ia`, changeFrequency: "monthly", priority: 0.9 },
+    // Demo de fichajes, cuadrantes y nóminas (HTML independiente en public/)
+    { url: `${URL_SITIO}/fichaje-y-nominas`, changeFrequency: "monthly", priority: 0.7 },
     {
       url: `${URL_SITIO}/privacidad`,
       changeFrequency: "yearly",

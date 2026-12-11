@@ -2,7 +2,7 @@
 
 Web de **Scila AI** (la marca se escribe así, con espacio; «ScilaAI», junto, solo como nombre comercial en los textos legales). Es una agencia de Lorca (Murcia) que crea agentes de inteligencia artificial para negocios: un agente de WhatsApp, uno de llamadas (cada uno con 2 o 3 versiones) y agentes a medida.
 
-Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo) dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`) y la página de Hermes, el agente de WhatsApp (`/agente-whatsapp-ia`), ver más abajo. Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
+Es **una única página** más las tres páginas legales, la demo del edificio de agentes (`/edificio-de-agentes`, ver más abajo), la demo de fichajes, cuadrantes y nóminas (`/fichaje-y-nominas`), dos páginas de servicio para el SEO (`/optimizacion-de-procesos-con-ia` y `/ia-para-concesionarios`) y la página de Hermes, el agente de WhatsApp (`/agente-whatsapp-ia`), ver más abajo. Su objetivo: que el dueño de un negocio vea a Scila trabajando en un negocio como el suyo y nos pida uno. **Se enseña al agente trabajando, nunca se describe sin más.**
 
 Rehecha desde cero en noviembre de 2026: no se toma nada de la web anterior salvo la familia de colores violeta, la infraestructura (despliegue, formulario por SMTP, cabeceras de seguridad) y los datos legales. El diseño aprobado está en `docs/DESIGN.md` y el contexto de producto en `docs/PRODUCT.md`.
 
@@ -66,6 +66,18 @@ Lo que falta por cerrar está en *Pendiente*, al final.
 - **No guarda nada en el navegador** (sus preferencias viven en memoria): la política de cookies dice que solo se guarda el tema.
 - Va siempre de noche, con su propio día/noche del edificio; no usa el modo oscuro de la web. Los datos de ejemplo están marcados («Modo demo: no se envía nada de verdad», «Datos de ejemplo» y el pie).
 - Imagen para compartir: `og.jpg` (1200×630, captura del edificio sobre el papel de la web). Si el edificio cambia mucho, rehacerla.
+
+---
+
+## Demo de fichajes, cuadrantes y nóminas (`/fichaje-y-nominas`, desde el 11-12-2026)
+
+- Demo del producto de control horario con IA: la jornada de hoy comparada con el cuadrante, el registro de jornada, el cuadrante que monta la IA (con su coste y reglas en lenguaje normal), ausencias y festivos, pre-nómina para la asesoría con firma de recibí, asistente, calculadora de ahorro, demo guiada y el móvil de una empleada que ficha por WhatsApp. Todo simulado y marcado como ejemplo.
+- Mismo sistema que el edificio: **HTML independiente** en `public/fichaje-y-nominas/index.html`, con su CSS y su JavaScript en línea (sin `globals.css`, React ni el motor), servido con un *rewrite* en `next.config.ts` y en `sitemap.ts`.
+- Nace de una demo hecha como artefacto de Claude. La versión de la web cambia: fuentes **Inter y Sora** de Fontsource (OFL) en `fuentes/` (no las de la web: la demo es una aplicación con su propio aspecto), el logo de `public/marca/logo.png`, metadatos, contacto y pie, textos para el dueño del negocio y **la calculadora sin precio** (no hay precio publicado de este servicio: lleva «Pídenos precio para tu empresa»). Rutas absolutas.
+- **No guarda nada en el navegador:** un sustituto en memoria de `localStorage`. El tipo de negocio y el nombre que elige el visitante viajan en la dirección (`?negocio=hos&empresa=…`; tipos: dis, hos, com, res, lim, gym, vig, cus) y cambiar de tipo recarga la página.
+- El asistente responde con respuestas preparadas: en la web no hay IA en el servidor para esta demo (la del artefacto usa la de Claude). Las descargas (registro de jornada y pre-nómina) son CSV generados en el navegador.
+- Festivos: nacionales, de la Región de Murcia y locales de Lorca de 2026 (BORM). Cuando se publiquen los locales de 2027, añadirlos en `FESTL`.
+- Imagen para compartir: `og.jpg` (1200×630, captura del panel de Hoy).
 
 ---
 
