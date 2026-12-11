@@ -235,8 +235,8 @@ body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-vi
 .vb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 12px 0;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--rl);font-size:13px;line-height:1.35}
 .vb span{flex:1 1 180px}
 .vb b{font-size:14px}
-.vb.ask{background:#FFF3EE;border-color:#F6C9B9}
-.vb.ask .vba{display:flex;gap:6px;flex-wrap:wrap}
+.vb.vq{background:#FFF3EE;border-color:#F6C9B9}
+.vb.vq .vba{display:flex;gap:6px;flex-wrap:wrap}
 .vb .nap{width:22px;height:22px;flex:none}
 .nap{display:inline-block;border-radius:4px;background:linear-gradient(135deg,var(--n) 0 50%,color-mix(in srgb,var(--n) 72%,#000) 50%)}
 .n1{--n:#E5484D}.n2{--n:#F5A524}.n3{--n:#2FBF71}.n4{--n:#7865FF}
@@ -551,7 +551,7 @@ const V={
   return `<div class="sec" style="text-align:center"><h3 class="st">¿Qué tal todo?</h3><p class="mut">Tu opinión ayuda a otros a descubrirnos en Google.</p><div class="stars">${[1,2,3,4,5].map(n=>`<button class="star ${n<=r.s?'on':''}" data-act="star" data-v="${n}" aria-label="${n} estrellas">${STAR}</button>`).join('')}</div><div class="rtags">${['Riquísimo','Rápido','Buen trato','Volveré'].map(t=>`<button class="chip ${r.tg.includes(t)?'on':''}" data-act="rtag" data-v="${t}">${t}</button>`).join('')}</div><button class="cta" data-act="review" ${r.s?'':'disabled'}>Publicar en Google</button></div>`}
 };
 function banner(){const c=S.cli,g=gift(c.v);
- if(c.v===1&&c.first===null)return '<div class="vb ask"><span><b>¿Es tu primera vez en El Candil?</b></span><div class="vba"><button class="chip" data-act="first" data-v="1">Sí, primera vez</button><button class="chip" data-act="first" data-v="0">Ya he venido</button></div></div>';
+ if(c.v===1&&c.first===null)return '<div class="vb vq"><span><b>¿Es tu primera vez en El Candil?</b></span><div class="vba"><button class="chip" data-act="first" data-v="1">Sí, primera vez</button><button class="chip" data-act="first" data-v="0">Ya he venido</button></div></div>';
  if(c.v===1&&c.first)return '<div class="vb"><i class="nap n1"></i><span><b>¡Bienvenido!</b> Al pagar te llevas un regalo para tu próxima visita.</span></div>';
  if(g){const has=S.cart[g]||mine().some(o=>o.it.some(x=>x[0]===g));return `<div class="vb"><i class="nap n${c.v}"></i><span><b>¡Hola de nuevo! Es tu ${c.v}ª visita.</b> Tu regalo: ${M[g].n}${S.av[g]?'':' (hoy se ha acabado, te lo guardamos)'}.</span>${S.av[g]&&!has?'<button class="chip on" data-act="gift">Pedir mi regalo</button>':''}</div>`}
  if(c.v>=4)return '<div class="vb"><i class="nap n4"></i><span><b>Cliente fijo del Candil.</b> Gracias por volver: hoy sumas el doble de puntos.</span></div>';
