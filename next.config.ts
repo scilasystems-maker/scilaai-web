@@ -133,6 +133,12 @@ const nextConfig: NextConfig = {
         source: "/cocinas",
         destination: "/cocinas/index.html",
       },
+      // Posicionamiento SEO: los cuatro planes SEO, calculadora, caso real y
+      // pack con Hermes. Mismo sistema que el edificio, HTML independiente en public/
+      {
+        source: "/posicionamiento-seo",
+        destination: "/posicionamiento-seo/index.html",
+      },
     ];
   },
   // Los textos legales se leen de docs/legal: viajan con el servidor
