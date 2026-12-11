@@ -154,6 +154,8 @@ body[data-view=cliente] #p-cliente,body[data-view=cocina] #p-cocina,body[data-vi
 .pts{font-size:13px;font-weight:700;background:var(--rs);border-radius:99px;padding:4px 10px;white-space:nowrap}
 .nodl{margin:0;padding:6px 16px;font-size:13px;color:#2f7a4c;background:#eaf6ee;display:flex;align-items:center;gap:6px;flex:none}
 .nodl i{width:7px;height:7px;border-radius:50%;background:#2fbf71}
+.phn{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#ECE6FF;color:#3B2F86;font-size:12.5px;line-height:1.35}
+.phn svg{flex:none;width:16px;height:16px}
 .scr{flex:1;overflow-y:auto;position:relative;background:var(--rs)}
 .cats{position:sticky;top:0;display:flex;gap:6px;padding:10px 12px;background:var(--rs);overflow-x:auto;z-index:2}
 .chip{border:1px solid var(--rl);background:#fff;border-radius:99px;padding:7px 13px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--rk)}
@@ -487,7 +489,7 @@ body.touring .intro{display:none}
 .foot a{color:var(--mu)}
 </style>
 <section class="contact" id="contacto"><div class="cw">
-  <div><h2>¿Lo quieres en tu restaurante?</h2><p>Lo montamos con tu carta, tus mesas y tu forma de trabajar: carta QR con asistente, pedidos directos a cocina, avisos a sala y pago desde el móvil. Cuéntanos cómo trabajas y te decimos cómo quedaría en tu local.</p></div>
+  <div><h2>¿Lo quieres en tu restaurante?</h2><p>Lo montamos con tu carta (con fotos reales de tus platos), tus mesas y tu forma de trabajar: carta QR con asistente, pedidos directos a cocina, avisos a sala y pago desde el móvil. Cuéntanos cómo trabajas y te decimos cómo quedaría en tu local.</p></div>
   <div class="ways">
     <a href="https://wa.me/34641429738?text=Hola%2C%20he%20visto%20la%20demo%20del%20restaurante%20inteligente">WhatsApp o llamada <small>641 42 97 38</small></a>
     <a href="mailto:info@scilaai.com">Correo <small>info@scilaai.com</small></a>
@@ -603,7 +605,7 @@ useType('tapas');
 const TX={
  mesa:['Mesa 7 · Sala','Table 7 · Dining room'],nodl:['Sin descargar nada: abierto con el QR de tu mesa','Nothing to download: opened from your table’s QR'],
  empty_cat:['Ahora mismo no queda nada en esta sección.','Nothing left in this section right now.'],no_al:['Sin alérgenos principales','No major allergens'],has_al:['Lleva {0}','Contains {0}'],
- see_order:['Ver pedido','View order'],star_b:['Estrella de la casa','House favourite'],push_b:['Hoy recomendamos','Today’s pick'],
+ see_order:['Ver pedido','View order'],photos:['Dibujos de ejemplo: en tu carta saldrán fotos reales de tus platos.','Sample drawings: your menu will show real photos of your own dishes.'],star_b:['Estrella de la casa','House favourite'],push_b:['Hoy recomendamos','Today’s pick'],
  your_order:['Tu pedido','Your order'],order_sub:['Mesa 7 · llega directo a cocina','Table 7 · goes straight to the kitchen'],
  note_l:['Nota para cocina','Note for the kitchen'],note_ph:['Ej.: sin cebolla, la carne al punto','E.g. no onion, meat medium'],
  alg_l:['¿Alguna alergia o intolerancia?','Any allergies or intolerances?'],alg_h:['Cocina lo verá en tu pedido.','The kitchen will see it on your order.'],
@@ -776,7 +778,7 @@ const V={
  carta(){const cats=CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-act="cat" data-v="${c}">${catL(c)}</button>`).join('');
   const list=MENU.filter(d=>d.c===S.cat&&S.av[d.id]).map(d=>{const q=S.cart[d.id]||0,o=S.old[d.id],hit=algHit(d.id);
    return `<article class="dish"><div class="art t-${d.c}">${art(d.a)}</div><div class="di">${badge(d.id)}<h4>${dn(d.id)}</h4><p>${dd(d.id)}</p><p class="al">${d.al.length?d.al.map(an).join(' · '):t('no_al')}</p>${hit.length?`<p class="alw">${t('has_al',hit.map(an).join(', ').toLowerCase())}</p>`:''}<div class="pr"><b class="${o?'chg':''}">${eur(S.pr[d.id])}</b>${o?`<s>${eur(o)}</s>`:''}${q?stp(d.id,q):`<button class="add" data-act="add" data-id="${d.id}" aria-label="+ ${dn(d.id)}">+</button>`}</div></div></article>`}).join('')||`<p class="mut" style="padding:8px 4px">${t('empty_cat')}</p>`;
-  const n=cartN();return `${banner()}<div class="cats">${cats}</div>${upDrink()}<div class="list">${list}</div>${n?`<button class="cbar" data-act="scr" data-v="pedido"><span>${t('see_order')} · ${n}</span><span>${eur(cartT())}</span></button>`:''}`},
+  const n=cartN();return `${banner()}<div class="cats">${cats}</div>${upDrink()}<p class="phn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${t('photos')}</p><div class="list">${list}</div>${n?`<button class="cbar" data-act="scr" data-v="pedido"><span>${t('see_order')} · ${n}</span><span>${eur(cartT())}</span></button>`:''}`},
  pedido(){const lines=Object.entries(S.cart);let h=`<div class="sec"><h3 class="st">${t('your_order')}</h3><p class="mut">${t('order_sub')}</p>`;
   if(lines.length){h+=lines.map(([id,q])=>`<div class="line"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${dn(id)}<small>${eur(S.pr[id])}${algHit(id).length?' · <em class="alw">'+t('has_al',algHit(id).map(an).join(', ').toLowerCase())+'</em>':''}</small></span>${stp(id,q)}</div>`).join('')
    +`<p class="nl">${t('alg_l')}</p><div class="algs">${ALG.slice(0,8).map(a=>`<button class="chip ${S.alg.includes(a)?'on':''}" data-act="alg" data-v="${a}">${an(a)}</button>`).join('')}</div><p class="fine" style="text-align:left">${t('alg_h')}</p>`
@@ -995,7 +997,7 @@ const payNow=()=>{if(!S.paid){ensureOrder();S.split=null;finishPay('Apple Pay')}
 const STEPS=[
  {h:'Un QR en cada mesa, nada que descargar',p:'El cliente escanea el QR de su mesa con la cámara del móvil y la carta se abre en el navegador. No instala ninguna app ni se registra, y no espera a que le traigan la carta.',v:'cliente',run(){newVisit('nuevo')}},
  {h:'¿Primera vez? Todo el equipo lo sabe',p:'El cliente toca «Sí, primera vez» y su mesa queda marcada con la servilleta roja digital. La sala lo ve y el encargado recibe el aviso para pasar a saludar, sin que el cliente note nada.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';if(S.cli.v!==1||S.cli.first!==null)S.cli={v:1,first:null,saved:false,wa:true};later(()=>{setFirst(true);later(()=>setView('sala'),1200)},1000)}},
- {h:'Carta con fotos, precios y alérgenos',p:'Cada plato con su foto, su precio al día y sus alérgenos. El plato estrella y la recomendación del día salen destacados. Se pide con un toque, sin papel ni comandas a mano.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';S.lang='es'}},
+ {h:'Carta con fotos, precios y alérgenos',p:'Cada plato con su foto, su precio al día y sus alérgenos. Aquí son dibujos de ejemplo: en tu carta irán fotos reales de tus platos. El plato estrella y la recomendación del día salen destacados. Se pide con un toque, sin papel ni comandas a mano.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';S.lang='es'}},
  {h:'La carta, en el idioma del cliente',p:'Un toque en «EN» y la carta, el asistente y la cuenta pasan a inglés. El cliente pide en inglés y a cocina el pedido le llega en español.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';S.lang='es';later(()=>{S.lang='en';S.chat=greet();phone()},900)}},
  {h:'El asistente recomienda y apunta alergias',p:'Resuelve dudas y sugiere platos de la carta. Si el cliente dice que es celíaco, lo apunta: le avisa en los platos que llevan gluten y cocina lo verá en su pedido.',v:'cliente',run(){S.lang='es';S.chat=greet();S.scr='asis';later(()=>ask(TX.chips[0][2]),500)}},
  {h:'El pedido va directo a cocina',p:'Sin pasar por la libreta del camarero. Cocina lo ve al instante, con las notas del cliente y, en rojo, su alergia y los platos que la llevan.',v:'cliente',run(){S.lang='es';S.cart={t1:1,t3:1,r3:1,p1:1,b1:2};S.note='El segundo, al punto';S.scr='pedido';later(()=>{sendOrder();later(()=>setView('cocina'),900)},1200)}},
