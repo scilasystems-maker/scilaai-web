@@ -17,7 +17,7 @@ function origenUmami() {
 // desarrollo de Next necesita eval y WebSockets. Los scripts en línea se
 // permiten porque Next.js los inserta en las páginas estáticas; la
 // alternativa (nonces) obligaría a generar cada página en cada visita.
-function politicaDeContenidos() {
+function politicaDeContenidos(marcos = "'none'") {
   const umami = origenUmami();
   const conUmami = umami ? ` ${umami}` : "";
   return [
@@ -27,7 +27,7 @@ function politicaDeContenidos() {
     "img-src 'self' data: blob:",
     "font-src 'self'",
     `connect-src 'self'${conUmami}`,
-    "frame-ancestors 'none'",
+    `frame-ancestors ${marcos}`,
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
@@ -53,6 +53,20 @@ const CABECERAS_DE_SEGURIDAD = [
   },
 ];
 
+// Las webs de ejemplo de /paginas-web-3d se enseñan dentro de un marco en esa
+// misma página: solo ellas se dejan enmarcar, y solo desde nuestro dominio.
+// No tienen formularios de verdad ni datos que proteger.
+const CABECERAS_EJEMPLOS = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  {
+    key: "Content-Security-Policy",
+    value:
+      process.env.NODE_ENV === "production"
+        ? politicaDeContenidos("'self'")
+        : "frame-ancestors 'self'",
+  },
+];
+
 const nextConfig: NextConfig = {
   // Servidor Node autocontenido en .next/standalone para la imagen Docker
   output: "standalone",
@@ -61,6 +75,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: CABECERAS_DE_SEGURIDAD },
+      // Va después: con la misma cabecera, Next se queda con la última
+      { source: "/paginas-web-3d/ejemplos/:path*", headers: CABECERAS_EJEMPLOS },
       // Otro host (el dominio de pruebas, la IP del VPS…): la web funciona
       // igual, pero fuera de los buscadores. robots.ts hace lo mismo con
       // robots.txt. Next no aplica estas cabeceras a las redirecciones: el
@@ -153,6 +169,12 @@ const nextConfig: NextConfig = {
       {
         source: "/paginas-web-3d",
         destination: "/paginas-web-3d/index.html",
+      },
+      // Sus webs de ejemplo (restaurante, inmobiliaria, clínica dental y
+      // tienda de bicis): negocios inventados, con noindex y fuera del sitemap
+      {
+        source: "/paginas-web-3d/ejemplos/:ejemplo",
+        destination: "/paginas-web-3d/ejemplos/:ejemplo/index.html",
       },
     ];
   },

@@ -1,0 +1,29 @@
+/* Webs de ejemplo de Scila AI: la franja de aviso, el aviso pequeño, las
+   apariciones y lo que se ve sin 3D. Cada web pone sus colores y sus fuentes. */
+.ej-banda{position:fixed;top:0;left:0;right:0;z-index:90;height:34px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px;background:#17122F;color:#EEEBFF;font:500 12.5px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid rgba(120,101,255,.45)}
+.ej-banda b{font-weight:700;color:#fff}
+.ej-banda .ej-ok{display:inline-flex;align-items:center;gap:7px}
+.ej-banda .ej-ok i{width:7px;height:7px;border-radius:50%;background:#39D8F0;box-shadow:0 0 0 3px rgba(57,216,240,.2)}
+.ej-banda a{color:#C9C0FF;text-decoration:none;font-weight:600;white-space:nowrap}
+.ej-banda a:hover{color:#fff;text-decoration:underline}
+.ej-banda .ej-pide{background:#6A55F5;color:#fff;border-radius:999px;padding:4px 11px}
+.ej-banda .ej-pide:hover{background:#5B47E0;text-decoration:none}
+.ej-largo{display:inline}
+@media (max-width:640px){.ej-largo{display:none}.ej-banda{gap:10px;justify-content:space-between}}
+body{padding-top:34px}
+#ej-aviso{position:fixed;left:50%;bottom:22px;z-index:95;transform:translate(-50%,24px);opacity:0;pointer-events:none;max-width:min(92vw,520px);background:#17122F;color:#EEEBFF;border:1px solid rgba(120,101,255,.5);border-radius:14px;padding:12px 16px;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:opacity .25s,transform .25s;text-align:center}
+#ej-aviso.on{opacity:1;transform:translate(-50%,0)}
+.js [data-rev]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js [data-rev].rev{opacity:1;transform:none}
+[data-tilt]{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.lienzo3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline:none}
+.lienzo3d:active{cursor:grabbing}
+.lienzo3d:focus-visible{box-shadow:inset 0 0 0 3px #7865FF}
+.foto3d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.sin3d .foto3d{display:block}
+.sin3d .lienzo3d,.sin3d .pista3d{display:none}
+.vista .pista3d{display:none}
+.vista body{scrollbar-width:none}
+.vista ::-webkit-scrollbar{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
