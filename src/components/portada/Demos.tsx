@@ -3,6 +3,7 @@ import { FlechasDemos } from "./FlechasDemos";
 import edificio from "./demos/edificio-de-agentes.webp";
 import fichaje from "./demos/fichaje-y-nominas.webp";
 import restaurante from "./demos/ia-para-restaurantes.webp";
+import cocinas from "./demos/cocinas.webp";
 
 // «Demos para tocar»: el escaparate de las demos que viven en su propia página.
 // Para añadir una demo nueva basta con una entrada más aquí y su captura en
@@ -32,6 +33,13 @@ const DEMOS: Demo[] = [
     texto: "Del QR de la mesa a la cocina: carta con fotos, pedidos, pago desde la mesa y avisos del proveedor.",
     img: restaurante,
     alt: "Ejemplo: el móvil del cliente con la carta y los pedidos llegando a cocina",
+  },
+  {
+    href: "/cocinas",
+    titulo: "Estudio de cocinas",
+    texto: "El agente atiende por WhatsApp, diseña tres cocinas con plano, 3D y presupuesto, y el cliente firma desde el móvil.",
+    img: cocinas,
+    alt: "Ejemplo: una cocina en L con isla en 3D dentro del programa del estudio",
   },
 ];
 

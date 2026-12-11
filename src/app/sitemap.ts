@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${URL_SITIO}/edificio-de-agentes`, changeFrequency: "monthly", priority: 0.7 },
     // IA para restaurantes: demo del restaurante inteligente (HTML independiente en public/)
     { url: `${URL_SITIO}/ia-para-restaurantes`, changeFrequency: "monthly", priority: 0.8 },
+    // Demo para estudios y tiendas de cocinas (HTML independiente en public/)
+    { url: `${URL_SITIO}/cocinas`, changeFrequency: "monthly", priority: 0.8 },
     // Páginas de servicio (HTML independiente en public/)
     { url: `${URL_SITIO}/optimizacion-de-procesos-con-ia`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${URL_SITIO}/ia-para-concesionarios`, changeFrequency: "monthly", priority: 0.8 },

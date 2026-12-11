@@ -126,6 +126,13 @@ const nextConfig: NextConfig = {
         source: "/ia-para-restaurantes",
         destination: "/ia-para-restaurantes/index.html",
       },
+      // Cocinas: demo del programa con IA para estudios y tiendas de cocinas
+      // (agente que diseña, planos, 3D, presupuesto, bandeja, firma, pedido y
+      // taller). Mismo sistema que el edificio, HTML independiente en public/
+      {
+        source: "/cocinas",
+        destination: "/cocinas/index.html",
+      },
     ];
   },
   // Los textos legales se leen de docs/legal: viajan con el servidor
