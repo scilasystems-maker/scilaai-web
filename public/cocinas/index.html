@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("scila-tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/comun/scila-demo.css">
+<script src="/comun/scila-demo.js" defer></script>
+
 <title>Programa de diseño de cocinas con IA: plano, 3D, imágenes y presupuesto — Scila AI</title>
 <meta name="claude:search" content="Demo interactiva de Scila Cocinas, un programa con inteligencia artificial para estudios y tiendas de cocinas: se crea el proyecto con las medidas de la estancia, se eligen los artículos del catálogo con las tarifas del estudio, se fijan las medidas que el cliente tiene claras y un agente diseña tres propuestas (lineal, en L, en U, paralela, con isla o península) comprobadas con las reglas del estudio. Cada propuesta trae planta acotada, alzados, plano de instalaciones, imágenes fotorrealistas calculadas en el navegador, vista 360°, vídeo recorrido, presupuesto línea a línea con IVA, versiones y descargas en PDF y CAD. Datos de ejemplo.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -501,10 +505,11 @@ body.solo #cli{display:block;max-width:560px;margin:0 auto;min-height:100svh;bac
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <a class="brand" href="/" aria-label="Scila AI, ir al inicio"><span><img src="/marca/logo.png" alt="" width="24" height="28"></span>Scila AI</a>
-  <nav aria-label="Principal"><a href="/">Inicio</a><a href="/edificio-de-agentes">Edificio de agentes</a><a href="#contacto">Lo quiero</a></nav>
-  <div class="hb"><button class="btn pri" data-act="tour">Demo guiada</button><button class="btn" data-act="reset">Reiniciar</button></div>
+<header class="sd-barra"><div class="sd-barra-in">
+  <a class="sd-logo" href="/" aria-label="Scila AI, ir al inicio"><span class="sd-logo-marca" aria-hidden="true"></span><span class="sd-logo-texto">Scila AI</span></a>
+  <button type="button" class="sd-boton sd-principal" data-act="tour">Demo guiada</button>
+  <button type="button" class="sd-boton" data-act="reset">Reiniciar</button>
+  <button type="button" class="sd-tema" data-sd-tema aria-label="Cambiar a modo oscuro"></button>
 </div></header>
 <main>
 <div class="wrap">
@@ -10858,5 +10863,18 @@ route();addEventListener('hashchange',route);
 setTimeout(()=>{if(!document.body.classList.contains('solo'))needShots()},1800);
 
 </script>
+<style id="tema-claro">
+/* Modo claro (el de la web): mismos componentes con los colores claros.
+   El modo oscuro es el diseño original de la demo. */
+:root[data-theme=light]{color-scheme:light;--night:#f6f5fb;--np:#ffffff;--nln:#e2deef;--nink:#120f2a;--nmu:#5b5775}
+:root[data-theme=light] .safe{color:#0b5c3f;background:#e3f6ee;border-color:#b5e3cc}
+:root[data-theme=light] .btn{background:#ffffff}
+:root[data-theme=light] .btn:hover{border-color:#b9b2da}
+:root[data-theme=light] .btn.pri{background:#5a16e8;border-color:#5a16e8;box-shadow:0 10px 26px rgba(90,22,232,.22)}
+:root[data-theme=light] .feat b span{background:#efeafe;color:#3a0fb0}
+:root[data-theme=light] .cmp thead th{background:#f1eff8}
+:root[data-theme=light] .cmp td.us{color:#120f2a;background:rgba(90,22,232,.08)}
+:root[data-theme=light] .frame{box-shadow:0 40px 90px -40px rgba(18,15,42,.35),0 0 0 1px #e2deef}
+</style>
 </body>
 </html>

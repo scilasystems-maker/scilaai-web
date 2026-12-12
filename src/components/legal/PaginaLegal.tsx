@@ -1,24 +1,18 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { marked } from "marked";
-import { cacheLife } from "next/cache";
-import Link from "next/link";
-import { anioActual } from "@/lib/anio";
 import { EMPRESA } from "@/lib/empresa";
 
 // privacy-en es la política de privacidad en inglés (/en/privacy)
 export type DocumentoLegal = "aviso-legal" | "privacidad" | "cookies" | "privacy-en";
 type Idioma = "es" | "en";
 
-// Los textos legales viven en docs/legal/*.md. Se leen al compilar y quedan
-// en caché: las páginas son estáticas.
+// Los textos legales viven en docs/legal/*.md y se leen al compilar
 async function leerDocumento(documento: DocumentoLegal) {
-  "use cache";
-  cacheLife("max");
   return readFile(path.join(process.cwd(), "docs", "legal", `${documento}.md`), "utf8");
 }
 
-// Lo que aún falta se ve marcado en violeta, nunca inventado
+// Lo que aún falta se ve marcado, nunca inventado
 const pendiente = (texto: string) => `<span class="ph">${texto}</span>`;
 
 // {{CLAVE}} → dato de src/lib/empresa.ts
@@ -39,7 +33,6 @@ const DATOS_ES: Record<string, string> = {
     : `${EMPRESA.transferencias} ${pendiente("REVISAR al elegir el proveedor de IA")}`,
 };
 
-// En inglés cambian solo los datos que van en un idioma
 const DATOS: Record<Idioma, Record<string, string>> = {
   es: DATOS_ES,
   en: {
@@ -49,32 +42,6 @@ const DATOS: Record<Idioma, Record<string, string>> = {
     TRANSFERENCIAS: EMPRESA.transferenciasEn,
   },
 };
-
-// Textos de la cabecera y el pie de cada idioma. En inglés solo existe la
-// política de privacidad: el aviso legal y las cookies enlazan a las páginas
-// en español y lo dicen.
-const TEXTOS = {
-  es: {
-    saltar: "Saltar al contenido",
-    inicio: "Scila AI, ir al inicio",
-    volver: "Volver a la web",
-    pie: [
-      { href: "/aviso-legal", texto: "Aviso legal" },
-      { href: "/privacidad", texto: "Privacidad" },
-      { href: "/cookies", texto: "Cookies" },
-    ],
-  },
-  en: {
-    saltar: "Skip to content",
-    inicio: "Scila AI, go to the home page",
-    volver: "Back to the website",
-    pie: [
-      { href: "/aviso-legal", texto: "Legal notice (in Spanish)" },
-      { href: "/en/privacy", texto: "Privacy" },
-      { href: "/cookies", texto: "Cookies (in Spanish)" },
-    ],
-  },
-} as const;
 
 function aHtml(markdown: string, idioma: Idioma) {
   const completo = markdown.replace(/\{\{(\w+)\}\}/g, (marca, clave: string) => {
@@ -86,39 +53,13 @@ function aHtml(markdown: string, idioma: Idioma) {
   return marked.parse(completo, { async: false }) as string;
 }
 
-// El logo de Scila AI: se pinta con CSS (.brand-mark) para que cambie con el tema
-const LOGO = <span className="brand-mark" aria-hidden="true"></span>;
-
-// Cabecera y pie propios: las páginas legales no llevan el motor de Scila.
-// Al volver a la portada, el motor de Scila arranca con la página.
+// Mismo texto que antes; ahora con la cabecera y el pie de toda la web
 export async function PaginaLegal({ documento }: { documento: DocumentoLegal }) {
   const idioma: Idioma = documento === "privacy-en" ? "en" : "es";
-  const t = TEXTOS[idioma];
   const html = aHtml(await leerDocumento(documento), idioma);
-  const anio = await anioActual();
-  // El <html> de la web es lang="es": la página en inglés lo indica en cada parte
-  const lang = idioma === "en" ? "en" : undefined;
   return (
-    <>
-      <a className="skiplink" href="#contenido" lang={lang}>{t.saltar}</a>
-      <header className="top" lang={lang}>
-        <Link className="brand" href="/" aria-label={t.inicio}>
-          {LOGO}Scila AI
-        </Link>
-        <span />
-        <div className="right">
-          <Link className="hablemos" href="/">{t.volver}</Link>
-        </div>
-      </header>
-      <main id="contenido" className="legal" lang={lang}>
-        <article dangerouslySetInnerHTML={{ __html: html }} />
-      </main>
-      <footer className="legal-foot" lang={lang}>
-        {t.pie.map((e) => (
-          <a key={e.href} href={e.href}>{e.texto}</a>
-        ))}
-        <span>© {anio} Scila AI</span>
-      </footer>
-    </>
+    <div className="contenedor py-14 md:py-20" lang={idioma === "en" ? "en" : undefined}>
+      <article className="legal mx-auto max-w-3xl" dangerouslySetInnerHTML={{ __html: html }} />
+    </div>
   );
 }

@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("scila-tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/comun/scila-demo.css">
+<script src="/comun/scila-demo.js" defer></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IA para restaurantes: carta QR, pedidos a cocina y pago — Scila AI</title>
 <!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /ia-para-restaurantes).
@@ -95,10 +99,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #39D8
 .safe{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#D9FFF0;background:rgba(45,179,122,.16);border:1px solid rgba(45,179,122,.45);padding:6px 12px;border-radius:999px}
 .safe i{width:9px;height:9px;border-radius:50%;background:#2DB37A}
 </style>
-<header class="top"><div class="in">
-  <a class="brand" href="/" aria-label="Scila AI, ir al inicio"><span><img src="/marca/logo.png" alt="" width="24" height="28"></span>Scila AI</a>
-  <nav aria-label="Principal"><a href="/">Inicio</a><a href="/edificio-de-agentes">Edificio de agentes</a><a href="#contacto">Lo quiero</a></nav>
-  <div class="hb"><button class="btn pri" data-act="tour">Demo guiada</button><button class="btn" data-act="reset">Reiniciar</button></div>
+<header class="sd-barra"><div class="sd-barra-in">
+  <a class="sd-logo" href="/" aria-label="Scila AI, ir al inicio"><span class="sd-logo-marca" aria-hidden="true"></span><span class="sd-logo-texto">Scila AI</span></a>
+  <button type="button" class="sd-boton sd-principal" data-act="tour">Demo guiada</button>
+  <button type="button" class="sd-boton" data-act="reset">Reiniciar</button>
+  <button type="button" class="sd-tema" data-sd-tema aria-label="Cambiar a modo oscuro"></button>
 </div></header>
 
 <div class="wrap">
@@ -1088,5 +1093,18 @@ S=fresh();S.chat=greet();document.body.dataset.view='cliente';$('#qri').innerHTM
 }
 
 </script>
+<style id="tema-claro">
+/* Modo claro (el de la web): mismos componentes con los colores claros.
+   El modo oscuro es el diseño original de la demo. */
+:root[data-theme=light]{color-scheme:light;--bg:#f6f5fb;--pn:#ffffff;--pn2:#f3f1fa;--ln:#e2deef;--ink:#120f2a;--mu:#5b5775;--br:#5a16e8;--vio2:#4510c4}
+:root[data-theme=light] .safe{color:#0b5c3f;background:#e3f6ee;border-color:#b5e3cc}
+:root[data-theme=light] .btn:hover{border-color:#b9b2da}
+:root[data-theme=light] .btn.pri{box-shadow:0 10px 26px rgba(90,22,232,.22)}
+:root[data-theme=light] .wab{background:#e7f7ec;border-color:#bfe5cc}
+:root[data-theme=light] .wab small{color:#1c7a43}
+:root[data-theme=light] .wab p{color:#14301f}
+:root[data-theme=light] .fb{background:#e7e3f4}
+:root[data-theme=light] .sw{background:#cfcae3}
+</style>
 </body>
 </html>

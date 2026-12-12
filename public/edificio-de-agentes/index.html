@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("scila-tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/comun/scila-demo.css">
+<script src="/comun/scila-demo.js" defer></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edificio de agentes de IA — Scila AI</title>
 <!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /edificio-de-agentes).
@@ -68,13 +72,12 @@ h1,h2,h3{font-family:"Familjen Grotesk",Onest,sans-serif;line-height:1.05;letter
 .cta:hover{background:#5944e6}
 @media(max-width:600px){.top .cta{display:none}.safe{margin-left:0}}
 </style>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Scila AI, ir al inicio"><span class="lg"><img src="/marca/logo.png" alt=""></span><span>Scila AI <small>· demo del edificio de agentes</small></span></a>
-    <span class="safe"><i></i>Modo demo: no se envía nada de verdad</span>
-    <a class="cta" href="#contacto">Lo quiero en mi empresa</a>
-  </div>
-</header>
+<header class="sd-barra"><div class="sd-barra-in">
+  <a class="sd-logo" href="/" aria-label="Scila AI, ir al inicio"><span class="sd-logo-marca" aria-hidden="true"></span><span class="sd-logo-texto">Scila AI</span></a>
+  <button type="button" class="sd-boton sd-principal" data-sd-tour>Demo guiada</button>
+  <button type="button" class="sd-boton" data-sd-click="#reset">Reiniciar</button>
+  <button type="button" class="sd-tema" data-sd-tema aria-label="Cambiar a modo oscuro"></button>
+</div></header>
 
 <style>
 .setup{padding-block:18px 6px}
@@ -1426,5 +1429,27 @@ requestAnimationFrame(tick);
 window.__demo={get S(){return S},boot,resolve,openFloor,setTab};
 }
 </script>
+<script>
+/* Demo guiada (botón de la barra; la recorre /comun/scila-demo.js) */
+window.SCILA_TOUR=[
+{sel:".setup .ctrls",titulo:"Pon tu empresa",texto:"Escribe el nombre de tu empresa y elige tu sector: las plantas y los mensajes del edificio cambian con él."},
+{sel:"#bld",titulo:"Cada planta es un agente",texto:"Toca una planta para ver qué hace y qué lleva hecho hoy. Puedes verlo en 3D o en píxel, de día o de noche, y en grande."},
+{sel:"#stats",titulo:"Lo que llevan hecho hoy",texto:"Mensajes atendidos, citas, tareas y el tiempo que te ahorran. Son datos de ejemplo que avanzan con el reloj."},
+{sel:"#client",titulo:"Tu equipo te avisa",texto:"Lo delicado espera tu OK: lo apruebas, lo editas o lo descartas desde el móvil. Arriba puedes verlo también como en el ordenador."},
+{sel:".try",titulo:"Provoca algo y añade plantas",texto:"Prueba un caso con estos botones o añade un departamento nuevo: se pone a trabajar al momento."},
+{sel:"#contacto",titulo:"¿Lo quieres en tu empresa?",texto:"Montamos tu edificio con los agentes que necesites, conectados a lo que ya usas. Nada sale sin tu OK."}
+];
+</script>
+<style id="tema-claro">
+/* Modo claro (el de la web): mismos componentes con los colores claros.
+   El modo oscuro es el diseño original de la demo. */
+:root[data-theme=light]{color-scheme:light;--bg:#f6f5fb;--bg2:#f1eff8;--card:#ffffff;--ink:#120f2a;--mut:#5b5775;--line:rgba(18,15,42,.11)}
+:root[data-theme=light] .safe{color:#0b5c3f;background:#e3f6ee;border-color:#b5e3cc}
+:root[data-theme=light] .seg button[aria-pressed=true]{background:#efeafe;color:#3a0fb0;font-weight:600}
+:root[data-theme=light] .bigbtn{background:#fff;border-color:rgba(18,15,42,.14);color:#120f2a}
+:root[data-theme=light] .bigbtn:hover{background:#f1eff8}
+:root[data-theme=light] .sw{background:#cfcae3}
+:root[data-theme=light] .fl:hover{background:rgba(18,15,42,.05)}
+</style>
 </body>
 </html>

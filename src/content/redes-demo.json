@@ -1,0 +1,290 @@
+{
+ "cafe": {
+  "bio": "Cafetería en {C}. Desayunos, meriendas y buen café.",
+  "st": [
+   "Hoy",
+   "Desayunos",
+   "Tartas",
+   "Equipo",
+   "Horario"
+  ],
+  "p": [
+   [
+    "c",
+    "Desayunos de la semana",
+    "Esta semana: tostadas con tomate y aceite de la zona, croissant a la plancha y zumo natural. ¿Con cuál empiezas?",
+    "desayuno cafeteria"
+   ],
+   [
+    "r",
+    "Así sale tu café",
+    "Quince segundos detrás de la barra: del molinillo a tu taza. Ven a probarlo a {N}.",
+    "cafe"
+   ],
+   [
+    "p",
+    "Tarta del día",
+    "Hoy toca tarta de queso casera. Quedan pocas porciones: escríbenos y te guardamos una.",
+    "tartacasera"
+   ],
+   [
+    "p",
+    "Abrimos el domingo",
+    "Este domingo abrimos por la mañana. Te esperamos para el desayuno de después del paseo.",
+    "domingo"
+   ],
+   [
+    "c",
+    "Tres meriendas para hoy",
+    "Bizcocho, tostada de aguacate o batido de temporada. Desliza y elige la tuya.",
+    "merienda"
+   ],
+   [
+    "r",
+    "Conoce al equipo",
+    "Abren muy temprano para que tú desayunes a tu hora. El equipo de {N}.",
+    "equipo"
+   ]
+  ]
+ },
+ "pelu": {
+  "bio": "Peluquería en {C}. Corte, color y peinados. Pide cita por WhatsApp.",
+  "st": [
+   "Hoy",
+   "Antes y después",
+   "Color",
+   "Huecos",
+   "Consejos"
+  ],
+  "p": [
+   [
+    "r",
+    "Antes y después",
+    "De melena sin forma a un bob con movimiento. ¿Te atreves? Pide cita en {N}.",
+    "peluqueria"
+   ],
+   [
+    "c",
+    "Colores de esta temporada",
+    "Cobrizos, chocolate y rubios cálidos: los tonos que más estamos haciendo. Desliza y elige el tuyo.",
+    "color"
+   ],
+   [
+    "p",
+    "Huecos libres hoy",
+    "Nos quedan dos huecos esta tarde. Escríbenos y es tuyo.",
+    "peluqueria"
+   ],
+   [
+    "p",
+    "Cuida tu color en casa",
+    "Tres consejos para que el color dure más: agua templada, champú sin sulfatos y protector antes del secador.",
+    "consejos"
+   ],
+   [
+    "r",
+    "Recogido de invitada",
+    "Un recogido para boda, paso a paso. ¿Tienes boda este año? Te lo hacemos.",
+    "bodas"
+   ],
+   [
+    "c",
+    "Nuevo tratamiento",
+    "Llega el frío y el pelo lo nota. Nuevo tratamiento de hidratación en {N}: pregúntanos.",
+    "tratamiento"
+   ]
+  ]
+ },
+ "taller": {
+  "bio": "Taller mecánico en {C}. Mecánica, neumáticos y pre-ITV. Pide cita por WhatsApp.",
+  "st": [
+   "Hoy",
+   "Pre-ITV",
+   "Neumáticos",
+   "Taller",
+   "Consejos"
+  ],
+  "p": [
+   [
+    "c",
+    "Cinco cosas que mira la ITV",
+    "Luces, frenos, neumáticos, emisiones y limpiaparabrisas. Desliza y revisa el tuyo antes de ir.",
+    "ITV"
+   ],
+   [
+    "r",
+    "Cambio de aceite en un minuto",
+    "Así hacemos un cambio de aceite y filtro en {N}, contado en un minuto.",
+    "taller"
+   ],
+   [
+    "p",
+    "¿Se te ha encendido un testigo?",
+    "Si se enciende el testigo del motor, no lo dejes pasar. Pásate y te lo miramos.",
+    "taller"
+   ],
+   [
+    "p",
+    "Antes del viaje",
+    "Antes de salir a la carretera en Navidad, revisa la presión y el dibujo de tus ruedas.",
+    "neumaticos"
+   ],
+   [
+    "r",
+    "Un lunes en el taller",
+    "Así empieza la semana en {N}: café, orden de trabajo y manos a la obra.",
+    "mecanica"
+   ],
+   [
+    "c",
+    "Cuándo cambiar los frenos",
+    "Ruido metálico, volante que vibra o pedal más largo: tres avisos de que toca cambiar las pastillas.",
+    "frenos"
+   ]
+  ]
+ },
+ "dental": {
+  "bio": "Clínica dental en {C}. Revisiones, ortodoncia e implantes. Pide cita por WhatsApp.",
+  "st": [
+   "Hoy",
+   "Equipo",
+   "Consejos",
+   "Ortodoncia",
+   "Citas"
+  ],
+  "p": [
+   [
+    "c",
+    "Cuatro errores al cepillarte",
+    "Apretar demasiado, cepillo viejo, olvidarse de la lengua y no usar hilo. Desliza y corrige los tuyos.",
+    "saluddental"
+   ],
+   [
+    "r",
+    "Así es tu primera visita",
+    "Te enseñamos la clínica y cómo es una primera revisión en {N}, paso a paso.",
+    "dentista"
+   ],
+   [
+    "p",
+    "Revisión cada seis meses",
+    "Una revisión a tiempo evita tratamientos más largos. ¿Cuándo fue la tuya?",
+    "prevencion"
+   ],
+   [
+    "p",
+    "Conoce al equipo",
+    "Detrás de cada sonrisa hay un equipo. Hoy te presentamos al de {N}.",
+    "equipo"
+   ],
+   [
+    "r",
+    "Ortodoncia invisible",
+    "Las tres preguntas que más nos hacéis sobre la ortodoncia invisible, contestadas en un minuto.",
+    "ortodoncia"
+   ],
+   [
+    "c",
+    "Después de un empaste",
+    "Las primeras horas, mejor templado y blando. Desliza para ver qué sí y qué no.",
+    "consejos"
+   ]
+  ]
+ },
+ "ropa": {
+  "bio": "Tienda de ropa en {C}. Novedades cada semana. Pregúntanos por WhatsApp.",
+  "st": [
+   "Novedades",
+   "Looks",
+   "Tallas",
+   "Regalos",
+   "Tienda"
+  ],
+  "p": [
+   [
+    "r",
+    "Tres looks con una camisa",
+    "Una sola camisa, tres ocasiones: oficina, cena y fin de semana. ¿Cuál te pones?",
+    "moda"
+   ],
+   [
+    "c",
+    "Novedades de la semana",
+    "Ya han llegado los abrigos y el punto grueso. Desliza y escríbenos tu talla.",
+    "novedades"
+   ],
+   [
+    "p",
+    "¿Queda tu talla?",
+    "¿Has visto algo que te gusta? Mándanos una captura y te decimos si queda tu talla.",
+    "tienda"
+   ],
+   [
+    "p",
+    "Ideas para regalar",
+    "¿No sabes qué regalar? Te ayudamos a elegir y te lo envolvemos.",
+    "regalos"
+   ],
+   [
+    "r",
+    "Escaparate nuevo",
+    "Así montamos el escaparate nuevo de {N}.",
+    "escaparate"
+   ],
+   [
+    "c",
+    "Encuentra tu vaquero",
+    "Tiro alto, medio o bajo; recto, mom o pitillo. Desliza y encuentra el tuyo.",
+    "vaqueros"
+   ]
+  ]
+ },
+ "inmo": {
+  "bio": "Inmobiliaria en {C}. Compra, venta y alquiler. Valoramos tu vivienda.",
+  "st": [
+   "Novedades",
+   "Visitas",
+   "Vendidos",
+   "Consejos",
+   "Equipo"
+  ],
+  "p": [
+   [
+    "r",
+    "Visita en 30 segundos",
+    "Piso de tres dormitorios con terraza, recorrido completo en treinta segundos. Pide la visita a {N}.",
+    "pisos"
+   ],
+   [
+    "c",
+    "Antes de vender tu casa",
+    "Cinco cosas que hacer antes de poner tu vivienda a la venta. Desliza.",
+    "vender"
+   ],
+   [
+    "p",
+    "Nuevo en {C}",
+    "Acaba de entrar: casa con patio en el centro. Escríbenos y te contamos más.",
+    "inmobiliaria"
+   ],
+   [
+    "p",
+    "Vendido",
+    "Otra familia con casa nueva. Gracias por confiar en {N}.",
+    "vendido"
+   ],
+   [
+    "r",
+    "Errores al alquilar",
+    "Los tres errores más habituales al alquilar un piso, explicados en un minuto.",
+    "alquiler"
+   ],
+   [
+    "c",
+    "¿Cuánto vale tu casa?",
+    "Las claves que usamos para valorar una vivienda. Desliza y pídenos la tuya.",
+    "valoracion"
+   ]
+  ]
+ }
+}

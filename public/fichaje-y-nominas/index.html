@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("scila-tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/comun/scila-demo.css">
+<script src="/comun/scila-demo.js" defer></script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Control horario, cuadrantes y nóminas con IA — Scila AI</title>
 <!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /fichaje-y-nominas).
@@ -122,9 +126,15 @@ tfoot td{font-weight:700;background:var(--sf)}
 .fld input,.ta{height:46px;border:1px solid var(--line);border-radius:11px;padding:0 14px;font-size:16px;background:var(--bg);width:100%}
 .ta{height:220px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace}
 </style>
+<header class="sd-barra"><div class="sd-barra-in">
+  <a class="sd-logo" href="/" aria-label="Scila AI, ir al inicio"><span class="sd-logo-marca" aria-hidden="true"></span><span class="sd-logo-texto">Scila AI</span></a>
+  <button type="button" class="sd-boton sd-principal" data-a="gStart">Demo guiada</button>
+  <button type="button" class="sd-boton" data-sd-reiniciar>Reiniciar</button>
+  <button type="button" class="sd-tema" data-sd-tema aria-label="Cambiar a modo oscuro"></button>
+</div></header>
 <div class="app" id="app" data-view="hoy">
 <aside class="side">
-  <a class="brand" href="/" aria-label="Scila AI, ir a la portada"><i><img src="/marca/logo.png" alt="" width="24" height="28"></i><span><b>Scila AI</b><span>Fichaje y nóminas IA</span></span></a>
+  <div class="brand"><span><b>Fichaje y nóminas</b><span>con inteligencia artificial</span></span></div>
   <nav class="nav" aria-label="Secciones">
     <button data-v="portal" data-r="emp"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>Mi portal</button>
     <button data-v="hoy" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Hoy</button>
@@ -2836,5 +2846,13 @@ if(window.claude&&typeof claude.use==='function'){
 }
 }
 </script>
+<style>
+/* Con la barra común de las demos (4,25rem) encima */
+.side{top:4.25rem}
+@media(min-width:1180px){.side{height:calc(100dvh - 4.25rem)}.phonecol{top:4.25rem;height:calc(100dvh - 4.25rem)}
+/* los botones flotantes y el chat, a la izquierda del móvil de la derecha */
+.sd-flotantes,.sd-chat{right:calc(392px + 1.25rem)}}
+.brand b{font-size:17px}
+</style>
 </body>
 </html>

@@ -15,3 +15,17 @@ Afecta a `/privacidad` y a `/en/privacy`. Mientras la asesoría no conteste, la 
 4. **Lista de «no escribir»** (quien pide que no le escribamos más o a quien bloqueamos: guardamos solo su número). Texto provisional: base legal, «nuestro interés legítimo en respetar tu decisión y no volver a escribirte (artículo 6.1.f del RGPD)»; conservación, «solo tu número de teléfono, y solo mientras sea necesario para respetar esa decisión». **Pregunta:** ¿son correctos la base legal y el criterio de conservación? ¿Hace falta un plazo? ¿Sirve igual cuando somos nosotros quienes bloqueamos?
 
 5. **Versión en inglés: cláusula de prevalencia.** Al final de `/en/privacy` se ha añadido: «In case of any discrepancy, the Spanish version shall prevail.» **Pregunta:** ¿es correcta y suficiente para una política de privacidad?
+
+---
+
+# Pendiente de la web nueva (diciembre de 2026)
+
+Interno, no se publica.
+
+1. **Chat de la web y política de privacidad.** Antes de encender la IA del chat (`CHAT_AGENT_URL` o `ANTHROPIC_API_KEY`), añadir el chat como canal en `docs/legal/privacidad.md` y `privacy-en.md` (qué datos, para qué, cuánto se guardan: hoy nada en el servidor) y actualizar las fechas en `src/lib/empresa.ts`. **Pregunta a la asesoría:** ¿basta con añadirlo al apartado de Hermes o necesita apartado propio?
+2. **Agente de llamadas:** nombres, versiones y precios. Cuando existan, añadirlos como los planes de Hermes (`src/content/`) y en la página `/agente-de-llamadas`.
+3. **Caso real para SEO:** cuando haya un cliente con permiso y capturas de Search Console, añadirlo en `/posicionamiento-seo` (el de San Antón se quitó: ya no es cliente).
+4. **Agente de IA de redes (149 €/mes) y extra de Instagram de Hermes (25 €/mes):** confirmar si son el mismo servicio. Si se unifica el precio, cambiarlo en `src/content/redes.ts` y `src/content/hermes.ts`.
+5. **Instagram de Scila:** enlazarlo desde redes sociales cuando publique con regularidad.
+6. **Imágenes para compartir** (`public/og/*.jpg`): son las de la web anterior. Rehacerlas con el estilo nuevo cuando se pueda.
+7. **Lighthouse en móvil** en el dominio de pruebas antes de publicar, y corregir lo que baje de 90.

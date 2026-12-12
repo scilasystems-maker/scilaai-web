@@ -1,32 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
-import {
-  DESCRIPCION_INICIO,
-  NOMBRE_SITIO,
-  TITULO_INICIO,
-  URL_SITIO,
-} from "@/lib/sitio";
+import { Flotantes } from "@/components/chat/Flotantes";
+import { Cabecera } from "@/components/layout/Cabecera";
+import { Pie } from "@/components/layout/Pie";
+import { DESCRIPCION_INICIO, NOMBRE_SITIO, TITULO_INICIO, URL_SITIO } from "@/lib/sitio";
 import "./globals.css";
 
-// Las fuentes viven en src/app/fuentes (de Fontsource, licencia OFL) y se
-// sirven desde nuestro propio dominio: el navegador nunca contacta con
-// Google (RGPD). Las tres son variables: un archivo por familia.
-const familjen = localFont({
-  src: "./fuentes/familjen-grotesk.woff2",
-  variable: "--font-familjen",
+// Instrument Sans (OFL, de Fontsource), variable en peso (400–700) y anchura
+// (75–100 %): los titulares van estrechos y el texto, normal. Servida desde
+// nuestro dominio: el navegador nunca contacta con Google (RGPD).
+const instrument = localFont({
+  src: "./fuentes/instrument-sans.woff2",
+  variable: "--font-instrument",
   weight: "400 700",
-});
-const onest = localFont({
-  src: "./fuentes/onest.woff2",
-  variable: "--font-onest",
-  weight: "100 900",
-});
-const azeret = localFont({
-  src: "./fuentes/azeret-mono.woff2",
-  variable: "--font-azeret",
-  weight: "100 900",
-  preload: false,
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
 });
 
 export const metadata: Metadata = {
@@ -45,39 +34,32 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F2FA" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0C1F" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0a24" },
   ],
 };
 
-// Antes de pintar: el tema que eligió el visitante (si eligió alguno). Sin
-// elección, manda la preferencia del sistema (lo resuelve el CSS).
-const TEMA = `try{var t=localStorage.getItem("scila-tema");if(t)document.documentElement.dataset.theme=t;}catch(e){}`;
+// Antes de pintar: el tema que eligió el visitante o, si no eligió, el del
+// sistema. Evita el destello de tema equivocado al cargar.
+const TEMA = `try{var t=localStorage.getItem("scila-tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
-// Analítica con Umami autoalojado, sin cookies. Solo se carga si existen las
-// dos variables; sin ellas no se pide nada a ningún servidor.
+// Analítica con Umami autoalojado, sin cookies: solo si están las dos variables
 const UMAMI_URL = process.env.NEXT_PUBLIC_UMAMI_URL?.replace(/\/$/, "");
 const UMAMI_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="es"
-      data-scroll-behavior="smooth"
-      className={`${familjen.variable} ${onest.variable} ${azeret.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="es" className={instrument.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: TEMA }} />
       </head>
       <body>
-        {children}
+        <Cabecera />
+        <main id="contenido">{children}</main>
+        <Pie />
+        <Flotantes />
         {UMAMI_URL && UMAMI_ID && (
-          <Script
-            src={`${UMAMI_URL}/script.js`}
-            data-website-id={UMAMI_ID}
-            strategy="afterInteractive"
-          />
+          <Script src={`${UMAMI_URL}/script.js`} data-website-id={UMAMI_ID} strategy="afterInteractive" />
         )}
       </body>
     </html>

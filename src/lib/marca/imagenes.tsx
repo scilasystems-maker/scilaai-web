@@ -11,7 +11,7 @@ import { LOGO_PROPORCION, LOGO_URL } from "@/lib/marca/icono";
 export const TAMANO_IMAGEN = { width: 1200, height: 630 };
 
 // Mismos valores que los tokens de src/app/globals.css
-const COLOR = { papel: "#F4F2FA", tinta: "#17142E", dim: "#625D7A", violeta: "#7865FF" };
+const COLOR = { papel: "#FFFFFF", tinta: "#120F2A", dim: "#5B5775", violeta: "#5A16E8" };
 
 // La fuente se carga al importar el módulo: las imágenes se generan una sola
 // vez al compilar y sus rutas son estáticas
