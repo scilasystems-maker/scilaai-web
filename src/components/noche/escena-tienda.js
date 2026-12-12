@@ -273,7 +273,7 @@ const catSh=blob(blobT,.6,.45,0,.06,0,0);
 const ruta=pts2=>{const L=[0];for(let i=1;i<pts2.length;i++)L.push(L[i-1]+Math.hypot(pts2[i][0]-pts2[i-1][0],pts2[i][1]-pts2[i-1][1]));return{p:pts2,L,T:L[L.length-1]}};
 const enRuta=(r,u)=>{const d=clamp(u)*r.T;let i=1;while(i<r.L.length-1&&r.L[i]<d)i++;const a=r.p[i-1],b=r.p[i],k=(d-r.L[i-1])/((r.L[i]-r.L[i-1])||1);return[lerp(a[0],b[0],k),lerp(a[1],b[1],k),Math.atan2(-(b[1]-a[1]),b[0]-a[0]),d]};
 const CASA=[1.12,.8],DESCANSO=.5;
-const rutaIn=ruta([[.4,-2.75],[-2.6,-2.1],[-2.62,.62],[-1.9,.68],[.2,.7],[CASA[0],CASA[1]]]);
+const rutaIn=ruta([[.4,-2.75],[-2.6,-2.1],[-2.62,.62],[-2.05,.66],[-1.55,.98],[.45,1],[CASA[0],CASA[1]]]);
 const rutaOut=ruta([[CASA[0],CASA[1]],[1.9,.69],[2.62,.66],[2.64,-1.2],[1.2,-2.75]]);
 let catRot=DESCANSO;
 const angulo=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
@@ -390,12 +390,12 @@ screenM.emissiveIntensity=Math.max((1-closed)*.8,ign*(1-seg(p,.93,1))*(1.1+pulse
 if(!RM&&nF>.55){const fase=(t%8)/4;if(fase<1){const x=lerp(-5.6,5.6,fase);car.position.x=x;car.visible=true;car.scale.setScalar(clamp((5.6-Math.abs(x))/.5,.001,1))}else car.visible=false}else car.visible=false;
 /* el gato: llega andando al cerrar, se acurruca, duerme y se va al amanecer */
 {
-const ida=seg(p,.255,.335),rizo=seg(p,.335,.352)*(1-seg(p,.818,.834)),vuelta=seg(p,.836,.885);
-const visible=p>.25&&p<.89;cat.visible=visible;catSh.material.opacity=visible?.5:0;
+const ida=seg(p,.245,.36),rizo=seg(p,.36,.376)*(1-seg(p,.81,.826)),vuelta=seg(p,.828,.9);
+const visible=p>.24&&p<.905;cat.visible=visible;catSh.material.opacity=visible?.5:0;
 if(visible){
 let x=CASA[0],z=CASA[1],rot=DESCANSO,dist=0,anda=false;
-if(p<.34){const r=enRuta(rutaIn,ida);x=r[0];z=r[1];dist=r[3];anda=ida>0&&ida<1;if(ida<1)rot=r[2];else rot=lerp(r[2],DESCANSO,rizo)}
-else if(p>.83){const r=enRuta(rutaOut,vuelta);x=r[0];z=r[1];dist=r[3];anda=vuelta>0&&vuelta<1;rot=vuelta>0?r[2]:lerp(rutaOut.p.length?Math.atan2(-(rutaOut.p[1][1]-rutaOut.p[0][1]),rutaOut.p[1][0]-rutaOut.p[0][0]):0,DESCANSO,rizo)}
+if(p<.38){const r=enRuta(rutaIn,ida);x=r[0];z=r[1];dist=r[3];anda=ida>0&&ida<1;if(ida<1)rot=r[2];else rot=lerp(r[2],DESCANSO,rizo)}
+else if(p>.805){const r=enRuta(rutaOut,vuelta);x=r[0];z=r[1];dist=r[3];anda=vuelta>0&&vuelta<1;rot=vuelta>0?r[2]:lerp(rutaOut.p.length?Math.atan2(-(rutaOut.p[1][1]-rutaOut.p[0][1]),rutaOut.p[1][0]-rutaOut.p[0][0]):0,DESCANSO,rizo)}
 catRot+=angulo(catRot,rot)*(RM?1:.22);
 cat.position.set(x,.058,z);cat.rotation.y=catRot;catSh.position.set(x,.06,z);
 /* postura: de pie (0) a acurrucado (1) */
