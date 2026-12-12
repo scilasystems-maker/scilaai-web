@@ -24,7 +24,7 @@ export function Carrusel3D({
   items,
   etiqueta,
   inicial = 0,
-  intervalo = 4000,
+  intervalo = 2500,
   forma = "apaisada",
   className = "",
 }: {

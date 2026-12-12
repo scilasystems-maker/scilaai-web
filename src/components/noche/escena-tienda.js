@@ -207,8 +207,6 @@ blob(blobT,2.2,2.2,-4,.012,-2.3,.55);blob(blobT,1.6,1.4,4.2,.012,-2.3,.45);
 /* cielo de noche */
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const pts=(n,f)=>{const a=[];for(let i=0;i<n;i++)a.push(...f());const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));return g};
-const stars=new THREE.Points(pts(520,()=>{const th=Math.PI+(rnd()*2-1)*1.7,u=.03+rnd()*.6,qq=Math.sqrt(1-u*u),r=70+rnd()*20;return[Math.sin(th)*qq*r,u*r*.8+3,Math.cos(th)*qq*r]}),new THREE.PointsMaterial({map:dotT,color:0xffffff,size:2.8,transparent:true,opacity:0,depthWrite:false}));
-scene.add(stars);
 
 /* Scila */
 const orbU={uT:{value:0},uA:{value:0}};
@@ -222,6 +220,72 @@ ring1.rotation.x=1.25;ring2.rotation.x=1.9;ring2.rotation.y=.5;
 const orbL=new THREE.PointLight(0x8a78ff,0,18,2);
 const motes=new THREE.Points(pts(140,()=>{const a=rnd()*Math.PI*2,b=rnd()*2-1,r=1.5+rnd()*1.3,qq=Math.sqrt(1-b*b);return[Math.cos(a)*qq*r,b*r*.6,Math.sin(a)*qq*r]}),new THREE.PointsMaterial({map:dotT,color:0xcdbdff,size:.16,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
 const orbG=new THREE.Group();orbG.add(halo,orb,ring1,ring2,motes);scene.add(orbG,orbL);
+
+/* ── detalles: el cielo, Scila dentro del local cerrado y la calle ──────── */
+/* cielo en el espacio de la cámara: (u,v) de -1 a 1 sobre la vista */
+scene.add(cam);
+const SKD=50,TV=Math.tan(16*Math.PI/180);
+const enCielo=(o,u,v)=>o.position.set(u*SKD*TV*cam.aspect,v*SKD*TV,-SKD);
+const skyS=(t,sc,blend)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,opacity:0,blending:blend||THREE.NormalBlending}));s.scale.set(sc,sc,1);s.renderOrder=-1;cam.add(s);return s};
+const sunT=mk(128,128,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,250,232,1)');g.addColorStop(.3,'rgba(255,224,150,1)');g.addColorStop(.34,'rgba(255,205,120,.55)');g.addColorStop(1,'rgba(255,190,120,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+const moonT=mk(128,128,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#f4f1ff';x.beginPath();x.arc(64,64,30,0,7);x.fill();x.fillStyle='rgba(180,170,220,.45)';[[54,56,6],[72,74,4],[60,80,3]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});x.globalCompositeOperation='destination-out';x.beginPath();x.arc(80,54,28,0,7);x.fill()});
+const sunS=skyS(sunT,7),moonS=skyS(moonT,5.2),moonGlow=skyS(dotT,9,THREE.AdditiveBlending);moonGlow.material.color.set(0xb9adff);
+const streakT=mk(256,16,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.85,'rgba(220,212,255,.75)');g.addColorStop(1,'rgba(255,255,255,1)');x.fillStyle=g;x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h*.15);x.lineTo(w,h*.85);x.closePath();x.fill()});
+const fugazS=skyS(streakT,1,THREE.AdditiveBlending);fugazS.scale.set(5.5,.16,1);
+let fugazT=-99,lastIgn=0,proxFugaz=0;
+/* estrellas que titilan: tres grupos con su propio ritmo */
+const starSets=[0,1,2].map(()=>{const s=new THREE.Points(pts(175,()=>{const th=Math.PI+(rnd()*2-1)*1.7,u=.03+rnd()*.6,qq=Math.sqrt(1-u*u),r=70+rnd()*20;return[Math.sin(th)*qq*r,u*r*.8+3,Math.cos(th)*qq*r]}),new THREE.PointsMaterial({map:dotT,color:0xffffff,size:2.8,transparent:true,opacity:0,depthWrite:false}));scene.add(s);return s});
+
+/* Scila trabajando dentro con la persiana bajada: luz violeta por las rendijas */
+const gapT=mk(32,32,(x,w,h)=>{x.fillStyle='#000';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(0,0,w,5);x.fillStyle='#777';x.fillRect(0,5,w,2)});
+gapT.wrapS=gapT.wrapT=THREE.RepeatWrapping;
+shutter.material.emissive=new THREE.Color('#a48dff');shutter.material.emissiveMap=gapT;shutter.material.emissiveIntensity=0;shutter.material.needsUpdate=true;
+const poolV=blob(poolT,3,1.3,-.68,.059,1.05,0);poolV.material.blending=THREE.AdditiveBlending;poolV.material.color=new THREE.Color('#9d84ff');
+const shutGlow=glowS(0x9d84ff,3.2,2.4,-.68,1.1,F+.4);
+
+/* un coche que pasa de noche con los faros encendidos */
+const car=new THREE.Group();car.position.set(-9,0,3.76);G.add(car);
+const carM=M('#f1effc',{roughness:.45,metalness:.1}),carD=M('#2c2858',{roughness:.3}),tyre=M('#14112b',{roughness:.9});
+const headM=M('#fff6dd',{emissive:new THREE.Color('#ffe6b0'),emissiveIntensity:1.6}),tailM=M('#ff5a6e',{emissive:new THREE.Color('#ff3355'),emissiveIntensity:1.2});
+const carB=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;car.add(o);return o};
+carB(1.3,.3,.62,carM,0,.29,0);carB(.72,.26,.54,carD,-.06,.56,0);carB(.62,.2,.56,carM,-.06,.6,0).scale.set(1,.35,1);
+[[-.42,.3],[.42,.3],[-.42,-.3],[.42,-.3]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.1,14),tyre);w.rotation.x=Math.PI/2;w.position.set(x,.14,z);car.add(w)});
+carB(.04,.07,.14,headM,.65,.32,.2);carB(.04,.07,.14,headM,.65,.32,-.2);carB(.04,.07,.12,tailM,-.65,.33,.21);carB(.04,.07,.12,tailM,-.65,.33,-.21);
+const beamT=mk(128,64,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(255,230,180,.9)');g.addColorStop(1,'rgba(255,230,180,0)');x.fillStyle=g;x.beginPath();x.moveTo(0,h*.4);x.lineTo(w,0);x.lineTo(w,h);x.lineTo(0,h*.6);x.closePath();x.fill()});
+const beam=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.1),new THREE.MeshBasicMaterial({map:beamT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55}));beam.rotation.x=-Math.PI/2;beam.position.set(1.75,.05,0);car.add(beam);
+const carGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:dotT,color:0xffe2b0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.8}));carGlow.scale.set(.9,.6,1);carGlow.position.set(.7,.33,0);car.add(carGlow);
+car.visible=false;
+
+/* un gato que llega andando desde detrás del edificio, se duerme en el felpudo
+   y al amanecer se despierta y se va andando por el otro lado */
+const cat=new THREE.Group();G.add(cat);cat.visible=false;
+const catM=M('#f2a65a',{roughness:.85}),catD=M('#c97a35',{roughness:.85});
+const catBody=new THREE.Mesh(new THREE.SphereGeometry(.16,14,10),catM);catBody.castShadow=true;cat.add(catBody);
+const catHead=new THREE.Group();cat.add(catHead);
+catHead.add(new THREE.Mesh(new THREE.SphereGeometry(.085,12,10),catM));
+[[-.025,-.04],[.025,.04]].forEach(([x,z])=>{const e=new THREE.Mesh(new THREE.ConeGeometry(.03,.07,4),catD);e.position.set(x,.085,z);catHead.add(e)});
+const legG=new THREE.CylinderGeometry(.024,.02,.15,6);legG.translate(0,-.075,0);
+const legs=[[.12,.065,0],[.12,-.065,Math.PI],[-.12,.065,Math.PI],[-.12,-.065,0]].map(([x,z,f])=>{const l=new THREE.Mesh(legG,catM);l.position.set(x,.15,z);l.userData.f=f;cat.add(l);return l});
+const tailUp=new THREE.Mesh(new THREE.CylinderGeometry(.02,.026,.26,6),catD);tailUp.geometry.translate(0,.13,0);tailUp.position.set(-.2,.2,0);cat.add(tailUp);
+const tailCurl=new THREE.Mesh(new THREE.TorusGeometry(.16,.026,6,14,Math.PI*1.1),catD);tailCurl.rotation.x=Math.PI/2;tailCurl.rotation.z=1.4;tailCurl.position.set(-.02,.04,0);cat.add(tailCurl);
+const catSh=blob(blobT,.6,.45,0,.06,0,0);
+/* recorridos: entra por detrás del edificio (no se ve desde la cámara) y sale por el otro lado */
+const ruta=pts2=>{const L=[0];for(let i=1;i<pts2.length;i++)L.push(L[i-1]+Math.hypot(pts2[i][0]-pts2[i-1][0],pts2[i][1]-pts2[i-1][1]));return{p:pts2,L,T:L[L.length-1]}};
+const enRuta=(r,u)=>{const d=clamp(u)*r.T;let i=1;while(i<r.L.length-1&&r.L[i]<d)i++;const a=r.p[i-1],b=r.p[i],k=(d-r.L[i-1])/((r.L[i]-r.L[i-1])||1);return[lerp(a[0],b[0],k),lerp(a[1],b[1],k),Math.atan2(-(b[1]-a[1]),b[0]-a[0]),d]};
+const CASA=[1.12,.8],DESCANSO=.5;
+const rutaIn=ruta([[.4,-2.75],[-2.6,-2.1],[-2.62,.62],[-1.9,.68],[.2,.7],[CASA[0],CASA[1]]]);
+const rutaOut=ruta([[CASA[0],CASA[1]],[1.9,.69],[2.62,.66],[2.64,-1.2],[1.2,-2.75]]);
+let catRot=DESCANSO;
+const angulo=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+
+/* por la mañana, un café humeando en la jardinera */
+const cafe=new THREE.Group();cafe.position.set(-2.27,.42,1.28);G.add(cafe);
+const cupM=M('#ffffff',{roughness:.4});
+const cup=new THREE.Mesh(new THREE.CylinderGeometry(.055,.044,.1,16),cupM);cup.position.y=.06;cafe.add(cup);
+const saucer=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.012,18),cupM);saucer.position.y=.006;cafe.add(saucer);
+const handle=new THREE.Mesh(new THREE.TorusGeometry(.028,.008,6,12),cupM);handle.position.set(.065,.065,0);cafe.add(handle);
+const coffee=new THREE.Mesh(new THREE.CircleGeometry(.05,16),M('#6b4430',{roughness:.3}));coffee.rotation.x=-Math.PI/2;coffee.position.y=.106;cafe.add(coffee);
+const steam=[0,1,2].map(()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dotT,color:0xffffff,transparent:true,depthWrite:false,opacity:0}));cafe.add(s);return s});
 
 /* guion: p va de 0 a 1 a lo largo de la sección */
 const SK1=colK([[0,'#f6f5fb'],[.165,'#f1eefa'],[.215,'#3a2f80'],[.27,'#0b0c1f'],[.8,'#0b0c1f'],[.87,'#5b4fb3'],[.93,'#efeafb'],[1,'#f6f5fb']]);
@@ -279,7 +343,7 @@ hemi.intensity=lerp(.78,.3,nF);hemi.color.setRGB(lerp(1,.6,nF),lerp(1,.57,nF),le
 
 /* la tienda cierra y abre */
 const closed=seg(p,.19,.245)*(1-seg(p,.86,.915));
-shutter.scale.y=Math.max(.002,closed);shutter.visible=closed>.004;slatT.repeat.y=Math.max(.01,closed*13);
+shutter.scale.y=Math.max(.002,closed);shutter.visible=closed>.004;slatT.repeat.y=Math.max(.01,closed*10);
 /* el toldo se recoge, la pizarra entra y se apagan las luces de dentro */
 const L=lerp(1.1,.16,seg(p,.2,.245)*(1-seg(p,.86,.9)));canopy.scale.z=L/1.1;canopy.position.z=L/2;valG.position.z=L;
 const fuera=1-seg(p,.17,.195)*(1-seg(p,.905,.93));board.scale.setScalar(Math.max(.001,fuera));board.visible=fuera>.01;boardSh.material.opacity=.5*fuera;
@@ -290,7 +354,6 @@ glass.emissiveIntensity=(1-closed)*lerp(.35,1.15,nF);
 upG.emissiveIntensity=seg(p,.215,.25)*(1-seg(p,.355,.385))+seg(p,.82,.85)*(1-seg(p,.9,.94));
 const lamp=seg(nF,.35,.75);bulb.emissiveIntensity=lamp*1.4;lampL.intensity=lamp*2.2;cone.material.opacity=lamp*.22;pool.material.opacity=lamp*.6;lampGlow.material.opacity=lamp*.85;
 bandM.emissiveIntensity=nF*1.25;signGlow.material.opacity=nF*.42;upGlows.forEach(g=>g.material.opacity=upG.emissiveIntensity*.35);s1.material.emissiveIntensity=s2.material.emissiveIntensity=nF*.35;
-stars.material.opacity=seg(nF,.5,1)*.9;stars.rotation.y=t*.004;
 G.position.y=Math.sin(t*.6)*.05;
 
 /* Scila se enciende */
@@ -302,6 +365,51 @@ orb.scale.setScalar(1+pulse*.12);orb.rotation.y=t*.3;orbU.uT.value=t;orbU.uA.val
 halo.scale.setScalar(4.6*(1+pulse*.5));ringM.opacity=.65*ign;
 ring1.rotation.z=t*.35+p*4;ring2.rotation.z=-t*.25-p*3;
 orbL.position.set(0,oy,-.4);orbL.intensity=3.2*ign*(1-.5*dawn)+pulse*2*ign;motes.material.opacity=.85*ign*(1-.5*dawn);motes.rotation.y=t*.25+p*2;
+
+/* ── detalles en cada fotograma ── */
+/* sol que baja, luna, sol que vuelve a salir y estrellas que titilan */
+const sunU=p<.5?pw(p,[[0,.42],[.165,.38],[.215,.3],[.26,.26]],true):pw(p,[[.84,.06],[.9,.1],[1,.14]],true);
+const sunV=p<.5?pw(p,[[0,.66],[.165,.5],[.215,.04],[.26,-.45]],true):pw(p,[[.84,-.4],[.9,.3],[1,.72]],true);
+enCielo(sunS,sunU,sunV);sunS.material.opacity=p<.5?(1-seg(p,.22,.26))*(wide?1:seg(p,.1,.16)):seg(p,.85,.9);
+const calido=p<.5?seg(p,.17,.22):1-seg(p,.9,.97);sunS.material.color.setRGB(1,lerp(1,.78,calido),lerp(1,.62,calido));
+const moonV=pw(p,[[.26,-.35],[.4,.66],[.78,.72],[.87,-.2]],true),moonU=pw(p,[[.26,.52],[.4,.4],[.78,.3],[.87,.2]],true);
+enCielo(moonS,moonU,moonV);enCielo(moonGlow,moonU,moonV);moonGlow.position.z+=.1;
+const mo=seg(p,.27,.33)*(1-seg(p,.82,.87));moonS.material.opacity=mo;moonGlow.material.opacity=mo*.35;
+starSets.forEach((s,i)=>{s.material.opacity=seg(nF,.5,1)*(RM?.85:.62+.3*Math.sin(t*(1.1+i*.45)+i*2.1));s.rotation.y=t*.004});
+/* estrella fugaz cuando Scila se enciende (y de vez en cuando de noche) */
+if(!RM){if(ign>.05&&lastIgn<=.05)fugazT=t;if(nF>.95&&ign>.9&&t>proxFugaz){if(proxFugaz)fugazT=t;proxFugaz=t+11+((t*7)%5)}}
+lastIgn=ign;
+const fz=(t-fugazT)/1.1;
+if(fz>=0&&fz<=1){const u=lerp(.15,-.55,fz),v=lerp(.82,.5,fz);enCielo(fugazS,u,v);fugazS.material.rotation=Math.atan2(-.32,-.7*cam.aspect);fugazS.material.opacity=Math.sin(fz*Math.PI)*.95}else fugazS.material.opacity=0;
+/* Scila dentro: rendijas violetas que laten con cada respuesta */
+const scilaDentro=ign*closed,latido=pulse*1.6+(RM?0:.12*Math.sin(t*9)*Math.sin(t*3.7));
+shutter.material.emissiveIntensity=scilaDentro*(1.1+latido*1.2);
+poolV.material.opacity=scilaDentro*(.35+pulse*.5);shutGlow.material.opacity=scilaDentro*(.22+pulse*.4);
+screenM.emissiveIntensity=Math.max((1-closed)*.8,ign*(1-seg(p,.93,1))*(1.1+pulse*1.4));
+/* coche de noche */
+if(!RM&&nF>.55){const fase=(t%8)/4;if(fase<1){const x=lerp(-5.6,5.6,fase);car.position.x=x;car.visible=true;car.scale.setScalar(clamp((5.6-Math.abs(x))/.5,.001,1))}else car.visible=false}else car.visible=false;
+/* el gato: llega andando al cerrar, se acurruca, duerme y se va al amanecer */
+{
+const ida=seg(p,.255,.335),rizo=seg(p,.335,.352)*(1-seg(p,.818,.834)),vuelta=seg(p,.836,.885);
+const visible=p>.25&&p<.89;cat.visible=visible;catSh.material.opacity=visible?.5:0;
+if(visible){
+let x=CASA[0],z=CASA[1],rot=DESCANSO,dist=0,anda=false;
+if(p<.34){const r=enRuta(rutaIn,ida);x=r[0];z=r[1];dist=r[3];anda=ida>0&&ida<1;if(ida<1)rot=r[2];else rot=lerp(r[2],DESCANSO,rizo)}
+else if(p>.83){const r=enRuta(rutaOut,vuelta);x=r[0];z=r[1];dist=r[3];anda=vuelta>0&&vuelta<1;rot=vuelta>0?r[2]:lerp(rutaOut.p.length?Math.atan2(-(rutaOut.p[1][1]-rutaOut.p[0][1]),rutaOut.p[1][0]-rutaOut.p[0][0]):0,DESCANSO,rizo)}
+catRot+=angulo(catRot,rot)*(RM?1:.22);
+cat.position.set(x,.058,z);cat.rotation.y=catRot;catSh.position.set(x,.06,z);
+/* postura: de pie (0) a acurrucado (1) */
+const c=rizo,res=RM?0:.05*Math.sin(t*2.2)*c;
+catBody.position.set(lerp(0,0,c),lerp(.21,.085,c),0);catBody.scale.set(lerp(1.5,1.35,c),lerp(.62,.55,c)*(1+res),lerp(.62,1,c));
+catHead.position.set(lerp(.25,.19,c),lerp(.29,.08,c)+(anda?Math.abs(Math.sin(dist*14))*.012:0),lerp(0,.07,c));catHead.rotation.y=lerp(0,.4,c);
+const paso=dist*14;legs.forEach(l=>{l.scale.y=Math.max(.001,1-c*1.2);l.visible=c<.8;l.rotation.z=anda?Math.sin(paso+l.userData.f)*.55:0});
+tailUp.visible=c<.5;tailUp.scale.setScalar(Math.max(.001,1-c*2));tailUp.rotation.z=.75+(RM?0:Math.sin(t*2.6)*.12);
+tailCurl.visible=c>=.5;tailCurl.scale.setScalar(Math.max(.001,c*2-1));
+}
+}
+/* café de la mañana */
+const cf=seg(p,.9,.93);cafe.visible=cf>.01;cafe.scale.setScalar(Math.max(.001,cf*1.9));
+steam.forEach((s,i)=>{const k=((t*.45+i/3)%1);s.position.set(Math.sin(t*1.3+i*2)*.03*k,.14+k*.42,0);const sc=.07+k*.16;s.scale.set(sc,sc,1);s.material.opacity=RM?0:cf*Math.sin(k*Math.PI)*.45});
 
 /* cámara */
 mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
