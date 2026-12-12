@@ -207,7 +207,7 @@ let W=innerWidth, H=innerHeight, DPR=1;
 const NP=900, PX=new Float32Array(NP), PY=new Float32Array(NP), FX=new Float32Array(NP), FY=new Float32Array(NP);
 function resize(){ DPR=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0); }
 addEventListener('resize',resize); resize();
-const L={alpha:1,alphaT:1,focus:null,mode:'idle',t0:0,dur:1.2,energy:.6,listen:0,think:0,color:[120,101,255],width:2.6,netA:0};
+const L={alpha:0,alphaT:0,focus:null,mode:'idle',t0:0,dur:1.2,energy:.6,listen:0,think:0,color:[120,101,255],width:2.6,netA:0};
 let mouse={x:-999,y:-999}; addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 function rectOf(sel){ const e=typeof sel==='string'?$(sel):sel; return e?e.getBoundingClientRect():null; }
@@ -286,8 +286,10 @@ function frame(now){
   if(L.mode==='scene') lay=readScene()||lay;
   if(L.mode==='mesa') mlay=readMesa()||mlay;
   if(L.mode==='cover') clay=readCover()||clay;
-  L.alpha+=(L.alphaT-L.alpha)*.07;
+  const enDemo=document.body.classList.contains('demo');
+  L.alpha+=((enDemo?L.alphaT:0)-L.alpha)*.07;
   ctx.clearRect(0,0,W,H);
+  if(!enDemo&&L.alpha<.01&&L.netA<.01&&!rings.length){ requestAnimationFrame(frame); return; }
   /* escala */
   if(L.netA>0.01){
     const c=rectOf('#core'); const cx=c?c.left+c.width/2:W/2, cy=c?c.top+c.height/2:H/2;
@@ -827,7 +829,7 @@ function replay(kind){
   cleanScene(); $('#a4').classList.remove('on');
   if(kind==='same'){ gsap.set('#a1 .greet, #a1 .talk',{opacity:0}); startNight(); return; }
   setAct(1); $('#a1').classList.add('on'); gsap.set('#a1 .greet, #a1 .talk',{opacity:1,y:0});
-  resetTalk(kind==='business'); toTheme(isDark()?'night':'day',RM?0:.6); lineMode='idle'; lineFocus=$('#vslot'); $('#scila').scrollIntoView({behavior:'instant',block:'start'}); lineTo('idle',1.3);
+  resetTalk(kind==='business'); toTheme(isDark()?'night':'day',RM?0:.6); $('#scila').scrollIntoView({behavior:'instant',block:'start'}); lineTo('idle',1.3);
 }
 $('#skip').addEventListener('click',()=>{ cleanScene(); $('#replies').classList.remove('on'); L.netA=0; $('#a2').classList.remove('on'); $('#a3').classList.remove('on'); startMorning(); });
 
@@ -845,19 +847,15 @@ function mesaData(){
 }
 
 /* ---------- la línea en la página ---------- */
-let lineMode=null, lineFocus=null, plq=false, coverDone=false;
-function anchors(){ return [['cover',$('#frags')],...[...document.querySelectorAll(W>860?'.mst.on':'.mst')].map(v=>['mesa',v]),['idle',$('#vslot')],['mesa',$('#desk')],['mesa',$('#fWa')],['mesa',$('#fCall')],['mesa',$('#fSheet')],['cidle',$('#cslot')]]; }
+let plq=false;
 function headerTone(){ const y=40, hit=s=>{ const e=$(s); if(!e) return false; const r=e.getBoundingClientRect(); return r.top<=y&&r.bottom>y; }; document.body.classList.toggle('hdr-violet',!document.body.classList.contains('demo')&&hit('#limites')); document.body.classList.toggle('hdr-night',!document.body.classList.contains('demo')&&(hit('#contacto')||hit('#metodo'))); }
 function pageLine(){
   headerTone();
   if(document.body.classList.contains('demo')) return;
-  let best=null, bd=1e9; const mid=H*.5;
-  for(const [m,el] of anchors()){ if(!el) continue; const r=el.getBoundingClientRect(); if(!r.height||r.bottom<H*.1||r.top>H*.9) continue; const d=Math.abs(r.top+r.height/2-mid); if(d<bd){ bd=d; best=[m,el]; } }
-  if(!best){ L.alphaT=0; return; }
-  L.alphaT=1;
-  if(best[0]!==lineMode||best[1]!==lineFocus){ lineMode=best[0]; lineFocus=best[1]; L.focus=best[1]; if(best[0]==='mesa') mlay=readMesa(); if(best[0]==='cover'&&!coverDone){ clay=readCover(); coverIntro(); coverDone=true; } else lineTo(best[0],1.15); }
+  // Desde el 12-12-2026 la línea ya no recorre la página: solo sale en la demostración
+  L.alphaT=0;
 }
-addEventListener('scroll',()=>{ if(plq) return; plq=true; requestAnimationFrame(()=>{ plq=false; metScroll(); pageLine(); }); },{passive:true});
+addEventListener('scroll',()=>{ if(plq) return; plq=true; requestAnimationFrame(()=>{ plq=false; pageLine(); }); },{passive:true});
 addEventListener('resize',()=>{ sizeDesk(); pageLine(); });
 
 /* ---------- cerrar la demostración ---------- */
@@ -868,7 +866,6 @@ function closeDemo(target){
   setAct(1); toTheme(isDark()?'night':'day',RM?0:.6);
   gsap.set('#a1 .greet, #a1 .talk',{opacity:1,y:0});
   resetTalk(!(S.nameSet));
-  lineMode=null; lineFocus=null;
   const el=target&&$(target);
   (el||$('#scila')).scrollIntoView({behavior:'instant',block:'start'});
   requestAnimationFrame(pageLine);
@@ -1009,115 +1006,6 @@ document.addEventListener('click',e=>{ if(e.defaultPrevented||e.button!==0||e.me
   if(!t.hasAttribute('tabindex')) t.setAttribute('tabindex','-1'); t.focus({preventScroll:true});
   if(location.hash) history.replaceState(null,'',location.pathname+location.search); });
 ['.tolink','#toScila'].forEach(sel=>$(sel)?.addEventListener('click',e=>{ e.preventDefault(); $('#scila').scrollIntoView({behavior:RM?'instant':'smooth',block:'start'}); setTimeout(()=>inp.focus({preventScroll:true}),RM?0:700); }));
-
-/* ---------- así trabajamos: cuatro escenas ---------- */
-const MS=[0,1,2,3].map(i=>({tok:0,el:document.getElementById('ms'+i)}));
-let metI=0;
-function runStage(i){ const st=MS[i]; const tk=++st.tok; STG[i](()=>tk===st.tok); }
-function stopStage(i){ MS[i].tok++; }
-function setPhase(i){ if(i===metI) return; stopStage(metI); metI=i;
-  document.querySelectorAll('#metSteps li').forEach((li,k)=>li.classList.toggle('on',k===i));
-  MS.forEach((m,k)=>m.el.classList.toggle('on',k===i)); runStage(i); lineFocus=null; pageLine(); }
-let metStarted=false;
-function metScroll(){ const sec=$('#metodo'); if(!sec) return; const r=sec.getBoundingClientRect();
-  if(W<861) return;
-  const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-H))); $('#metSteps').style.setProperty('--p',p.toFixed(4));
-  if(r.top<H*.6&&r.bottom>H*.4){ if(!metStarted){ metStarted=true; runStage(metI); } setPhase(Math.min(3,Math.floor(p*4*.9999))); } }
-document.querySelectorAll('.vb').forEach(b=>b.addEventListener('click',()=>{ if(W<861) return; const sec=$('#metodo'), i=+b.dataset.i, top=sec.getBoundingClientRect().top+scrollY;
-  window.scrollTo({top:top+(i+.5)/4*(sec.offsetHeight-H),behavior:RM?'instant':'smooth'}); }));
-const metIO=new IntersectionObserver(es=>es.forEach(e=>{ if(W>860) return; const i=MS.findIndex(m=>m.el===e.target); if(i<0) return; if(e.isIntersecting) runStage(i); else stopStage(i); }),{threshold:.35});
-MS.forEach(m=>metIO.observe(m.el));
-
-/* 1 · la semana: se leen los días y cada fila crece con lo que se repite */
-const WK_FIN='Semana leída · 74 tareas que se repiten', WK_DIAS=['lunes','martes','miércoles','jueves','viernes','sábado'];
-async function runWeek(alive){ const days=[...document.querySelectorAll('#wkDays span')], rows=[...document.querySelectorAll('.wk-rows li')], st=$('#wkSt'), sum=$('#wkSum');
-  const fin=()=>{ days.forEach(d=>d.classList.remove('wait','now')); rows.forEach(r=>{ r.classList.remove('dim'); r.querySelector('em').style.width=''; r.querySelector('b').textContent=r.dataset.n; }); st.textContent=WK_FIN; sum.classList.add('on'); };
-  if(RM){ fin(); return; }
-  days.forEach(d=>{ d.classList.add('wait'); d.classList.remove('now'); }); sum.classList.remove('on'); st.textContent='';
-  rows.forEach(r=>{ r.classList.add('dim'); r.querySelector('em').style.width='0%'; r.querySelector('b').textContent='0'; });
-  await sleep(450);
-  const max=Math.max(...rows.map(r=>+r.dataset.n));
-  for(let i=0;i<days.length;i++){ if(!alive()) return;
-    days.forEach((d,k)=>d.classList.toggle('now',k===i)); days[i].classList.remove('wait'); st.textContent=`Leyendo el ${WK_DIAS[i]}…`;
-    const f=(i+1)/days.length;
-    rows.forEach(r=>{ const n=Math.round(+r.dataset.n*f); if(n>0) r.classList.remove('dim'); gsap.to(r.querySelector('em'),{width:(n/max*100)+'%',duration:.5,ease:'power2.out'}); r.querySelector('b').textContent=n; });
-    L.energy=Math.min(1.2,L.energy+.15); await sleep(560); }
-  if(!alive()) return; fin(); }
-
-/* 2 · la ficha: las etiquetas entran por filas y Scila contesta aplicándolas */
-async function runFicha(alive){ const chips=[...document.querySelectorAll('#ms1 .fi-c')], bs=[...document.querySelectorAll('#fiPv .b')], dto=$('#fiDto'), stamp=$('#ms1 .stamp');
-  const sello=()=>{ stamp.textContent='DISEÑADA'; stamp.style.left=W<861?'78%':'84%'; stamp.style.top=W<861?'11%':'9%'; stamp.classList.add('on'); };
-  stamp.classList.remove('on'); dto.classList.remove('hl');
-  if(RM){ chips.forEach(c=>c.classList.remove('wait')); bs.forEach(b=>b.classList.remove('wait')); dto.classList.add('hl'); sello(); return; }
-  chips.forEach(c=>c.classList.add('wait')); bs.forEach(b=>b.classList.add('wait'));
-  await sleep(350);
-  for(const c of chips){ if(!alive()) return; c.classList.remove('wait'); await sleep(120); }
-  await sleep(450);
-  for(const b of bs){ if(!alive()) return; b.classList.remove('wait'); await sleep(850); }
-  if(!alive()) return; dto.classList.add('hl'); L.energy=Math.min(1.2,L.energy+.4); await sleep(700);
-  if(!alive()) return; sello(); }
-
-/* 3 · la red: lo que llega viaja hasta Scila y cae, ya resuelto, en su sitio */
-function netGeom(){ const st=$('#ms2'), core=$('#ntCore .av'), srcs=[...st.querySelectorAll('.nt-src')], dsts=[...st.querySelectorAll('.nt-dst')], svg=$('#netSvg');
-  // Posiciones de maqueta (sin transformaciones) respecto a la escena
-  const rel=e=>{ let x=0,y=0,n=e; while(n&&n!==st){ x+=n.offsetLeft; y+=n.offsetTop; n=n.offsetParent; } return {l:x,t:y,w:e.offsetWidth,h:e.offsetHeight,cx:x+e.offsetWidth/2,cy:y+e.offsetHeight/2}; };
-  const c=rel(core), S=srcs.map(rel), D=dsts.map(rel), W2=st.offsetWidth, H2=st.offsetHeight;
-  const flat=S[0].l+S[0].w<c.l; // en ancho: entradas a la izquierda, Scila en medio y destinos a la derecha
-  const cv=(a,b,hz)=>hz?[a,{x:(a.x+b.x)/2,y:a.y},{x:(a.x+b.x)/2,y:b.y},b]:[a,{x:a.x,y:(a.y+b.y)/2},{x:b.x,y:(a.y+b.y)/2},b];
-  const C={x:c.cx,y:c.cy};
-  const inn=S.map(s=>flat?cv({x:s.l+s.w,y:s.cy},C,true):cv({x:s.cx,y:s.cy},C,false));
-  const out=D.map(d=>flat?cv(C,{x:d.l,y:d.cy},true):cv(C,{x:d.cx,y:d.cy},false));
-  const dPath=p=>`M${p[0].x} ${p[0].y}C${p[1].x} ${p[1].y} ${p[2].x} ${p[2].y} ${p[3].x} ${p[3].y}`;
-  svg.setAttribute('viewBox',`0 0 ${W2} ${H2}`);
-  // En estrecho las líneas van de bloque a bloque; el viaje sigue su propia curva
-  const lines=flat?[...inn,...out]:[cv({x:C.x,y:S[S.length-1].t+S[S.length-1].h},{x:C.x,y:c.t},false),cv({x:C.x,y:c.t+c.h},{x:C.x,y:D[0].t},false)];
-  svg.innerHTML=lines.map(dPath).map(d=>`<path d="${d}"/>`).join('');
-  const ps=[...svg.querySelectorAll('path')];
-  return {srcs,dsts,inn,out,pin:i=>flat?ps[i]:ps[0],pout:i=>flat?ps[S.length+i]:ps[1]}; }
-const bez=(p,t)=>{ const u=1-t; return {x:u*u*u*p[0].x+3*u*u*t*p[1].x+3*u*t*t*p[2].x+t*t*t*p[3].x,y:u*u*u*p[0].y+3*u*u*t*p[1].y+3*u*t*t*p[2].y+t*t*t*p[3].y}; };
-async function runNet(alive){ const st=$('#ms2'), fly=$('#ntFly'), fi=fly.querySelector('.nd-i'), ft=fly.querySelector('.nt-fly-t'), core=$('#ntCore');
-  const srcs=[...st.querySelectorAll('.nt-src')], dsts=[...st.querySelectorAll('.nt-dst')], news=dsts.map(d=>d.querySelector('li.new'));
-  const done=()=>{ srcs.forEach(s=>{ s.classList.remove('hit'); s.classList.add('done'); const m=s.querySelector('small'); m.textContent=m.dataset.d; }); news.forEach(n=>n.classList.remove('wait')); };
-  const reset=()=>{ srcs.forEach(s=>{ s.classList.remove('hit','done'); const m=s.querySelector('small'); m.textContent=m.dataset.s; }); dsts.forEach(d=>d.classList.remove('got')); news.forEach(n=>n.classList.add('wait')); };
-  fly.classList.remove('on'); gsap.set(fly,{xPercent:-50,yPercent:-50});
-  if(RM){ await sleep(80); netGeom(); done(); return; }
-  reset(); await sleep(650); if(!alive()) return;
-  let g=netGeom();
-  gsap.fromTo([...srcs,...dsts],{opacity:0,y:8},{opacity:1,y:0,duration:.5,stagger:.07,ease:'expo.out'});
-  await sleep(900);
-  const go=(p,a,b)=>new Promise(r=>{ const o={t:a}; gsap.to(o,{t:b,duration:.95,ease:'power1.inOut',onUpdate(){ const q=bez(p,o.t); fly.style.left=q.x+'px'; fly.style.top=q.y+'px'; },onComplete:r}); });
-  for(let k=0;alive();k++){ const i=k%srcs.length;
-    if(i===0&&k>0){ await sleep(1800); if(!alive()) break; reset(); await sleep(500); if(!alive()) break; }
-    g=netGeom(); const s=srcs[i], d=dsts[i], pin=g.pin(i), pout=g.pout(i);
-    s.classList.add('hit'); fi.innerHTML=s.querySelector('.nd-i').innerHTML; ft.textContent=s.dataset.q; fly.classList.add('on'); pin.classList.add('live');
-    await go(g.inn[i],0,1); if(!alive()) break;
-    pin.classList.remove('live'); s.classList.remove('hit'); core.classList.add('pulse'); L.energy=Math.min(1.2,L.energy+.35);
-    fi.innerHTML=d.querySelector('.nd-i').innerHTML; ft.textContent=d.dataset.r; gsap.fromTo(fly,{scale:.8},{scale:1,duration:.4,ease:'back.out(2)'});
-    await sleep(300); core.classList.remove('pulse'); if(!alive()) break;
-    pout.classList.add('live'); await go(g.out[i],0,1); if(!alive()) break;
-    pout.classList.remove('live'); fly.classList.remove('on'); d.classList.add('got'); news[i].classList.remove('wait');
-    const m=s.querySelector('small'); s.classList.add('done'); m.textContent=m.dataset.d;
-    await sleep(1300); d.classList.remove('got'); }
-  fly.classList.remove('on'); core.classList.remove('pulse'); st.querySelectorAll('.net path').forEach(p=>p.classList.remove('live')); }
-
-/* 4 · el chat: la pruebas tú, se activa y, cuando algo cambia, se ajusta */
-async function runChat(alive){ const m=$('#chMsgs'), ch=$('#chChange'), stamp=ch.querySelector('.stamp'), items=[...document.querySelectorAll('#chTest li')], on=$('#chOn');
-  const msgs=[['me','Tú','En diciembre abrimos también los sábados.'],['ag','Scila AI','Hecho. Scila ya da citas los sábados.'],['me','Tú','¿Podría recordar las revisiones cada seis meses?'],['ag','Scila AI','Sí. Lo preparamos, lo pruebas tú y lo activamos.']];
-  const add=(c,who,t)=>{ const d=document.createElement('div'); d.className='b '+c; d.innerHTML=`<small>${esc(who)}</small>${esc(t)}`; m.appendChild(d); if(!RM) gsap.from(d,{y:10,opacity:0,duration:.45,ease:'expo.out'}); };
-  m.innerHTML=''; ch.classList.remove('done'); stamp.classList.remove('on');
-  if(RM){ items.forEach(i=>i.classList.remove('wait')); on.classList.remove('wait'); msgs.forEach(x=>add(...x)); ch.classList.add('done'); return; }
-  items.forEach(i=>i.classList.add('wait')); on.classList.add('wait');
-  await sleep(400);
-  for(const it of items){ if(!alive()) return; it.classList.remove('wait'); await sleep(420); }
-  if(!alive()) return; on.classList.remove('wait'); L.energy=Math.min(1.2,L.energy+.3); await sleep(900);
-  for(let i=0;i<msgs.length;i++){ if(!alive()) return; add(...msgs[i]); await sleep(i%2?900:1300);
-    if(i===1){ if(!alive()) return; ch.classList.add('done'); stamp.textContent='AJUSTADA'; stamp.style.left=W<861?'76%':'78%'; stamp.style.top=W<861?'16%':'56%'; stamp.classList.add('on'); await sleep(1200); } } }
-const STG=[runWeek,runFicha,runNet,runChat];
-
-/* ---------- portada: Scila resuelve lo pendiente ---------- */
-function coverIntro(){ if(coverDone) return; const fr=[...document.querySelectorAll('#frags .frag')].filter(e=>e.offsetParent), n=fr.length+1, D=2.4;
-  if(!RM){ L.draw=D; L.mode='cover'; L.t0=performance.now()/1000; } else lineTo('cover',.01);
-  fr.forEach((e,i)=>{ const at=RM?0:(1-Math.pow(1-(i+1)/n,1/1.6))*D*1000+120; setTimeout(()=>{ const b=e.querySelector('.fs b'); e.classList.add('done'); b.textContent=b.dataset.done; ringAt(e); L.energy=Math.min(1.2,L.energy+.5); },at); }); }
 
 /* ---------- tema claro / oscuro ---------- */
 function isDark(){ const t=root.dataset.theme; return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches; }

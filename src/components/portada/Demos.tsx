@@ -42,7 +42,7 @@ const DEMOS: DemoTarjeta[] = [
 
 export function Demos() {
   return (
-    <div className="demos" role="group" aria-labelledby="t-demos">
+    <div className="demos" id="demos" role="group" aria-labelledby="t-demos">
       <div className="demos-head">
         <div>
           <h3 className="demos-t" id="t-demos">Demos para tocar</h3>
