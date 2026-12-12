@@ -133,6 +133,8 @@ tfoot td{font-weight:700;background:var(--sf)}
     <button data-v="fichajes" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Fichajes</button>
     <button data-v="cuadrantes" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg>Cuadrantes</button>
     <button data-v="ausencias" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/><circle cx="12" cy="8" r="3.5"/><path d="M17.5 4.5l3 3M20.5 4.5l-3 3"/></svg>Ausencias</button>
+    <button data-v="kiosko" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M9 21h6M12 18v3M9 11.5l2 2 4-4"/></svg>Tablet de fichaje</button>
+    <button data-v="horas" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12h4M3.5 12H2M22 12h-1.5"/></svg>Horas por cliente</button>
     <span class="nh" data-r="dir">Dinero</span>
     <button data-v="nominas" data-r="dir"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 8h4M9 12h6M9 16h6"/></svg>Nóminas</button>
     <button data-v="gastos" data-r="dir"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Gastos<span class="nb" id="nb-gastos"></span></button>
@@ -145,6 +147,7 @@ tfoot td{font-weight:700;background:var(--sf)}
     <button data-v="equipo" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.4 4 4"/></svg>Equipo</button>
     <button data-v="seleccion" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>Selección</button>
     <button data-v="evaluaciones" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4-3.9-3.8 5.4-.8z"/></svg>Evaluaciones</button>
+    <button data-v="vencimientos" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v3l2 1"/></svg>Vencimientos</button>
     <button data-v="comunicados" data-r="dir enc"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 010 6"/></svg>Comunicados</button>
     <button data-v="denuncias" data-r="dir"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v5M12 16v.01"/></svg>Canal de denuncias</button>
     <span class="nh" data-r="dir">Empresa</span>
@@ -423,11 +426,15 @@ td .chip{font-size:12.5px}
   <div class="figs" id="a-figs"></div>
   <div class="pan"><div class="ph"><h2>Calendario de la plantilla</h2><select class="sel" id="a-mes" aria-label="Mes"></select></div><p class="sub">Punto: tiene turno ese día. <i class="ab vac">V</i> vacaciones · <i class="ab baja">B</i> baja médica · <i class="ab perm">P</i> permiso · columna rosa: festivo.</p><div class="tw calw" id="a-cal"></div></div>
   <div class="pan mt"><h2>Saldo de cada persona</h2><p class="sub">La bolsa de horas son las horas de más sobre el turno previsto este mes: se pagan en la nómina o se compensan con descanso.</p><div class="tw"><table class="stack" id="a-sum"></table></div></div><div class="pan mt" id="a-fest"></div>
+  <div class="pan mt" id="a-jus"></div>
 </section>
 <section class="view" id="v-ahorro">
   <div class="vh"><div><h1>Lo que te ahorras</h1><p>Pon los datos de tu empresa: la calculadora pone en euros el tiempo y las horas extra que te ahorras al mes.</p></div></div>
   <div class="svw"><div class="pan" id="s-in"></div><div class="pan sv-o" id="s-out"></div></div>
 </section>
+<section class="view" id="v-kiosko"><div id="xb-kiosko"></div></section>
+<section class="view" id="v-horas"><div id="xb-horas"></div></section>
+<section class="view" id="v-vencimientos"><div id="xb-vencimientos"></div></section>
 <section class="view" id="v-portal"><div id="xb-portal"></div></section>
 <section class="view" id="v-solicitudes"><div id="xb-solicitudes"></div></section>
 <section class="view" id="v-gastos"><div id="xb-gastos"></div></section>
@@ -443,7 +450,7 @@ td .chip{font-size:12.5px}
 <section class="view" id="v-ajustes"><div id="xb-ajustes"></div></section>
 
 <style>
-.app[data-view=portal] #v-portal,.app[data-view=solicitudes] #v-solicitudes,.app[data-view=gastos] #v-gastos,.app[data-view=agentes] #v-agentes,.app[data-view=informes] #v-informes,.app[data-view=normas] #v-normas,.app[data-view=equipo] #v-equipo,.app[data-view=seleccion] #v-seleccion,.app[data-view=evaluaciones] #v-evaluaciones,.app[data-view=comunicados] #v-comunicados,.app[data-view=denuncias] #v-denuncias,.app[data-view=conexiones] #v-conexiones,.app[data-view=ajustes] #v-ajustes{display:block}
+.app[data-view=kiosko] #v-kiosko,.app[data-view=horas] #v-horas,.app[data-view=vencimientos] #v-vencimientos,.app[data-view=portal] #v-portal,.app[data-view=solicitudes] #v-solicitudes,.app[data-view=gastos] #v-gastos,.app[data-view=agentes] #v-agentes,.app[data-view=informes] #v-informes,.app[data-view=normas] #v-normas,.app[data-view=equipo] #v-equipo,.app[data-view=seleccion] #v-seleccion,.app[data-view=evaluaciones] #v-evaluaciones,.app[data-view=comunicados] #v-comunicados,.app[data-view=denuncias] #v-denuncias,.app[data-view=conexiones] #v-conexiones,.app[data-view=ajustes] #v-ajustes{display:block}
 .app[data-role=dir] .nav [data-r]:not([data-r~=dir]),.app[data-role=enc] .nav [data-r]:not([data-r~=enc]),.app[data-role=emp] .nav [data-r]:not([data-r~=emp]){display:none}
 .nh{display:none}
 .nav button .nb{margin-left:auto;min-width:22px;height:20px;border-radius:99px;background:#6b3df5;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
@@ -455,11 +462,12 @@ td .chip{font-size:12.5px}
 @media(min-width:1180px){
 .side{gap:18px}
 .nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;margin:0 -6px;padding:0 6px}
-.side{gap:12px;padding:16px 14px 14px}
+.side{gap:10px;padding:14px 14px 12px}
 .nav{gap:0}
-.nav button{height:30px;flex:none;font-size:14px;gap:9px}
+.nav button{height:28px;flex:none;font-size:13.5px;gap:9px}
+.co #co-n{display:none}
 .nav .ic{width:17px;height:17px}
-.nh{display:block;flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8f89ad;padding:7px 12px 1px}
+.nh{display:block;flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8f89ad;padding:6px 12px 1px}
 .co{font-size:12.5px}.co b{font-size:13.5px}
 }
 .xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
@@ -560,6 +568,34 @@ td .chip{font-size:12.5px}
 .note2{font-size:13px;color:var(--mute);margin:12px 0 0}
 .dz{border:1.5px dashed var(--line);border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .dz input[type=file]{font-size:14px;max-width:100%}
+.tab{background:#0b0a10;border-radius:30px;padding:14px;box-shadow:0 0 0 1.5px #34313f,0 28px 60px -24px #0007;max-width:940px;margin:0 auto}
+.tscr{background:light-dark(#f7f5fd,#14111d);border-radius:18px;min-height:440px;display:flex;flex-direction:column;overflow:hidden}
+.tbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 18px;background:light-dark(#fff,#1b1827);border-bottom:1px solid var(--line)}
+.tclk{margin-left:auto;font:600 24px Sora,sans-serif;font-variant-numeric:tabular-nums}
+.net{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.net::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.net.on{color:var(--ok)}.net.off{color:var(--wa)}
+.tbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);flex:1}
+.tppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;padding:16px;align-content:start}
+.tp{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;min-height:104px;text-align:center;font-size:14px}
+.tp .av2{width:40px;height:40px;font-size:14px}
+.tp.sel{border-color:#6b3df5;box-shadow:0 0 0 2px #6b3df5 inset}
+.tp small{font-size:12px;color:var(--mute)}.tp small.in,.tp small.pau{color:var(--ok)}.tp small.out{color:var(--wa)}
+.tpan{border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.tbig{font:600 20px/1.25 Sora,sans-serif;margin:0}
+.tpan .mu{margin:0}
+.pin{display:flex;gap:12px;margin:4px 0}.pin span{width:15px;height:15px;border-radius:50%;border:2px solid var(--vi)}.pin span.f{background:var(--vi)}
+.kp{display:grid;grid-template-columns:repeat(3,66px);gap:8px}
+.kp button{height:52px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:600 20px Sora,sans-serif;cursor:pointer;color:var(--ink)}
+.kp button:hover{border-color:var(--vi)}
+.kerr{color:var(--ba);font-size:14px;margin:0}
+.tacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tacts .btn{height:52px;padding:0 22px;font-size:16px}
+.tok{width:64px;height:64px;border-radius:50%;background:var(--oks);color:var(--ok);display:grid;place-items:center;font-size:34px;font-weight:700}
+@media(max-width:760px){.tbody{grid-template-columns:minmax(0,1fr)}.tpan{border-left:0;border-top:1px solid var(--line)}.tab{padding:8px;border-radius:22px}}
+.hb{display:block;height:6px;border-radius:99px;background:var(--sf);margin-top:6px;max-width:220px;overflow:hidden}.hb i{display:block;height:100%;background:#6b3df5;border-radius:99px}
+table.wrapt td{white-space:normal}table.wrapt td.n,table.wrapt td:has(.chip){white-space:nowrap}
+input.pr{width:76px;height:36px;border:1px solid var(--line);border-radius:9px;padding:0 8px;text-align:right;background:var(--bg);color:var(--ink);font-size:15px}
+.sug[aria-pressed=true]{border-color:var(--vi);color:var(--vi);background:var(--vis)}
 .xc .v2,.v2{font:600 26px/1.15 Sora,sans-serif;letter-spacing:-.02em;margin:0}
 .b p{margin:0 0 6px}.b p:last-child{margin:0}.b ul{margin:4px 0 6px;padding-left:18px}.b .mu{font-size:12.5px}
 </style>
@@ -1160,12 +1196,12 @@ function genDay(e,d){
   return calc(rec);
 }
 function todayRec(e){
-  if(e.id===PER){const p=planOf(e,T0);if(!p)return null;const P=st.per,r={e,d:T0,k:TK,pl:p,tin:P.tin,ps:P.ps,pe:P.pe,tout:P.tout,paid:!(p.sh.p>0),m:e.m,loc:locOf(p,e),live:true,pw:p.sh.d-(p.sh.p||0)};r.late=P.tin!=null&&P.tin-p.sh.s>TOL?P.tin-p.sh.s:0;return calc(r)}
+  if(e.id===PER){const p=planOf(e,T0);if(!p)return null;const P=st.per,r={e,d:T0,k:TK,pl:p,tin:P.tin,ps:P.ps,pe:P.pe,tout:P.tout,paid:!(p.sh.p>0),m:e.m,loc:locOf(p,e),live:true,pw:p.sh.d-(p.sh.p||0)};r.late=P.tin!=null&&P.tin-p.sh.s>TOL?P.tin-p.sh.s:0;return calc(kov(r))}
   const g=genDay(e,T0);if(!g||g.abs)return g;
   const n=nm(),c=Object.assign({},g,{live:true});
   if(g.tin>n){c.tin=c.ps=c.pe=c.tout=null;c.late=0}
   else{if(g.ps!=null&&g.ps>n){c.ps=c.pe=null}else if(g.pe!=null&&g.pe>n)c.pe=null;if(g.tout>n)c.tout=null}
-  return calc(c);
+  return calc(kov(c));
 }
 const lt=m=>m<60?m+' min':dur(m);
 const isLate=r=>r&&r.late&&!(r.live&&st.just[r.e.id]);
@@ -1268,7 +1304,7 @@ function alerts(){
   if(st.cq.st==='none')A.push({c:'',t:'El cuadrante de turnos de '+hzLbl()+' está sin hacer. La IA lo monta en segundos.',a:[['Hacer cuadrante','goCq','pri']]});
   if(st.nom==='pending')A.push({c:'',t:'Las nóminas de '+mlbl(PM)+' están listas para calcular con los fichajes del mes.',a:[['Generar nóminas','goNom','pri']]});
   if(st.nom==='back')A.push({c:'',t:'La asesoría ha devuelto las nóminas de '+mlbl(PM)+'. La IA las ha comparado con la pre-nómina.',a:[['Revisarlas','goNom','pri']]});
-  const nx=reqList().filter(r=>!r.live).length;if(nx)A.push({c:'',t:'Tienes '+nPl(nx,'solicitud más','solicitudes más')+' esperando (gastos, adelantos o permisos). La IA ya las ha revisado.',a:[['Ver solicitudes','goReq','pri']]});
+  xAlerts(A);
   return A;
 }
 function rHoy(){
@@ -1871,6 +1907,7 @@ const GS=[
  {v:'hoy',sel:'#alerts',t:'La IA avisa de lo que importa',d:()=>E(PER).s+' no ha fichado y su turno ya ha empezado. Con un clic le llega un WhatsApp.',act:['Enviar el recordatorio',()=>ACT.remind()],done:()=>!!st.remind},
  {v:'movil',sel:'#phone',t:'La plantilla ficha por WhatsApp',d:()=>E(PER).s+' recibe el aviso y ficha desde su móvil, sin instalar nada. La entrada llega al momento al panel.',act:['Fichar su entrada',()=>phAct('Fichar entrada')],done:()=>st.per.tin!=null},
  {v:'fichajes',sel:'#f-tab',t:'Registro de jornada listo para la Inspección',d:'Cada fichaje con su turno previsto, la hora, el método y la ubicación. Las correcciones quedan firmadas y se descarga en un clic.'},
+ {v:'kiosko',sel:'#xb-kiosko .tab',t:'Una tablet para fichar en el local',d:'Cada uno toca su nombre y pone su PIN, o acerca su tarjeta. Si se va internet, la tablet sigue fichando y lo manda todo al volver, con la hora real.'},
  {v:'cuadrantes',sel:'#c-body',t:'El cuadrante, en segundos',d:'La IA reparte los turnos de la semana que viene respetando descansos, vacaciones y las circunstancias de cada persona.',act:['Hacer el cuadrante',()=>{if(st.cq.st==='none')genCq()}],done:()=>!!st.cq.plan},
  {v:'cuadrantes',sel:'#nl-f',t:'Las reglas se le dicen como a una persona',d:()=>'Por ejemplo: «'+exTxt(st.cq.cfg.ex[1])+'». La IA lo aplica y rehace solo lo necesario.',act:['Probar esa regla',()=>nlApply(exTxt(st.cq.cfg.ex[1]))],done:()=>!!st.cq.nl},
  {v:'cuadrantes',sel:'#cq-cost',t:'Lo que cuesta cada cuadrante',d:'Antes de publicarlo ves el coste en euros, con pluses y horas de más, y la IA propone cómo ahorrar.'},
@@ -1982,20 +2019,21 @@ function reqList(){
   if(st.vacReq&&st.vacReq.st==='pend')L.push({id:'vac',t:'vac',e:PER,txt:'Vacaciones '+st.vacReq.lbl+' ('+st.vacReq.days+' días laborables)',ia:vacNote(),live:1});
   if(st.swap&&st.swap.st==='acc')L.push({id:'swap',t:'swap',e:PER,txt:'Cambiar su turno del '+st.swap.lbl+' con '+st.swap.to.c,ia:'Los dos han aceptado y nadie se salta las 12 horas de descanso. Si lo apruebas, el cuadrante se actualiza solo.',live:1});
   if(!st.fix.pedro&&!X.corrNo){const r=genDay(E('pedro'),PW),end=r?tm(r.pl.sh.s+r.pl.sh.d):'';L.push({id:'corr',t:'corr',e:'pedro',txt:'Salida del '+dlbl(PW)+' de '+mlbl(PW)+': dice que salió a las '+end,ia:'Coincide con el final de su turno en el cuadrante y no hay otra jornada que se solape. Quedará anotado que la corrección la aprobó un responsable.',live:1})}
-  X.gas.filter(g=>g.st==='pend').forEach(g=>L.push({id:'g:'+g.id,t:'gas',e:g.e,txt:g.c+(g.com?' · '+g.com:'')+': '+eur(g.imp),ia:gasCheck(g),g}));
+  X.gas.filter(g=>g.st==='pend').forEach(g=>L.push({id:'g:'+g.id,t:'gas',e:g.e,txt:g.c+(g.com?' · '+g.com:'')+': '+eur(g.imp),ia:gasCheck(g),g,at:g.d,hm:g.hm}));
+  (X.jus||[]).filter(j=>j.st==='rev').forEach(j=>L.push({id:'j:'+j.id,t:'jus',e:j.e,txt:jusDoc(j)+' · '+j.lbl+' ('+fday(j.d0)+')',ia:'Fecha y sello correctos. La IA no ha leído ni guardado el diagnóstico: solo comprueba que el justificante es de ese día.',j,at:j.at,hm:j.hm}));
   X.req.forEach(r=>{if(r.st)return;if(r.t==='adv'){const e=E(r.e);L.push(Object.assign({txt:'Adelanto de '+eur0(r.amt)+' de la nómina de '+mlbl(T0),ia:'Lleva trabajado lo suficiente este mes: el máximo según la norma es '+eur0(Math.max(r.amt,adelMax(e)))+'. No ha pedido otro adelanto este mes. Se descontará en su nómina.'},r))}
-    if(r.t==='nom')L.push(Object.assign({txt:'Preparar la pre-nómina de '+mlbl(PM)+' con los fichajes del mes y mandarla a '+GEST,ia:'El agente de nóminas lo tiene todo listo: '+nPl(payroll(PM.getFullYear(),PM.getMonth()).length,'persona','personas')+', fichajes cerrados y ausencias revisadas. Solo falta tu permiso.'},r))});
+    if(r.t==='nom')L.push(Object.assign({warn:1,txt:'Preparar la pre-nómina de '+mlbl(PM)+' con los fichajes del mes y mandarla a '+GEST,ia:'El agente de nóminas lo tiene todo listo: '+nPl(payroll(PM.getFullYear(),PM.getMonth()).length,'persona','personas')+', fichajes cerrados y ausencias revisadas. Solo falta tu permiso.'},r))});
   return L.filter(r=>X.role==='dir'||(X.role==='enc'?(r.t!=='nom'&&r.t!=='adv'&&(!r.e||canSee(E(r.e)))):r.e===PER));
 }
 const pendN=()=>reqList().length;
 
 // ---------- gastos con ticket por WhatsApp ----------
 function gasSeed(){
-  const S={dis:[['Aparcamiento','Parking Centro','mjose',6.4,0,'pend'],['Kilometraje: 86 km con coche propio','','carmen',22.36,-1,'pend'],['Comida en ruta','Bar La Parada','mjose',13.9,-4,'ok'],['Material de oficina','Papelería Ejemplo','lucia',18.75,-6,'ok']],
-    hos:[['Compra urgente de hielo','Supermercado Ejemplo','mjose',12.6,0,'pend'],['Aparcamiento','Parking Centro','antonio',5.2,-1,'pend'],['Material de cocina','Ferretería Ejemplo','antonio',24.3,-5,'ok']],
+  const S={dis:[['Aparcamiento','Parking Centro','mjose',6.4,0,'pend'],['Kilometraje: 86 km con coche propio','','carmen',22.36,-2,'pend'],['Comida en ruta','Bar La Parada','mjose',13.9,-4,'ok'],['Material de oficina','Papelería Ejemplo','lucia',18.75,-6,'ok']],
+    hos:[['Compra urgente de hielo','Supermercado Ejemplo','mjose',12.6,0,'pend'],['Aparcamiento','Parking Centro','antonio',5.2,-2,'pend'],['Material de cocina','Ferretería Ejemplo','antonio',24.3,-5,'ok']],
     res:[['Kilometraje: 40 km con coche propio','','mjose',10.4,0,'pend'],['Aparcamiento (acompañando a un residente al hospital)','Parking Hospital','lucia',4.8,-2,'pend'],['Material de farmacia','Farmacia Ejemplo','antonio',16.2,-5,'ok']],
-    vig:[['Kilometraje: 54 km con coche propio','','javier',14.04,0,'pend'],['Comida fuera por servicio','Bar Ejemplo','carmen',11.5,-1,'pend'],['Aparcamiento','Parking Centro','antonio',6,-6,'ok']]};
-  const G=S[SECTOR]||[['Aparcamiento','Parking Centro','javier',5.6,0,'pend'],['Kilometraje: 40 km con coche propio','','carmen',10.4,-1,'pend'],['Compra urgente para el trabajo','Supermercado Ejemplo','antonio',21.35,-4,'ok']];
+    vig:[['Kilometraje: 54 km con coche propio','','javier',14.04,0,'pend'],['Comida fuera por servicio','Bar Ejemplo','carmen',11.5,-2,'pend'],['Aparcamiento','Parking Centro','antonio',6,-6,'ok']]};
+  const G=S[SECTOR]||[['Aparcamiento','Parking Centro','javier',5.6,0,'pend'],['Kilometraje: 40 km con coche propio','','carmen',10.4,-2,'pend'],['Compra urgente para el trabajo','Supermercado Ejemplo','antonio',21.35,-4,'ok']];
   X.gas=G.filter(g=>E(g[2])).map((g,i)=>({id:'g'+(i+1),c:g[0],com:g[1],e:g[2],imp:g[3],d:dAdd(g[4]),st:g[5],hm:540+i*97}));
 }
 function gasCheck(g){const km=/kilometraje: (\d+) km/i.exec(g.c);if(km)return'Son '+km[1]+' km a 0,26 €/km, como dice la norma de gastos: '+eur(+km[1]*.26)+'. Encaja con su ruta de ese día.';if(/comida/i.test(g.c))return'Está por debajo de 26,67 €, el límite diario de comidas de la norma. Ese día trabajó fuera del centro.';return'La IA ha leído el importe, la fecha y el comercio del ticket. Cumple la norma de gastos y no está repetido.'}
@@ -2011,7 +2049,8 @@ function agSeed(){
    {id:'nom',n:'Pre-nómina del mes',w:'El día 1 de cada mes',h:'Cierra los fichajes del mes, prepara la pre-nómina y, con tu permiso, la manda a la asesoría.',on:1,p:1},
    {id:'vac',n:'Vacaciones con cobertura',w:'Cuando alguien pide vacaciones',h:'Si le quedan días y el puesto queda cubierto, las aprueba sola. Si no, te las pasa.',on:0,p:0},
    {id:'doc',n:'Firmas pendientes',w:'Cada lunes',h:'Recuerda por WhatsApp a quien tenga documentos sin firmar.',on:1,p:0},
-   {id:'contr',n:'Contratos que vencen',w:'15 días antes de que acabe un contrato temporal',h:'Te avisa para que decidas si se prorroga y avisa a la asesoría.',on:1,p:1}];
+   {id:'contr',n:'Contratos y vencimientos',w:'30 días antes de que acabe un periodo de prueba o un contrato, caduque una formación o toque un reconocimiento médico',h:'Te avisa a ti y escribe a la persona para darle fecha.',on:1,p:1},
+   {id:'geo',n:'Fichajes fuera de zona',w:'Si alguien intenta fichar lejos de su centro de trabajo',h:'No deja fichar y le pide que fiche al llegar. Si trabaja fuera, se lo pasa al encargado.',on:1,p:0}];
   agLogSeed();
 }
 function agLogSeed(){
@@ -2019,6 +2058,8 @@ function agLogSeed(){
   if(jr&&!jr.abs&&jr.tin!=null&&jr.late>=TOL+5){const t=jr.pl.sh.s+TOL+5;L.push({t,a:'Recordatorio de fichaje',h:'Escribió a '+esc(j.s)+': «Hola, '+esc(j.s)+', no veo tu entrada de hoy». Fichó a las '+tm(jr.tin)+'.'})}
   if(!st.fix.pedro){const p=E('pedro'),r=genDay(p,PW);if(r)L.push({t:Math.min(n-20,465),a:'Salidas olvidadas',h:'Preguntó a '+esc(p.s)+' a qué hora salió el '+dlbl(PW)+'. Contestó «a las '+tm(r.pl.sh.s+r.pl.sh.d)+'». La corrección te espera en Solicitudes.'})}
   const y=ytd(),top=EMP.slice().sort((a,b)=>y[b.id]-y[a.id])[0];if(y[top.id]>=48*60)L.push({t:Math.min(n-12,540),a:'Control de horas extra',h:'Avisó a '+esc(BOSS().s)+': '+esc(top.c)+' lleva '+hdec(y[top.id])+' extra este año ('+Math.round(y[top.id]/48)+' % del límite).'});
+  X.geoLog.forEach(g=>{const e=E(g.e);L.push({t:g.t,a:'Fichajes fuera de zona',h:'Paró el fichaje de '+esc(e.s)+' a '+g.km+' de su centro ('+esc(g.loc)+') y le pidió que fiche al llegar.'})});
+  const vs=X.ven.filter(v=>!v.done&&venDays(v)<=30).length;if(vs)L.push({t:Math.min(n-40,480),a:'Contratos y vencimientos',h:'Avisó de '+nPl(vs,'vencimiento','vencimientos')+' en los próximos 30 días y escribió a cada persona.'});
   if(st.nom==='pending')L.push({t:Math.min(n-30,420),a:'Pre-nómina del mes',h:'Tiene preparada la pre-nómina de '+mlbl(PM)+'. Espera tu permiso en Solicitudes para calcularla y mandarla.'});
   X.agLog=L.filter(x=>x.t<=n).sort((a,b)=>b.t-a.t);
 }
@@ -2047,7 +2088,7 @@ function comSeed(){
     {id:'c2',to:'all',txt:'Reunión de equipo el lunes '+nextMon(1).getDate()+' a las 16:00. Dura media hora.',d:dAdd(3),hm:540,sched:1,read:0,of:EMP.length}];
 }
 function denSeed(){const d=dAdd(-20),r=new Date(d);r.setMonth(r.getMonth()+3);X.den=[{id:'C-'+T0.getFullYear()+'-001',d,tipo:'Incumplimiento de descansos',an:1,st:'inv',ack:dAdd(-19),lim:r}]}
-function xSeed(){polSeed();reqSeed();gasSeed();agSeed();docSeed();selSeed();evSeed();comSeed();denSeed();
+function xSeed(){polSeed();reqSeed();gasSeed();docSeed();geoSeed();jusSeed();venSeed();agSeed();selSeed();evSeed();comSeed();denSeed();
   X.con={wa:1,ases:1,xls:1,cal:0,erp:0,tpv:0,mcp:0,term:0};
   EMP.forEach(e=>X.use[e.id]=e.id===PER?23:3+hash(e.id+'ia')%28);}
 
@@ -2058,7 +2099,7 @@ const xcard=(t,b,a,cl)=>'<div class="xc'+(cl?' '+cl:'')+'"><h3>'+t+'</h3>'+b+(a?
 const qbtn=(q,pri)=>'<button class="btn sm'+(pri?' pri':'')+'" data-a="qr" data-q="'+esc(q)+'">'+esc(q)+'</button>';
 const sw=(a,on,lbl,id)=>'<button type="button" class="xsw" role="switch" aria-checked="'+!!on+'" aria-label="'+esc(lbl)+'" data-a="'+a+'" data-id="'+id+'"></button>';
 const XV={portal:rPortal,solicitudes:rReq,gastos:rGas,agentes:rAg,informes:rInf,normas:rNor,equipo:rEq,seleccion:rSel,evaluaciones:rEv,comunicados:rCom,denuncias:rDen,conexiones:rCon,ajustes:rAju};
-function rX(){const v=app.dataset.view;if(XV[v])XV[v]();xBadges();rRole()}
+function rX(){const v=app.dataset.view;if(XV[v])XV[v]();if(v==='ausencias')rJus();xBadges();rRole()}
 function xBadges(){const n=pendN(),g=X.gas.filter(x=>x.st==='pend').length;$('#nb-solicitudes').textContent=n||'';$('#nb-gastos').textContent=X.role==='dir'&&g?g:''}
 function rRole(){app.dataset.role=X.role;const s=$('#role-s');if(s.value!==X.role)s.value=X.role;$('#role-d').textContent=roleTxt()}
 const stTxt={pend:['Pendiente',''],ok:['Aprobada','ok'],no:['Rechazada','ba']};
@@ -2083,6 +2124,7 @@ function rPortal(){
     xcard('Tu nómina',np?'<p class="v2">'+eur(np.neto)+'</p><p class="mu">netos de '+mlbl(d0)+(sent?(st.firma[PER]?' · recibí firmado':' · falta firmar el recibí'):'')+'</p>':'<p class="mu">Todavía no hay nóminas.</p>',(sent?'<button class="btn sm" data-a="recibo" data-id="'+PER+'">Ver nómina</button>'+(st.firma[PER]?'':qbtn('Firmar mi nómina',1)):'<button class="btn sm" data-a="reciboPrev">Ver nómina</button>'))+
     xcard('Documentos para firmar',docs.length?'<ul class="xl">'+docs.map(d=>'<li><span><b>'+esc(d.t)+'</b><span class="mu">Enviado el '+fdate(d.sent)+'</span></span><span class="acts"><button class="btn sm" data-a="docVer" data-id="'+d.id+'">Leer</button><button class="btn sm pri" data-a="docFirm" data-id="'+d.id+'">Firmar</button></span></li>').join('')+'</ul>':'<p class="mu">No tienes nada pendiente de firmar.</p>')+
     xcard('Tus solicitudes',mine.length?'<ul class="xl">'+mine.map(m=>'<li><span>'+esc(m[0])+'</span><span class="chip '+(stTxt[m[1]]||stTxt.pend)[1]+'">'+(stTxt[m[1]]||stTxt.pend)[0]+'</span></li>').join('')+'</ul>':'<p class="mu">No has pedido nada todavía.</p>',qbtn('Pedir un adelanto'))+
+    xcard('Tus formaciones y revisiones',(()=>{const V=X.ven.filter(v=>v.e===PER);return V.length?'<ul class="xl">'+V.map(v=>{const s=venSt(v);return'<li><span>'+esc(v.t.split(' (')[0])+'<span class="mu">'+fdate(v.d)+'</span></span><span class="chip '+s[1]+'">'+s[0]+'</span></li>'}).join('')+'</ul>':'<p class="mu">No tienes nada pendiente.</p>'})(),qbtn('Mandar un justificante'))+
     xcard('Tus gastos',G.length?'<ul class="xl">'+G.map(g=>'<li><span>'+esc(g.c)+'<span class="mu">'+fday(g.d)+'</span></span><span><b>'+eur(g.imp)+'</b> <span class="chip '+stTxt[g.st][1]+'">'+(g.st==='ok'?'En tu nómina':stTxt[g.st][0])+'</span></span></li>').join('')+'</ul>':'<p class="mu">No tienes gastos este mes.</p>',qbtn('Enviar un ticket'))+
   '</div><p class="note2">Desde el móvil lo hace todo por WhatsApp; este portal es para quien prefiere una pantalla. Datos de ejemplo.</p>';
 }
@@ -2092,14 +2134,15 @@ function rReq(){
   const L=reqList(),D=X.done.filter(d=>X.role==='dir'||(X.role==='enc'?d.e&&canSee(E(d.e)):d.e===PER));
   const tabs='<div class="xtabs" role="tablist">'+[['pend','Pendientes ('+L.length+')'],['hist','Resueltas ('+D.length+')']].map(([k,l])=>'<button type="button" role="tab" data-a="rqTab" data-v="'+k+'" aria-selected="'+(X.rqTab===k)+'">'+l+'</button>').join('')+'</div>';
   const body=X.rqTab==='hist'?(D.length?'<div class="pan"><ul class="xl">'+D.map(d=>{const e=d.e?E(d.e):null;return'<li><span><b>'+(e?esc(e.c):esc(st.empresa))+'</b> · '+esc((RQT[d.t]||['Permiso'])[0])+'<span class="mu">'+esc(d.txt)+' · '+fday(d.at)+'</span></span><span class="chip '+stTxt[d.st][1]+'">'+stTxt[d.st][0]+(d.by?' por '+d.by.toLowerCase():'')+'</span></li>'}).join('')+'</ul></div>':'<p class="empty">Todavía no hay solicitudes resueltas.</p>')
-    :(L.length?L.map(reqCard).join(''):'<p class="empty">No hay nada pendiente. Cuando alguien pida algo por WhatsApp, aparecerá aquí ya revisado por la IA.</p>');
+    :(L.length?((()=>{const B=X.role==='emp'?[]:bulkList();return B.length>=2?'<div class="pan" style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px;background:var(--vis);border:0"><span style="flex:1 1 280px">'+icoAI+' La IA da por buenas <b>'+nPl(B.length,'solicitud','solicitudes')+'</b>. '+(L.length>B.length?'Deja fuera lo que es mejor que mires tú'+(L.some(r=>r.t==='nom')?' (la pre-nómina)':'')+'.':'')+'</span><button class="btn pri" data-a="rqAll">Aprobar las '+B.length+' de una vez</button></div>':''})())+L.map(reqCard).join(''):'<p class="empty">No hay nada pendiente. Cuando alguien pida algo por WhatsApp, aparecerá aquí ya revisado por la IA.</p>');
   $('#xb-solicitudes').innerHTML=vhd('Solicitudes',X.role==='emp'?'Lo que has pedido y en qué punto está.':'Todo lo que pide tu equipo, en un sitio: vacaciones, cambios de turno, correcciones de fichaje, gastos y adelantos. La IA revisa cada solicitud antes de que la veas.')+tabs+body+
     (X.role==='dir'?'<p class="note2">Quién aprueba cada cosa lo decides en <button class="link" data-a="go" data-v="ajustes">Ajustes</button>. Dirección siempre puede aprobar directamente.</p>':'');
 }
+const escd=r=>{if(!X.esc||!r.at)return false;const ch=chainOf(r.t),ok=X.rqOk[r.id]||[];if(ch[0]!=='enc'||ok.includes('enc'))return false;const d0=new Date(r.at.getFullYear(),r.at.getMonth(),r.at.getDate());return(T0-d0)/36e5+(nm()-(r.hm||0))/60>=X.esc};
 function reqCard(r){
-  const e=r.e?E(r.e):null,ch=chainOf(r.t),ok=X.rqOk&&X.rqOk[r.id]||[],nx=ch.find(x=>!ok.includes(x));
-  const chain='<ul class="chain">'+ch.map(w=>'<li class="'+(ok.includes(w)?'ok':w===nx?'on':'')+'">'+(ok.includes(w)?'✓ ':'')+ROLEW[w]+'</li>').join('')+'</ul>';
-  const can=X.role==='dir'||(X.role==='enc'&&nx==='enc');
+  const e=r.e?E(r.e):null,ch=chainOf(r.t),ok=X.rqOk&&X.rqOk[r.id]||[],es=escd(r);let nx=ch.find(x=>!ok.includes(x));if(es)nx='dir';
+  const chain='<ul class="chain">'+(es?'<li class="no">Encargado · sin respuesta</li><li class="on">Dirección</li>':ch.map(w=>'<li class="'+(ok.includes(w)?'ok':w===nx?'on':'')+'">'+(ok.includes(w)?'✓ ':'')+ROLEW[w]+'</li>').join(''))+'</ul>'+(es?'<p class="mu" style="margin:-4px 0 10px">Ha pasado a dirección: el encargado no contestó en '+X.esc+' horas.</p>':'');
+  const can=X.role==='dir'||(X.role==='enc'&&(nx==='enc'||es));
   const acts=X.role==='emp'?'<span class="chip">Esperando a '+ROLEW[nx].toLowerCase()+'</span>':can?'<button class="btn sm pri" data-a="rqOk" data-id="'+r.id+'">Aprobar</button><button class="btn sm" data-a="rqNo" data-id="'+r.id+'">Rechazar</button>'+(r.t==='gas'?'<button class="btn sm" data-a="tkt" data-id="'+r.g.id+'">Ver ticket</button>':''):'<span class="chip">Aprobado por ti · falta '+ROLEW[nx].toLowerCase()+'</span>';
   return'<div class="req"><div class="ico">'+icoAI+'</div><div><p><span class="chip vi">'+(RQT[r.t]||[r.t])[0]+'</span> <b>'+(e?esc(e.c):esc(st.empresa))+'</b>'+(r.at?' · '+fday(r.at)+(r.hm!=null?', '+hm(Math.max(0,r.hm)):''):'')+'</p><p>'+esc(r.txt)+'</p><div class="ia">'+icoAI+'<span>'+r.ia+'</span></div>'+chain+'<div class="acts">'+acts+'</div></div></div>';
 }
@@ -2268,8 +2311,8 @@ function rAju(){
   $('#xb-ajustes').innerHTML=vhd('Ajustes','Quién ve qué, cómo se ficha, quién aprueba cada cosa y cómo se pagan las horas extra.')+
    '<div class="pan"><h2>Roles y permisos</h2><p class="sub">La IA respeta los mismos permisos: a cada uno solo le cuenta lo que puede ver.</p><div class="tw"><table class="perm"><thead><tr><th>Puede…</th><th>Dirección</th><th>Encargado</th><th>Empleado</th></tr></thead><tbody>'+P.map(r=>'<tr><td>'+esc(r[0])+'</td>'+r.slice(1).map(x=>'<td class="'+(x==='✓'?'y':x==='—'?'no':'')+'">'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><div class="row-b" style="margin:12px 0 0"><button class="btn" data-a="role" data-v="enc">Ver la demo como encargado</button><button class="btn" data-a="role" data-v="emp">Ver la demo como empleada</button></div></div>'+
    '<div class="xg2 mt18"><div class="pan"><h2>Reglas de horario</h2><form class="xform"><label>Margen al fichar<select id="tol-s">'+[5,10,15,20].map(t=>'<option value="'+t+'"'+(t===TOL?' selected':'')+'>'+t+' minutos</option>').join('')+'</select></label><label>Las horas extra se…<select id="comp-s">'+[['pago','Pagan en la nómina (a 1,25 la hora)'],['desc','Compensan con descanso'],['mix','Mitad y mitad']].map(o=>'<option value="'+o[0]+'"'+(o[0]===X.comp?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label></form><ul class="xl mt12"><li><span>Franja nocturna</span><b>22:00 a 06:00 · '+eur(SX.noct).replace(',00','')+'/h</b></li><li><span>Plus de festivo</span><b>'+eur(SX.fest)+'/h</b></li><li><span>Descanso entre jornadas</span><b>12 horas</b></li><li><span>Límite de horas extra</span><b>80 h al año</b></li></ul><p class="note2">Cambia el margen o cómo se pagan las extras y mira cómo cambian Hoy, Fichajes y Nóminas.</p></div>'+
-   '<div class="pan"><h2>Quién aprueba cada cosa</h2><form class="xform">'+[['vac','Vacaciones'],['swap','Cambios de turno'],['corr','Correcciones de fichaje'],['gas','Gastos'],['adv','Adelantos de nómina']].map(([k,l])=>'<label>'+l+'<select data-flow="'+k+'">'+FLOWS.map(f=>'<option value="'+f[0]+'"'+(X.flow[k]===f[0]?' selected':'')+'>'+f[1]+'</option>').join('')+'</select></label>').join('')+'</form></div></div>'+
-   '<div class="xg2 mt18"><div class="pan"><h2>Cómo se ficha</h2><ul class="xl">'+FMS.map(f=>'<li><span>'+f[1]+'</span>'+sw('fm',X.fm[f[0]],f[1],f[0])+'</li>').join('')+'</ul><p class="note2">Ahora fichan así: '+Object.keys(M).map(k=>esc(k)+' ('+M[k]+')').join(', ')+'. Zonas de fichaje: '+[...new Set(EMP.map(e=>e.loc))].map(esc).join(', ')+', con un radio de 150 m.</p></div>'+
+   '<div class="pan"><h2>Quién aprueba cada cosa</h2><form class="xform">'+[['vac','Vacaciones'],['swap','Cambios de turno'],['corr','Correcciones de fichaje'],['gas','Gastos'],['adv','Adelantos de nómina'],['jus','Justificantes']].map(([k,l])=>'<label>'+l+'<select data-flow="'+k+'">'+FLOWS.map(f=>'<option value="'+f[0]+'"'+(X.flow[k]===f[0]?' selected':'')+'>'+f[1]+'</option>').join('')+'</select></label>').join('')+'<label>Si el encargado no contesta<select id="esc-s">'+[[24,'En 24 horas pasa a dirección'],[48,'En 48 horas pasa a dirección'],[0,'Espera al encargado']].map(o=>'<option value="'+o[0]+'"'+(X.esc===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label></form></div></div>'+
+   '<div class="xg2 mt18"><div class="pan"><h2>Cómo se ficha</h2><ul class="xl"><li><span><b>Solo en el centro de trabajo</b><span class="mu">Fuera de la zona no deja fichar. Quien trabaja en ruta o en clientes ficha donde está y queda el sitio, sin seguirle durante el día.</span></span>'+sw('geoOn',X.geo.on,'Solo en el centro de trabajo','geo')+'</li><li><span>Radio de la zona</span><select id="geo-r" class="sel">'+[100,150,300,500].map(r=>'<option value="'+r+'"'+(r===X.geo.r?' selected':'')+'>'+r+' m</option>').join('')+'</select></li></ul><div class="row-b" style="margin:10px 0 14px"><button class="btn sm" data-a="geoTest">Probar: '+esc(E(PER).s)+' ficha desde casa</button></div><ul class="xl">'+FMS.map(f=>'<li><span>'+f[1]+(f[0]==='face'||f[0]==='hue'?'<span class="mu">Datos biométricos: solo con base legal o consentimiento explícito, alternativa sin coste y evaluación de impacto (guía de la AEPD de diciembre de 2026).</span>':'')+'</span>'+sw('fm',X.fm[f[0]],f[1],f[0])+'</li>').join('')+'</ul><p class="note2">Ahora fichan así: '+Object.keys(M).map(k=>esc(k)+' ('+M[k]+')').join(', ')+'. Zonas de fichaje: '+[...new Set(EMP.map(e=>e.loc))].map(esc).join(', ')+', con un radio de 150 m.</p></div>'+
    '<div class="pan"><h2>Acceso a la IA</h2><p class="sub">Quién puede preguntar al asistente y cuánto lo usa.</p><ul class="xl">'+EMP.map(e=>'<li><span>'+esc(e.n)+'<span class="mu">'+nPl(X.aiOff[e.id]?0:X.use[e.id],'consulta','consultas')+' este mes</span></span>'+sw('aiAcc',!X.aiOff[e.id],'Acceso a la IA de '+e.c,e.id)+'</li>').join('')+'</ul></div></div>';
 }
 
@@ -2279,7 +2322,9 @@ const XDL=()=>!!DLS||(typeof WEBDL!=='undefined');
 function advOpts(){const mx=adelMax(E(PER));return[50,100,150,200,300].filter(x=>x<=mx).slice(-3).map(x=>x+' €')}
 function chips(){
   const F=st.phFlow;
-  if(F==='more')return['Enviar un ticket','Pedir un adelanto','Mis documentos','Una duda sobre normas','Volver'];
+  if(F==='more')return['Enviar un ticket','Mandar un justificante','Pedir un adelanto','Mis documentos','Una duda sobre normas','Volver'];
+  if(F==='jus')return['Cita médica','Otro permiso','Cancelar'];
+  if(F==='jusPh')return['Foto del justificante (ejemplo)','Cancelar'];
   if(F==='tkt')return['Foto del ticket (ejemplo)','Cancelar'];
   if(F==='tktWhy')return['Visita a un cliente','Compra para el trabajo','Cancelar'];
   if(F==='adv')return advOpts().concat(['Cancelar']);
@@ -2289,12 +2334,15 @@ function chips(){
 function docsMsg(){const D=X.docs.filter(d=>d.to.includes(PER)&&!d.firm[PER]);if(!D.length)return'No tienes documentos pendientes de firmar. Los que ya firmaste están en tu expediente.';return(D.length===1?'Tienes 1 documento para firmar: ':'Tienes '+D.length+' documentos para firmar: ')+D.map(d=>'«'+esc(d.t)+'» <button class="btn sm" data-a="docVer" data-id="'+d.id+'">Leer</button> <button class="btn sm pri" data-a="docFirm" data-id="'+d.id+'">Firmar</button>').join('<br>')}
 function bot(q){
   const s=norm(q),e=E(PER),F=st.phFlow;
-  if(F==='more'){st.phFlow=null;if(/ticket/.test(s))return bot('enviar un ticket');if(/adelanto/.test(s))return bot('pedir un adelanto');if(/document/.test(s))return docsMsg();if(/(duda|norma)/.test(s)){st.phFlow='norm';return'Pregúntame lo que quieras de las normas de la empresa: vacaciones, permisos, teletrabajo, horas extra, gastos… Te contesto con la norma que lo dice.'}return'Vale. ¿Qué necesitas?'}
+  if(F==='more'){st.phFlow=null;if(/justificante/.test(s))return bot('mandar un justificante');if(/ticket/.test(s))return bot('enviar un ticket');if(/adelanto/.test(s))return bot('pedir un adelanto');if(/document/.test(s))return docsMsg();if(/(duda|norma)/.test(s)){st.phFlow='norm';return'Pregúntame lo que quieras de las normas de la empresa: vacaciones, permisos, teletrabajo, horas extra, gastos… Te contesto con la norma que lo dice.'}return'Vale. ¿Qué necesitas?'}
   if(F==='norm'){st.phFlow=null;if(/(volver|cancel)/.test(s))return'Vale.';const id=polIntent(s);return id?polAnswer(id,e):'No encuentro ninguna norma sobre eso. Te paso con tu encargado: le he dejado tu pregunta.'}
+  if(F==='jus'){if(/cancel/.test(s)){st.phFlow=null;return'Vale.'}X.jusK=/(cita|medic)/.test(s)?'cita médica':'permiso';st.phFlow='jusPh';return'Mándame una foto del justificante. Solo compruebo la fecha y el sello: el diagnóstico no lo leo ni lo guardo.'}
+  if(F==='jusPh'){st.phFlow=null;if(/cancel/.test(s))return'Vale, no envío nada.';const j={id:uid('j'),e:PER,t:'perm',lbl:X.jusK==='cita médica'?'Cita médica':'Permiso',doc:'Justificante de '+X.jusK,d0:T0,d1:T0,st:'rev',via:'WhatsApp',at:T0,hm:nm()};X.jus.unshift(j);setTimeout(()=>toast('Nuevo justificante de '+e.c+' para revisar'),300);return'Recibido: <b>justificante de '+X.jusK+'</b> de hoy. Lo he guardado en tu expediente y se lo paso a tu encargado.'}
   if(F==='tkt'){if(/cancel/.test(s)){st.phFlow=null;return'Vale, no envío nada.'}st.phFlow='tktWhy';return'He leído el ticket: <b>Parking Centro</b>, '+eur(4.8)+', hoy. ¿Para qué fue?'}
   if(F==='tktWhy'){st.phFlow=null;if(/cancel/.test(s))return'Vale, no lo envío.';const g={id:uid('g'),c:'Aparcamiento ('+(/cliente/.test(s)?'visita a un cliente':'compra para el trabajo')+')',com:'Parking Centro',e:PER,imp:4.8,d:T0,st:'pend',hm:nm()};X.gas.unshift(g);setTimeout(()=>toast('Nuevo ticket de '+e.c+' para aprobar'),300);return'Enviado a aprobar: <b>'+eur(4.8)+'</b>. Cumple la norma de gastos. Cuando lo aprueben, va en tu nómina de '+mlbl(T0)+'.'}
   if(F==='adv'){st.phFlow=null;const m=/(\d+)/.exec(q);if(!m||/cancel/.test(s))return'Vale, lo dejamos.';const amt=+m[1];X.req.push({id:uid('a'),t:'adv',e:PER,amt,at:T0,hm:nm(),ok:[]});setTimeout(()=>toast('Nueva solicitud de adelanto de '+e.c),300);return'Solicitud enviada: adelanto de <b>'+eur0(amt)+'</b>. Te aviso en cuanto la aprueben; se descuenta en tu nómina de '+mlbl(T0)+'.'}
   if(!F&&/^mas\b/.test(s)){st.phFlow='more';return'¿Qué necesitas?'}
+  if(!F&&/(justificante|parte de baja)/.test(s)&&/(mand|envi|tengo|subir|adjunt)/.test(s)){st.phFlow='jus';return'¿De qué es el justificante?'}
   if(!F&&/(enviar|mandar|subir|tengo|envio|mando) (un |el )?ticket/.test(s)){st.phFlow='tkt';return'Mándame la foto del ticket y yo leo el importe, la fecha y el comercio.'}
   if(!F&&/(adelanto|anticipo)/.test(s)&&/(pedir|quiero|necesito|puedo)/.test(s)&&!/(cuanto|como funciona|norma)/.test(s)){if(X.req.some(r=>r.e===PER&&r.t==='adv'&&!r.st))return'Ya tienes un adelanto pendiente de aprobar. Te aviso en cuanto lo revisen.';const mx=adelMax(e);if(mx<50)return'Este mes todavía llevas poco trabajado: podrás pedir un adelanto dentro de unos días.';st.phFlow='adv';return'Este mes puedes pedir hasta <b>'+eur0(mx)+'</b> (la mitad de lo que llevas trabajado). ¿Cuánto quieres?'}
   if(!F&&/document/.test(s))return docsMsg();
@@ -2352,8 +2400,136 @@ function aiData(){const d=aiData0();
   d.reglas_de_horario={margen_al_fichar:TOL+' minutos',horas_extra:{pago:'se pagan a 1,25',desc:'se compensan con descanso',mix:'mitad pago, mitad descanso'}[X.comp]};
   return d}
 
+
+// =====================================================================================
+// Lo que se toma de Bizneo: tablet de fichaje sin internet, fichar solo en el centro,
+// horas por cliente o servicio, justificantes, aprobar en bloque, escalado y vencimientos.
+// =====================================================================================
+Object.assign(X,{kov:{},kNet:1,kQ:[],kSel:null,kPin:'',kOk:0,kErr:'',kMsg:null,kCen:null,kLog:[],geo:{on:1,r:150},geoLog:[],esc:24,jus:[],ven:[],venF:'all',hm:0,pr:{}});
+X.flow.jus='enc';RQT.jus=['Justificante','Encargado'];
+// fichajes hechos en la tablet (o corregidos desde ella): se aplican al registro de hoy
+function kov(c){const o=X.kov[c.e.id];if(!o)return c;Object.assign(c,o);if(o.tin!=null)c.late=c.tin-c.pl.sh.s>TOL?c.tin-c.pl.sh.s:0;return c}
+const vhOf=e=>(e.base*14+e.plus*12)/(1760*e.jp);
+
+// ----- tablet de fichaje -----
+const KPIN='1234',KM='Tablet del local';
+const kLocOf=e=>{const r=todayRec(e);return(r&&!r.abs&&r.loc)||e.loc};
+function kCentros(){return[...new Set(VIS().map(kLocOf).filter(Boolean))]}
+const kPeople=c=>VIS().filter(e=>kLocOf(e)===c);
+function kState(e){const r=todayRec(e);if(!r)return{st:'libra',lbl:'Hoy libra',acts:[]};if(r.abs)return{st:'abs',lbl:ABN[r.abs]||'Ausente',acts:[]};
+  const o={tin:r.tin,ps:r.ps,pe:r.pe,tout:r.tout};X.kQ.filter(q=>q.id===e.id).forEach(q=>{o[q.f]=q.t;if(q.f==='tout'&&o.ps!=null&&o.pe==null)o.pe=q.t});
+  if(o.tin==null)return{st:'out',lbl:'Sin fichar',acts:['Entrada'],r};
+  if(o.tout!=null)return{st:'fin',lbl:'Ha salido a las '+tm(o.tout),acts:[],r};
+  if(o.ps!=null&&o.pe==null)return{st:'pau',lbl:'En pausa',acts:['Fin de pausa','Salida'],r};
+  return{st:'in',lbl:'Trabajando desde '+tm(o.tin),acts:o.ps==null?['Pausa','Salida']:['Salida'],r}}
+const KF={'Entrada':'tin','Pausa':'ps','Fin de pausa':'pe','Salida':'tout'};
+function kApply(id,f,t){const e=E(id);
+  if(id===PER){const p=st.per;p[f]=t;if(f==='tout'&&p.ps!=null&&p.pe==null)p.pe=t;X.kov[PER]={m:KM}}
+  else{const o=X.kov[id]=Object.assign(X.kov[id]||{},{m:KM});o[f]=t;if(f==='tin'){o.ps=o.pe=o.tout=null}if(f==='tout'){const r=todayRec(e);if(r&&r.ps!=null&&r.pe==null)o.pe=t}}
+  X.kLog.unshift({t,e:id,f})}
+
+// ----- fichar solo en el centro de trabajo -----
+const MOVIL=/(ruta|cliente|polígono)/i;
+function geoSeed(){X.geoLog=[];const e=EMP.find(x=>{if(x.id===PER||x.id==='javier'||MOVIL.test(x.loc))return false;const r=todayRec(x);return r&&!r.abs&&r.tin!=null&&r.tin-r.pl.sh.s<=TOL&&r.tin>=60});
+  if(e){const r=todayRec(e);X.geoLog.push({e:e.id,t:r.tin-14,km:'3,1 km',loc:r.loc,tin:r.tin})}}
+
+// ----- justificantes -----
+function jusSeed(){X.jus=[];const seen={};Object.keys(ABS).sort().forEach(k=>{const[id,d]=k.split('|'),a=ABS[k];if(a.t==='vac'||d>TK)return;const key=id+'|'+a.t,prev=seen[key];const dd=new Date(d+'T12:00');
+    if(prev&&(dd-prev.d1)/864e5<=1.5){prev.d1=dd;return}const j={id:uid('j'),e:id,t:a.t,lbl:a.lbl,d0:dd,d1:dd,st:'ok',via:'WhatsApp',at:dd};seen[key]=j;X.jus.push(j)});
+  X.jus.forEach(j=>{j.doc=j.t==='baja'?'Parte de baja':'Justificante del permiso';if(j.e==='lucia'&&j.t==='perm')j.st='falta'});
+  X.jus.sort((a,b)=>b.d0-a.d0)}
+const jusDoc=j=>j.doc||'Justificante';
+
+// ----- vencimientos: periodo de prueba, contratos, reconocimientos médicos y formación -----
+const FORMS={dis:[['Prevención de riesgos del puesto','',36],['Carretilla elevadora','almacen',60]],hos:[['Prevención de riesgos del puesto','',36],['Higiene alimentaria (manipulador de alimentos)','',48]],com:[['Prevención de riesgos del puesto','',36],['Atención al cliente y cobro','',48]],res:[['Prevención de riesgos del puesto','',36],['Movilización segura de residentes','auxiliar',24],['Primeros auxilios','',24]],lim:[['Prevención de riesgos del puesto','',36],['Productos químicos y fichas de seguridad','',24]],gym:[['Prevención de riesgos del puesto','',36],['Primeros auxilios y desfibrilador','monitor',24]],vig:[['Formación de actualización del vigilante','',12],['Prevención de riesgos del puesto','',36]],cus:[['Prevención de riesgos del puesto','',36]]};
+const addM=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x};
+function venSeed(){const V=[];
+  V.push({id:uid('v'),k:'con',n:X.onb.n,t:'Fin del periodo de prueba (2 meses, según su contrato)',d:addM(X.onb.start,2)});
+  EMP.filter(e=>e.temp).forEach(e=>{let d=new Date(2027,4,31);if(d<T0)d=addM(T0,5);V.push({id:uid('v'),k:'con',e:e.id,t:'Fin del contrato temporal (prorrogado hasta el máximo del convenio)',d})});
+  EMP.forEach(e=>{const h=hash(e.id+'med');let d=dAdd(35+h%300);if(e.id===PER)d=dAdd(18);if(e.id==='antonio')d=dAdd(9);if(e.id==='lucia')d=dAdd(-5);V.push({id:uid('v'),k:'med',e:e.id,t:'Reconocimiento médico anual (voluntario)',d})});
+  (FORMS[SECTOR]||FORMS.cus).forEach((f,fi)=>EMP.filter(e=>!f[1]||e.tag===f[1]).forEach(e=>{const h=hash(e.id+f[0]);let d=dAdd(25+h%(f[2]*30-40));if(fi===0&&e.id==='mjose')d=dAdd(-3);if(fi===(FORMS[SECTOR]||[]).length-1&&e.id==='javier'&&(!f[1]||e.tag===f[1]))d=dAdd(12);V.push({id:uid('v'),k:'for',e:e.id,t:f[0],d,cada:f[2]})}));
+  X.ven=V.sort((a,b)=>a.d-b.d)}
+const venDays=v=>Math.round((v.d-T0)/864e5);
+const venSt=v=>v.done?['Hecho','ok']:v.av?['Avisado por WhatsApp','vi']:venDays(v)<0?['Vencido hace '+nDias(-venDays(v)),'ba']:venDays(v)<=30?['En '+nDias(venDays(v)),'wa']:['Al día','ok'];
+const venWho=v=>v.e?E(v.e):null;
+const venSoon=()=>X.ven.filter(v=>!v.done&&venDays(v)<=30&&(!v.e||canSee(E(v.e))));
+
+// ----- avisos extra en Hoy -----
+function xAlerts(A){
+  const nx=reqList().filter(r=>!r.live).length;if(nx)A.push({c:'',t:'Tienes '+nPl(nx,'solicitud más','solicitudes más')+' esperando (gastos, adelantos, justificantes o permisos). La IA ya las ha revisado.',a:[['Ver solicitudes','goReq','pri']]});
+  X.geoLog.forEach(g=>{const e=E(g.e);if(!canSee(e))return;A.push({c:'wa',t:'<b>'+esc(e.c)+'</b> intentó fichar la entrada a las '+tm(g.t)+' a '+g.km+' de su centro ('+esc(g.loc)+'). Como solo se puede fichar en el centro, no se registró'+(g.tin!=null?': fichó al llegar, a las '+tm(g.tin)+'.':'. Tiene que fichar al llegar.'),a:[['Ver la zona de fichaje','goAju']]})});
+  const S=venSoon();if(S.length)A.push({c:'',t:nPl(S.length,'vencimiento','vencimientos')+' en los próximos 30 días: '+S.slice(0,3).map(v=>esc((venWho(v)||{c:v.n}).c||v.n)+' ('+esc(v.t.split(' (')[0].toLowerCase())+')').join(', ')+(S.length>3?'…':'')+'.',a:[['Ver vencimientos','goVen']]});
+}
+
+
+// ---------- pantallas: tablet de fichaje, horas por cliente, vencimientos y justificantes ----------
+Object.assign(VROLE,{kiosko:'dir enc',horas:'dir enc',vencimientos:'dir enc'});
+Object.assign(XV,{kiosko:rKiosko,horas:rHoras,vencimientos:rVen});
+const FACT=['lim','vig'].includes(SECTOR);
+(b=>{if(b)b.lastChild.textContent=FACT?'Horas por cliente':'Horas por servicio'})(document.querySelector('.nav [data-v=horas]'));
+
+// ----- tablet de fichaje -----
+function kPanel(e){
+  if(X.kMsg)return'<div class="tok">✓</div><p class="tbig">'+X.kMsg.h+'</p><p class="mu">'+X.kMsg.s+'</p>';
+  if(!e)return'<p class="tbig">Toca tu nombre para fichar</p><p class="mu">o</p><button class="btn" data-a="kCard">Acercar mi tarjeta (ejemplo)</button><p class="mu" style="margin-top:6px">PIN de prueba de la demo: 1234</p>';
+  const s=kState(e);
+  if(!X.kOk)return'<p class="tbig">Hola, '+esc(e.s)+'</p><p class="mu">Escribe tu PIN</p><div class="pin" aria-label="PIN">'+[0,1,2,3].map(i=>'<span class="'+(i<X.kPin.length?'f':'')+'"></span>').join('')+'</div>'+(X.kErr?'<p class="kerr">'+X.kErr+'</p>':'')+'<div class="kp">'+['1','2','3','4','5','6','7','8','9','←','0','✕'].map(k=>'<button type="button" data-a="kKey" data-k="'+k+'" aria-label="'+(k==='←'?'Borrar':k==='✕'?'No soy yo':k)+'">'+k+'</button>').join('')+'</div>';
+  return'<p class="tbig">Hola, '+esc(e.s)+'</p><p class="mu">'+esc(s.lbl)+(s.r&&s.r.pl?' · turno '+esc(shTxt(s.r.pl)):'')+'</p>'+(s.acts.length?'<div class="tacts">'+s.acts.map((a,i)=>'<button class="btn'+(i?'':' pri')+'" data-a="kAct" data-v="'+a+'">'+a+'</button>').join('')+'</div>':'<p>'+(s.st==='libra'?'Hoy no tienes turno.':s.st==='abs'?'Hoy no tienes que fichar.':'Ya has terminado por hoy. ¡Hasta mañana!')+'</p>')+'<button class="link" data-a="kBack">No soy yo</button>';
+}
+function rKiosko(){
+  const C=kCentros();if(!X.kCen||!C.includes(X.kCen))X.kCen=C.slice().sort((a,b)=>kPeople(b).length-kPeople(a).length)[0];
+  const P=kPeople(X.kCen),sel=X.kSel&&E(X.kSel),L=X.kLog.filter(l=>canSee(E(l.e)));
+  $('#xb-kiosko').innerHTML=vhd('Tablet de fichaje','Una tablet en la entrada del local: cada uno toca su nombre y pone su PIN, o acerca su tarjeta. Si se va internet, sigue fichando y lo manda todo al volver.','<div class="xrow"><label class="mu">Centro <select id="k-cen" class="sel">'+C.map(c=>'<option'+(c===X.kCen?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label><label class="xswl">'+sw('kNet',!X.kNet,'Simular que se va internet','net')+'Simular que se va internet</label></div>')+
+   '<div class="tab"><div class="tscr"><div class="tbar"><b>'+esc(st.empresa)+'</b><span class="mu">'+esc(X.kCen||'')+'</span><span class="tclk">'+hm(nm())+'</span><span class="net '+(X.kNet?'on':'off')+'">'+(X.kNet?'En línea':'Sin conexión · '+nPl(X.kQ.length,'fichaje guardado','fichajes guardados'))+'</span></div>'+
+   '<div class="tbody"><div class="tppl">'+(P.length?P.map(e=>{const s=kState(e);return'<button type="button" class="tp'+(X.kSel===e.id?' sel':'')+'" data-a="kSel" data-id="'+e.id+'"><span class="av2">'+ini(e.n)+'</span><b>'+esc(e.c)+'</b><small class="ks '+s.st+'">'+esc(s.lbl)+'</small></button>'}).join(''):'<p class="mu">Nadie de tu equipo trabaja hoy en este centro.</p>')+'</div><div class="tpan">'+kPanel(sel)+'</div></div></div></div>'+
+   '<div class="xg mt18">'+xcard('Sin internet, sigue fichando','<p>La tablet guarda cada fichaje con su hora real y lo manda en cuanto vuelve la conexión. El registro de jornada no pierde nada.</p>'+(X.kQ.length?'<p><b>'+nPl(X.kQ.length,'fichaje espera','fichajes esperan')+'</b> a que vuelva internet.</p>':''),X.kNet?'':'<button class="btn sm pri" data-a="kNet">Volver a conectar</button>')+
+   xcard('PIN o tarjeta, sin huella ni cara','<p>Fichar con la huella o la cara usa datos biométricos: la AEPD exige base legal o consentimiento explícito, una alternativa sin coste y una evaluación de impacto antes de empezar. Con PIN o tarjeta no hace falta nada de eso.</p>')+
+   xcard('Fichajes de hoy desde la tablet',L.length?'<ul class="log">'+L.slice(0,6).map(l=>'<li><time>'+tm(l.t)+'</time><div><b>'+esc(E(l.e).c)+'</b>'+{tin:'Entrada',ps:'Inicio de pausa',pe:'Fin de pausa',tout:'Salida'}[l.f]+'</div></li>').join('')+'</ul>':'<p class="mu">Todavía nadie ha fichado aquí hoy. Toca un nombre y prueba.</p>')+'</div>';
+}
+
+// ----- horas por cliente o por servicio -----
+const CLI={vig:{'Centro comercial':'Centro comercial (cliente)','Fábrica':'Fábrica (cliente)','Oficinas':'Oficinas (cliente)','Polígono':'Rondas del polígono (cliente)'},lim:{'Oficinas del cliente':'Oficinas (cliente)','Centro de salud':'Centro de salud (cliente)'}};
+const PRH={lim:17,vig:21};
+function horasData(){const d=new Date(T0.getFullYear(),T0.getMonth()-X.hm,1),R=monthRecs(d.getFullYear(),d.getMonth()).filter(r=>canSee(r.e)&&!r.abs&&r.tin!=null),G={};
+  R.forEach(r=>{const k=r.loc||r.e.loc,w=r.live?workedNow(r):(r.worked||0),g=G[k]=G[k]||{k,lbl:(CLI[SECTOR]||{})[k]||k,min:0,cost:0,ppl:new Set(),n:0};g.min+=w;g.cost+=w/60*vhOf(r.e)*1.32;g.ppl.add(r.e.id);g.n++});
+  return{d,L:Object.values(G).sort((a,b)=>b.min-a.min)}}
+const prOf=k=>X.pr[k]!=null?X.pr[k]:(PRH[SECTOR]||0);
+function rHoras(){
+  const{d,L}=horasData(),money=X.role==='dir',tot=sum(L,g=>g.min),tc=sum(L,g=>g.cost),tf=sum(L,g=>g.min/60*prOf(g.k)),mx=Math.max(1,...L.map(g=>g.min));
+  const F=[['Horas trabajadas',hdec(tot),cap(mlbl(d))+(X.hm?'':' hasta hoy')],[FACT?'Clientes':'Centros y servicios',String(L.length),'con horas este mes']].concat(money?[['Coste de esas horas',eur0(tc),'aproximado, con Seguridad Social']].concat(FACT?[['A facturar',eur0(tf),'margen '+(tf?Math.round((tf-tc)/tf*100):0)+' %']]:[]):[]);
+  $('#xb-horas').innerHTML=vhd(FACT?'Horas por cliente':'Horas por servicio',FACT?'Cada fichaje lleva el sitio donde se trabajó, así que la IA sabe cuántas horas has hecho en cada cliente: lo que te cuestan y lo que tienes que facturarle.':'Cada fichaje lleva el sitio y el servicio, así que ves cuántas horas y cuánto dinero se va en cada parte del negocio.','<select id="h-mes" class="sel" aria-label="Mes">'+[0,1].map(i=>{const m=new Date(T0.getFullYear(),T0.getMonth()-i,1);return'<option value="'+i+'"'+(i===X.hm?' selected':'')+'>'+cap(mlbl(m))+' '+m.getFullYear()+'</option>'}).join('')+'</select>')+
+   '<div class="figs">'+F.map(f=>'<div><div class="k">'+f[0]+'</div><div class="v">'+f[1]+'</div><div class="d">'+f[2]+'</div></div>').join('')+'</div>'+
+   '<div class="tw"><table class="stack wrapt"><thead><tr><th>'+(FACT?'Cliente':'Centro o servicio')+'</th><th class="n">Personas</th><th class="n">Horas</th>'+(money?'<th class="n">Coste</th>'+(FACT?'<th class="n">Precio por hora</th><th class="n">A facturar</th><th class="n">Margen</th><th></th>':''):'')+'</tr></thead><tbody>'+L.map(g=>{const f=g.min/60*prOf(g.k);return'<tr><td data-l="'+(FACT?'Cliente':'Servicio')+'"><b>'+esc(g.lbl)+'</b><span class="hb"><i style="width:'+(g.min/mx*100)+'%"></i></span></td><td class="n" data-l="Personas">'+g.ppl.size+'</td><td class="n" data-l="Horas">'+hdec(g.min)+'</td>'+(money?'<td class="n" data-l="Coste">'+eur0(g.cost)+'</td>'+(FACT?'<td class="n" data-l="Precio por hora"><input class="pr" type="number" min="0" step="0.5" value="'+prOf(g.k)+'" data-pr="'+esc(g.k)+'" aria-label="Precio por hora de '+esc(g.lbl)+'"> €</td><td class="n" data-l="A facturar"><b>'+eur0(f)+'</b></td><td class="n" data-l="Margen">'+(f?Math.round((f-g.cost)/f*100):0)+' %</td><td><button class="btn sm" data-a="hFac" data-k="'+esc(g.k)+'" aria-label="Borrador de factura de '+esc(g.lbl)+'">Factura</button></td>':''):'')+'</tr>'}).join('')+'</tbody></table></div>'+
+   '<div class="row-b" style="margin:14px 0 0"><button class="btn" data-a="hXls">'+(XDL()?'Descargar':'Copiar')+' las horas (Excel)</button></div>'+
+   '<p class="note2">'+(FACT?'Precios por hora de ejemplo: pon los tuyos y la IA recalcula. ':'')+'El coste es aproximado: sueldo de cada persona más la Seguridad Social de empresa. Quien trabaja en ruta o en casa de clientes ficha donde está y queda el sitio, sin seguirle durante el día. Datos de ejemplo.</p>';
+}
+function horasCsv(){const{d,L}=horasData();return[(FACT?'Horas por cliente':'Horas por servicio')+' · '+mlbl(d)+' '+d.getFullYear()+' · '+st.empresa,(FACT?'Cliente':'Servicio')+';Personas;Horas'+(X.role==='dir'?';Coste aproximado'+(FACT?';Precio por hora;A facturar':''):'')].concat(L.map(g=>[g.lbl,g.ppl.size,hdec(g.min)].concat(X.role==='dir'?[eur(g.cost)].concat(FACT?[eur(prOf(g.k)),eur(g.min/60*prOf(g.k))]:[]):[]).join(';'))).join('\n')}
+function facModal(k){const{d,L}=horasData(),g=L.find(x=>x.k===k);if(!g)return;const h=g.min/60,p=prOf(k),b=r2(h*p),iva=r2(b*.21);
+  openModal('<h2>Borrador de factura</h2><p class="mu">Para '+esc(g.lbl)+' · '+mlbl(d)+' de '+d.getFullYear()+'. Lo prepara la IA con los fichajes; revísalo y pásalo a tu programa de facturación.</p><div class="prev mt12"><h1>'+esc(st.empresa)+'</h1><p style="color:#625d79;margin:0 0 14px">Cliente: '+esc(g.lbl)+' · Borrador sin número</p><table><thead><tr><th>Concepto</th><th class="n">Horas</th><th class="n">Precio</th><th class="n">Importe</th></tr></thead><tbody><tr><td>Servicio de '+(SECTOR==='vig'?'vigilancia':'limpieza')+' en '+esc(g.lbl.replace(' (cliente)',''))+', '+mlbl(d)+(X.hm?'':' (hasta hoy)')+'</td><td class="n">'+String(Math.round(h*10)/10).replace('.',',')+'</td><td class="n">'+eur(p)+'</td><td class="n">'+eur(b)+'</td></tr></tbody></table><p style="text-align:right;margin:12px 0 0">Base imponible: <b>'+eur(b)+'</b><br>IVA (21 %): '+eur(iva)+'<br><b style="font-size:18px">Total: '+eur(b+iva)+'</b></p></div><p class="note2">Borrador de ejemplo: no es una factura. El tipo de IVA y los datos fiscales los pone tu programa de facturación.</p>')}
+
+// ----- formación y vencimientos -----
+const VENK=[['all','Todo'],['con','Periodo de prueba y contratos'],['med','Reconocimientos médicos'],['for','Formación']];
+function rVen(){
+  const V0=X.ven.filter(v=>(!v.e||canSee(E(v.e)))&&(X.venF==='all'||v.k===X.venF)),V=X.venAll?V0:V0.filter(v=>venDays(v)<=90||v.av||v.done),A=X.ven.filter(v=>!v.e||canSee(E(v.e)));
+  const soon=A.filter(v=>!v.done&&venDays(v)>=0&&venDays(v)<=30).length,late=A.filter(v=>!v.done&&venDays(v)<0).length;
+  $('#xb-vencimientos').innerHTML=vhd('Formación y vencimientos','Periodos de prueba, contratos, reconocimientos médicos y formaciones que caducan. La IA avisa 30 días antes, a ti y a la persona.')+
+   '<div class="figs"><div><div class="k">Vencen en 30 días</div><div class="v">'+soon+'</div><div class="d">la IA ya ha avisado</div></div><div><div class="k">Vencidos</div><div class="v">'+late+'</div><div class="d">hay que ponerse al día</div></div><div><div class="k">Al día</div><div class="v">'+(A.length-soon-late)+'</div><div class="d">de '+A.length+' en total</div></div></div>'+'<p class="sub" style="margin:-6px 0 12px">'+(X.venAll?'Todo lo que hay anotado.':'Lo de los próximos 90 días.')+'</p>'+
+   '<div class="xrow" style="margin-bottom:12px">'+VENK.map(k=>'<button type="button" class="sug" data-a="venF" data-v="'+k[0]+'" aria-pressed="'+(X.venF===k[0])+'">'+k[1]+'</button>').join('')+'</div>'+
+   '<div class="tw"><table class="stack wrapt"><thead><tr><th>Persona</th><th>Qué</th><th>Fecha</th><th>Estado</th><th></th></tr></thead><tbody>'+V.slice(0,60).map(v=>{const e=venWho(v),s=venSt(v),due=!v.done&&venDays(v)<=30;return'<tr><td data-l="Persona"><b>'+esc(e?e.c:v.n)+'</b></td><td data-l="Qué">'+esc(v.t)+(v.cada?'<span class="mu" style="display:block">La empresa la renueva cada '+(v.cada%12?v.cada+' meses':nPl(v.cada/12,'año','años'))+'</span>':'')+'</td><td data-l="Fecha">'+fdate(v.d)+'</td><td data-l="Estado"><span class="chip '+s[1]+'">'+s[0]+'</span></td><td class="n">'+(due?'<span class="acts" style="justify-content:flex-end;flex-wrap:nowrap">'+(v.e&&!v.av?'<button class="btn sm" data-a="venAv" data-id="'+v.id+'">Avisar</button>':'')+'<button class="link" data-a="venOk" data-id="'+v.id+'">'+(v.k==='for'?'Hecha':v.k==='med'?'Hecho':'Visto')+'</button></span>':'')+'</td></tr>'}).join('')+'</tbody></table></div>'+(V.length<V0.length?'<div class="row-b" style="margin:12px 0 0"><button class="btn" data-a="venAll">Ver también lo que vence más adelante ('+(V0.length-V.length)+')</button></div>':V.length>60?'<p class="note2">Se ven los 60 primeros.</p>':'')+
+   '<div class="xg mt18">'+xcard('Periodo de prueba','<p>Máximos del Estatuto (art. 14, reformado el 19-11-2026): 6 meses para técnicos titulados y 2 meses para el resto (3 en empresas de menos de 25 personas). En los contratos temporales, como mucho 1 mes, y menos si duran menos de seis meses.</p>')+
+   xcard('Reconocimientos médicos','<p>La empresa los ofrece cada año. Son voluntarios salvo excepciones (art. 22 de la Ley de Prevención). Aquí solo se ve la fecha: los resultados son confidenciales y la empresa solo sabe si la persona es apta.</p>')+
+   xcard('Formación','<p>Cada formación tiene su fecha de renovación, que decide la empresa o su convenio. Cuando falta un mes, la IA le busca hueco en el cuadrante para el curso.</p>')+'</div><p class="note2">Fechas de ejemplo de la demo.</p>';
+}
+
+// ----- justificantes (en Ausencias) -----
+function rJus(){const el=$('#a-jus');if(!el)return;const L=X.jus.filter(j=>canSee(E(j.e)));
+  el.innerHTML='<h2>Justificantes</h2><p class="sub">Llegan por WhatsApp con una foto. La IA comprueba la fecha y el sello y los guarda en el expediente; no lee ni guarda el diagnóstico.</p>'+(L.length?'<div class="tw"><table class="stack wrapt"><thead><tr><th>Persona</th><th>Ausencia</th><th>Fechas</th><th>Justificante</th><th></th></tr></thead><tbody>'+L.map(j=>'<tr><td data-l="Persona"><b>'+esc(E(j.e).c)+'</b></td><td data-l="Ausencia">'+esc(j.lbl)+'</td><td data-l="Fechas">'+fdate(j.d0)+(j.d1>j.d0?' – '+fdate(j.d1):'')+'</td><td data-l="Justificante">'+(j.st==='ok'?'<span class="chip ok">Recibido por '+esc(j.via)+'</span>':j.st==='rev'?'<span class="chip vi">Por revisar</span>':'<span class="chip wa">Falta</span>')+'</td><td>'+(j.st==='falta'?'<button class="btn sm" data-a="jusAsk" data-id="'+j.id+'">Pedir por WhatsApp</button>':j.st==='rev'?'<button class="btn sm pri" data-a="go" data-v="solicitudes">Revisar</button>':'<button class="btn sm" data-a="jusVer" data-id="'+j.id+'">Ver</button>')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">No hay ausencias que necesiten justificante.</p>');
+}
+function jusModal(id){const j=X.jus.find(x=>x.id===id);if(!j)return;const e=E(j.e);
+  openModal('<h2>'+esc(jusDoc(j))+'</h2><p class="mu">'+esc(e.c)+' · '+esc(j.lbl)+' · recibido por '+esc(j.via)+'</p><div class="xg2 mt12"><div class="tkt" style="text-align:left"><b>'+esc(jusDoc(j).toUpperCase())+'</b><hr>Nombre: '+esc(e.n)+'<br>Fecha: '+fdate(j.d0)+(j.d1>j.d0?' a '+fdate(j.d1):'')+'<hr><span style="filter:blur(3px)">Contenido que la IA no lee</span><hr><div class="r"><span>Sello y firma</span><span>✓</span></div></div><div><h3>Lo que ha comprobado la IA</h3><dl class="ocr"><dt>Persona</dt><dd>'+esc(e.n)+'</dd><dt>Fechas</dt><dd>Coinciden con la ausencia</dd><dt>Sello</dt><dd>Sí</dd><dt>Diagnóstico</dt><dd>No se lee ni se guarda</dd></dl></div></div><p class="note2">Justificante de ejemplo.</p>')}
+
 // ---------- navegación y acciones ----------
-const VIEWS=['hoy','fichajes','cuadrantes','ausencias','nominas','asistente','ahorro','movil','portal','solicitudes','gastos','agentes','informes','normas','equipo','seleccion','evaluaciones','comunicados','denuncias','conexiones','ajustes'];
+const VIEWS=['hoy','fichajes','cuadrantes','ausencias','nominas','asistente','ahorro','movil','portal','solicitudes','gastos','agentes','informes','normas','equipo','seleccion','evaluaciones','comunicados','denuncias','conexiones','ajustes','kiosko','horas','vencimientos'];
 function setView(v){
   if(!VIEWS.includes(v))v='hoy';
   if(!vOk(v))v=homeV();
@@ -2488,7 +2664,7 @@ document.addEventListener('input',ev=>{const el=ev.target;if(el.dataset&&el.data
 function setRole(r){if(!['dir','enc','emp'].includes(r)||r===X.role)return;X.role=r;app.dataset.role=r;st.chat=[{f:'a',h:GREET()}];X.polA='';
   const v=app.dataset.view;if(!vOk(v))setView(homeV());renderAll();rIA();
   toast(r==='dir'?'Vuelves a ver la demo como dirección':r==='enc'?'Ahora ves la demo como '+BOSS().c+', encargado de su equipo':'Ahora ves la demo como '+E(PER).c+', empleada')}
-function reqDo(id,yes){
+function reqDo(id,yes,q){
   const r=reqList().find(x=>x.id===id);if(!r){rX();return}
   const ch=chainOf(r.t),ok=X.rqOk[id]=X.rqOk[id]||[],by=X.role==='dir'?'Dirección':'Encargado',e=r.e?E(r.e):null;
   if(yes&&X.role==='enc'&&ch[0]==='enc'&&ch.includes('dir')){ok.push('enc');toast('Aprobado por ti: ahora le llega a dirección');renderAll();return}
@@ -2497,9 +2673,10 @@ function reqDo(id,yes){
   else if(r.t==='swap'){rec();yes?ACT.swapOk():ACT.swapNo()}
   else if(r.t==='corr'){rec();if(yes)ACT.fixPedro();else{st.fix.pedro=0;X.corrNo=1;toast('Corrección rechazada: '+e.s+' tendrá que explicar a qué hora salió')}}
   else if(r.t==='gas'){const g=r.g;g.st=yes?'ok':'no';rec();if(g.e===PER){say('bot',yes?'Tu gasto de <b>'+eur(g.imp)+'</b> está aprobado: va en tu nómina de '+mlbl(T0)+'.':'Tu gasto de '+eur(g.imp)+' no se ha aprobado. Si crees que es un error, habla con tu encargado.');pingPhone()}toast(yes?'Gasto aprobado: va en la nómina de '+mlbl(T0):'Gasto rechazado. '+e.s+' ya lo sabe por WhatsApp.')}
+  else if(r.t==='jus'){const j=r.j;j.st=yes?'ok':'falta';rec();if(j.e===PER){say('bot',yes?'Tu justificante ('+esc(j.lbl.toLowerCase())+') está revisado y guardado en tu expediente.':'Tu justificante no se ha podido validar: la fecha no coincide. Mándame otra foto, por favor.');pingPhone()}toast(yes?'Justificante validado y guardado en el expediente':'Justificante rechazado. '+e.s+' ya lo sabe.')}
   else if(r.t==='adv'){const q=X.req.find(x=>x.id===id);if(q)q.st=yes?'ok':'no';rec();if(r.e===PER){say('bot',yes?'Tu adelanto de <b>'+eur0(r.amt)+'</b> está aprobado: lo recibes en tu cuenta en 1 o 2 días y se descuenta en la nómina de '+mlbl(T0)+'.':'Tu adelanto no se ha podido aprobar este mes. Habla con dirección si lo necesitas.');pingPhone()}toast(yes?'Adelanto aprobado. '+e.s+' ya lo sabe por WhatsApp.':'Adelanto rechazado. '+e.s+' ya lo sabe.')}
   else if(r.t==='nom'){const q=X.req.find(x=>x.id===id);if(q)q.st=yes?'ok':'no';rec('Pre-nómina de '+mlbl(PM));if(yes){agLog('Pre-nómina del mes','Con tu permiso, está calculando la pre-nómina de '+mlbl(PM)+'.');setView('nominas');if(st.nom==='pending')genNom()}else toast('Vale: la pre-nómina se queda sin calcular')}
-  renderAll();
+  if(!q)renderAll();
 }
 function agRun(id){const a=X.ag.find(x=>x.id===id);if(!a||!a.on)return;let h='';
   if(id==='fich'){const C=E(PER),r=todayRec(C);if(r&&sinFichar(r)&&!st.remind){ACT.remind();h='Escribió a '+esc(C.s)+': no consta su entrada y su turno empezaba a las '+tm(r.pl.sh.s)+'.'}else h='Ha revisado los turnos que ya han empezado: todo el mundo ha fichado o tiene la ausencia anotada.'}
@@ -2510,7 +2687,8 @@ function agRun(id){const a=X.ag.find(x=>x.id===id);if(!a||!a.on)return;let h='';
   else if(id==='nom'){if(st.nom!=='pending')h='La pre-nómina de '+mlbl(PM)+' ya está hecha.';else if(a.p){if(!X.req.some(r=>r.t==='nom'&&!r.st))X.req.push({id:uid('n'),t:'nom',e:null,at:T0,hm:nm(),ok:[]});h='Tiene lista la pre-nómina de '+mlbl(PM)+' y te ha pedido permiso en Solicitudes.'}else{h='Ha empezado a calcular la pre-nómina de '+mlbl(PM)+'.';setTimeout(()=>{setView('nominas');genNom()},500)}}
   else if(id==='vac'){const r=st.vacReq;if(r&&r.st==='pend'){const e=E(PER),l=e.vt-vacUsed(e);if(l>=r.days){X.done.unshift({t:'vac',e:PER,txt:'Vacaciones '+r.lbl,st:'ok',by:'Agente',at:T0});ACT.vacOk();h='Aprobó las vacaciones de '+esc(e.s)+' ('+r.lbl+'): le quedaban días y su puesto queda cubierto.'}else h='Pasó a dirección las vacaciones de '+esc(e.s)+': no le quedan días suficientes.'}else h='No hay vacaciones pendientes. Pídelas desde el móvil de '+esc(E(PER).s)+' y pruébalo.'}
   else if(id==='doc'){const L=[];X.docs.forEach(d=>d.to.forEach(p=>{if(!d.firm[p]&&!L.includes(p))L.push(p)}));if(L.length){if(L.includes(PER)){say('bot','Recordatorio: '+docsMsg());pingPhone()}h='Recordó por WhatsApp a '+L.map(p=>esc(E(p).s)).join(', ')+' que tienen documentos sin firmar.'}else h='Todo el mundo tiene sus documentos firmados.'}
-  else if(id==='contr'){const T=EMP.filter(e=>e.temp);h=T.length?'Revisó los contratos: '+T.map(e=>esc(e.c)).join(', ')+(T.length>1?' tienen':' tiene')+' contrato temporal. Te avisará 15 días antes de que acabe.':'No hay contratos temporales.'}
+  else if(id==='contr'){const S=venSoon();S.forEach(v=>v.av=1);const me=S.find(v=>v.e===PER);if(me){say('bot','Recordatorio: <b>'+esc(me.t.split(' (')[0])+'</b>, '+(venDays(me)<0?'pendiente desde el '+fdate(me.d):'el '+fdate(me.d))+'. ¿Te busco un hueco?');pingPhone()}h=S.length?'Avisó de '+nPl(S.length,'vencimiento','vencimientos')+' en los próximos 30 días ('+S.slice(0,3).map(v=>esc((venWho(v)||{c:v.n}).c)).join(', ')+(S.length>3?'…':'')+') y escribió a cada persona.':'Nada vence en los próximos 30 días.'}
+  else if(id==='geo')h=X.geo.on?'Hoy ha parado '+nPl(X.geoLog.length,'fichaje hecho','fichajes hechos')+' lejos del centro. Está atento a los próximos.':'Está desactivado: ahora se puede fichar desde cualquier sitio y queda la ubicación.';
   else h='Ha comprobado su regla: ahora mismo no hay nada que hacer.';
   agLog(a.n,h);toast('Agente «'+a.n+'»: hecho');renderAll()}
 // lectura de Excel (.xlsx) y CSV en el navegador, sin librerías
@@ -2603,6 +2781,43 @@ document.addEventListener('change',async ev=>{const el=ev.target;
   if(el.id==='comp-s'){X.comp=el.value;toast(X.comp==='pago'?'Las horas extra se pagan en la nómina':X.comp==='desc'?'Las horas extra se compensan con descanso: ya no suben la nómina':'Mitad pagadas, mitad compensadas con descanso');renderAll();return}
   if(el.id==='imp-f'&&el.files&&el.files[0]){const fl=el.files[0];try{const R=impRows(await readSheet(fl));if(!R.length){toast('No he encontrado nombres en ese fichero');return}X.imp=R;X.impName=fl.name;rX()}catch(e){toast('No he podido leer ese fichero. Prueba con un .xlsx o un .csv')}return}
   if(el.id==='poln-file'&&el.files&&el.files[0]){const fl=el.files[0];if(fl.size>200000){toast('Ese fichero es demasiado grande para la demo');return}const tx=await fl.text();$('#poln-x').value=tx.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,12).join('\n');if(!$('#poln-t').value)$('#poln-t').value=fl.name.replace(/\.[^.]+$/,'').slice(0,60);return}
+});
+
+
+// ---------- acciones: tablet, horas por cliente, vencimientos, justificantes, aprobar en bloque, zona de fichaje ----------
+function bulkList(){return reqList().filter(r=>!r.warn&&(X.role==='dir'||(X.role==='enc'&&chainOf(r.t)[0]==='enc'&&!(X.rqOk[r.id]||[]).includes('enc'))))}
+Object.assign(ACT,{
+  goAju(){setView('ajustes')},
+  goVen(){setView('vencimientos')},
+  kSel(b){X.kSel=b.dataset.id;X.kPin='';X.kOk=0;X.kErr='';X.kMsg=null;rX()},
+  kBack(){X.kSel=null;X.kPin='';X.kOk=0;X.kErr='';rX()},
+  kKey(b){const k=b.dataset.k;if(k==='✕'){ACT.kBack();return}if(k==='←')X.kPin=X.kPin.slice(0,-1);else if(X.kPin.length<4)X.kPin+=k;
+    if(X.kPin.length===4){if(X.kPin===KPIN){X.kOk=1;X.kErr=''}else{X.kErr='PIN incorrecto. En la demo es 1234.';X.kPin=''}}rX()},
+  kCard(){const e=kPeople(X.kCen).find(x=>kState(x).acts.length);if(!e){toast('Todo el mundo de este centro ha fichado ya');return}X.kSel=e.id;X.kOk=1;X.kPin='';X.kErr='';toast('Tarjeta de '+e.c+' leída');rX()},
+  kAct(b){const e=E(X.kSel),f=KF[b.dataset.v],t=nm();if(!e||!f)return;
+    if(X.kNet){kApply(e.id,f,t);cache={};X.kMsg={h:esc(b.dataset.v)+' a las '+hm(t),s:esc(e.c)+' · '+esc(X.kCen)+'. Ya está en el registro de jornada.'}}
+    else{X.kQ.push({id:e.id,f,t});X.kMsg={h:esc(b.dataset.v)+' a las '+hm(t),s:'Guardado en la tablet. Se enviará en cuanto vuelva internet, con esta hora.'}}
+    X.kSel=null;X.kOk=0;X.kPin='';renderAll();setTimeout(()=>{X.kMsg=null;if(app.dataset.view==='kiosko')rX()},2600)},
+  kNet(){if(X.kNet){X.kNet=0;toast('Sin internet: la tablet sigue fichando y guarda cada fichaje con su hora')}else{const n=X.kQ.length;X.kQ.forEach(q=>kApply(q.id,q.f,q.t));X.kQ=[];X.kNet=1;cache={};toast(n?'Internet ha vuelto: '+nPl(n,'fichaje enviado','fichajes enviados')+' con su hora real':'Conectada de nuevo')}renderAll()},
+  hFac(b){facModal(b.dataset.k)},
+  hXls(){const d=new Date(T0.getFullYear(),T0.getMonth()-X.hm,1);dlFile('horas-por-'+(FACT?'cliente':'servicio')+'-'+mlbl(d)+'.csv',horasCsv(),'Horas copiadas: pégalas en Excel')},
+  venF(b){X.venF=b.dataset.v;rX()},
+  venAll(){X.venAll=1;rX()},
+  venAv(b){const v=X.ven.find(x=>x.id===b.dataset.id);if(!v)return;v.av=1;const e=venWho(v);if(e&&e.id===PER){say('bot','Recordatorio: <b>'+esc(v.t.split(' (')[0])+'</b>, '+(venDays(v)<0?'pendiente desde el '+fdate(v.d):'el '+fdate(v.d))+'. ¿Te busco un hueco? Contéstame por aquí.');pingPhone()}toast('Aviso enviado por WhatsApp a '+(e?e.c:v.n));rX()},
+  venOk(b){const v=X.ven.find(x=>x.id===b.dataset.id);if(!v)return;v.done=1;toast('Anotado como hecho');rX()},
+  jusAsk(b){const j=X.jus.find(x=>x.id===b.dataset.id);if(!j)return;const e=E(j.e);if(j.e===PER){say('bot','Hola, '+esc(e.s)+'. Falta el justificante de tu ausencia del '+fdate(j.d0)+' ('+esc(j.lbl.toLowerCase())+'). Mándame una foto cuando puedas.');pingPhone()}toast('Le he pedido el justificante a '+e.c+' por WhatsApp');
+    if(j.e!==PER)setTimeout(()=>{j.st='ok';j.via='WhatsApp';toast(e.c+' ha mandado el justificante: ya está en su expediente');if(app.dataset.view==='ausencias')rX()},2200)},
+  jusVer(b){jusModal(b.dataset.id)},
+  rqAll(){const B=bulkList();if(!B.length)return;B.forEach(r=>reqDo(r.id,true,1));renderAll();toast(nPl(B.length,'solicitud aprobada','solicitudes aprobadas')+' de una vez. Cada persona ya lo sabe por WhatsApp.')},
+  geoOn(){X.geo.on=X.geo.on?0:1;toast(X.geo.on?'Solo se podrá fichar en el centro de trabajo':'Se podrá fichar desde cualquier sitio: queda la ubicación y la marca «fuera del centro»');rX()},
+  geoTest(){const C=E(PER),r=todayRec(C),loc=(r&&r.loc)||C.loc;if(X.geo.on){X.geoLog.push({e:PER,t:nm(),km:'2,4 km',loc,tin:null});say('bot','No estás en tu centro de trabajo (estás a 2,4 km de '+esc(loc)+'). Ficha cuando llegues. Si hoy trabajas fuera, dímelo y se lo paso a tu encargado.');pingPhone();agLog('Fichajes fuera de zona','Paró el fichaje de '+esc(C.s)+' a 2,4 km de '+esc(loc)+' y le pidió que fiche al llegar.');toast('Fichaje parado: '+C.s+' estaba a 2,4 km de su centro')}else toast('Con la zona desactivada, el fichaje entraría con la ubicación y la marca «fuera del centro»');renderAll()}
+});
+document.addEventListener('change',ev=>{const el=ev.target;
+  if(el.id==='k-cen'){X.kCen=el.value;X.kSel=null;X.kOk=0;X.kPin='';rX();return}
+  if(el.id==='h-mes'){X.hm=+el.value;rX();return}
+  if(el.dataset&&el.dataset.pr!=null){X.pr[el.dataset.pr]=Math.max(0,+el.value||0);rX();return}
+  if(el.id==='geo-r'){X.geo.r=+el.value;toast('Radio de la zona de fichaje: '+X.geo.r+' m');rX();return}
+  if(el.id==='esc-s'){X.esc=+el.value;toast(X.esc?'Si el encargado no contesta en '+X.esc+' horas, pasa a dirección':'Las solicitudes esperan siempre al encargado');renderAll();return}
 });
 
 // ---------- estado inicial ----------
