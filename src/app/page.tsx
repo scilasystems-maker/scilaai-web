@@ -122,16 +122,6 @@ const SECTORES = [
     href: "/fichaje-y-nominas",
     cta: "Abrir la demo de fichajes",
   },
-  {
-    id: "logistica",
-    etiqueta: "Transporte y almacén",
-    titulo: "Palés, albaranes y saldos que cuadran",
-    texto: "El agente lee los albaranes, apunta entradas y salidas y te enseña en un panel cuántos palés tiene cada cliente. Si un saldo no cuadra, te avisa.",
-    puntos: ["Albaranes leídos y apuntados", "Saldo de palés por cliente", "Aviso cuando algo no cuadra"],
-    captura: "/capturas/panel-pales.webp",
-    href: "/optimizacion-de-procesos-con-ia",
-    cta: "Ver agentes a medida",
-  },
 ];
 
 export default function Inicio() {
@@ -173,14 +163,20 @@ export default function Inicio() {
       <div className="border-y border-line bg-surface">
         <div className="contenedor flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-10">
           <p className="shrink-0 text-[0.95rem] font-semibold">Trabaja dentro de lo que ya usas</p>
-          <ul className="flex flex-wrap gap-x-7 gap-y-3 text-[0.95rem] text-muted">
-            {HERRAMIENTAS.map((h) => (
-              <li key={h.nombre} className="inline-flex items-center gap-2">
-                <Icono nombre={h.icono} className="h-5 w-5" />
-                {h.nombre}
-              </li>
-            ))}
-          </ul>
+          {/* Cinta que pasa sola: la lista va cuatro veces seguidas (las copias,
+              ocultas para lectores de pantalla) y se desplaza media cinta en bucle */}
+          <div className="cinta min-w-0 flex-1">
+            <ul className="cinta-pista text-[0.95rem] text-muted">
+              {[0, 1, 2, 3].map((copia) =>
+                HERRAMIENTAS.map((h) => (
+                  <li key={`${copia}-${h.nombre}`} aria-hidden={copia > 0 || undefined}>
+                    <Icono nombre={h.icono} className="h-5 w-5" />
+                    {h.nombre}
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
         </div>
       </div>
 
