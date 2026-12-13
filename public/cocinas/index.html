@@ -110,7 +110,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 .fbar em{white-space:nowrap}
 @media(max-width:520px){.fbar .pre{display:none}}
 .fbar em{margin-left:auto;font-style:normal;font-weight:600;color:#1F7A50;background:#DDF3E7;border-radius:99px;padding:2px 10px}
-.app{position:relative;display:grid;grid-template-columns:212px minmax(0,1fr);height:clamp(540px,calc(100svh - 150px),880px);color:var(--ink);color-scheme:light;background:var(--bg);font-size:14px}
+.app{position:relative;display:grid;grid-template-columns:212px minmax(0,1fr);height:clamp(440px,calc(100svh - 150px),880px);color:var(--ink);color-scheme:light;background:var(--bg);font-size:14px}
 .side{background:var(--side);color:#C8C5D8;display:flex;flex-direction:column;padding:16px 12px;gap:4px;z-index:30}
 .sb{display:flex;align-items:center;gap:10px;padding:2px 6px 18px}
 .sb .ini{width:34px;height:34px;border-radius:9px;background:#fff;color:#15131F;display:grid;place-items:center;font:700 14px "Familjen Grotesk",Onest,sans-serif;flex:none}
@@ -332,7 +332,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 .wa{background:#E7F7EC;border-radius:12px;padding:12px 14px;font-size:14px;color:#1C2B22;white-space:pre-line;margin:10px 0}
 .mdl .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
 /* secciones de la página */
-.sec{padding:clamp(40px,6vw,80px) 0 0}
+.sec{padding-top:clamp(40px,6vw,80px)}
 .sec h2{font-size:clamp(26px,3vw,38px);max-width:24ch;text-wrap:balance}
 .sec .sub{color:var(--nmu);font-size:17px;max-width:64ch;margin:10px 0 0}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
@@ -504,6 +504,8 @@ body.solo #cli{display:block;max-width:560px;margin:0 auto;min-height:100svh;bac
 .ctb span{flex:1}.ctb em{flex:none}
 /* que la barra de arriba (fija) no tape el programa ni la demo guiada */
 .frame,.tbar{scroll-margin-top:84px}
+/* el programa no crece más que su marco: lo de dentro se desplaza en vez de quedar cortado */
+.app{grid-template-rows:minmax(0,1fr)}.main{min-height:0}.side{min-height:0;overflow-y:auto}
 body.touring .app{height:clamp(420px,calc(100svh - 236px),860px)}
 /* el 3D y las imágenes caben enteros en el programa sin tener que bajar */
 @media(min-width:861px){body:not(.solo) .app .c3w,body:not(.solo) .app .stage{max-height:max(300px,calc(100svh - 480px))}}
@@ -10181,7 +10183,10 @@ V.ajustes=()=>`<div class="vh"><div><h1>Ajustes</h1><p>Los datos del estudio sal
 function paint(){S.gen++;stop3();chrome();const v=$('#view');v.innerHTML=(V[S.view]||V.proyectos)();after()}
 function go(view,opt={}){if(opt.p)S.P=opt.p;S.view=view;S.fxMenu=false;S.addOpen=false;$('#app').classList.remove('menu');paint();if(!opt.keep){const v=$('#view');v.scrollTop=0}}
 function stop3(){if(PTX){PTX.cancel();PTX=null}if(S.walker){S.walker.stop();S.walker=null}if(G)G.onFrame=null}
-function after(){const P=S.P;venAfter();if(S.view==='articulos'||S.view==='catalogo'||(S.view==='propuesta'&&S.tab==='3d'))needShots();
+/* el 3D y las imágenes se ajustan al hueco que queda en el programa, para que se vean enteros sin bajar */
+function fitView(){const v=$('#view');if(!v)return;const big=!document.body.classList.contains('solo')&&matchMedia('(min-width:861px)').matches;v.querySelectorAll('.c3w,.stage').forEach(el=>{if(el.classList.contains('c3w')&&el.closest('.stage'))return;if(!big){el.style.maxHeight='';return}const top=el.getBoundingClientRect().top-v.getBoundingClientRect().top+v.scrollTop;el.style.maxHeight=Math.max(220,Math.round(v.clientHeight-top-18))+'px'})}
+addEventListener('load',()=>{try{new ResizeObserver(()=>fitView()).observe($('#view'))}catch(e){addEventListener('resize',fitView)}try{document.fonts.ready.then(fitView)}catch(e){}});
+function after(){fitView();const P=S.P;venAfter();if(S.view==='articulos'||S.view==='catalogo'||(S.view==='propuesta'&&S.tab==='3d'))needShots();
  if(S.view==='agente'&&P&&!P.agent)runAgent();
  if(S.view==='propuesta'){const M=curM();if(!M)return;if(S.tab==='3d')mount('orbit');if(S.tab==='pano')mount('pano');if(S.tab==='imagenes')runPhotos();if(S.tab==='presupuesto')countUp()}}
 function mount(mode){const el=$('#c3w');if(!el)return false;const P=S.P,M=curM();if(!init3D()){const n=el.querySelector('.nogl');if(n)n.hidden=false;return false}build3D(effP(P),M);mount3(el,mode);
