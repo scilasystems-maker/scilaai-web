@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icono } from "@/components/ui/Icono";
 import { Logo } from "@/components/ui/Logo";
-import { MENU } from "@/content/navegacion";
+import { MENU, ZONAS } from "@/content/navegacion";
 import { EMPRESA } from "@/lib/empresa";
 import { ENLACE_CORREO, ENLACE_TELEFONO, FICHA_GOOGLE, REDES_SOCIALES, enlaceWhatsApp } from "@/lib/sitio";
 
@@ -55,6 +55,11 @@ export function Pie() {
         <nav aria-label="Scila AI">
           <h2 className="text-sm font-semibold">Scila AI</h2>
           <ul className="mt-4 grid gap-2.5 text-[0.95rem] text-muted">
+            {ZONAS.map((z) => (
+              <li key={z.href}>
+                <Link href={z.href} className="hover:text-ink">{z.titulo}</Link>
+              </li>
+            ))}
             <li>
               <Link href="/demos" className="hover:text-ink">Todas las demos</Link>
             </li>

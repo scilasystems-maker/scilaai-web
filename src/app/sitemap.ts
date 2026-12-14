@@ -1,15 +1,16 @@
 import type { MetadataRoute } from "next";
 import { DEMOS } from "@/content/demos";
 import { articulos } from "@/lib/blog";
-import { MENU } from "@/content/navegacion";
+import { MENU, ZONAS } from "@/content/navegacion";
 import { URL_SITIO } from "@/lib/sitio";
 
-// Todas las páginas del menú, más las demos, el blog, contacto y los textos legales.
+// Todas las páginas del menú y de ZONAS, más las demos, el blog, contacto y los textos legales.
 // Las aplicaciones de las demos (/<demo>/demo) y las webs de ejemplo de
 // negocios inventados no van: llevan noindex.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const delMenu = new Set(MENU.flatMap((g) => g.enlaces.map((e) => e.href)));
   for (const d of DEMOS) delMenu.add(`/${d.slug}`);
+  for (const z of ZONAS) delMenu.add(z.href);
   const blog = await articulos();
   return [
     { url: `${URL_SITIO}/`, changeFrequency: "monthly", priority: 1 },

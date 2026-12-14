@@ -1,5 +1,6 @@
 // Menú principal y pie. Cada página de la web sale de aquí: si se añade una,
-// se añade también en el menú, en el pie y en src/app/sitemap.ts.
+// se añade también en el menú (o en ZONAS, si es una página local), en el pie
+// y en src/app/sitemap.ts.
 
 export type EnlaceMenu = {
   href: string;
@@ -109,6 +110,10 @@ export const MENU: GrupoMenu[] = [
     ],
   },
 ];
+
+// Páginas locales (agencia en cada zona). Van en el pie y en el sitemap, no en
+// el menú de arriba.
+export const ZONAS = [{ href: "/agencia-ia-lorca", titulo: "Agencia de IA en Lorca" }];
 
 export const MENU_SIMPLE = [
   { href: "/demos", titulo: "Demos" },

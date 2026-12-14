@@ -25,6 +25,7 @@ Rehecha en diciembre de 2026 sobre la web anterior: misma infraestructura (Next.
 | `/posicionamiento-seo` | Planes SEO | `src/app/posicionamiento-seo/` |
 | `/gestion-de-redes-sociales` | Planes de redes | `src/app/gestion-de-redes-sociales/` |
 | `/paginas-web-3d` | Webs 3D + webs de ejemplo | `src/app/paginas-web-3d/` |
+| `/agencia-ia-lorca` | Página local de Lorca (en el pie, no en el menú: `ZONAS` de `navegacion.ts`) | `src/app/agencia-ia-lorca/` |
 | `/ia-para-restaurantes`, `/cocinas`, `/fichaje-y-nominas`, `/edificio-de-agentes` | Presentación de cada demo | `src/app/<demo>/` → `PresentacionDemo` |
 | `/<demo>/demo` | La aplicación de la demo, **tal cual estaba** | `public/<demo>/index.html` (rewrite en `next.config.ts`) |
 | `/demos` | Todas las demos | `src/app/demos/` |
