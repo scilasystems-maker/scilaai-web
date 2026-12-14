@@ -27,9 +27,9 @@ export const DEMOS: Demo[] = [
     nombre: "Restaurante inteligente",
     sector: "Restaurantes",
     titulo: "Del QR de la mesa a la cocina, en tiempo real",
-    tituloSeo: "IA para restaurantes: carta QR, pedidos a cocina y pago",
+    tituloSeo: "IA para restaurantes: carta QR, cocina y pago",
     descripcionSeo:
-      "Carta QR con fotos y asistente que recomienda platos, pedidos directos a cocina y sala, pago desde la mesa y avisos cuando el proveedor sube un precio. Pruébalo con datos de ejemplo.",
+      "Carta QR con fotos y asistente que recomienda platos, pedidos directos a cocina y sala, y pago desde la mesa. Pruébalo con datos de ejemplo.",
     entrada:
       "Tu cliente escanea el QR de su mesa y la carta se abre en su móvil, sin descargar nada. Pide, el pedido llega a cocina plato a plato, sala sabe qué servir y tú ves el día entero desde tu panel.",
     resumen: "Carta QR, cocina, sala y gestión conectadas en la misma pantalla.",
@@ -51,9 +51,9 @@ export const DEMOS: Demo[] = [
     nombre: "Scila Cocinas",
     sector: "Estudios de cocinas",
     titulo: "Vuestro estudio de cocinas, con inteligencia artificial",
-    tituloSeo: "Programa de diseño de cocinas con IA: plano, 3D, imágenes y presupuesto",
+    tituloSeo: "Programa de diseño de cocinas en 3D con IA",
     descripcionSeo:
-      "Metéis las medidas, elegís los artículos de vuestro catálogo y la IA diseña tres propuestas con plano acotado, imágenes fotorrealistas, vista 360°, vídeo y presupuesto con vuestras tarifas.",
+      "Metéis las medidas y el catálogo, y la IA diseña tres propuestas con plano acotado, imágenes realistas, vista 360° y presupuesto con vuestras tarifas.",
     entrada:
       "Metéis las medidas y elegís los artículos de vuestro catálogo. El agente diseña tres propuestas comprobadas con vuestras reglas, cada una con plano acotado, imágenes con luz real, vista 360°, vídeo y presupuesto con vuestras tarifas.",
     resumen: "Tres propuestas con plano, 3D, imágenes y presupuesto, del mismo modelo.",
@@ -77,7 +77,7 @@ export const DEMOS: Demo[] = [
     titulo: "Control horario, cuadrantes y nóminas, llevados por la IA",
     tituloSeo: "Control horario, cuadrantes y nóminas con IA",
     descripcionSeo:
-      "La IA revisa los fichajes, monta los cuadrantes de turnos y prepara la pre-nómina para tu asesoría. Demo con datos de ejemplo, adaptable a tu tipo de negocio.",
+      "La IA revisa los fichajes, monta los cuadrantes de turnos y prepara la pre-nómina para tu asesoría. Demo con datos de ejemplo, adaptable a tu negocio.",
     entrada:
       "La jornada de hoy comparada con el cuadrante, los avisos que detecta la IA, los turnos que monta sola con tus reglas y la pre-nómina lista para tu asesoría. Tu equipo ficha por WhatsApp, en una tablet o desde el móvil.",
     resumen: "Fichajes, turnos, ausencias y pre-nómina, con avisos de la IA.",
@@ -100,7 +100,7 @@ export const DEMOS: Demo[] = [
     titulo: "Así trabajaría tu equipo de agentes de IA",
     tituloSeo: "Edificio de agentes de IA",
     descripcionSeo:
-      "Toca un edificio de agentes de IA: cada planta es un empleado digital que contesta, da citas o reclama cobros, y tú das el OK desde el móvil. Demo con datos de ejemplo.",
+      "Toca un edificio de agentes de IA: cada planta es un empleado digital que contesta, da citas o reclama cobros, y tú das el OK. Demo con datos de ejemplo.",
     entrada:
       "Cada planta es un empleado digital: recepción, citas, presupuestos, cobros… Elige tu sector, ponle el nombre de tu empresa y mira cómo trabajan. Lo delicado te espera para que des el OK desde el móvil o desde el panel.",
     resumen: "Tu empresa virtual: cada planta, un agente trabajando.",

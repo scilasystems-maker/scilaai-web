@@ -6,7 +6,10 @@ import { EMPRESA } from "./empresa";
 export const URL_SITIO = "https://scilaai.com";
 export const HOST_SITIO = new URL(URL_SITIO).hostname;
 export const NOMBRE_SITIO = "Scila AI";
-export const TITULO_INICIO = "Agentes de IA para empresas en Murcia y toda España — Scila AI";
+export const TITULO_INICIO = "Agentes de IA para empresas en Murcia y España — Scila AI";
+// Google corta los títulos de más de unos 60 caracteres: « — Scila AI» solo
+// se añade si cabe; si no, el título va solo (title.absolute)
+const LARGO_MAX_TITULO = 60;
 export const DESCRIPCION_INICIO =
   "Agencia de Lorca (Murcia) que crea agentes de IA: contestan tu WhatsApp, cogen tus llamadas y hacen las tareas que se repiten. Pruébalo con tu negocio.";
 
@@ -61,7 +64,7 @@ export function metadatosDePagina({
   const imagenes =
     imagen === null ? {} : { images: [{ url: imagen ?? "/opengraph-image", width: 1200, height: 630 }] };
   return {
-    ...(titulo && { title: titulo }),
+    ...(titulo && { title: tituloCompartido.length <= LARGO_MAX_TITULO ? titulo : { absolute: titulo } }),
     description: descripcion,
     alternates: {
       canonical: ruta,

@@ -19,7 +19,7 @@ const MENSAJE = "Hola, quiero presupuesto para una web 3D. Mi negocio es: ";
 export const metadata: Metadata = metadatosDePagina({
   titulo: "Páginas web 3D y diseño web en Lorca y Murcia",
   descripcion:
-    "Diseño de páginas web en 3D para negocios, desde Lorca (Murcia): con movimiento, adaptadas al móvil y conectadas a tu WhatsApp. Listas en una semana como máximo. Pide tu presupuesto.",
+    "Páginas web en 3D para negocios, desde Lorca (Murcia): con movimiento, adaptadas al móvil y conectadas a tu WhatsApp. Listas en una semana como máximo.",
   ruta: RUTA,
   imagen: "/og/paginas-web-3d.jpg",
 });

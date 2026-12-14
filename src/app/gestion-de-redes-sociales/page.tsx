@@ -30,8 +30,7 @@ const MENSAJE = "Hola, quiero que llevéis las redes de mi negocio. Mi negocio e
 
 export const metadata: Metadata = metadatosDePagina({
   titulo: "Community manager y gestión de redes en Lorca y Murcia",
-  descripcion:
-    "Community manager para tu negocio desde Lorca (Murcia): llevamos tu Instagram, Facebook, TikTok, LinkedIn y perfil de Google. Planes desde 79 €/mes; tú solo apruebas el calendario.",
+  descripcion: `Llevamos el Instagram, Facebook, TikTok, LinkedIn y perfil de Google de tu negocio desde Lorca (Murcia). Desde ${Math.min(...PLANES_REDES.map((p) => p.precio))} €/mes; tú solo apruebas el calendario.`,
   ruta: RUTA,
   imagen: "/og/gestion-de-redes-sociales.jpg",
 });

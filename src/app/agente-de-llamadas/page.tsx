@@ -14,9 +14,9 @@ import { PROVEEDOR_SCHEMA, URL_SITIO, faqSchema, metadatosDePagina, migas } from
 const RUTA = "/agente-de-llamadas";
 
 export const metadata: Metadata = metadatosDePagina({
-  titulo: "Agente de llamadas con IA: recepcionista virtual para tu negocio",
+  titulo: "Agente de llamadas con IA: recepcionista virtual",
   descripcion:
-    "Un agente de IA que coge el teléfono cuando tú no puedes: atiende con el nombre de tu negocio, te deja la ficha hecha y da cita o te avisa. Desde Lorca (Murcia) para toda España.",
+    "Un agente de IA que coge el teléfono cuando tú no puedes: atiende con el nombre de tu negocio, te deja la ficha hecha y da cita o te avisa.",
   ruta: RUTA,
 });
 

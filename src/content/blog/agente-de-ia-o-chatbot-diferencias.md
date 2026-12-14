@@ -1,6 +1,6 @@
 ---
-titulo: Agente de IA o chatbot: en qué se diferencian y cuál necesitas
-descripcion: Un chatbot sigue un guion de botones; un agente de IA entiende lo que le escriben y hace tareas. Las diferencias explicadas con ejemplos de un negocio normal.
+titulo: Agente de IA o chatbot: cuál necesita tu negocio
+descripcion: Un chatbot sigue un guion de botones; un agente de IA entiende lo que le escriben y hace tareas. Las diferencias, con ejemplos de un negocio normal.
 fecha: 2026-12-14
 tema: ia
 imagen: chatbot

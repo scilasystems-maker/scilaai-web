@@ -1,5 +1,5 @@
 ---
-titulo: SEO local: cómo aparecer en Google Maps cuando buscan tu negocio
+titulo: SEO local: cómo aparecer en Google Maps
 descripcion: Qué mira Google para enseñar un negocio en Google Maps y en la búsqueda de tu zona, y qué puedes hacer tú esta semana para salir mejor, paso a paso.
 fecha: 2026-12-14
 tema: seo

@@ -20,9 +20,8 @@ import { PROVEEDOR_SCHEMA, URL_SITIO, enlaceWhatsApp, faqSchema, metadatosDePagi
 const RUTA = "/agente-whatsapp-ia";
 
 export const metadata: Metadata = metadatosDePagina({
-  titulo: "Hermes: agente de WhatsApp con IA para tu negocio",
-  descripcion:
-    "Hermes contesta tu WhatsApp a cualquier hora con tu mismo número, te lleva la agenda y te ayuda a vender. Desde 59 € al mes, sin permanencia. Pruébalo 15 días gratis.",
+  titulo: "Hermes: agente de WhatsApp con IA para negocios",
+  descripcion: `Hermes contesta tu WhatsApp a cualquier hora con tu mismo número, lleva tu agenda y te ayuda a vender. Desde ${Math.min(...PLANES_HERMES.map((p) => p.precioMes))} € al mes, sin permanencia y 15 días gratis.`,
   ruta: RUTA,
   imagen: "/og/agente-whatsapp-ia.jpg",
 });

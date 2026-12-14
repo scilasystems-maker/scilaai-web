@@ -7,9 +7,9 @@ import { NOMBRE_SITIO, PROVEEDOR_SCHEMA, URL_SITIO, metadatosDePagina, migas } f
 const RUTA = "/blog";
 
 export const metadata: Metadata = metadatosDePagina({
-  titulo: "Blog: agentes de IA, WhatsApp y Google para negocios",
+  titulo: "Blog: IA, WhatsApp y Google para negocios",
   descripcion:
-    "Qué hace un agente de IA, cuándo merece la pena y cómo aparecer en Google, explicado sin jerga para negocios. Desde Lorca (Murcia), por el equipo de Scila AI.",
+    "Qué hace un agente de IA, cuándo merece la pena y cómo aparecer en Google, explicado sin jerga para negocios por el equipo de Scila AI (Lorca, Murcia).",
   ruta: RUTA,
   rss: true,
 });

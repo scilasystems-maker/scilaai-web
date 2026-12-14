@@ -14,9 +14,9 @@ import { PROVEEDOR_SCHEMA, URL_SITIO, faqSchema, metadatosDePagina, migas } from
 const RUTA = "/optimizacion-de-procesos-con-ia";
 
 export const metadata: Metadata = metadatosDePagina({
-  titulo: "Agentes a medida: optimización de procesos con IA para pymes",
+  titulo: "Optimización de procesos con IA: agentes a medida",
   descripcion:
-    "Detectamos las tareas que tu equipo repite cada día y se las pasamos a un agente de IA: presupuestos, facturas, albaranes, palés, reseñas. Lorca y toda España.",
+    "Detectamos las tareas que tu equipo repite cada día y se las pasamos a un agente de IA: presupuestos, facturas, albaranes o reseñas. Lorca y toda España.",
   ruta: RUTA,
   imagen: "/og/optimizacion-de-procesos-con-ia.jpg",
 });

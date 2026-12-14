@@ -31,9 +31,8 @@ const RUTA = "/posicionamiento-seo";
 const MENSAJE_REVISION = "Hola, quiero la revisión SEO gratis de mi web. Mi web es: ";
 
 export const metadata: Metadata = metadatosDePagina({
-  titulo: "Posicionamiento SEO en Lorca y Murcia, desde 79 €/mes",
-  descripcion:
-    "Agencia de posicionamiento SEO en Lorca (Murcia): que tu negocio salga en Google, en Google Maps y en ChatGPT. Planes desde 79 €/mes, sin permanencia. Pide tu revisión gratis.",
+  titulo: `Posicionamiento SEO en Lorca y Murcia, desde ${Math.min(...PLANES_SEO.map((p) => p.precio))} €/mes`,
+  descripcion: `Que tu negocio salga en Google, en Google Maps y en ChatGPT. Agencia SEO en Lorca (Murcia), planes desde ${Math.min(...PLANES_SEO.map((p) => p.precio))} €/mes sin permanencia. Pide tu revisión gratis.`,
   ruta: RUTA,
   imagen: "/og/posicionamiento-seo.jpg",
 });
