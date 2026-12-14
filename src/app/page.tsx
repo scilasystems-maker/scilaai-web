@@ -347,24 +347,26 @@ export default function Inicio() {
 
       {/* Más servicios */}
       <Seccion id="servicios">
-        <Encabezado titulo="Y para que te encuentren." entrada="El agente contesta a quien llega. Esto es para que lleguen más: en Google, en redes y con una web que se recuerda." />
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <Encabezado titulo="Y para que te encuentren." entrada="El agente contesta a quien llega. Esto es para que lleguen más y vuelvan: en Google, en redes, con una web que se recuerda y con tu propia app." />
+        {/* Cuatro servicios: en fila en el ordenador y para deslizar en el móvil, para no alargar la portada */}
+        <div className="sin-barra -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {[
             { href: "/posicionamiento-seo", t: "Posicionamiento SEO", x: "Que salgas en Google, en Google Maps y en ChatGPT. Revisión gratis de tu web en 48 horas.", p: "Desde 79 €/mes, sin permanencia", img: "/capturas/posicionamiento-seo.webp" },
             { href: "/gestion-de-redes-sociales", t: "Redes sociales", x: "Planificamos, creamos, publicamos y respondemos. Tú solo apruebas el calendario del mes.", p: "Desde 79 €/mes", img: "/capturas/gestion-de-redes-sociales.webp" },
             { href: "/paginas-web-3d", t: "Páginas web 3D", x: "Con movimiento y profundidad, adaptadas al móvil y conectadas a tu WhatsApp.", p: "Lista en una semana", img: "/capturas/paginas-web-3d.webp" },
+            { href: "/desarrollo-de-apps", t: "Desarrollo de apps", x: "Tu negocio en su propia app: para el móvil, web o a medida, con IA si te sirve.", p: "Se presupuesta según tu idea", img: "/capturas/desarrollo-de-apps.webp" },
           ].map((s) => (
-            <Link key={s.href} href={s.href} className="group overflow-hidden rounded-[1.25rem] border border-line bg-raised transition-colors hover:border-ink/40">
+            <Link key={s.href} href={s.href} className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-[1.25rem] border border-line bg-raised transition-colors hover:border-ink/40 sm:w-auto">
               <Image src={s.img} alt="" width={600} height={500} className="aspect-[6/4] h-auto w-full object-cover" />
-              <div className="p-6">
-                <h3 className="h3">{s.t}</h3>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="h3 lg:text-[1.6rem]">{s.t}</h3>
                 <p className="mt-2 text-muted">{s.x}</p>
-                <p className="mt-4 text-sm font-semibold text-brand-ink dark:text-brand-strong">{s.p}</p>
+                <p className="mt-auto pt-4 text-sm font-semibold text-brand-ink dark:text-brand-strong">{s.p}</p>
               </div>
             </Link>
           ))}
         </div>
-        <p className="ejemplo mt-4">Ilustraciones de ejemplo</p>
+        <p className="ejemplo mt-4">Ilustraciones de ejemplo<span className="sm:hidden"> · Desliza para ver los cuatro</span></p>
       </Seccion>
 
       {/* Límites */}
