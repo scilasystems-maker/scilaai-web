@@ -3,6 +3,7 @@ titulo: SEO local: cómo aparecer en Google Maps cuando buscan tu negocio
 descripcion: Qué mira Google para enseñar un negocio en Google Maps y en la búsqueda de tu zona, y qué puedes hacer tú esta semana para salir mejor, paso a paso.
 fecha: 2026-12-14
 tema: seo
+imagen: mapa
 ---
 
 Cuando alguien busca «peluquería en Lorca», «taller cerca de mí» o «restaurante abierto ahora», Google le enseña primero un mapa con unos pocos negocios. Salir ahí es, para muchos negocios de barrio, más importante que salir en cualquier otro sitio de internet.

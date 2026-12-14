@@ -7,6 +7,7 @@ import { PLANES_SEO } from "@/content/seo";
 import { EMPRESA } from "@/lib/empresa";
 import { entero } from "@/lib/formato";
 import type { FichaArticulo } from "@/components/blog/ListaArticulos";
+import { ILUSTRACIONES } from "@/components/blog/Ilustraciones";
 
 // Blog: cada artículo es un archivo src/content/blog/<direccion>.md. El
 // nombre del archivo es su dirección (/blog/<direccion>). Se leen al
@@ -18,6 +19,7 @@ import type { FichaArticulo } from "@/components/blog/ListaArticulos";
 //   fecha: 2026-12-14            (día de publicación)
 //   actualizado: 2027-01-20      (opcional: si se revisa a fondo)
 //   tema: whatsapp               (uno de TEMAS, abajo)
+//   imagen: whatsapp             (su ilustración: components/blog/Ilustraciones.tsx)
 //
 // Los precios no se escriben a mano: {{PRECIO_HERMES_GO}} y compañía salen
 // de src/content, así un precio se sigue cambiando en un solo sitio. Una
@@ -87,6 +89,7 @@ const FICHA = z.object({
   fecha: z.iso.date(),
   actualizado: z.iso.date().optional(),
   tema: z.enum(Object.keys(TEMAS) as [IdTema, ...IdTema[]]),
+  imagen: z.enum(ILUSTRACIONES),
 });
 
 // {{CLAVE}} → dato de src/content o de la empresa
@@ -197,6 +200,7 @@ export type Articulo = {
   fecha: string;
   actualizado?: string;
   tema: IdTema;
+  imagen: (typeof ILUSTRACIONES)[number];
   minutos: number;
   html: string;
   indice: { id: string; texto: string }[];
@@ -245,6 +249,7 @@ export function fichaDe(a: Articulo): FichaArticulo {
     descripcion: a.descripcion,
     tema: a.tema,
     nombreTema: TEMAS[a.tema].nombre,
+    imagen: a.imagen,
     fecha: a.fecha,
     fechaTexto: fechaLarga(a.fecha),
     minutos: a.minutos,

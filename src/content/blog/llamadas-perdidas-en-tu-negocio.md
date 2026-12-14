@@ -3,6 +3,7 @@ titulo: Las llamadas que no coges: qué opciones tiene tu negocio
 descripcion: Buzón de voz, desvío al móvil, alguien en recepción o un agente de IA. Qué pasa con cada opción cuando suena el teléfono y no puedes cogerlo.
 fecha: 2026-12-14
 tema: llamadas
+imagen: llamadas
 ---
 
 Suena el teléfono justo cuando estás atendiendo a alguien, con las manos debajo de un coche o a la hora de comer. No lo coges. A veces la persona vuelve a llamar. Otras veces llama al siguiente de la lista y no te enteras de lo que te has perdido.

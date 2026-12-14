@@ -53,9 +53,10 @@ Los QR y enlaces antiguos a `/<demo>#ancla` (por ejemplo `/ia-para-restaurantes#
 
 ### Añadir un artículo al blog
 
-1. Un archivo `src/content/blog/<direccion>.md` (minúsculas sin tildes y guiones: es la dirección `/blog/<direccion>`). Arriba, entre dos líneas `---`, la ficha: `titulo`, `descripcion` (50 a 170 letras), `fecha` (AAAA-MM-DD), `tema` (uno de `TEMAS` en `src/lib/blog.ts`) y, si se revisa a fondo, `actualizado`. Debajo, el texto en Markdown con apartados `##`.
-2. Los precios no se escriben a mano: `{{PRECIO_HERMES_GO}}`, `{{PRECIO_SEO_LOCAL}}`… (lista en `src/lib/blog.ts`). Una marca mal escrita o una ficha incompleta rompe `npm run build`.
-3. Nada más: la lista, el sitemap, el RSS, la imagen para compartir y los datos estructurados salen solos.
+1. Un archivo `src/content/blog/<direccion>.md` (minúsculas sin tildes y guiones: es la dirección `/blog/<direccion>`). Arriba, entre dos líneas `---`, la ficha: `titulo`, `descripcion` (50 a 170 letras), `fecha` (AAAA-MM-DD), `tema` (uno de `TEMAS` en `src/lib/blog.ts`), `imagen` (su ilustración) y, si se revisa a fondo, `actualizado`. Debajo, el texto en Markdown con apartados `##`.
+2. Su imagen: una ilustración nueva en `src/components/blog/Ilustraciones.tsx` (SVG de 800×420 con los colores de la marca, sin fotos y sin texto dentro), añadida a `DIBUJOS`. La misma sale en la lista, arriba del artículo y en la imagen para compartir.
+3. Los precios no se escriben a mano: `{{PRECIO_HERMES_GO}}`, `{{PRECIO_SEO_LOCAL}}`… (lista en `src/lib/blog.ts`). Una marca mal escrita o una ficha incompleta rompe `npm run build`.
+4. Nada más: la lista, el sitemap, el RSS, la imagen para compartir y los datos estructurados salen solos.
 
 Los artículos los escribe Claude y Cristóbal los revisa y da el ok antes de publicarlos. Firma: «Equipo Scila AI». Sin datos inventados: ni casos de clientes ni cifras de resultados; los ejemplos inventados se dicen.
 

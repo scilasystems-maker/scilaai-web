@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { Fragment, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Ilustracion, PALETA_CLARA, type IdIlustracion } from "@/components/blog/Ilustraciones";
 import { LOGO_PROPORCION, LOGO_URL } from "@/lib/marca/icono";
 
 // Imágenes para compartir en redes (Open Graph y Twitter), generadas con
@@ -139,9 +141,22 @@ export function imagenSencilla(titulo: string) {
   );
 }
 
-// Artículos del blog: el tema en violeta y el titular, en hasta tres líneas
-export function imagenArticulo(titulo: string, tema: string) {
-  const tamano = titulo.length > 70 ? 60 : titulo.length > 45 ? 70 : 82;
+// next/og solo admite etiquetas SVG de verdad dentro de <svg>: aquí se
+// llaman las piezas de la ilustración hasta que solo quedan etiquetas
+function aplanar(nodo: ReactNode): ReactNode {
+  if (Array.isArray(nodo)) return nodo.map(aplanar);
+  if (!isValidElement(nodo)) return nodo;
+  const el = nodo as ReactElement<{ children?: ReactNode }>;
+  if (typeof el.type === "function") return aplanar((el.type as (p: unknown) => ReactNode)(el.props));
+  if ((el.type as unknown) === Fragment) return aplanar(el.props.children);
+  if (el.props.children === undefined) return el;
+  return cloneElement(el, undefined, aplanar(el.props.children));
+}
+
+// Artículos del blog: su ilustración arriba a la derecha y, abajo, el tema
+// en violeta y el titular en hasta tres líneas
+export function imagenArticulo(titulo: string, tema: string, imagen: IdIlustracion) {
+  const tamano = titulo.length > 70 ? 54 : titulo.length > 45 ? 62 : 74;
   return new ImageResponse(
     (
       <div
@@ -154,24 +169,38 @@ export function imagenArticulo(titulo: string, tema: string) {
           fontFamily: "Familjen Grotesk",
         }}
       >
-        {linea()}
         {marca()}
+        <div
+          style={{
+            position: "absolute",
+            right: 48,
+            top: 44,
+            display: "flex",
+            width: 552,
+            height: 290,
+            borderRadius: 28,
+            overflow: "hidden",
+            border: "2px solid #E7E4F0",
+          }}
+        >
+          {aplanar(<Ilustracion id={imagen} paleta={PALETA_CLARA} ancho={552} alto={290} />)}
+        </div>
         <div
           style={{
             position: "absolute",
             left: 72,
             right: 72,
-            bottom: 70,
+            bottom: 64,
             display: "flex",
             flexDirection: "column",
-            gap: 22,
+            gap: 18,
           }}
         >
-          <span style={{ fontSize: 30, color: COLOR.violeta }}>Blog · {tema}</span>
+          <span style={{ fontSize: 28, color: COLOR.violeta }}>Blog · {tema}</span>
           <span
             style={{
               fontSize: tamano,
-              lineHeight: 1.02,
+              lineHeight: 1.03,
               letterSpacing: "-0.03em",
               color: COLOR.tinta,
             }}

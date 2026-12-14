@@ -3,6 +3,7 @@ titulo: Agente de IA o chatbot: en qué se diferencian y cuál necesitas
 descripcion: Un chatbot sigue un guion de botones; un agente de IA entiende lo que le escriben y hace tareas. Las diferencias explicadas con ejemplos de un negocio normal.
 fecha: 2026-12-14
 tema: ia
+imagen: chatbot
 ---
 
 «Chatbot», «asistente virtual», «agente de IA»… Se usan casi como sinónimos, pero no son lo mismo, y la diferencia se nota mucho cuando lo que contesta al otro lado es tu negocio.

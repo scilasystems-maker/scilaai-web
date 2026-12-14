@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Ilustracion } from "@/components/blog/Ilustraciones";
 import { ListaArticulos } from "@/components/blog/ListaArticulos";
 import { BandaFinal, JsonLd, Seccion } from "@/components/secciones/Bloques";
 import { BotonPreguntar } from "@/components/secciones/BotonPreguntar";
@@ -107,8 +108,8 @@ export default async function PaginaArticulo({ params }: Props) {
     <>
       <JsonLd datos={schema} />
       <article>
-        <header className="border-b border-line">
-          <div className="contenedor py-14 md:py-20">
+        <header>
+          <div className="contenedor pt-14 md:pt-20">
             <p className="mb-5 flex flex-wrap items-center gap-x-2 text-[0.9375rem] font-medium">
               <Link href="/blog" className="text-muted hover:text-ink">Blog</Link>
               <Icono nombre="chevron-derecha" className="h-4 w-4 text-muted" />
@@ -126,6 +127,9 @@ export default async function PaginaArticulo({ params }: Props) {
               )}
               <span className="num">{a.minutos} min de lectura</span>
             </p>
+            <div className="mt-10 overflow-hidden rounded-[1.75rem] border border-line md:mt-14">
+              <Ilustracion id={a.imagen} className="block h-auto w-full" />
+            </div>
           </div>
         </header>
 
@@ -163,7 +167,7 @@ export default async function PaginaArticulo({ params }: Props) {
         <Seccion tono="gris" etiqueta="Más artículos">
           <h2 className="h2 mb-10">Sigue leyendo</h2>
           <ListaArticulos articulos={otros.map(fichaDe)} encabezado="h3" />
-          <p className="mt-8">
+          <p className="mt-12">
             <Link href="/blog" className="enlace">Todos los artículos</Link>
           </p>
         </Seccion>

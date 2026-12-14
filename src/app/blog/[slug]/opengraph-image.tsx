@@ -15,5 +15,5 @@ export async function generateStaticParams() {
 export default async function Imagen({ params }: { params: Promise<{ slug: string }> }) {
   const a = await articulo((await params).slug);
   if (!a) notFound();
-  return imagenArticulo(a.titulo, TEMAS[a.tema].nombre);
+  return imagenArticulo(a.titulo, TEMAS[a.tema].nombre, a.imagen);
 }

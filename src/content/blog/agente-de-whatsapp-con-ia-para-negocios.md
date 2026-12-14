@@ -3,6 +3,7 @@ titulo: Qué es un agente de WhatsApp con IA y qué hace en un negocio
 descripcion: Contesta a cualquier hora, entiende audios, da citas y te avisa cuando hace falta. Qué hace un agente de WhatsApp, qué no hace y qué necesitas para tenerlo.
 fecha: 2026-12-14
 tema: whatsapp
+imagen: whatsapp
 ---
 
 Si tienes un negocio, buena parte de tus clientes ya te escribe por WhatsApp. Preguntan el precio, si tienes hueco el jueves, a qué hora cierras o si hacéis tal cosa. Y casi siempre llegan cuando estás con otro cliente, conduciendo o con la persiana bajada.

@@ -56,6 +56,7 @@ Blip es una plataforma brasileña de IA conversacional para empresas grandes. De
 - Cada artículo es un Markdown en `src/content/blog/`, con su ficha validada al compilar y los precios leídos de `src/content/`. Datos estructurados `BlogPosting` y migas; imagen para compartir generada con el titular.
 - «Blog» en el menú principal y en el pie. Para que el menú quepa en una línea a 1280–1440 px, los enlaces del menú tienen algo menos de relleno y no se parten.
 - Primeros 4 artículos (WhatsApp, llamadas perdidas, SEO local y agente frente a chatbot), escritos por Claude para que Cristóbal los revise.
+- Cada artículo con su ilustración de marca (SVG en `src/components/blog/Ilustraciones.tsx`, claro y oscuro): en la lista (el último en grande y el resto en tarjetas), arriba del artículo y en la imagen para compartir.
 
 ## 4. Decisiones que tomé yo (revisar)
 
