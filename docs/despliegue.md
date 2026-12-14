@@ -205,7 +205,7 @@ Umami cuenta las visitas sin cookies y sin datos personales. Por eso la web no n
 
 No anuncies scilaai.com hasta tener todo marcado:
 
-- [x] **Datos legales** en `src/lib/empresa.ts`: titular, CIF, domicilio social, correo y teléfono. La inscripción en el Registro Mercantil sigue en trámite: cuando llegue, sustituye «En trámite de inscripción…» (`datosRegistrales`) por tomo, folio, hoja e inscripción, actualiza la fecha de los textos legales y vuelve a desplegar.
+- [x] **Datos legales** en `src/lib/empresa.ts`: titular, CIF, domicilio social, correo y teléfono. Inscrita en el Registro Mercantil de Murcia, hoja MU-121556, inscripción 1.ª (`datosRegistrales` y `datosRegistralesEn`).
 - [ ] **`info@scilaai.com` recibe correo.** Es el único correo de la empresa: aparece en la web y en los textos legales, y envía y recibe los mensajes del formulario.
 - [ ] **SMTP funcionando:** una prueba desde el formulario llega a `info@scilaai.com`, no cae en spam y «Responder» va al visitante.
 - [ ] **Fecha de los textos legales** (`fechaActualizacion` en `src/lib/empresa.ts`) correcta.

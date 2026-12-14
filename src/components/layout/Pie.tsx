@@ -80,7 +80,7 @@ export function Pie() {
       <div className="border-t border-line">
         <div className="contenedor flex flex-col gap-3 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {anio} {EMPRESA.titular}
+            © {anio} {EMPRESA.titular} · NIF {EMPRESA.nif}
           </p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/aviso-legal" className="hover:text-ink">Aviso legal</Link>

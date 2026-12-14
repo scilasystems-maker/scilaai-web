@@ -8,8 +8,8 @@ export const EMPRESA = {
   nif: "B05779871",
   domicilio:
     "Diputación de Tercia, Carretera de Murcia, n.º 29, panel 26, buzón 3, 30815 Lorca (Murcia)",
-  // Cuando llegue la inscripción: tomo, folio, hoja e inscripción
-  datosRegistrales: "En trámite de inscripción en el Registro Mercantil de Murcia",
+  // Inscrita en el Registro Mercantil de Murcia
+  datosRegistrales: "Inscrita en el Registro Mercantil de Murcia, Hoja MU-121556, inscripción 1.ª",
   // El único correo de la empresa: textos legales, contacto y destino del
   // formulario
   email: "info@scilaai.com",
@@ -31,7 +31,7 @@ export const EMPRESA = {
 
   // Versión en inglés de la política de privacidad (/en/privacy): los datos
   // que cambian de idioma. El resto (titular, NIF, domicilio…) es el mismo.
-  datosRegistralesEn: "Registration with the Commercial Register of Murcia in progress",
+  datosRegistralesEn: "Registered in the Commercial Registry of Murcia (Spain), sheet MU-121556, entry 1",
   fechaPrivacidadEn: "7 December 2026",
   transferenciasEn:
     "Some of these providers may process data outside the European Economic Area (for example, in the United States). We only allow this with appropriate safeguards: the EU-US Data Privacy Framework or the standard contractual clauses approved by the European Commission. Speechmatics is a United Kingdom company, a country covered by an EU adequacy decision, and it processes voice notes in its European Union region. You can ask us for information about these safeguards by writing to us.",
