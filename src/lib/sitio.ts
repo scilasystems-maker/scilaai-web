@@ -39,6 +39,8 @@ export function metadatosDePagina({
   idiomas,
   indexar = true,
   imagen,
+  articulo,
+  rss,
 }: {
   titulo?: string;
   descripcion: string;
@@ -46,30 +48,49 @@ export function metadatosDePagina({
   locale?: string;
   idiomas?: Record<string, string>;
   indexar?: boolean;
-  // Imagen para compartir (1200×630). Sin ella, la general de la web
-  imagen?: string;
+  // Imagen para compartir (1200×630). Sin ella, la general de la web; con
+  // null, la que genera la propia página (su opengraph-image.tsx)
+  imagen?: string | null;
+  // Artículos del blog: fechas para Open Graph
+  articulo?: { publicado: string; actualizado?: string; autor: string; tema: string };
+  // Enlace al canal RSS del blog
+  rss?: boolean;
 }): Metadata {
   const tituloCompartido = titulo ? `${titulo} — ${NOMBRE_SITIO}` : TITULO_INICIO;
-  const imagenes = [{ url: imagen ?? "/opengraph-image", width: 1200, height: 630 }];
+  // Con «images» puesto, aunque sea vacío, Next no usa la imagen de la página
+  const imagenes =
+    imagen === null ? {} : { images: [{ url: imagen ?? "/opengraph-image", width: 1200, height: 630 }] };
   return {
     ...(titulo && { title: titulo }),
     description: descripcion,
-    alternates: { canonical: ruta, ...(idiomas && { languages: idiomas }) },
+    alternates: {
+      canonical: ruta,
+      ...(idiomas && { languages: idiomas }),
+      ...(rss && { types: { "application/rss+xml": [{ url: "/blog/rss.xml", title: `Blog de ${NOMBRE_SITIO}` }] } }),
+    },
     ...(!indexar && { robots: { index: false, follow: true } }),
     openGraph: {
-      type: "website",
+      ...(articulo
+        ? {
+            type: "article" as const,
+            publishedTime: articulo.publicado,
+            ...(articulo.actualizado && { modifiedTime: articulo.actualizado }),
+            authors: [articulo.autor],
+            section: articulo.tema,
+          }
+        : { type: "website" as const }),
       locale,
       siteName: NOMBRE_SITIO,
       url: ruta,
       title: tituloCompartido,
       description: descripcion,
-      images: imagenes,
+      ...imagenes,
     },
     twitter: {
       card: "summary_large_image",
       title: tituloCompartido,
       description: descripcion,
-      images: imagenes,
+      ...imagenes,
     },
   };
 }

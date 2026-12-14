@@ -50,6 +50,13 @@ Blip es una plataforma brasileña de IA conversacional para empresas grandes. De
 - **Contacto**: página propia; si el visitante viene de Scila Intelligence, el formulario llega con su negocio y el trabajo que vio.
 - Se mantienen: textos legales, formulario por SMTP, cabeceras de seguridad, redirecciones, `noindex` fuera del dominio y las webs de ejemplo de `/paginas-web-3d`.
 
+### Blog (14-12-2026)
+
+- `/blog` con la lista de artículos (filtro por temas a partir de 6 artículos) y `/blog/<artículo>` con índice, el servicio relacionado, «Sigue leyendo» y la banda final. Canal RSS en `/blog/rss.xml`; entra en el sitemap.
+- Cada artículo es un Markdown en `src/content/blog/`, con su ficha validada al compilar y los precios leídos de `src/content/`. Datos estructurados `BlogPosting` y migas; imagen para compartir generada con el titular.
+- «Blog» en el menú principal y en el pie. Para que el menú quepa en una línea a 1280–1440 px, los enlaces del menú tienen algo menos de relleno y no se parten.
+- Primeros 4 artículos (WhatsApp, llamadas perdidas, SEO local y agente frente a chatbot), escritos por Claude para que Cristóbal los revise.
+
 ## 4. Decisiones que tomé yo (revisar)
 
 - Tipografía **Instrument Sans** en lugar de Familjen Grotesk + Onest + Azeret Mono: una sola familia variable, más ligera, con titulares estrechos que dan carácter.

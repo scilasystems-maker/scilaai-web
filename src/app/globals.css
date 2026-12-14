@@ -388,6 +388,105 @@
     padding: 0 0.3em;
     border-radius: 4px;
   }
+
+  /* Artículos del blog (markdown): texto largo para leer con calma, en tinta
+     y no en gris, con líneas de unas 70 letras */
+  .articulo {
+    max-width: 42rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--c-ink);
+  }
+  .articulo > :first-child {
+    margin-top: 0;
+  }
+  .articulo h2 {
+    font-stretch: 84%;
+    font-weight: 620;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    font-size: clamp(1.65rem, 2.6vw, 2.1rem);
+    margin: 3.25rem 0 1rem;
+  }
+  .articulo h3 {
+    font-stretch: 90%;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    font-size: 1.3rem;
+    margin: 2.25rem 0 0.6rem;
+  }
+  .articulo p {
+    margin: 1.1rem 0;
+  }
+  .articulo ul,
+  .articulo ol {
+    margin: 1.1rem 0;
+    padding-left: 1.4rem;
+    list-style: disc;
+  }
+  .articulo ol {
+    list-style: decimal;
+  }
+  .articulo li {
+    margin: 0.5rem 0;
+    padding-left: 0.25rem;
+  }
+  .articulo li::marker {
+    color: var(--c-brand);
+  }
+  .articulo a {
+    color: var(--c-brand-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  }
+  .articulo a:hover {
+    text-decoration-color: currentColor;
+  }
+  [data-theme="dark"] .articulo a {
+    color: var(--c-brand-strong);
+  }
+  .articulo strong {
+    font-weight: 620;
+  }
+  /* Nota destacada: «> » en el markdown */
+  .articulo blockquote {
+    margin: 1.75rem 0;
+    padding: 1.1rem 1.35rem;
+    border-left: 3px solid var(--c-brand);
+    border-radius: 0 0.9rem 0.9rem 0;
+    background: var(--c-surface);
+  }
+  .articulo blockquote > :first-child {
+    margin-top: 0;
+  }
+  .articulo blockquote > :last-child {
+    margin-bottom: 0;
+  }
+  .articulo table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .articulo th,
+  .articulo td {
+    border-bottom: 1px solid var(--c-line);
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .articulo th {
+    font-weight: 600;
+  }
+  .articulo hr {
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--c-line);
+  }
 }
 
 @layer utilities {

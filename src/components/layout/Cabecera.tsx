@@ -77,7 +77,7 @@ export function Cabecera() {
       <div className="contenedor flex h-[4.25rem] items-center gap-4">
         <Logo />
 
-        <nav aria-label="Principal" className="ml-6 hidden items-center gap-1 lg:flex">
+        <nav aria-label="Principal" className="ml-4 hidden items-center gap-1 lg:flex">
           {MENU.map((grupo, i) => (
             <MenuDesplegable
               key={grupo.titulo}
@@ -93,7 +93,7 @@ export function Cabecera() {
               key={e.href}
               href={e.href}
               aria-current={activo(e.href) ? "page" : undefined}
-              className="rounded-lg px-3 py-2 text-[0.975rem] font-medium text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
+              className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.975rem] font-medium text-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
             >
               {e.titulo}
             </Link>
@@ -153,7 +153,7 @@ function MenuDesplegable({
         aria-expanded={abierto}
         aria-controls={id}
         onClick={alAbrir}
-        className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[0.975rem] font-medium transition-colors hover:text-ink ${
+        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.975rem] font-medium transition-colors hover:text-ink ${
           abierto || activo ? "text-ink" : "text-muted"
         }`}
       >

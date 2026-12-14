@@ -59,6 +59,9 @@ export function Pie() {
               <Link href="/demos" className="hover:text-ink">Todas las demos</Link>
             </li>
             <li>
+              <Link href="/blog" className="hover:text-ink">Blog</Link>
+            </li>
+            <li>
               <Link href="/contacto" className="hover:text-ink">Contacto</Link>
             </li>
             <li>

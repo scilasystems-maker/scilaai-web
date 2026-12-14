@@ -112,5 +112,6 @@ export const MENU: GrupoMenu[] = [
 
 export const MENU_SIMPLE = [
   { href: "/demos", titulo: "Demos" },
+  { href: "/blog", titulo: "Blog" },
   { href: "/contacto", titulo: "Contacto" },
 ];

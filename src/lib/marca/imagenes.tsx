@@ -138,3 +138,49 @@ export function imagenSencilla(titulo: string) {
     { ...TAMANO_IMAGEN, fonts: FUENTES },
   );
 }
+
+// Artículos del blog: el tema en violeta y el titular, en hasta tres líneas
+export function imagenArticulo(titulo: string, tema: string) {
+  const tamano = titulo.length > 70 ? 60 : titulo.length > 45 ? 70 : 82;
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          display: "flex",
+          width: "100%",
+          height: "100%",
+          position: "relative",
+          background: COLOR.papel,
+          fontFamily: "Familjen Grotesk",
+        }}
+      >
+        {linea()}
+        {marca()}
+        <div
+          style={{
+            position: "absolute",
+            left: 72,
+            right: 72,
+            bottom: 70,
+            display: "flex",
+            flexDirection: "column",
+            gap: 22,
+          }}
+        >
+          <span style={{ fontSize: 30, color: COLOR.violeta }}>Blog · {tema}</span>
+          <span
+            style={{
+              fontSize: tamano,
+              lineHeight: 1.02,
+              letterSpacing: "-0.03em",
+              color: COLOR.tinta,
+            }}
+          >
+            {titulo}
+          </span>
+        </div>
+      </div>
+    ),
+    { ...TAMANO_IMAGEN, fonts: FUENTES },
+  );
+}

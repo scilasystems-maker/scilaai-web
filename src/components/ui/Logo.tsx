@@ -16,7 +16,7 @@ export function Logo({ alInicio = true }: { alInicio?: boolean }) {
   const contenido = (
     <>
       <MarcaLogo />
-      <span className="text-[1.35rem] font-semibold tracking-[-0.02em] [font-stretch:86%]">Scila AI</span>
+      <span className="whitespace-nowrap text-[1.35rem] font-semibold tracking-[-0.02em] [font-stretch:86%]">Scila AI</span>
     </>
   );
   if (!alInicio) return <span className="inline-flex items-center gap-2">{contenido}</span>;
