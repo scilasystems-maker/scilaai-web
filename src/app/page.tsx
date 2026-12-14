@@ -347,7 +347,7 @@ export default function Inicio() {
 
       {/* Más servicios */}
       <Seccion id="servicios">
-        <Encabezado titulo="Y para que te encuentren." entrada="El agente contesta a quien llega. Esto es para que lleguen más y vuelvan: en Google, en redes, con una web que se recuerda y con tu propia app." />
+        <Encabezado titulo="Más servicios." entrada="Además de los agentes: que te encuentren en Google y en redes, una web que se recuerda y tu propia app." />
         {/* Cuatro servicios: en fila en el ordenador y para deslizar en el móvil, para no alargar la portada */}
         <div className="sin-barra -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {[
