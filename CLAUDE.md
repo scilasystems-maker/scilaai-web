@@ -1,6 +1,6 @@
 # Web de Scila AI — scilaai.com (versión 2026)
 
-Web de **Scila AI** (marca con espacio; «ScilaAI», junto, solo en los textos legales): agencia de Lorca (Murcia) que crea agentes de IA para negocios (Hermes, el agente de WhatsApp; agente de llamadas; agentes a medida) y además hace SEO, redes sociales y webs 3D.
+Web de **Scila AI** (marca con espacio; «ScilaAI», junto, solo en los textos legales): agencia de Lorca (Murcia) que crea agentes de IA para negocios (Hermes, el agente de WhatsApp; agente de llamadas; agentes a medida) y además hace SEO, redes sociales, webs 3D y apps.
 
 Rehecha en diciembre de 2026 sobre la web anterior: misma infraestructura (Next.js, Docker en EasyPanel, formulario por SMTP, textos legales), mismos datos y precios, mismas direcciones, pero **todas las páginas en React con un único sistema de diseño**, menú y pie comunes, chat de IA y botón de WhatsApp en toda la web. El análisis y la lista de cambios están en `docs/ANALISIS-Y-CAMBIOS.md`; el diseño, en `docs/DESIGN.md`.
 
@@ -25,6 +25,7 @@ Rehecha en diciembre de 2026 sobre la web anterior: misma infraestructura (Next.
 | `/posicionamiento-seo` | Planes SEO | `src/app/posicionamiento-seo/` |
 | `/gestion-de-redes-sociales` | Planes de redes | `src/app/gestion-de-redes-sociales/` |
 | `/paginas-web-3d` | Webs 3D + webs de ejemplo | `src/app/paginas-web-3d/` |
+| `/desarrollo-de-apps` | Apps (móvil, web instalable, a medida, con IA), sin precio; la cabecera es una app de ejemplo que se toca (`src/components/apps/MaquetaApp.tsx`) y las demos salen como apps hechas por nosotros | `src/app/desarrollo-de-apps/` |
 | `/agencia-ia-lorca`, `/agencia-ia-murcia` | Páginas locales de Lorca y de la Región de Murcia (en el pie, no en el menú: `ZONAS` de `navegacion.ts`; ciudades de noche en `src/components/zonas/`) | `src/app/agencia-ia-lorca/`, `src/app/agencia-ia-murcia/` |
 | `/ia-para-restaurantes`, `/cocinas`, `/fichaje-y-nominas`, `/edificio-de-agentes` | Presentación de cada demo | `src/app/<demo>/` → `PresentacionDemo` |
 | `/<demo>/demo` | La aplicación de la demo, **tal cual estaba** | `public/<demo>/index.html` (rewrite en `next.config.ts`) |
@@ -34,13 +35,13 @@ Rehecha en diciembre de 2026 sobre la web anterior: misma infraestructura (Next.
 | `/aviso-legal`, `/privacidad`, `/cookies`, `/en/privacy` | Textos legales | `docs/legal/*.md` |
 | `/paginas-web-3d/ejemplos/<ejemplo>` | Webs de ejemplo (negocios inventados, noindex) | `public/paginas-web-3d/ejemplos/` |
 
-Direcciones cortas (`next.config.ts`): `/hermes`, `/webs`, `/seo`, `/redes`, `/llamadas`, `/agentes-a-medida`.
+Direcciones cortas (`next.config.ts`): `/hermes`, `/webs`, `/apps`, `/seo`, `/redes`, `/llamadas`, `/agentes-a-medida`.
 
 Los QR y enlaces antiguos a `/<demo>#ancla` (por ejemplo `/ia-para-restaurantes#mesa` o `/cocinas#cliente`) se llevan a `/<demo>/demo#ancla` en el navegador (`RedireccionAncla`). Si se añade un ancla nueva en una demo, se añade en `anclas` de `src/content/demos.ts`.
 
 ## Dónde está cada cosa
 
-- **Contenido y precios: `src/content/`** (`hermes.ts`, `seo.ts`, `redes.ts`, `webs3d.ts`, `demos.ts`, `navegacion.ts`). Un precio se cambia **en un solo sitio** y lo ven las páginas, la portada, los datos estructurados y el chat.
+- **Contenido y precios: `src/content/`** (`hermes.ts`, `seo.ts`, `redes.ts`, `webs3d.ts`, `apps.ts`, `demos.ts`, `navegacion.ts`). Un precio se cambia **en un solo sitio** y lo ven las páginas, la portada, los datos estructurados y el chat.
 - Datos de la empresa: `src/lib/empresa.ts`. Dirección, títulos, WhatsApp y metadatos: `src/lib/sitio.ts`.
 - Piezas comunes: `src/components/secciones/Bloques.tsx` (Seccion, Encabezado, CabeceraPagina, Pasos, Rejilla, Preguntas, BandaFinal, JsonLd), `src/components/planes/` (selector de plan, explorador, tabla comparativa, calculadoras, glosario en ventanita), `src/components/escenas/` (móvil de WhatsApp, llamada con ficha, hoja).
 - Cabecera y pie: `src/components/layout/`. El menú y el pie salen de `src/content/navegacion.ts`.

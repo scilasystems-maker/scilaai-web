@@ -37,6 +37,11 @@ const TEMAS: Tema[] = [
       `Llevamos tus redes de principio a fin y tú solo apruebas el calendario. Cinco planes al mes, sin IVA: ${lista(PLANES_REDES)}. Tienen permanencia de 3 meses. Detalles en [redes sociales](/gestion-de-redes-sociales).`,
   },
   {
+    claves: /\b(app|apps|aplicacion|aplicaciones|app store|google play|play store)\b/,
+    respuesta: () =>
+      "Hacemos apps para el móvil (App Store y Google Play), apps web que se instalan sin pasar por la tienda y programas a medida para tu empresa, con IA dentro si te sirve. Cada app se presupuesta: mira ejemplos para tocar en [desarrollo de apps](/desarrollo-de-apps).",
+  },
+  {
     claves: /\b(web|pagina web|3d|diseno web|tienda online|dominio)\b/,
     respuesta: () =>
       "Hacemos páginas web a medida con 3D y movimiento, adaptadas al móvil y conectadas a tu WhatsApp. Cada web se presupuesta y está lista en una semana como máximo. Mira los ejemplos en [páginas web 3D](/paginas-web-3d).",

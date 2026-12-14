@@ -55,6 +55,9 @@ Permanencia de 3 meses. Pack Presencia Local (redes Local + SEO Local): ${eur(PA
 PÁGINAS WEB 3D (página /paginas-web-3d)
 Webs a medida con 3D y movimiento, adaptadas al móvil y conectadas a WhatsApp. Sin precio publicado: cada web se presupuesta. Lista en una semana como máximo desde que tenemos textos, fotos y logo. Cuota mensual con alojamiento, dominio y SEO básico (la cifra va en el presupuesto).
 
+DESARROLLO DE APPS (página /desarrollo-de-apps)
+Apps para el móvil (App Store y Google Play), apps web instalables (se abren con un enlace o un QR y se instalan sin tienda), programas a medida para el día a día de la empresa y apps con inteligencia artificial dentro. Sin precio publicado: cada app se presupuesta, y el plazo va en el presupuesto. Las demos de la web son apps hechas por Scila AI (negocios inventados).
+
 DEMOS PARA TOCAR (todas en /demos)
 ${demos}
 `.trim();

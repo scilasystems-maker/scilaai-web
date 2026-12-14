@@ -25,7 +25,8 @@ export type NombreIcono =
   | "reloj"
   | "lupa"
   | "corazon"
-  | "cubo";
+  | "cubo"
+  | "app";
 
 export const MENU: GrupoMenu[] = [
   {
@@ -106,6 +107,12 @@ export const MENU: GrupoMenu[] = [
         titulo: "Páginas web 3D",
         texto: "Con movimiento y lista en una semana",
         icono: "cubo",
+      },
+      {
+        href: "/desarrollo-de-apps",
+        titulo: "Desarrollo de apps",
+        texto: "Para el móvil, web o a medida, con IA",
+        icono: "app",
       },
     ],
   },

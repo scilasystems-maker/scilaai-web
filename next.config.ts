@@ -108,6 +108,7 @@ const nextConfig: NextConfig = {
       // Direcciones cortas para compartir (tarjetas, redes)
       { source: "/hermes", destination: "/agente-whatsapp-ia", permanent: true },
       { source: "/webs", destination: "/paginas-web-3d", permanent: true },
+      { source: "/apps", destination: "/desarrollo-de-apps", permanent: true },
       { source: "/seo", destination: "/posicionamiento-seo", permanent: true },
       { source: "/redes", destination: "/gestion-de-redes-sociales", permanent: true },
       { source: "/llamadas", destination: "/agente-de-llamadas", permanent: true },

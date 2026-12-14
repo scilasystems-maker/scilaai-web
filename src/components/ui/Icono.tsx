@@ -65,6 +65,12 @@ const TRAZOS: Record<string, React.ReactNode> = {
       <path d="M4 7.4l8 4.6 8-4.6M12 12v9.2" />
     </>
   ),
+  app: (
+    <>
+      <rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" />
+      <path d="M10.5 5.6h3M11 18h2" />
+    </>
+  ),
   chat: (
     <>
       <path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8.5z" />
