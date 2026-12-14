@@ -94,6 +94,29 @@ export const DEMOS: Demo[] = [
     whatsapp: "Hola, he visto la demo de fichajes, cuadrantes y nóminas y quiero verla con mi empresa.",
   },
   {
+    slug: "control-de-palets",
+    nombre: "Control de palés",
+    sector: "Transporte y distribución",
+    titulo: "Cada palé que sale, controlado hasta que vuelve",
+    tituloSeo: "Control de palés con IA: albaranes, saldos y reclamaciones",
+    descripcionSeo:
+      "La IA lee los albaranes que manda el camionero, lleva el saldo de europalés de cada cliente y reclama, llama y prepara el cargo de los que no vuelven.",
+    entrada:
+      "El camionero manda la foto del albarán por WhatsApp, la IA la lee y el saldo de palés de cada cliente se actualiza solo. Cuando alguien acumula palés, el agente le escribe, le llama si no contesta y prepara el cargo si no los devuelve.",
+    resumen: "Albaranes por WhatsApp, saldo de palés por cliente y reclamación automática.",
+    captura: "/capturas/control-de-palets.webp",
+    funciones: [
+      { titulo: "Albarán por WhatsApp", texto: "El camionero manda la foto del albarán firmado o escribe cuántos palés deja y recoge. La IA lo apunta y pregunta si algo no está claro." },
+      { titulo: "Saldo de cada cliente", texto: "Lo que te debe cada cliente y transportista, lo que debes tú a tus proveedores y lo que vale, con el extracto albarán por albarán." },
+      { titulo: "Reclama, llama y cobra", texto: "El agente escribe a quien acumula palés, le llama si no contesta y prepara el cargo si no los devuelve, siempre con aviso antes." },
+      { titulo: "Tú pones las reglas", texto: "A partir de cuántos palés o días se reclama, cada cuánto se repite el aviso y cuándo se cobra. Cambias una regla y ves qué hará hoy el agente." },
+      { titulo: "Diferencias aclaradas", texto: "Si un cliente no está de acuerdo, se compara su recuento con tus albaranes y se ve en cuáles está la diferencia. Las fotos de los palés rotos quedan como prueba." },
+      { titulo: "Tu Excel de albaranes", texto: "Sube tu Excel o CSV de albaranes y mira cuántos palés te deben de verdad, quién más y desde cuándo. Se calcula en tu navegador." },
+    ],
+    simulado: "Empresa y clientes ficticios. WhatsApp, la llamada y los cargos están simulados: nada de lo que pulses se envía a nadie.",
+    whatsapp: "Hola, he visto la demo de control de palés y quiero verla con mis clientes y mis albaranes.",
+  },
+  {
     slug: "edificio-de-agentes",
     nombre: "Edificio de agentes",
     sector: "Cualquier empresa",

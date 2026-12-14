@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es" data-web="1">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("scila-tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/comun/scila-demo.css">
+<script src="/comun/scila-demo.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de palés con IA: albaranes, saldos y reclamaciones — Scila AI</title>
+<!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /control-de-palets/demo).
+     Todo sale de nuestro dominio (fuentes y logo): nada de CDN ni de Google Fonts.
+     No guarda nada en el navegador: el nombre de la empresa va en la dirección (?empresa=…).
+     Se genera con webify_pales.py a partir de la demo del artefacto de Claude. -->
+<meta name="description" content="Prueba cómo la IA lee los albaranes, lleva el saldo de europalés de cada cliente y reclama, llama y prepara el cargo de los que no vuelven. Datos de ejemplo.">
+<link rel="canonical" href="https://scilaai.com/control-de-palets/demo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Scila AI">
+<meta property="og:url" content="https://scilaai.com/control-de-palets">
+<meta property="og:title" content="Control de palés con IA — Scila AI">
+<meta property="og:description" content="El camionero manda la foto del albarán por WhatsApp y la IA lleva el saldo de palés de cada cliente, los reclama y prepara el cargo si no vuelven. Tócala con datos de ejemplo.">
+<meta property="og:image" content="https://scilaai.com/control-de-palets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Demo de control de palés: europalés que no han vuelto y su valor en euros">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0b1c">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-icon">
+<link rel="preload" href="/control-de-palets/fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/control-de-palets/fuentes/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://scilaai.com/control-de-palets/demo#pagina", "url": "https://scilaai.com/control-de-palets/demo", "name": "Control de palés con IA: albaranes, saldos y reclamaciones — Scila AI", "description": "Prueba cómo la IA lee los albaranes, lleva el saldo de europalés de cada cliente y reclama, llama y prepara el cargo de los que no vuelven. Datos de ejemplo.", "inLanguage": "es-ES", "isPartOf": {"@id": "https://scilaai.com/#empresa"}}]}</script>
+<style>
+/* Fuentes de la demo (Fontsource, licencia OFL), servidas desde scilaai.com (RGPD) */
+@font-face{font-family:Inter;src:url(/control-de-palets/fuentes/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Sora;src:url(/control-de-palets/fuentes/sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Caveat;src:url(/control-de-palets/fuentes/caveat-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08070f);--pan:light-dark(#f6f4fc,#13111e);--pan2:light-dark(#ece8f7,#1c192b);--line:light-dark(#dcd6ec,#2b2741);--ink:light-dark(#17131f,#f3f1fa);--mut:light-dark(#5e5874,#a9a4bf);--vio:light-dark(#6a3df0,#8b5cf6);--cy:light-dark(#0e7490,#22d3ee);--bad:light-dark(#d4204a,#ff5d73);--warn:light-dark(#b45309,#ffb547);--band:light-dark(#f1edff,#140e28);--grad:linear-gradient(120deg,#7c4dff,#3b82f6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:22px}h4{font-size:17px;font-weight:600}
+p{margin:8px 0 0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.small{font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);padding:0 16px;cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink)}
+button.pri,.btn.pri{background:var(--grad);border:0;color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--mut);font-size:13px;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:4px 12px}
+.sec-h{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.f input,.f select{transition:box-shadow .3s,border-color .3s}
+.f.fill input{border-color:var(--cy);box-shadow:0 0 0 3px color-mix(in srgb,var(--cy) 30%,transparent)}
+.sw{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer;color:var(--ink)}
+.sw input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--vio);flex:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{color:var(--cy);font-size:14px;min-height:1.5em;margin-top:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.paper{position:relative;overflow:hidden;background:#f6f1e6;color:#2b2620;border-radius:6px;padding:14px 18px;rotate:-1deg;box-shadow:0 12px 30px #0006;font-size:14px}
+.paper .hw,.paper dd{font:600 26px/1 Caveat,cursive;color:#1d3fa8}
+.paper dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0 0;align-items:baseline}
+.paper dd{margin:0}.paper dt{color:#6b6356}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="sd-barra"><div class="sd-barra-in">
+  <a class="sd-logo" href="/" aria-label="Scila AI, ir al inicio"><span class="sd-logo-marca" aria-hidden="true"></span><span class="sd-logo-texto">Scila AI</span></a>
+  <button type="button" class="sd-boton sd-principal" data-sd-click="#tGo">Demo guiada</button>
+  <button type="button" class="sd-boton" data-sd-click="#rst">Reiniciar</button>
+  <button type="button" class="sd-tema" data-sd-tema aria-label="Cambiar a modo oscuro"></button>
+</div></header>
+
+<header class="band top">
+<style>
+.top{padding-block:14px;border-bottom:1px solid var(--line)}
+.top .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand b{font:700 20px/1.1 Sora,sans-serif}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--grad);display:grid;place-items:center;flex:none}
+.cob{display:inline-flex;align-items:center;gap:8px}
+.cob img{height:36px;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:3px 8px}
+.cfg{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.cfg #emp{width:210px}.cfg #pre{width:92px}
+</style>
+<div class="in">
+  <div class="brand">
+    <span class="mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><rect x="2" y="5" width="20" height="3" rx="1"/><rect x="3" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="17" y="10" width="4" height="4"/><rect x="2" y="16" width="20" height="3" rx="1"/></svg></span>
+    <div><b>PaléControl</b><div class="small mut">Una solución de Scila AI</div></div>
+    <span class="cob" id="cob" hidden><span class="small mut">para</span><img id="cobI" alt="Logo del cliente"></span>
+  </div>
+  <div class="cfg">
+    <label class="f" for="emp">Nombre de la empresa<input id="emp" value="Tu empresa" autocomplete="off"></label>
+    <label class="f" for="pre">€ por europalé<input id="pre" type="number" min="0" step="0.5" value="12" inputmode="decimal"></label>
+    <button id="logoB" type="button">Logo del cliente</button>
+    <button id="logoX" type="button" hidden>Quitar logo</button>
+    <input type="file" id="logoF" accept="image/*" class="vh" tabindex="-1" aria-hidden="true">
+    <button id="mode" type="button" hidden aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="modeT">Modo claro</span></button>
+    <button id="rst" type="button" hidden>Reiniciar demo</button>
+  </div>
+</div>
+</header>
+
+<section class="band hero">
+<style>
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,52px);align-items:center}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hlogo{display:block;height:58px;max-width:230px;object-fit:contain;background:#fff;border-radius:12px;padding:6px 12px;margin-bottom:16px}
+.tag{display:inline-block;font-size:13px;color:var(--cy);border:1px solid color-mix(in srgb,var(--cy) 40%,transparent);border-radius:99px;padding:3px 12px;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,4.6vw,52px)}
+.lead{font-size:18px;color:var(--mut);margin:16px 0 20px;max-width:58ch}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin-bottom:20px}
+.flow span{background:var(--pan2);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.flow i{color:var(--vio);font-style:normal}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mut)}
+.kpi b{display:block;font:700 clamp(22px,2.3vw,30px)/1.1 Sora,sans-serif;color:var(--ink);margin-bottom:4px;white-space:nowrap}
+.kpi.hot b{color:var(--bad)}
+.pic svg{width:100%;height:auto;display:block}
+.pic .big{font:700 36px Sora,sans-serif;fill:var(--ink)}
+.pic .lab{font:500 16px Inter,sans-serif;fill:var(--mut)}
+.pic .red{fill:var(--bad)}
+</style>
+<div class="in">
+  <div>
+    <img class="hlogo" id="hLogo" alt="Logo del cliente" hidden>
+    <span class="tag">Demo con datos de ejemplo</span>
+    <h1><span id="hEmp">Tu empresa</span> tiene <span id="hTot">1.244</span> europalés sin volver</h1>
+    <p class="lead">Una distribuidora de ejemplo con seis clientes, tres transportistas y dos proveedores. Cada albarán suma, cada devolución resta, y el agente reclama, llama y cobra lo que falta antes de que se dé por perdido.</p>
+    <div class="flow"><span>Foto del albarán</span><i>→</i><span>La IA lo lee</span><i>→</i><span>Saldo al día</span><i>→</i><span>Reclama, llama y cobra</span></div>
+    <div class="row"><button class="pri" type="button" data-go="como">Ver cómo funciona</button><button type="button" data-go="excel">Analiza tus albaranes</button></div>
+    <div class="kpis">
+      <div class="kpi hot"><b id="kRec">2</b>contactos para reclamar hoy</div>
+      <div class="kpi"><b id="kCob">1.440 €</b>listos para cobrar</div>
+      <div class="kpi"><b id="kTop">65 %</b>de los palés, en solo 3 contactos</div>
+      <div class="kpi"><b id="kOld">308</b>palés llevan más de 30 días fuera</div>
+    </div>
+  </div>
+  <div class="pic">
+    <svg viewBox="-110 -228 460 486" role="img" aria-label="Pila alta de europalés que no han vuelto y una pila pequeña de palés rotos" style="--t:#e6bd7f;--g:#b98a50;--l:#c8934f;--r:#a57338;--o:#2b1d10">
+      <defs>
+        <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/><stop offset=".6" stop-color="#3b82f6" stop-opacity=".12"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+        <g id="p">
+          <polygon points="0,0 120,60 40,100 -80,40" style="fill:var(--t)"/>
+          <polygon points="-14.5,7.2 105.5,67.2 101.4,69.3 -18.6,9.3" style="fill:var(--g)"/>
+          <polygon points="-28.6,14.3 91.4,74.3 87.3,76.4 -32.7,16.4" style="fill:var(--g)"/>
+          <polygon points="-47.3,23.6 72.7,83.6 68.6,85.7 -51.4,25.7" style="fill:var(--g)"/>
+          <polygon points="-61.4,30.7 58.6,90.7 54.5,92.8 -65.5,32.8" style="fill:var(--g)"/>
+          <polygon points="-80,40 40,100 40,120 -80,60" style="fill:var(--l)"/>
+          <polygon points="-80,45 40,105 40,115 -80,55" style="fill:var(--o)"/>
+          <polygon points="-80,45 -65.6,52.2 -65.6,62.2 -80,55" style="fill:var(--l)"/>
+          <polygon points="-27.2,71.4 -12.8,78.6 -12.8,88.6 -27.2,81.4" style="fill:var(--l)"/>
+          <polygon points="25.6,97.8 40,105 40,115 25.6,107.8" style="fill:var(--l)"/>
+          <polygon points="120,60 40,100 40,120 120,80" style="fill:var(--r)"/>
+          <polygon points="120,65 40,105 40,115 120,75" style="fill:var(--o)"/>
+          <polygon points="120,65 105.6,72.2 105.6,82.2 120,75" style="fill:var(--r)"/>
+          <polygon points="87.2,81.4 72.8,88.6 72.8,98.6 87.2,91.4" style="fill:var(--r)"/>
+          <polygon points="54.4,97.8 40,105 40,115 54.4,107.8" style="fill:var(--r)"/>
+          <polyline points="-80,40 40,100 120,60" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+        </g>
+      </defs>
+      <ellipse cx="120" cy="190" rx="250" ry="78" fill="url(#gl)"/>
+      <use href="#p" transform="translate(0,60)"/>
+      <use href="#p" transform="translate(0,40)"/>
+      <use href="#p" transform="translate(0,20)"/>
+      <use href="#p" transform="translate(0,0)"/>
+      <use href="#p" transform="translate(0,-20)"/>
+      <use href="#p" transform="translate(0,-40)"/>
+      <use href="#p" transform="translate(0,-60)"/>
+      <use href="#p" transform="translate(0,-80)"/>
+      <use href="#p" transform="translate(0,-100)"/>
+      <use href="#p" transform="translate(0,-120)"/>
+      <use href="#p" transform="translate(0,-140)"/>
+      <g style="--t:#948a7c;--g:#71675b;--l:#7a6f63;--r:#61584e;--o:#1e1a16">
+        <use href="#p" transform="translate(200,110)"/>
+        <use href="#p" transform="translate(200,90)"/>
+        <use href="#p" transform="translate(208,64) rotate(-6 40 60)"/>
+      </g>
+      <text class="big" x="-100" y="-190" id="svVal">16.344 €</text>
+      <text class="lab" x="-100" y="-166">en palés que no han vuelto</text>
+      <text class="big red" x="216" y="22" id="svRot">173</text>
+      <text class="lab" x="216" y="44">volvieron rotos</text>
+    </svg>
+  </div>
+</div>
+</section>
+
+<section class="band como" id="como">
+<style>
+.como{background:var(--pan)}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);grid-template-areas:"cur ph" "list ph";gap:20px clamp(20px,4vw,56px);align-items:start}
+.tour .cur{grid-area:cur}.tour .ph{grid-area:ph}.tour .list{grid-area:list}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr);grid-template-areas:"cur" "ph" "list"}}
+.cur .k{font-size:13px;color:var(--vio);font-weight:600}
+.cur h3{font-size:clamp(24px,2.6vw,30px);margin:6px 0 0}
+.cur p{font-size:17px}
+.fx{margin-top:16px;border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--cy) 12%,transparent);font-weight:500}
+.fx:empty{display:none}
+.com{margin-top:14px;border:1px dashed var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);border-radius:12px;padding:10px 14px;font-size:15px}
+.com b{color:var(--warn)}
+.list ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.list li{display:flex;gap:12px;align-items:center;padding:8px 4px;color:var(--mut)}
+.list li i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font:700 11px/1 Inter,sans-serif;font-style:normal;color:#fff}
+.list li.ok{color:var(--ink)}.list li.ok i{background:var(--cy);border-color:var(--cy)}.list li.ok i::after{content:"✓"}
+.list li.cur2{color:var(--ink);font-weight:600}.list li.cur2 i{border-color:var(--vio);background:var(--vio)}
+.end{margin-top:14px;font-size:15px}
+.phone{position:relative;max-width:400px;width:100%;margin:0 auto;background:light-dark(#efeae2,#0b0a12);border:8px solid light-dark(#d9d4e6,#221e33);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;height:600px;box-shadow:0 30px 60px #0004}
+@media(max-width:600px){.phone{height:560px}}
+.ph-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:light-dark(#f7f6fb,#17142a)}
+.ph-h b{display:block;line-height:1.2}
+.av{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:700 14px Sora,sans-serif;color:#fff;flex:none}
+.tabs{display:flex;gap:6px;padding:8px;background:light-dark(#f7f6fb,#141224)}
+.tabs button{flex:1;font-size:14px;padding:0 6px}
+.tabs button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:8px 11px;border-radius:14px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px #0001}
+.m small{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.m time{display:block;text-align:right;font-size:13px;color:var(--mut);margin-top:2px}
+.m.ag{align-self:flex-start;background:light-dark(#ffffff,#261d47);border-top-left-radius:4px}
+.m.ag small{color:light-dark(#5b30d6,#c9b8ff)}
+.m.hu{align-self:flex-end;background:light-dark(#d9fdd3,#1d2738);border-top-right-radius:4px}
+.m.hu small{color:light-dark(#0e7490,#7dd3fc)}
+.m img{display:block;max-width:100%;max-height:220px;border-radius:8px;margin:2px 0 6px}
+.m svg.rot{display:block;width:210px;max-width:100%;border-radius:8px;margin:2px 0 6px}
+.mini{background:#f6f1e6;color:#2b2620;border-radius:6px;padding:10px 12px;margin:2px 0 6px;rotate:-1.5deg;font-size:13px;width:210px;max-width:100%}
+.mini dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;align-items:baseline}
+.mini dt{color:#6b6356}.mini dd{margin:0;font:600 22px/1 Caveat,cursive;color:#1d3fa8}
+.mini .sig{font:600 20px/1 Caveat,cursive;color:#1d3fa8;text-align:right;margin-top:4px}
+.sys{align-self:center;font-size:13px;color:var(--mut);background:light-dark(#fff8,#ffffff10);border-radius:99px;padding:3px 12px;text-align:center}
+.typing{align-self:flex-start;color:var(--mut);font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:light-dark(#f7f6fb,#141224)}
+.chips button{flex:none;font-size:13px;font-weight:500;border-radius:99px;white-space:nowrap;padding:0 12px}
+.send{display:flex;gap:8px;padding:10px;background:light-dark(#f7f6fb,#141224)}
+.send button{flex:none;padding:0 12px}
+.call{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,#24185a,#0b0a12 70%);color:#f3f1fa;display:flex;flex-direction:column;padding:20px 14px 14px;gap:10px}
+.call .who{text-align:center;display:grid;justify-items:center;gap:4px}
+.call .who .av{width:64px;height:64px;font-size:20px}
+.call .who b{font:600 17px Sora,sans-serif}
+.call .tim{font-variant-numeric:tabular-nums;color:#b9b3d6;font-size:14px}
+.ctr{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.ctr p{margin:0;background:#ffffff14;border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.4}
+.ctr p b{display:block;font-size:13px;color:#c9b8ff}
+.ctr p.cli b{color:#7dd3fc}
+.cres{background:#22d3ee26;color:#c5f6fd;border-radius:12px;padding:8px 10px;font-size:14px}
+.call .row{margin-top:0;justify-content:center}
+.call button{background:#ffffff1a;border-color:#ffffff30;color:#fff}
+.call button.hang{background:#e5484d;border:0}
+</style>
+<div class="in">
+  <div class="sec-h"><div><h2>Así funcionaría en tu empresa</h2><p class="mut">Un día normal, paso a paso: el camionero entrega, manda la foto del albarán y el sistema hace el resto.</p></div></div>
+  <div class="tour">
+    <div class="cur card">
+      <div class="k" id="tN">Ejemplo guiado</div>
+      <h3 id="tT">Un día normal con PaléControl</h3>
+      <p class="mut" id="tP">Manolo, camionero de la empresa, entrega en un supermercado. Pulsa «Empezar el ejemplo» y mira cómo se apunta, se reclama y se cobra todo solo.</p>
+      <div class="fx" id="tFx"></div>
+      <div class="com" id="tC" hidden></div>
+      <button type="button" id="tGo" hidden>Empezar el ejemplo desde el principio</button>
+      <div class="row"><button class="pri" id="tNext" type="button">Empezar el ejemplo</button><button id="tAuto" type="button">Verlo seguido</button></div>
+      <label class="sw" for="tCom" style="margin-top:8px" hidden><input type="checkbox" id="tCom"> Ver notas para el comercial</label>
+      <p class="end mut" id="tEnd" hidden>Ahora pruébalo tú: escribe en el chat como si fueras el camionero, pulsa «Reclamar» en la tabla, sube tu Excel de albaranes o cambia las reglas del agente.</p>
+    </div>
+    <div class="list"><ol id="tList"></ol></div>
+    <div class="ph">
+      <div class="phone" id="agente">
+        <div class="ph-h"><span class="av">IA</span><div><b id="phName">Agente de palés</b><span class="small mut" id="phSub">Chat con los camioneros</span></div></div>
+        <div class="tabs" id="tabs" role="group" aria-label="Conversación"><button type="button" data-t="ch" aria-pressed="true">Camionero</button><button type="button" data-t="cl" aria-pressed="false">Cliente</button><button type="button" data-t="ge" aria-pressed="false">Gerencia</button></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="send" id="sendF"><button type="button" id="clip" aria-label="Mandar foto del albarán"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input id="txt" autocomplete="off" aria-label="Mensaje"><button class="pri" type="submit">Enviar</button></form>
+        <input type="file" id="fileCh" accept="image/*" class="vh" tabindex="-1" aria-hidden="true">
+        <div class="call" id="call" hidden role="dialog" aria-label="Llamada del agente de voz">
+          <div class="who"><span class="av">IA</span><b id="callWho"></b><span class="tim"><span id="ctim">00:00</span> · llamada del agente de voz</span></div>
+          <div class="ctr" id="ctr" aria-live="polite"></div>
+          <div class="cres" id="cres" hidden></div>
+          <div class="row"><button type="button" id="cSpk" hidden>Escuchar con voz</button><button type="button" class="hang" id="cEnd">Colgar</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="saldos">
+<style>
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.sumw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;margin-bottom:16px}
+@media(max-width:860px){.sumw{grid-template-columns:minmax(0,1fr)}}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sum>div{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.sum span{font-size:13px;color:var(--mut)}
+.sum b{font:700 clamp(22px,2.4vw,28px)/1.1 Sora,sans-serif}
+.sum small{font-size:13px;color:var(--mut)}
+.sum .dv b{color:var(--warn)}
+.wk{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.wk b{display:block;font-weight:600}
+#wkB{display:flex;align-items:flex-end;gap:4px;height:100px;margin-top:10px}
+#wkB i{flex:1;background:color-mix(in srgb,var(--vio) 35%,transparent);border-radius:4px 4px 0 0}
+#wkB i.now{background:var(--grad)}
+.wk-x{display:flex;justify-content:space-between;margin-top:4px}
+.nm button{all:unset;cursor:pointer;font-weight:600;display:block;border-radius:4px}
+.nm button:hover{text-decoration:underline}
+.nm button:focus-visible{outline:2px solid var(--cy)}
+.nm span{display:block}
+.bar{display:flex;align-items:center;gap:10px}
+.bar i{display:block;flex:none;height:10px;border-radius:99px;background:var(--grad)}
+.bar.dv i{background:var(--warn)}
+.bar span{font-variant-numeric:tabular-nums;font-weight:600}
+.bar small{font-weight:400;color:var(--mut);font-size:13px}
+.st{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+.st.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.st.cob{background:var(--bad);color:#fff}.st.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}.st.ok{background:color-mix(in srgb,var(--cy) 14%,transparent);color:var(--cy)}.st.prog{background:color-mix(in srgb,var(--vio) 16%,transparent);color:var(--vio)}
+#tb tr td{transition:background .6s}
+#tb tr.hit td{background:color-mix(in srgb,var(--vio) 16%,transparent)}
+td button{font-size:14px;padding:0 14px}
+.sal td.num{white-space:nowrap}
+@media(max-width:600px){.sal thead{display:none}.sal tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.sal tbody tr:last-child{border-bottom:0}.sal td{border:0;padding:0}.sal td:nth-child(-n+2){grid-column:1/-1}.sal td.num{text-align:left}.sal td:nth-child(4){text-align:right;color:var(--mut);font-size:13px}.sal td:nth-child(6){text-align:right}}
+.dlg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
+.dlg-bg{position:absolute;inset:0;background:#0009}
+.dlg-p{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;width:min(700px,100%);max-height:calc(100% - 32px);overflow:auto;padding:clamp(16px,3vw,26px)}
+.dlg-h{display:flex;gap:12px;justify-content:space-between;align-items:start}
+.dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.dk div{background:var(--pan);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.dk b{display:block;font:700 24px/1.1 Sora,sans-serif;color:var(--ink)}
+.dk div.s b{font-size:16px;line-height:1.3}
+.ex td,.ex th{padding:8px;white-space:nowrap}
+.ex tr.tot td,.ct tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.ex tr.dif td{background:color-mix(in srgb,var(--warn) 20%,transparent)}
+.dp{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.dp ul{margin:8px 0 0;padding-left:20px}.dp li{margin-bottom:6px}
+.ct td{padding:7px 8px}
+.ev{margin-top:16px}
+.ev figure{display:inline-grid;gap:4px;margin:8px 12px 0 0;font-size:13px;color:var(--mut)}
+.ev svg{width:170px;border-radius:8px}
+</style>
+<div class="in">
+  <div class="sec-h">
+    <div><h2>Quién tiene tus palés</h2><p class="mut">Nos deben = entregados menos devueltos en buen estado. Pulsa un nombre para ver su ficha.</p></div>
+    <div class="seg" role="group" aria-label="Filtrar contactos"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="Cliente" aria-pressed="false">Clientes</button><button type="button" data-f="Transportista" aria-pressed="false">Transportistas</button><button type="button" data-f="Proveedor" aria-pressed="false">Proveedores</button></div>
+  </div>
+  <div class="sumw">
+    <div class="sum">
+      <div><span>Nos deben</span><b id="sNos"></b><small id="sNos2"></small></div>
+      <div class="dv"><span>Debemos nosotros</span><b id="sDeb"></b><small id="sDeb2"></small></div>
+      <div><span>Neto a favor</span><b id="sNet"></b><small id="sNet2"></small></div>
+    </div>
+    <div class="wk" id="wk"><b id="wkT"></b><span class="small mut">Evolución de ejemplo, últimas 12 semanas</span><div id="wkB"></div><div class="wk-x small mut"><span>Hace 12 semanas</span><span>Hoy</span></div></div>
+  </div>
+  <div class="tbl"><table class="sal"><thead><tr><th>Contacto</th><th style="width:30%">Palés pendientes</th><th class="num">Valor</th><th>Último movimiento</th><th>Estado</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="row"><button type="button" id="csvB">Descargar saldos (CSV para Excel)</button><span class="note" id="csvN" style="margin:0;align-self:center"></span></div>
+</div>
+<div class="dlg" id="dlg" hidden>
+  <div class="dlg-bg" id="dBg"></div>
+  <div class="dlg-p" role="dialog" aria-modal="true" aria-labelledby="dT">
+    <div class="dlg-h"><div><h3 id="dT"></h3><span class="small mut" id="dS"></span></div><button type="button" id="dX">Cerrar</button></div>
+    <div class="dk" id="dK"></div>
+    <div class="scroll"><table class="ex"><thead><tr><th>Fecha</th><th>Albarán</th><th class="num" id="dH1">Entreg.</th><th class="num" id="dH2">Devuel.</th><th class="num">Rotos</th><th class="num">Saldo</th></tr></thead><tbody id="dB"></tbody></table></div>
+    <div class="ev" id="dEv"></div>
+    <div class="row"><button class="pri" type="button" id="dRec">Reclamar por WhatsApp</button><button type="button" id="dCar">Preparar cargo</button><button type="button" id="dCon">Comparar con su recuento</button><button type="button" id="dCp">Copiar extracto</button></div>
+    <div class="dp" id="dP" hidden></div>
+    <p class="note" id="dN" aria-live="polite"></p>
+  </div>
+</div>
+</section>
+
+<section class="band reglas" id="reglas">
+<style>
+.reglas{background:var(--pan)}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;align-items:end}
+.ag-g{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.ag-g h4{margin:0 0 8px;font:600 16px Inter,sans-serif;display:flex;gap:8px;align-items:center}
+.ag-g h4 span{background:var(--pan2);border-radius:99px;padding:0 9px;font-size:13px}
+.ag-g ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ag-g li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;align-items:center;font-size:15px}
+.ag-g li button{font-size:14px;padding:0 12px}
+#agSum{font-size:17px;color:var(--ink);font-weight:500}
+</style>
+<div class="in">
+  <div class="sec-h"><div><h2>Tú pones las reglas, el agente hace el trabajo</h2><p class="mut">Cambia una regla y verás al momento qué hará hoy el agente y cómo cambia el estado de cada cliente en la tabla.</p></div></div>
+  <div class="two">
+    <div class="card">
+      <h3>Reglas del agente</h3>
+      <div class="rgrid">
+        <label class="f" for="rvP">Vigilar a partir de (palés)<input id="rvP" type="number" min="0" inputmode="numeric"></label>
+        <label class="f" for="rvD">o a partir de (días sin devolver)<input id="rvD" type="number" min="0" inputmode="numeric"></label>
+        <label class="f" for="rrP">Reclamar a partir de (palés)<input id="rrP" type="number" min="0" inputmode="numeric"></label>
+        <label class="f" for="rrD">o a partir de (días sin devolver)<input id="rrD" type="number" min="0" inputmode="numeric"></label>
+        <label class="f" for="rRep">Repetir el aviso cada (días)<input id="rRep" type="number" min="1" inputmode="numeric"></label>
+        <label class="f" for="rCallH">Llamar si no contesta en (horas)<input id="rCallH" type="number" min="1" inputmode="numeric"></label>
+      </div>
+      <label class="sw" for="rCall" style="margin-top:10px"><input type="checkbox" id="rCall"> Llamar con el agente de voz si no contestan</label>
+      <label class="sw" for="rCob"><input type="checkbox" id="rCob"> Cobrar los palés que no se devuelven</label>
+      <div class="rgrid" style="margin-top:4px"><label class="f" for="rCobD">Cobrar a partir de (días sin devolver)<input id="rCobD" type="number" min="1" inputmode="numeric"></label></div>
+      <h3 style="margin-top:24px">Precio por tipo de palé</h3>
+      <p class="small mut">Precios de ejemplo: pon los de la empresa.</p>
+      <div class="rgrid">
+        <label class="f" for="rPre">Europalé EPAL (€)<input id="rPre" type="number" min="0" step="0.5" inputmode="decimal"></label>
+        <label class="f" for="rPm">Medio palé (€)<input id="rPm" type="number" min="0" step="0.5" inputmode="decimal"></label>
+        <label class="f" for="rPa">Palé de alquiler perdido, CHEP o LPR (€)<input id="rPa" type="number" min="0" step="0.5" inputmode="decimal"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Lo que hará hoy el agente</h3>
+      <p id="agSum"></p>
+      <div id="ag"></div>
+      <div class="row"><button type="button" id="agCp">Copiar resumen para gerencia</button></div>
+      <p class="note" id="agN" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band foto" id="foto">
+<style>
+.foto{background:var(--band)}
+.badge{display:inline-block;font-size:13px;border-radius:99px;padding:4px 12px;margin-top:12px;background:var(--pan2);color:var(--mut)}
+.badge.on{background:color-mix(in srgb,var(--cy) 15%,transparent);color:var(--cy)}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:2px dashed var(--line);border-radius:14px;padding:22px 16px;margin-top:16px;cursor:pointer;background:var(--pan)}
+.drop:hover,.drop.over{border-color:var(--vio)}
+.drop b{font-family:Sora,sans-serif;font-size:17px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.fg .s2{grid-column:span 2}
+.prev{position:relative;min-height:300px;display:grid;place-items:center;border-radius:16px;background:var(--pan);border:1px solid var(--line);padding:18px;overflow:hidden}
+.prev img{max-width:100%;max-height:460px;border-radius:8px;display:block}
+.prev .paper{width:100%;max-width:420px}
+.prev .ph0{color:var(--mut);text-align:center;max-width:30ch}
+.prev::after{content:"";position:absolute;left:0;right:0;top:-80px;height:80px;background:linear-gradient(transparent,color-mix(in srgb,var(--cy) 45%,transparent),transparent);opacity:0}
+.prev.scan::after{opacity:1;animation:sc 1.4s linear infinite}
+@keyframes sc{to{top:100%}}
+</style>
+<div class="in two">
+  <div class="card">
+    <h2>Así lee la IA un albarán</h2>
+    <p class="mut">Pulsa «Usar un albarán de ejemplo» y mira cómo se rellenan el cliente, el número y los palés entregados, devueltos y rotos. En tu empresa, el camionero hace la foto del albarán firmado, la manda por WhatsApp y la IA la lee.</p>
+    <span class="badge" id="aiB" hidden>Comprobando si la lectura con IA está disponible…</span>
+    <label class="drop" for="upF" id="drop" hidden><b>Hacer foto o elegir imagen</b><span class="small mut">JPG o PNG. También puedes arrastrarla aquí.</span></label>
+    <input type="file" id="upF" accept="image/*" class="vh">
+    <div class="row"><button type="button" id="fEx">Usar un albarán de ejemplo</button></div>
+    <div class="fg">
+      <label class="f s2" for="fCli">Cliente o transportista<input id="fCli" list="dl" autocomplete="off"></label>
+      <label class="f" for="fAlb">Albarán nº<input id="fAlb" value="1187" autocomplete="off"></label>
+      <label class="f" for="fE">Entregados<input id="fE" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      <label class="f" for="fD">Devueltos bien<input id="fD" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      <label class="f" for="fR">Rotos<input id="fR" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <datalist id="dl"></datalist>
+    <div class="row"><button class="pri" id="fSave" type="button">Guardar movimiento</button></div>
+    <p class="note" id="note" aria-live="polite"></p>
+  </div>
+  <div class="prev" id="prev"><div class="ph0">Aquí aparecerá el albarán mientras la IA lo lee.</div></div>
+</div>
+</section>
+
+<section class="band" id="excel">
+<style>
+textarea{min-height:130px;resize:vertical;white-space:pre;overflow-wrap:normal;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
+.xr h3{font-size:clamp(24px,2.6vw,30px)}
+.xk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.xk div{background:var(--pan);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.xk b{display:block;font:700 24px/1.1 Sora,sans-serif;color:var(--ink)}
+.xl{display:grid;gap:10px}
+.xl .r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.xl .r i{display:block;height:10px;border-radius:99px;background:var(--grad)}
+.xl .r span:last-child{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.err{color:var(--bad)}
+</style>
+<div class="in two">
+  <div>
+    <h2>¿Cuántos palés te deben de verdad?</h2>
+    <p class="mut">Sube el Excel o CSV de tus albaranes, o copia las filas desde Excel y pégalas aquí. Basta con columnas de cliente, palés entregados y devueltos; fecha, albarán y rotos son opcionales. Se calcula en tu navegador: los datos no salen de aquí.</p>
+    <label class="f" for="xF" style="margin-top:16px">Archivo de albaranes (Excel .xlsx o CSV)<input type="file" id="xF" accept=".xlsx,.csv,.txt"></label>
+    <label class="f" for="xT" style="margin-top:12px">O pega aquí las filas, con la cabecera<textarea id="xT" placeholder="Fecha	Albarán	Cliente	Palés entregados	Palés devueltos	Rotos"></textarea></label>
+    <div class="row"><button class="pri" type="button" id="xGo">Analizar</button><button type="button" id="xEx">Probar con un ejemplo</button><button type="button" id="xCp">Copiar cabecera de plantilla</button></div>
+    <p class="note" id="xN" aria-live="polite"></p>
+  </div>
+  <div class="card xr" id="xR"><h3>Aquí verás el resultado</h3><p class="mut">Cuántos palés tiene cada cliente según tus propios albaranes, cuánto valen y quién lleva más tiempo sin devolver.</p></div>
+</div>
+</section>
+
+<section class="band" id="movs" style="padding-top:0">
+<style>.org{display:inline-block;font-size:13px;color:var(--mut);background:var(--pan2);border-radius:99px;padding:2px 10px}</style>
+<div class="in">
+  <div class="sec-h"><div><h2>Últimos movimientos</h2><p class="mut">Lo que entra por WhatsApp, por foto, por Excel o a mano queda aquí con su número de albarán.</p></div></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Fecha</th><th>Albarán</th><th>Contacto</th><th class="num">Entregados</th><th class="num">Devueltos</th><th class="num">Rotos</th><th>Origen</th></tr></thead><tbody id="lg"></tbody></table></div>
+</div>
+</section>
+
+<section class="band calc" id="calc">
+<style>
+.calc{background:var(--band)}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.rg{display:grid;gap:2px;font-size:14px;color:var(--mut);margin-top:16px}
+.rg .h{display:flex;justify-content:space-between;gap:10px}
+.rg b{color:var(--ink)}
+input[type=range]{accent-color:var(--vio);padding:0;border:0;background:none}
+.res .big{font:700 clamp(36px,5vw,52px)/1.05 Sora,sans-serif;margin:6px 0 20px;color:var(--bad)}
+.cb{margin-bottom:14px}
+.cl{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+.trk{height:14px;border-radius:99px;background:var(--pan2);overflow:hidden}
+.trk i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.trk i.a{background:var(--bad)}.trk i.b{background:var(--grad)}
+.save{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.save b{display:block;font:700 clamp(30px,4vw,44px)/1.1 Sora,sans-serif;color:var(--cy)}
+</style>
+<div class="in two">
+  <div>
+    <h2>¿Cuánto te cuestan los palés que no vuelven?</h2>
+    <p class="mut">Pon los números de la empresa. El precio por palé es el de arriba: <span id="cPre">12 €</span>.</p>
+    <div class="cg">
+      <label class="f" for="cSal">Palés que salen al mes<input id="cSal" type="number" min="0" value="2000" inputmode="numeric"></label>
+      <label class="f" for="cPct">% que no vuelve<input id="cPct" type="number" min="0" max="100" step="0.5" value="6" inputmode="decimal"></label>
+      <label class="f" for="cHor">Horas al mes cuadrando palés<input id="cHor" type="number" min="0" value="20" inputmode="numeric"></label>
+      <label class="f" for="cCh">Coste de esa hora (€)<input id="cCh" type="number" min="0" value="18" inputmode="numeric"></label>
+    </div>
+    <label class="rg" for="cRec"><span class="h"><span>Palés que recuperas reclamando a tiempo</span><b id="oRec">50 %</b></span><input id="cRec" type="range" min="0" max="100" step="5" value="50"></label>
+    <label class="rg" for="cHr"><span class="h"><span>Papeleo que te quitas de encima</span><b id="oHr">70 %</b></span><input id="cHr" type="range" min="0" max="100" step="5" value="70"></label>
+    <p class="small mut">Los dos porcentajes son una estimación de cada empresa, no un resultado garantizado.</p>
+  </div>
+  <div class="card res">
+    <div class="mut">Ahora se pierden cada año unos</div>
+    <div class="big" id="cNow"></div>
+    <div id="cBars"></div>
+    <div class="save"><span class="mut">Ahorro estimado al año</span><b id="cSave"></b></div>
+  </div>
+</div>
+</section>
+
+<footer class="band foot">
+<style>.foot{border-top:1px solid var(--line)}.foot .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}.foot h2{font-size:clamp(24px,3vw,32px);max-width:24ch}.foot a:not(.btn){color:var(--cy)}.foot .ct{display:grid;gap:4px}</style>
+<div class="in">
+  <div><h2>¿Lo quieres con tus clientes y tus albaranes?</h2><p class="mut">Scila AI lo monta a medida y lo conecta a tu WhatsApp. Automatiza. Delega. Crece.</p><div class="row"><a class="btn pri" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20ver%20Pal%C3%A9Control%20con%20mis%20datos">Quiero esto con mis datos</a></div></div>
+  <div class="ct"><b>Scila AI</b><a href="mailto:info@scilaai.com">info@scilaai.com</a><span>641 42 97 38 · también por WhatsApp</span></div>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>{const v=Math.round(n);return (v<0?'-':'')+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+const eur=n=>fmt(n)+' €';
+const preTxt=v=>String(v).replace('.',',')+' €';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const p2=n=>String(n).padStart(2,'0');
+const dAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return p2(d.getDate())+'/'+p2(d.getMonth()+1)};
+const hora=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const dtxt=n=>n===0?'hoy':n===1?'ayer':'hace '+n+' días';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const cc=x=>x.c?', '+x.c:'';
+const empIn=()=>emp==='Tu empresa'?'tu empresa':emp;
+const yo=()=>emp==='Tu empresa'?'Te escribo desde logística.':`Te escribo de ${emp}.`;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// En scilaai.com (data-web="1") no se guarda nada en el navegador: el nombre va en la dirección (?empresa=…)
+const WEB=document.documentElement.dataset.web==='1',MEM={};
+const ls=WEB?{get:k=>k in MEM?MEM[k]:null,set:(k,v)=>{MEM[k]=String(v)},del:k=>{delete MEM[k]}}:{get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const rng=s=>{let t=7;for(const c of s)t=(t*31+c.charCodeAt(0))>>>0;return()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^(t>>>15),1|t);r^=r+Math.imul(r^(r>>>7),61|r);return((r^(r>>>14))>>>0)/4294967296}};
+const use=n=>new Promise(r=>{try{r(window.claude&&window.claude.use?window.claude.use(n):null)}catch(e){r(null)}}).catch(()=>null);
+const SECTIONS=['como','saldos','reglas','foto','excel','movs','calc','agente'];
+const ROT='<svg class="rot" viewBox="0 0 200 120" role="img" aria-label="Foto de palés rotos"><rect width="200" height="120" fill="#cfc6b6"/><rect y="86" width="200" height="34" fill="#a89f90"/><g fill="#c8934f"><rect x="12" y="30" width="78" height="12"/><polygon points="94,30 122,37 119,48 91,42"/><rect x="128" y="30" width="62" height="12"/><rect x="16" y="42" width="22" height="26"/><rect x="164" y="42" width="22" height="26"/><rect x="12" y="68" width="178" height="11"/></g><rect x="88" y="42" width="24" height="26" fill="#7a5530"/><path d="M119 37l7-7M117 47l9 3M60 72l6 4" stroke="#3a2a1a" stroke-width="2"/><circle cx="106" cy="40" r="22" fill="none" stroke="#e0115f" stroke-width="3"/></svg>';
+
+const BASE=[
+ {id:'hv',n:'Supermercados Huerta Viva',t:'Cliente',c:'Carmen',k:['huerta viva','huerta'],e:2460,d:2050,r:64,dias:21,med:24,alq:0,deb:0,av:null},
+ {id:'al',n:'Distribuciones Altozano',t:'Cliente',c:'Andrés',k:['altozano'],e:1820,d:1610,r:22,dias:9,med:0,alq:40,deb:0,av:null},
+ {id:'fv',n:'Frutas del Valle SAT',t:'Cliente',c:'Rosa',k:['frutas del valle','valle'],e:1340,d:1152,r:41,dias:34,med:18,alq:0,deb:0,av:3},
+ {id:'ca',n:'Cash Almendro',t:'Cliente',c:'Paco',k:['almendro'],e:960,d:870,r:8,dias:5,med:0,alq:0,deb:0,av:null},
+ {id:'ma',n:'Conservas Marisol',t:'Cliente',c:'Lucía',k:['marisol'],e:780,d:742,r:5,dias:12,med:6,alq:0,deb:0,av:null},
+ {id:'cz',n:'Bodegas Cerro Azul',t:'Cliente',c:'Javier',k:['cerro azul','cerro'],e:520,d:492,r:0,dias:3,med:0,alq:0,deb:0,av:null},
+ {id:'rs',n:'Transportes Ruta Sur',t:'Transportista',c:'Miguel',k:['ruta sur'],e:1150,d:1020,r:18,dias:16,med:0,alq:20,deb:30,av:1},
+ {id:'fa',n:'Logística Faro Azul',t:'Transportista',c:'Elena',k:['faro azul','faro'],e:640,d:520,r:12,dias:46,med:0,alq:0,deb:0,av:9},
+ {id:'ol',n:'Trans Olivar Express',t:'Transportista',c:'Raúl',k:['olivar'],e:410,d:380,r:3,dias:2,med:0,alq:0,deb:12,av:null},
+ {id:'hs',n:'Harinas del Sureste',t:'Proveedor',c:'Tomás',k:['harinas'],e:0,d:0,r:0,dias:8,med:0,alq:0,deb:120,av:null},
+ {id:'em',n:'Envases Mediterráneo',t:'Proveedor',c:'Inma',k:['envases'],e:0,d:0,r:0,dias:19,med:0,alq:0,deb:66,av:null}
+];
+const FIX={ol:{e:20,d:18,r:1,o:'Foto por WhatsApp'},cz:{e:12,d:12,r:0,o:'Mensaje del camionero'},ca:{e:30,d:22,r:0,o:'Mensaje del camionero'},al:{e:26,d:14,r:2,o:'Manual'},ma:{e:16,d:10,r:0,o:'Foto por WhatsApp'}};
+const ORIG=['Foto por WhatsApp','Mensaje del camionero','Manual'];
+const SAMPLES=[{id:'al',e:18,d:11,r:2,ch:'Manolo'},{id:'ca',e:30,d:24,r:1,ch:'Toni'},{id:'fa',e:0,d:40,r:4,ch:'Elena R.'}];
+const RDEF={vP:100,vD:14,rP:300,rD:30,rep:3,call:true,callH:48,cob:true,cobD:45,pm:7,pa:18};
+const RIN={vP:'#rvP',vD:'#rvD',rP:'#rrP',rD:'#rrD',rep:'#rRep',callH:'#rCallH',cobD:'#rCobD',pm:'#rPm',pa:'#rPa'};
+
+let S,R={...RDEF},nextA=1187,emp='Tu empresa',pre=12,filt='all',cur='ch',clId=null,src='',si=0,uid=0,tok=0,step=-1,auto=false,running=false,fxTxt='',opener=null,ficha=null,fMode=null,XRES=null,cAmt=0;
+const TH={ch:[],cl:[],ge:[]},typing={ch:false,cl:false,ge:false};
+const isP=x=>x.t==='Proveedor';
+const sal=x=>x.e-x.d;
+const bal=x=>isP(x)?x.deb:sal(x);
+const val=x=>isP(x)?0:sal(x)*pre+x.med*R.pm+x.alq*R.pa;
+const byId=id=>S.ents.find(x=>x.id===id);
+const sortE=()=>[...S.ents].sort((a,b)=>(isP(a)-isP(b))||(isP(a)?b.deb-a.deb:val(b)-val(a)));
+const st=x=>{
+ if(isP(x)){if(x.prog)return['Devolución: '+x.prog,'prog'];return x.deb>=50?['Devolver','warn']:['Al día','ok']}
+ const s=sal(x);if(x.prog)return['Recogida: '+x.prog,'prog'];
+ if(R.cob&&s>0&&x.dias>=R.cobD)return['Cobrar','cob'];
+ if(s>0&&(s>=R.rP||x.dias>=R.rD))return['Reclamar ya','bad'];
+ if(s>0&&(s>=R.vP||x.dias>=R.vD))return['Vigilar','warn'];
+ return['Al día','ok'];
+};
+const needCall=x=>R.call&&!isP(x)&&['bad','cob'].includes(st(x)[1])&&x.av!=null&&x.av*24>=R.callH;
+const W=(ms,t)=>new Promise((res,rej)=>setTimeout(()=>t!=null&&t!==tok?rej('stop'):res(),rm?Math.min(ms,150):ms));
+
+function load(){
+ S={ents:BASE.map(b=>({...b,k:[...b.k],prog:null,h:[],ev:[]})),imp:false};
+ const all=[];
+ for(const x of S.ents){
+  const q=rng(x.id);let f=x.dias;
+  for(let i=0;i<5;i++){
+   let m;
+   if(i===0&&FIX[x.id])m={...FIX[x.id]};
+   else if(isP(x)){const e=10+Math.floor(q()*24);m={e,d:Math.max(0,e-2-Math.floor(q()*12)),r:0,o:ORIG[Math.floor(q()*3)]}}
+   else{const e=x.t==='Transportista'&&q()<.3?0:12+Math.floor(q()*22);m={e,d:Math.max(0,e-4-Math.floor(q()*10)+(q()<.25?9:0)),r:q()<.35?1+Math.floor(q()*3):0,o:ORIG[Math.floor(q()*3)]}}
+   m.f=f;x.h.push(m);all.push(m);f+=3+Math.floor(q()*6);
+  }
+ }
+ all.sort((a,b)=>b.f-a.f);
+ all.forEach((m,i)=>m.a=String(1186-(all.length-1-i)));
+ nextA=1187;
+}
+function entByName(nm){const n=norm(nm);if(n.length<3)return null;return S.ents.find(x=>{const a=norm(x.n);return a===n||a.includes(n)||n.includes(a)||x.k.some(k=>k.length>3&&n.includes(k))})||null}
+function mkEnt(n,o){return{id:'n'+(++uid),n:String(n).trim().slice(0,60),t:/transport|logist/.test(norm(n))?'Transportista':'Cliente',c:'',k:[norm(n)],e:0,d:0,r:0,dias:0,med:0,alq:0,deb:0,av:null,prog:null,h:[],ev:[],...o}}
+function newEnt(nm){const x=mkEnt(nm);S.ents.push(x);return x}
+
+/* ---------- Pintar ---------- */
+function render(){
+ const C=S.ents.filter(x=>!isP(x));
+ const tot=C.reduce((a,x)=>a+sal(x),0),med=C.reduce((a,x)=>a+x.med,0),alq=C.reduce((a,x)=>a+x.alq,0),vT=C.reduce((a,x)=>a+val(x),0),deb=S.ents.reduce((a,x)=>a+x.deb,0),rot=S.ents.reduce((a,x)=>a+x.r,0);
+ const top=[...C].sort((a,b)=>sal(b)-sal(a)).slice(0,3).reduce((a,x)=>a+Math.max(0,sal(x)),0);
+ $('#hEmp').textContent=emp;$('#hTot').textContent=fmt(tot);
+ $('#svVal').textContent=eur(vT);$('#svRot').textContent=fmt(rot);
+ $('#kRec').textContent=C.filter(x=>st(x)[1]==='bad').length;
+ $('#kCob').textContent=eur(C.filter(x=>st(x)[1]==='cob').reduce((a,x)=>a+val(x),0));
+ $('#kTop').textContent=(tot>0?Math.round(top/tot*100):0)+' %';
+ $('#kOld').textContent=fmt(C.filter(x=>x.dias>30).reduce((a,x)=>a+Math.max(0,sal(x)),0));
+ $('#sNos').textContent=fmt(tot);
+ $('#sNos2').textContent='europalés'+(med||alq?`, y ${fmt(med)} medios y ${fmt(alq)} de alquiler`:'')+` · ${eur(vT)}`;
+ $('#sDeb').textContent=fmt(deb);
+ $('#sDeb2').textContent=`europalés a proveedores y transportistas · ${eur(deb*pre)}`;
+ $('#sNet').textContent=fmt(tot-deb);
+ $('#sNet2').textContent=`europalés · ${eur(vT-deb*pre)} a nuestro favor`;
+ drawWk(tot);
+ const mx=Math.max(1,...S.ents.map(bal));
+ $('#tb').innerHTML=sortE().filter(x=>filt==='all'||x.t===filt).map(x=>{
+  const [l,c]=st(x),p=isP(x),b=bal(x),sub=[];
+  if(!p){if(x.med)sub.push('+'+fmt(x.med)+' medios');if(x.alq)sub.push('+'+fmt(x.alq)+' de alquiler');if(x.deb)sub.push('les debemos '+fmt(x.deb))}
+  return `<tr data-id="${esc(x.id)}"><td class="nm"><button type="button" data-ficha="${esc(x.id)}">${esc(x.n)}</button><span class="small mut">${esc(x.t)}${x.c?' · '+esc(x.c):''}</span></td><td><div class="bar${p?' dv':''}"><i style="width:${Math.max(2,b/mx*70)}%"></i><span>${fmt(b)}${p?' <small>les debemos</small>':''}</span></div>${sub.length?`<div class="small mut">${esc(sub.join(' · '))}</div>`:''}</td><td class="num">${p?'−'+eur(x.deb*pre):eur(val(x))}</td><td>${cap(dtxt(x.dias))}</td><td><span class="st ${c}">${esc(l)}</span></td><td>${p?`<button type="button" data-dev="${esc(x.id)}">Devolver en ruta</button>`:`<button type="button" data-rec="${esc(x.id)}">Reclamar</button>`}</td></tr>`}).join('');
+ const L=[];for(const x of S.ents)for(const m of x.h)L.push([m,x]);
+ L.sort((p,q)=>(p[0].f??1e9)-(q[0].f??1e9)||(parseInt(q[0].a,10)||0)-(parseInt(p[0].a,10)||0));
+ $('#lg').innerHTML=L.slice(0,8).map(([m,x])=>`<tr><td>${fdate(m)}</td><td>${esc(m.a)}</td><td>${esc(x.n)}</td><td class="num">${m.e}</td><td class="num">${m.d}</td><td class="num">${m.r}</td><td><span class="org">${esc(m.o)}</span></td></tr>`).join('');
+ $('#dl').innerHTML=S.ents.map(x=>`<option value="${esc(x.n)}"></option>`).join('');
+ agenda();calc();
+ if(ficha&&!$('#dlg').hidden)drawFicha();
+}
+const fdate=m=>m.f==null?'—':m.f===0&&m.h?'Hoy '+m.h:dAgo(m.f);
+function drawWk(T){
+ if(S.imp){$('#wk').hidden=true;return}$('#wk').hidden=false;
+ const q=rng('wk'),v=[];for(let i=0;i<12;i++)v.push(i===11?T:Math.round(T*(.7+.3*i/11)*(.97+q()*.06)));
+ const mx=Math.max(1,...v);
+ $('#wkB').innerHTML=v.map((n,i)=>`<i style="height:${Math.max(4,n/mx*100)}%" title="${fmt(n)} europalés"${i===11?' class="now"':''}></i>`).join('');
+ const d=T-v[0];$('#wkT').textContent=d>=0?`La deuda de europalés ha crecido ${fmt(d)} en 12 semanas`:`La deuda de europalés ha bajado ${fmt(-d)} en 12 semanas`;
+}
+function agenda(){
+ const C=S.ents.filter(x=>!isP(x));
+ const calls=C.filter(needCall),msgs=C.filter(x=>st(x)[1]==='bad'&&!needCall(x)&&(x.av==null||x.av>=R.rep)),soft=C.filter(x=>st(x)[1]==='warn'&&(x.av==null||x.av>=R.rep)),cob=C.filter(x=>st(x)[1]==='cob'),ruta=S.ents.filter(x=>x.prog);
+ const cobE=cob.reduce((a,x)=>a+val(x),0);
+ const pl=(n,a,b)=>n+' '+(n===1?a:b);
+ $('#agSum').textContent=`Hoy enviará ${pl(msgs.length+soft.length,'mensaje','mensajes')}, hará ${pl(calls.length,'llamada','llamadas')} y preparará ${pl(cob.length,'cargo','cargos')}${cob.length?' por '+eur(cobE):''}.`;
+ const G=(t,L,fn,btn,act)=>`<div class="ag-g"><h4>${t} <span>${L.length}</span></h4>${L.length?`<ul>${L.map(x=>`<li><span>${fn(x)}</span>${btn?`<button type="button" data-ag="${act}" data-id="${esc(x.id)}">${btn}</button>`:''}</li>`).join('')}</ul>`:'<p class="small mut">Nada hoy.</p>'}</div>`;
+ $('#ag').innerHTML=G('Reclamaciones por WhatsApp',msgs,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Enviar ahora','msg')
+  +G('Recordatorios amables',soft,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Enviar','soft')
+  +(R.call?G('Llamadas con el agente de voz',calls,x=>`${esc(x.n)} · no contestó al WhatsApp de ${dtxt(x.av)}`,'Escuchar la llamada','call'):'')
+  +(R.cob?G('Cargos por palés no devueltos',cob,x=>`${esc(x.n)} · ${eur(val(x))} · ${x.dias} días`,'Ver cargo','cob'):'')
+  +G('Ruta del camionero',ruta,x=>isP(x)?`Devolver europalés a ${esc(x.n)} · ${esc(x.prog)}`:`Recoger en ${esc(x.n)} · ${esc(x.prog)}`,null);
+}
+
+function addMov(id,e,d,r,o,a){
+ const x=byId(id);if(!x)return null;
+ x.e+=e;x.d+=d;x.r+=r;x.dias=0;
+ if(d>0&&x.prog&&!/^\d/.test(x.prog))x.prog=null;
+ const alb=String(a||nextA).slice(0,24);
+ x.h.unshift({f:0,h:hora(),a:alb,e,d,r,o});
+ const na=parseInt(alb,10);if(na>=nextA&&na<nextA+500)nextA=na+1;
+ $('#fAlb').value=nextA;
+ render();flash(id);
+ return x;
+}
+function flash(id){const tr=document.querySelector(`#tb tr[data-id="${id}"]`);if(tr){tr.classList.add('hit');setTimeout(()=>tr.classList.remove('hit'),1800)}}
+
+function calc(){
+ const v=id=>Math.max(0,parseFloat($(id).value)||0);
+ const sale=v('#cSal'),pct=Math.min(100,v('#cPct')),hrs=v('#cHor'),ch=v('#cCh'),rp=v('#cRec'),rh=v('#cHr');
+ $('#oRec').textContent=rp+' %';$('#oHr').textContent=rh+' %';
+ $('#cPre').textContent=preTxt(pre);
+ const lp=sale*12*pct/100*pre,lh=hrs*12*ch,now=lp+lh,aft=lp*(1-rp/100)+lh*(1-rh/100),mx=Math.max(1,now);
+ $('#cNow').textContent=eur(now);$('#cSave').textContent=eur(now-aft);
+ $('#cBars').innerHTML=[['Palés que no vuelven',lp,'a'],['Horas cuadrando albaranes',lh,'a'],['Lo que se seguiría perdiendo con PaléControl',aft,'b']].map(([l,val,c])=>`<div class="cb"><div class="cl"><span>${l}</span><b>${eur(val)}</b></div><div class="trk"><i class="${c}" style="width:${val/mx*100}%"></i></div></div>`).join('');
+}
+
+/* ---------- Chat ---------- */
+function findEnt(n){return S.ents.find(x=>x.k.some(k=>n.includes(k)))||S.ents.find(y=>n.includes(norm(y.n)))}
+function grab(n,kw){let m=n.match(new RegExp('(?:'+kw+')\\w*\\s*:?\\s*(\\d+)'));if(m)return +m[1];m=n.match(new RegExp('(\\d+)\\s*(?:(?:euro)?pal\\w*\\s*)?(?:'+kw+')'));return m?+m[1]:null}
+function resumen(){
+ const C=S.ents.filter(x=>!isP(x)),srt=[...C].sort((a,b)=>sal(b)-sal(a)),tot=C.reduce((a,x)=>a+sal(x),0),vT=C.reduce((a,x)=>a+val(x),0),deb=S.ents.reduce((a,x)=>a+x.deb,0);
+ const bad=C.filter(x=>st(x)[1]==='bad'),cob=C.filter(x=>st(x)[1]==='cob'),pr=S.ents.filter(x=>x.prog);
+ return `Resumen para gerencia: nos deben ${fmt(tot)} europalés (${eur(vT)} contando todos los tipos) y nosotros debemos ${fmt(deb)}. Los que más deben: ${srt.slice(0,3).map(x=>x.n+' ('+fmt(sal(x))+')').join(', ')}.`
+  +(pr.length?` En ruta: ${pr.map(x=>x.n+' ('+x.prog+')').join(', ')}.`:'')
+  +(cob.length?` Cargos preparados: ${cob.map(x=>x.n+' ('+eur(val(x))+')').join(', ')}.`:'')
+  +(bad.length?` Para reclamar: ${bad.map(x=>x.n).join(', ')}.`:' Nadie pendiente de reclamar.');
+}
+function brainEq(t){
+ const n=norm(t),x=findEnt(n);
+ const e=grab(n,'entreg|dej|descarg'),d=grab(n,'recog|devuel|retir'),r=grab(n,'rot|mal estado|sin epal|no epal');
+ if(x&&!isP(x)&&(e!==null||d!==null||r!==null)){
+  const a=String(nextA);addMov(x.id,e||0,d||0,r||0,'Mensaje del camionero',a);
+  const ps=[];if(e)ps.push(e+' entregados');if(d)ps.push(d+' recogidos');if(r)ps.push(r+' rotos');
+  return `Anotado en el albarán ${a}: ${ps.join(', ')} en ${x.n}. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`;
+ }
+ if(x&&isP(x))return `A ${x.n} le debemos ${fmt(x.deb)} europalés (${eur(x.deb*pre)}).`+(x.prog?` Devolución en ruta: ${x.prog}.`:' Si quieres, la meto en la ruta del lunes.');
+ if(x)return `${x.n} tiene ${fmt(sal(x))} europalés pendientes (${eur(val(x))} con todos los tipos). Último movimiento: ${dtxt(x.dias)}.`+(['bad','cob'].includes(st(x)[1])?' Ya toca reclamarlos; si quieres, le escribo yo.':'');
+ if(/debemos/.test(n)){const L=S.ents.filter(y=>y.deb>0);return L.length?`Debemos ${fmt(L.reduce((a,y)=>a+y.deb,0))} europalés: ${L.map(y=>y.n+' ('+fmt(y.deb)+')').join(', ')}.`:'No debemos palés a nadie.'}
+ if(/30 dias|un mes|sin devolver/.test(n)){const L=S.ents.filter(y=>!isP(y)&&y.dias>30&&sal(y)>0);return L.length?`Llevan más de 30 días sin movimiento: ${L.map(y=>y.n+' ('+fmt(sal(y))+' palés, '+dtxt(y.dias)+')').join('; ')}.`:'Nadie lleva más de 30 días sin devolver.'}
+ if(/resumen|debe|total|cuant|semana|hoy|quien/.test(n))return resumen();
+ return 'Puedo apuntar entregas y recogidas, leer fotos de albaranes, decirte lo que debe cada cliente o reclamar palés. Prueba con: «entregados 20, recogidos 12 en Cash Almendro».';
+}
+function brainCl(t){
+ const x=byId(clId);if(!x)return 'Elige primero un cliente en la tabla y pulsa Reclamar.';
+ const n=norm(t),m=n.match(/\d+/),w=/jueves/.test(n)?' el jueves':/lunes/.test(n)?' el lunes':/viernes/.test(n)?' el viernes':/manana/.test(n)?' mañana':'';
+ if(m){const q=+m[0];x.prog=q+' palés'+w;x.av=null;render();const rest=sal(x)-q;return `Perfecto${cc(x)}. Dejo programada la recogida de ${q} palés${w}. Aviso al camionero de la ruta y os confirmo cuando estén cargados.`+(rest>0?` Quedarían ${fmt(rest)} pendientes; os los recuerdo la semana que viene.`:'')}
+ if(/no creo|no tenemos|no hay|no nos salen|no puede|no cuadra|imposible/.test(n)){const a=(x.h[0]||{a:'—'}).a;return `Lo entiendo${cc(x)}. A vuestro nombre salen ${fmt(sal(x))} palés y el último albarán es el nº ${a}. Te mando el extracto albarán por albarán para que lo reviséis; si hay alguna diferencia, la corregimos.`}
+ if(/pasad|venid|recog|cuando|manana/.test(n)){x.prog=(w.trim()||'por confirmar');x.av=null;render();return `Hecho${cc(x)}. Programo la recogida${w} y se lo paso al camionero. Serían ${fmt(sal(x))} palés; si tenéis menos preparados, dímelo y lo ajusto.`}
+ return `Gracias${cc(x)}. ¿Cuántos palés podéis tener preparados y qué día os viene bien que pasemos?`;
+}
+const reclaimText=x=>{const s=sal(x);return s>0?`Hola${cc(x)}. ${yo()} Según nuestros albaranes tenéis ${fmt(s)} europalés nuestros pendientes de devolver${x.dias>7?', y el último movimiento fue '+dtxt(x.dias):''}. ¿Cuántos podéis tener preparados y qué día pasamos a recogerlos? Si algo no os cuadra, os mando el extracto albarán por albarán.`:`Hola${cc(x)}. ${yo()} Vuestra cuenta de europalés está al día. Gracias por devolverlos a tiempo.`};
+const softText=x=>`Hola${cc(x)}. ${yo()} Solo un recordatorio: ahora mismo tenéis ${fmt(sal(x))} europalés nuestros. Cuando tengáis unos cuantos preparados, decídnoslo y el camión los recoge en su ruta.`;
+const cargoMsg=x=>`Hola${cc(x)}. ${yo()} Lleváis ${x.dias} días sin devolver ${fmt(sal(x))} europalés. Según las condiciones acordadas, el ${dAgo(-3)} os pasaremos un cargo de ${eur(val(x))}${x.med||x.alq?'':` (${fmt(sal(x))} × ${preTxt(pre)})`}. Si los devolvéis antes, lo anulamos sin problema. ¿Qué día pasamos a recogerlos?`;
+const CH={ch:[['f','Mandar foto de un albarán de ejemplo'],['t','Entregados 20, recogidos 12 en Cash Almendro'],['t','Recogidos 30, 4 rotos en Ruta Sur']],cl:[['t','El jueves os tenemos preparados 300'],['t','No creo que tengamos tantos'],['t','Pasad mañana por la mañana']],ge:[['t','Resumen de hoy'],['t','¿Cuánto nos debe Frutas del Valle?'],['t','¿Cuántos palés debemos nosotros?'],['t','¿Quién lleva más de 30 días sin devolver?']]};
+const WHO={ch:'Manolo · camionero',ge:'Gerencia'};
+
+function mini(p){return `<div class="mini"><b>Albarán nº ${esc(p.a)}</b><div>${esc(p.cli)}</div><dl><dt>Entregados</dt><dd>${esc(p.e)}</dd><dt>Devueltos</dt><dd>${esc(p.d)}</dd><dt>Rotos</dt><dd>${esc(p.r)}</dd></dl><div class="sig">${esc(p.ch)}</div></div>`}
+function bub(m){
+ if(m.sys)return `<div class="sys">${esc(m.t)}</div>`;
+ let b='';if(m.img)b+=mini(m.img);if(m.rot)b+=ROT;if(m.src)b+=`<img src="${esc(m.src)}" alt="Foto del albarán">`;if(m.t)b+=`<span>${esc(m.t)}</span>`;
+ return `<div class="m ${m.a?'ag':'hu'}"><small>${esc(m.a?'Agente de palés':m.w)}</small>${b}<time>${esc(m.h||'')}</time></div>`;
+}
+function draw(){
+ const box=$('#msgs'),x=clId?byId(clId):null;
+ box.innerHTML=TH[cur].map(bub).join('')+(typing[cur]?'<div class="typing">Agente escribiendo…</div>':'');
+ box.scrollTop=box.scrollHeight;
+ $('#phName').textContent=cur==='cl'&&x?x.n:'Agente de palés';
+ $('#phSub').textContent=cur==='ch'?'Chat con los camioneros':cur==='ge'?'Chat con gerencia y oficina':'El agente escribe '+(x&&x.c?'a '+x.c:'al cliente');
+ $('#txt').placeholder=cur==='ch'?'Escribe como el camionero…':cur==='ge'?'Pregunta como gerente…':'Responde como si fueras el cliente…';
+ $('#clip').hidden=WEB||cur!=='ch';
+ $('#chips').innerHTML=CH[cur].map((c,i)=>`<button type="button" data-chip="${i}">${esc(c[1])}</button>`).join('');
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===cur)));
+}
+function tab(t){cur=t;draw()}
+function push(th,m){TH[th].push({a:0,h:hora(),...m});draw()}
+async function agent(th,text,t){typing[th]=true;draw();try{await W(900,t)}finally{typing[th]=false}TH[th].push({a:1,t:typeof text==='function'?text():text,h:hora()});draw()}
+function send(t){
+ t=t.trim();const th=cur;if(!t||typing[th])return;
+ if(th==='cl'&&!clId)return;
+ push(th,{w:th==='cl'?(byId(clId).c||'Cliente'):th==='ch'?'Tú · camionero':'Gerencia',t});
+ agent(th,()=>th==='cl'?brainCl(t):brainEq(t),tok).catch(()=>{});
+}
+function toPhone(){$('#agente').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}
+function reclaim(id,stay,kind){
+ const x=byId(id);if(!x||isP(x))return;clId=id;x.av=0;TH.cl=[];tab('cl');
+ if(!stay)toPhone();
+ render();
+ agent('cl',()=>kind==='soft'?softText(x):kind==='cargo'?cargoMsg(x):reclaimText(x),tok).catch(()=>{});
+}
+async function samplePhoto(t){
+ const s=SAMPLES[si++%SAMPLES.length],x=byId(s.id)||S.ents.find(y=>!isP(y)),a=String(nextA);
+ push('ch',{w:'Tú · camionero',img:{a,cli:x.n,e:s.e,d:s.d,r:s.r,ch:s.ch}});
+ await agent('ch',()=>{addMov(x.id,s.e,s.d,s.r,'Foto por WhatsApp',a);return `Leído. Albarán ${a} · ${x.n}: ${s.e} entregados, ${s.d} devueltos en buen estado`+(s.r?` y ${s.r} rotos`:'')+`. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`},t);
+}
+function greet(){
+ if(TH.ch[0])TH.ch[0].t=`Hola, soy el agente de palés de ${empIn()}. Mandadme la foto del albarán o escribidme cuántos palés dejáis y recogéis en cada sitio, y llevo las cuentas al día.`;
+ if(TH.ge[0])TH.ge[0].t=`Hola, soy el agente de palés de ${empIn()}. Pregúntame cuánto debe un cliente, cuánto debemos nosotros o pídeme el resumen.`;
+ draw();
+}
+function initChat(){TH.ch=[{a:1,t:'',h:'08:00'}];TH.ge=[{a:1,t:'',h:'08:00'}];TH.cl=[];clId=null;cur='ch';typing.ch=typing.cl=typing.ge=false;greet()}
+
+/* ---------- Llamada con voz ---------- */
+let TTS=null,callSeq=0,callIv=null,callShow=null,callId=null;
+use('tts').then(t=>{TTS=t;if(!t)return;try{t.onLine(({id})=>{const m=/^c(\d+)-(\d+)$/.exec(id||'');if(m&&+m[1]===callSeq&&callShow)callShow(+m[2])});t.onState(({state})=>{$('#cSpk').textContent=state==='idle'?'Escuchar con voz':'Parar la voz'})}catch(e){}});
+function callLines(x){
+ const s=sal(x),q=Math.max(10,Math.round(s*.6/10)*10);
+ return{q,L:[
+  ['A',`Hola, buenos días. ¿Hablo con ${x.c||'el responsable del almacén'}? Le llamo ${emp==='Tu empresa'?'del departamento de logística':'de '+emp} por los europalés.`],
+  ['C','Sí, soy yo. Dígame.'],
+  ['A',`Según nuestros albaranes tienen ${fmt(s)} europalés nuestros pendientes de devolver. Les escribimos por WhatsApp ${dtxt(x.av??3)} y no hemos tenido respuesta. ¿Cuándo podemos pasar a recogerlos?`],
+  ['C',`Uf, es verdad, se nos pasó. El viernes os puedo tener unos ${q}.`],
+  ['A',`Perfecto. Apunto la recogida de ${q} palés el viernes y le mando la confirmación por WhatsApp.`+(R.cob?` Le recuerdo que, según lo acordado, a partir de los ${R.cobD} días sin devolver los palés se facturan a ${String(pre).replace('.',',')} euros cada uno.`:'')+' Muchas gracias.'],
+  ['C','Gracias. Hasta luego.']]};
+}
+async function runCall(id,o={}){
+ const x=byId(id);if(!x||isP(x))return;
+ const my=++callSeq;callId=id;const {q,L}=callLines(x);
+ $('#call').hidden=false;$('#callWho').textContent=(x.c?x.c+' · ':'')+x.n;$('#ctr').innerHTML='';$('#cres').hidden=true;$('#cEnd').textContent='Colgar';$('#cSpk').hidden=!TTS;
+ let sec=0;clearInterval(callIv);$('#ctim').textContent='00:00';callIv=setInterval(()=>{sec++;$('#ctim').textContent=p2(Math.floor(sec/60))+':'+p2(sec%60)},1000);
+ let shown=0;
+ const show=i=>{while(shown<=i&&shown<L.length){const [w,tx]=L[shown];const p=document.createElement('p');if(w==='C')p.className='cli';const b=document.createElement('b');b.textContent=w==='A'?'Agente de voz':(x.c||'Cliente');p.append(b,document.createTextNode(tx));$('#ctr').append(p);shown++}$('#ctr').scrollTop=$('#ctr').scrollHeight};
+ callShow=show;
+ let spoken=false;
+ if(o.speak&&TTS){try{await TTS.speak(L.map(([w,tx],i)=>({text:tx,voice:w==='A'?'airy':'rounded',language:'es',id:'c'+my+'-'+i})));spoken=true}catch(e){}}
+ if(my!==callSeq)return;
+ if(!spoken){for(let i=shown;i<L.length;i++){await W(i===0?400:2200,o.t);if(my!==callSeq)return;show(i)}}
+ show(L.length-1);
+ clearInterval(callIv);
+ x.prog=q+' palés el viernes';x.av=null;render();
+ $('#cres').hidden=false;$('#cres').textContent=`Resultado: recogida de ${q} palés el viernes en ${x.n}. Confirmación enviada por WhatsApp.`;$('#cEnd').textContent='Cerrar';
+ TH.ge.push({a:1,t:`Llamada hecha a ${x.n}${cc(x)}: recogida de ${q} palés el viernes.`,h:hora()});if(cur==='ge')draw();
+}
+function closeCall(){callSeq++;callShow=null;clearInterval(callIv);$('#call').hidden=true;if(TTS){try{if(TTS.active())TTS.stop().catch(()=>{})}catch(e){}}}
+
+/* ---------- Lectura de albarán con IA ---------- */
+let SMP=null;
+const smp=()=>SMP||(SMP=use('sample'));
+const PROMPT='Eres el lector de albaranes de una empresa de transporte española. En la imagen hay (o debería haber) un albarán de entrega. Extrae los datos del intercambio de europalés y responde solo con un objeto JSON con estas claves: "es_albaran" (true o false), "cliente" (empresa donde se entrega o destinatario, o null), "albaran" (número de albarán como texto, o null), "fecha" (como aparece, o null), "entregados" (palés o europalés entregados con mercancía, número o null), "devueltos" (palés vacíos devueltos o recogidos en buen estado, número o null), "rotos" (palés devueltos rotos, sin sello EPAL o no intercambiables, número o null) y "nota" (una frase corta en español si algo es dudoso o ilegible; si no, cadena vacía). Si solo aparece el total devuelto y cuántos están rotos, resta los rotos para "devueltos". No inventes números: si no se ven, pon null. Ejemplo: {"es_albaran":true,"cliente":"Supermercados Ejemplo","albaran":"1187","fecha":"14/12/2026","entregados":24,"devueltos":14,"rotos":2,"nota":""}';
+const ERR={not_granted:'No se ha dado permiso para usar la IA en esta página.',sampling_disabled:'La IA no está disponible en esta cuenta.',rate_limited:'Demasiadas lecturas seguidas. Prueba otra vez en un momento.',image_rejected:'No he podido abrir esa foto. Prueba con otra en JPG o PNG.',invalid_json:'No he sabido leerlo bien. Prueba con una foto más nítida y de frente.',refused:'No he podido leer esa imagen. Prueba con otra.',session_expired:'Hay que volver a iniciar sesión en Claude.',images_unavailable:'Esta vista no puede enviar fotos a la IA.',empty_completion:'No he sacado nada de esa foto. Prueba con otra más nítida.'};
+async function toImg(f,lim){
+ if(lim.images.mediaTypes.includes(f.type)&&f.size<=lim.images.maxInputBytes)return f;
+ const b=await createImageBitmap(f);const sc=Math.min(1,2000/Math.max(b.width,b.height));const c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+ return await new Promise((res,rej)=>c.toBlob(x=>x?res(x):rej(new Error('blob')),'image/jpeg',.85));
+}
+const toN=v=>{if(v==null||v==='')return null;const n=Math.round(Number(String(v).replace(',','.')));return isFinite(n)&&n>=0?n:null};
+async function readAlb(f){
+ const s=await smp();if(!s)return{ok:false,why:'La lectura con IA no está disponible en esta vista. Prueba con el albarán de ejemplo.'};
+ const lim=await s.limits().catch(()=>null);if(!lim||!lim.images)return{ok:false,why:ERR.images_unavailable+' Prueba con el albarán de ejemplo.'};
+ let img;try{img=await toImg(f,lim)}catch(e){return{ok:false,why:'No he podido abrir esa foto. Prueba con otra en JPG o PNG.'}}
+ try{const r=await s.json(PROMPT,{images:[img]});if(!r||typeof r!=='object')throw{code:'invalid_json'};
+  return{ok:true,data:{es:r.es_albaran!==false,cli:r.cliente?String(r.cliente).slice(0,60):'',a:r.albaran?String(r.albaran).slice(0,24):'',e:toN(r.entregados),d:toN(r.devueltos),r:toN(r.rotos),nota:r.nota?String(r.nota).slice(0,200):''}}}
+ catch(e){if(e&&(e.code==='not_granted'||e.code==='sampling_disabled'))aiState(false);return{ok:false,why:ERR[e&&e.code]||'No he podido leer el albarán ahora mismo. Inténtalo otra vez.'}}
+}
+function aiState(ok){const b=$('#aiB');b.textContent=ok?'Lectura real con IA activada: sube una foto y la lee de verdad.':'En esta vista la lectura real no está disponible; usa el albarán de ejemplo.';b.className='badge'+(ok?' on':'')}
+smp().then(async s=>{if(!s){aiState(false);return}const l=await s.limits().catch(()=>null);aiState(!!(l&&l.images))});
+async function photoToChat(f){
+ const t=tok;tab('ch');
+ push('ch',{w:'Tú · camionero',src:URL.createObjectURL(f)});
+ typing.ch=true;draw();
+ const res=await readAlb(f);typing.ch=false;if(t!==tok)return;
+ let msg;
+ if(!res.ok)msg=res.why;
+ else{const r=res.data;
+  if(!r.es)msg='Eso no parece un albarán. Prueba con una foto del albarán firmado.';
+  else{const x=entByName(r.cli)||(r.cli?newEnt(r.cli):null);
+   if(!x)msg=`He leído el albarán${r.a?' nº '+r.a:''}, pero no veo el nombre del cliente. ¿A qué cliente corresponde?`;
+   else{const a=r.a||String(nextA);addMov(x.id,r.e||0,r.d||0,r.r||0,'Foto por WhatsApp',a);
+    msg=`Leído. Albarán ${a} · ${x.n}: ${r.e??0} entregados, ${r.d??0} devueltos en buen estado`+(r.r?` y ${r.r} rotos`:'')+`. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`+(r.nota?' Ojo: '+r.nota:'');}}}
+ TH.ch.push({a:1,t:msg,h:hora()});draw();
+}
+
+/* ---------- Ejemplo guiado ---------- */
+const INTRO={t:'Un día normal con PaléControl',p:'Manolo, camionero de la empresa, entrega en un supermercado. Pulsa «Empezar el ejemplo» y mira cómo se apunta, se reclama y se cobra todo solo. El ejemplo arranca con los datos de muestra.',n:'Antes de empezar, pregunta: ¿cuántos palés movéis al mes y cuántos creéis que no vuelven? Apunta los números para la calculadora del final.'};
+let before=0,tAlb='1187';
+const STEPS=[
+ {t:'El camionero descarga en el cliente',p:'Manolo deja 24 europalés con mercancía en Supermercados Huerta Viva y se lleva 16 vacíos. Dos de esos 16 están rotos.',n:'Pregunta: ¿cómo apuntáis hoy los palés que deja el camionero? Casi siempre es papel o un Excel que alguien rellena a mano.',
+  run:async t=>{tab('ch');push('ch',{sys:1,t:'Hoy · Manolo descarga en Supermercados Huerta Viva, muelle 3'});await W(400,t)},
+  fx:()=>'Sin control, este albarán acabaría en una carpeta y nadie sabría que Huerta Viva debe 10 palés más.'},
+ {t:'Manda la foto del albarán por WhatsApp',p:'No teclea nada: hace una foto al albarán firmado y la manda al número del agente, como se la mandaría a un compañero.',n:'Destaca que el camionero no instala nada ni aprende nada nuevo: usa el WhatsApp que ya tiene.',
+  run:async t=>{tab('ch');tAlb=String(nextA);await W(300,t);push('ch',{w:WHO.ch,img:{a:tAlb,cli:'Supermercados Huerta Viva',e:24,d:14,r:2,ch:'Manolo'},t:'Albarán de Huerta Viva'})},
+  fx:()=>'La foto llega al agente de palés.'},
+ {t:'La IA lee el albarán y guarda las pruebas',p:'Saca el cliente, el número de albarán y los palés entregados, devueltos y rotos. Si algo no está claro, pregunta, y guarda la foto de los rotos como prueba.',n:'Si tienes un albarán suyo a mano, hazle una foto luego en «Pruébalo con un albarán de verdad»: la IA lo lee de verdad.',
+  run:async t=>{tab('ch');await agent('ch',`Leído. Albarán ${tAlb} · Supermercados Huerta Viva: 24 entregados, 14 devueltos en buen estado y 2 rotos. ¿Te has traído los 2 rotos? Si puedes, mándame una foto.`,t);await W(1300,t);push('ch',{w:WHO.ch,rot:1,t:'Me los he traído, aquí los tienes'});await agent('ch',()=>{const x=byId('hv');if(x)x.ev.unshift({f:0,h:hora(),t:'2 palés rotos · albarán '+tAlb});return 'Perfecto. Foto guardada como prueba en la ficha de Huerta Viva y palés apuntados como rotos.'},t)},
+  fx:()=>'Leído en segundos, sin pasar nada a mano, y con la foto de los rotos guardada por si el cliente lo discute.'},
+ {t:'El saldo se actualiza solo',p:'Huerta Viva pasa a deber 10 palés más. Se ve al momento en la tabla, en su ficha y en los últimos movimientos.',n:'Abre la ficha de Huerta Viva (pulsa su nombre en la tabla) y enseña el extracto y la foto de los rotos.',
+  run:async t=>{const x=byId('hv');before=sal(x);await W(300,t);addMov('hv',24,14,2,'Foto por WhatsApp',tAlb)},
+  fx:()=>{const x=byId('hv');return `En el panel: Supermercados Huerta Viva pasa de ${fmt(before)} a ${fmt(sal(x))} europalés pendientes.`}},
+ {t:'El agente reclama al cliente',p:'Huerta Viva ya debe más de 400 palés, así que el agente le escribe por WhatsApp sin que nadie tenga que acordarse.',n:'Pregunta: ¿quién reclama hoy los palés en vuestra empresa y cada cuánto lo hace?',
+  run:async t=>{const x=byId('hv');clId='hv';x.av=0;TH.cl=[];tab('cl');await agent('cl',()=>reclaimText(x),t);await W(1500,t);push('cl',{w:'Carmen · Huerta Viva',t:'Hola, el jueves os tenemos 300 preparados en el muelle 3'});await agent('cl',()=>brainCl('el jueves 300'),t)},
+  fx:()=>'En el panel: Huerta Viva queda como «Recogida: 300 palés el jueves».'},
+ {t:'El camionero lo tiene en su ruta',p:'El agente avisa al camionero que pasa por allí el jueves, para que no vuelva con el camión vacío.',n:'Recalca que la recogida aprovecha una ruta que ya existe: no hay viajes extra.',
+  run:async t=>{tab('ch');await agent('ch','Manolo, el jueves en Supermercados Huerta Viva recoges 300 europalés vacíos en el muelle 3. Te lo dejo apuntado en la ruta.',t);await W(1100,t);push('ch',{w:WHO.ch,t:'Ok, el jueves los cargo'})},
+  fx:()=>'La recogida queda en la ruta del camionero (la ves en «Lo que hará hoy el agente»).'},
+ {t:'Si no contesta, el agente llama',p:'Frutas del Valle no contestó al WhatsApp de hace 3 días. El agente de voz la llama, consigue una fecha y la apunta.',n:'Pulsa «Escuchar con voz» dentro de la llamada para que la oiga. Es nuestro agente de llamadas: también se contrata aparte.',
+  run:async t=>{await W(300,t);await runCall('fv',{t});await W(2600,t);closeCall()},
+  fx:()=>{const x=byId('fv');return `En el panel: Frutas del Valle queda como «Recogida: ${x&&x.prog?x.prog:'programada'}».`}},
+ {t:'Y si no devuelve, se cobra',p:'Logística Faro Azul lleva 46 días sin devolver 120 palés. El agente prepara el cargo y avisa antes de mandarlo.',n:'Aclara que el cargo solo sale si así lo tienen pactado con el cliente. Las reglas las pone la empresa, más abajo.',
+  run:async t=>{const x=byId('fa');cAmt=val(x);clId='fa';x.av=0;TH.cl=[];tab('cl');await agent('cl',()=>cargoMsg(x),t);await W(1500,t);push('cl',{w:'Elena · Faro Azul',t:'Vale, vale. El lunes os devolvemos 80 y el resto esa semana'});await agent('cl',()=>brainCl('el lunes 80'),t)},
+  fx:()=>`Cargo preparado por ${eur(cAmt)}. Con el aviso, Faro Azul devuelve 80 el lunes; si no lo hace, el cargo sale solo.`},
+ {t:'Gerencia recibe el resumen',p:'Cada lunes, o cuando lo pide, el gerente recibe en su WhatsApp lo que nos deben, lo que debemos, qué hay en ruta y qué cargos hay preparados.',n:'Cierra con la calculadora del final usando sus números, y ofrece analizar su Excel de albaranes.',
+  run:async t=>{tab('ge');await agent('ge',resumen,t)},
+  fx:()=>'Y así cada día: cada palé que sale queda apuntado hasta que vuelve.'}
+];
+function drawSteps(){
+ const done=step>=STEPS.length-1&&!running,s=step<0?INTRO:STEPS[step];
+ $('#tN').textContent=step<0?'Ejemplo guiado':`Paso ${step+1} de ${STEPS.length}`;
+ $('#tT').textContent=s.t;$('#tP').textContent=s.p;
+ $('#tFx').textContent=step<0||running?'':fxTxt;
+ const com=$('#tCom').checked;$('#tC').hidden=!com;$('#tC').innerHTML=com?'<b>Para el comercial:</b> '+esc(s.n):'';
+ $('#tNext').textContent=step<0?'Empezar el ejemplo':done?'Volver a empezar':'Siguiente paso';
+ $('#tNext').disabled=running;
+ $('#tAuto').textContent=auto?'Pausar':'Verlo seguido';
+ $('#tEnd').hidden=!done;
+ $('#tList').innerHTML=STEPS.map((x,i)=>`<li class="${i<step||(i===step&&!running)?'ok':''}${i===step&&running?' cur2':''}"><i></i><span>${esc(x.t)}</span></li>`).join('');
+}
+async function next(){
+ if(running)return;
+ if(step>=STEPS.length-1){startTour();return}
+ running=true;step++;const t=tok;fxTxt='';drawSteps();
+ try{await STEPS[step].run(t);fxTxt=STEPS[step].fx()}catch(e){if(e!=='stop')console.error(e)}
+ if(t!==tok)return;
+ running=false;drawSteps();
+ if(auto){if(step<STEPS.length-1)setTimeout(()=>{if(auto&&t===tok)next()},rm?500:1800);else{auto=false;drawSteps()}}
+}
+function startTour(){resetAll();next()}
+
+/* ---------- Ficha ---------- */
+function concil(x){
+ const B=bal(x),h=x.h,k=10+Math.floor(rng(x.id+'c')()*21),m1=h[1]||h[0],m2=h[3]||h[2];
+ let d1=Math.min(k,Math.max(3,Math.round(k*.4))),d2=k-d1;
+ const items=[{a:m1.a,m:m1,n:d1,txt:`ellos apuntaron ${m1.d+d1} devueltos y el albarán firmado dice ${m1.d}`}];
+ if(d2>0){if(m2&&m2!==m1&&m2.e>=d2)items.push({a:m2.a,m:m2,n:d2,txt:`ellos apuntaron ${m2.e-d2} entregados y el albarán firmado dice ${m2.e}`});else{items[0].n=k;items[0].txt=`ellos apuntaron ${m1.d+k} devueltos y el albarán firmado dice ${m1.d}`}}
+ return{k,su:B-k,items};
+}
+function drawFicha(){
+ const x=byId(ficha);if(!x){closeFicha();return}
+ const p=isP(x),B=bal(x),net=x.h.reduce((a,m)=>a+m.e-m.d,0);let run=B-net;
+ $('#dT').textContent=x.n;$('#dS').textContent=x.t+(x.c?' · contacto: '+x.c:'');
+ const tiles=p?[[fmt(x.deb),'europalés que les debemos'],[eur(x.deb*pre),'valor'],[st(x)[0],'estado']]:[[fmt(sal(x)),'europalés pendientes'],[eur(val(x)),'valor, todos los tipos'],x.med||x.alq?[`${fmt(x.med)} · ${fmt(x.alq)}`,'medios · de alquiler']:[fmt(x.r),'devueltos rotos'],[st(x)[0],'estado']];
+ $('#dK').innerHTML=tiles.map(([b,l],i)=>`<div${i===tiles.length-1?' class="s"':''}><b>${esc(b)}</b>${esc(l)}</div>`).join('');
+ $('#dH1').textContent=p?'Nos dan':'Entreg.';$('#dH2').textContent=p?'Devolvemos':'Devuel.';
+ const dif=fMode==='conc'&&!p&&x.h.length>=3?concil(x):null,difA=new Set(dif?dif.items.map(i=>i.a):[]);
+ const rows=[`<tr><td colspan="5">Saldo anterior</td><td class="num">${fmt(run)}</td></tr>`];
+ for(const m of [...x.h].reverse()){run+=m.e-m.d;rows.push(`<tr${difA.has(m.a)?' class="dif"':''}><td>${fdate(m)}</td><td>${esc(m.a)}</td><td class="num">${m.e}</td><td class="num">${m.d}</td><td class="num">${m.r}</td><td class="num">${fmt(run)}</td></tr>`)}
+ rows.push(`<tr class="tot"><td colspan="5">${p?'Les debemos':'Saldo pendiente'}</td><td class="num">${fmt(B)}</td></tr>`);
+ $('#dB').innerHTML=rows.join('');
+ $('#dEv').innerHTML=x.ev.length?'<h4>Pruebas guardadas</h4>'+x.ev.map(e=>`<figure>${ROT}<figcaption>${esc(e.t)} · ${esc(fdate(e))}</figcaption></figure>`).join(''):'';
+ $('#dRec').hidden=p;$('#dCar').hidden=p||sal(x)<=0;$('#dCon').hidden=p||x.h.length<3||B<20;
+ const P=$('#dP');
+ if(fMode==='cargo'&&!p&&sal(x)>0){P.hidden=false;P.innerHTML=cargoHTML(x)}
+ else if(dif){P.hidden=false;P.innerHTML=concHTML(x,dif)}
+ else{P.hidden=true;P.innerHTML=''}
+}
+function cargoLines(x){const L=[[`${fmt(sal(x))} europalés × ${preTxt(pre)}`,sal(x)*pre]];if(x.med)L.push([`${fmt(x.med)} medios palés × ${preTxt(R.pm)}`,x.med*R.pm]);if(x.alq)L.push([`${fmt(x.alq)} palés de alquiler × ${preTxt(R.pa)}`,x.alq*R.pa]);return L}
+function cargoHTML(x){return `<h4>Cargo por palés no devueltos</h4><table class="ct"><tbody>${cargoLines(x).map(([l,v])=>`<tr><td>${esc(l)}</td><td class="num">${eur(v)}</td></tr>`).join('')}<tr class="tot"><td>Total del cargo</td><td class="num">${eur(val(x))}</td></tr></tbody></table><p class="small mut">Albaranes de referencia: ${x.h.slice(0,5).map(m=>esc(m.a)).join(', ')}. El cargo solo se emite si así está pactado con el cliente, y antes el agente le avisa.</p><div class="row"><button class="pri" type="button" id="dAv">Enviar aviso de cargo por WhatsApp</button><button type="button" id="dCc">Copiar cargo</button></div>`}
+function concHTML(x,d){return `<h4>Comparación con su recuento</h4><div class="dk"><div><b>${fmt(d.su)}</b>según el cliente</div><div><b>${fmt(bal(x))}</b>según vuestros albaranes</div><div class="s"><b>${fmt(d.k)} palés</b>de diferencia</div></div><p>La IA ha cruzado su listado con vuestros albaranes y ha encontrado de dónde sale la diferencia:</p><ul>${d.items.map(i=>`<li><b>Albarán ${esc(i.a)}</b> (${esc(fdate(i.m))}): ${esc(i.txt)}. Son ${i.n} palés.</li>`).join('')}</ul><p class="small mut">Ejemplo simulado. En la versión real, el cliente manda su listado o su Excel y la IA lo compara albarán por albarán; el agente le envía la foto de esos albaranes firmados.</p>`}
+function openFicha(id,btn,mode){ficha=id;fMode=mode||null;opener=btn||null;$('#dN').textContent='';$('#dlg').hidden=false;drawFicha();$('#dX').focus()}
+function closeFicha(){$('#dlg').hidden=true;ficha=null;fMode=null;if(opener&&document.contains(opener))opener.focus()}
+function extracto(x){const B=bal(x),net=x.h.reduce((a,m)=>a+m.e-m.d,0);let run=B-net;const L=[`Extracto de europalés · ${x.n}`,`${emp==='Tu empresa'?'':emp+' · '}${dAgo(0)}`,`Saldo anterior: ${fmt(run)}`];for(const m of [...x.h].reverse()){run+=m.e-m.d;L.push(`${fdate(m)} · Albarán ${m.a} · ${isP(x)?'Nos dan':'Entregados'} ${m.e} · ${isP(x)?'Devolvemos':'Devueltos'} ${m.d} · Rotos ${m.r} · Saldo ${fmt(run)}`)}L.push(isP(x)?`Les debemos: ${fmt(B)} palés`:`Saldo pendiente: ${fmt(B)} palés`);return L.join('\n')}
+function copy(t,el,ok){try{navigator.clipboard.writeText(t).then(()=>el.textContent=ok,()=>el.textContent='No se ha podido copiar en este navegador.')}catch(e){el.textContent='No se ha podido copiar en este navegador.'}}
+
+/* ---------- Formulario de albarán ---------- */
+function showPrev(html){$('#prev').innerHTML=html}
+function paperHTML(p){return `<div class="paper"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px"><b>Albarán de entrega nº ${esc(p.a)}</b><span>Fecha: <span class="hw">${esc(dAgo(0))}</span></span></div><div>Cliente: ${esc(p.cli)}</div><dl><dt>Europalés entregados</dt><dd>${esc(p.e)}</dd><dt>Europalés devueltos</dt><dd>${esc(p.d)}</dd><dt>Rotos o sin sello EPAL</dt><dd>${esc(p.r)}</dd><dt>Firma del camionero</dt><dd>${esc(p.ch)}</dd></dl></div>`}
+let busy=false;
+function note(t){$('#note').textContent=t}
+async function fill(v){
+ for(const [sel,val] of [['#fCli',v.cli],['#fAlb',v.a],['#fE',v.e],['#fD',v.d],['#fR',v.r]]){await new Promise(r=>setTimeout(r,rm?40:320));const el=$(sel);el.value=val??'';const lb=el.closest('label');lb.classList.add('fill');setTimeout(()=>lb.classList.remove('fill'),900)}
+}
+async function readFile(f){
+ if(busy||!f)return;busy=true;
+ showPrev(`<img src="${esc(URL.createObjectURL(f))}" alt="Foto del albarán subida">`);$('#prev').classList.add('scan');
+ note('La IA está leyendo el albarán… puede tardar unos segundos.');
+ const res=await readAlb(f);$('#prev').classList.remove('scan');
+ if(!res.ok){note(res.why);busy=false;return}
+ const r=res.data;
+ if(!r.es){note('Eso no parece un albarán. Prueba con otra foto.');busy=false;return}
+ await fill({cli:r.cli,a:r.a||String(nextA),e:r.e??'',d:r.d??'',r:r.r??''});
+ src='Foto leída con IA';note('Leído con IA. Revisa los datos y pulsa «Guardar movimiento».'+(r.nota?' Nota de la IA: '+r.nota:''));busy=false;
+}
+
+/* ---------- Excel ---------- */
+const COLS=[['fec',/fech|date|^dia/],['alb',/albar|^n[ºo°.]?\s|numero|doc/],['rot',/rot|mal estado|defect|no epal|danad/],['dev',/devuel|recog|retorn|vaci|entrad/],['ent',/entreg|salid|cargad|enviad|servid/],['cli',/client|destinat|empresa|contacto|razon|nombre|transportista/]];
+function splitRow(l,del){const out=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===del){out.push(c);c=''}else c+=ch}out.push(c);return out.map(s=>s.trim())}
+function parseText(t){const L=t.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!L.length)return[];const h=L[0];const del=h.includes('\t')?'\t':(h.split(';').length>=h.split(',').length?';':',');return L.map(l=>splitRow(l,del))}
+function mapCols(head){const H=head.map(h=>norm(h));const m={},used=new Set();for(const [k,re] of COLS){const i=H.findIndex((h,j)=>!used.has(j)&&re.test(h));if(i>=0){m[k]=i;used.add(i)}}return m}
+const num=v=>{if(typeof v==='number')return Math.round(v);const x=parseFloat(String(v??'').replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(x)?Math.round(x):0};
+function pDate(v){if(v==null||v==='')return null;if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+v*864e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())}const s=String(v).trim();let m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);return null}
+const daysAgo=d=>{const t=new Date();t.setHours(0,0,0,0);return Math.max(0,Math.round((t-d)/864e5))};
+function analyze(rows){
+ if(rows.length<2)throw new Error('Hace falta una fila de cabecera y al menos un albarán.');
+ const m=mapCols(rows[0]);
+ if(m.cli==null||(m.ent==null&&m.dev==null))throw new Error('No encuentro las columnas de cliente y de palés. La cabecera debería parecerse a: Fecha; Albarán; Cliente; Palés entregados; Palés devueltos; Rotos.');
+ const by=new Map();let n=0;
+ for(const r of rows.slice(1,20001)){
+  const cl=String(r[m.cli]??'').trim();if(!cl)continue;
+  const e=m.ent!=null?num(r[m.ent]):0,d=m.dev!=null?num(r[m.dev]):0,ro=m.rot!=null?num(r[m.rot]):0;
+  const dt=m.fec!=null?pDate(r[m.fec]):null,f=dt?daysAgo(dt):null;
+  let g=by.get(norm(cl));if(!g){g={n:cl.slice(0,60),e:0,d:0,r:0,h:[]};by.set(norm(cl),g)}
+  g.e+=e;g.d+=d;g.r+=ro;g.h.push({f,a:m.alb!=null?String(r[m.alb]??'').trim().slice(0,24)||'—':'—',e,d,r:ro,o:'Excel'});n++;
+ }
+ if(!n)throw new Error('No he encontrado filas con cliente.');
+ const list=[...by.values()].map(g=>{const fs=g.h.map(x=>x.f).filter(x=>x!=null);return{...g,dias:fs.length?Math.min(...fs):0}});
+ return{list,n,head:rows[0],m};
+}
+function showX(res){
+ XRES=res;const L=[...res.list].sort((a,b)=>sal(b)-sal(a)),tot=L.reduce((a,g)=>a+Math.max(0,sal(g)),0),mx=Math.max(1,...L.map(sal)),old=L.filter(g=>g.dias>30&&sal(g)>0).length;
+ const names={cli:'cliente',ent:'entregados',dev:'devueltos',rot:'rotos',fec:'fecha',alb:'albarán'};
+ const used=Object.entries(res.m).map(([k,i])=>`${names[k]} → «${String(res.head[i]).slice(0,30)}»`).join(', ');
+ const R0=$('#xR');R0.innerHTML='';
+ const h=document.createElement('h3');h.textContent=`Según estos albaranes, te deben ${fmt(tot)} europalés: ${eur(tot*pre)}.`;R0.append(h);
+ const k=document.createElement('div');k.className='xk';k.innerHTML=[[fmt(res.n),'albaranes leídos'],[fmt(L.length),'clientes'],[fmt(old),'con más de 30 días sin movimiento']].map(([b,l])=>`<div><b>${esc(b)}</b>${esc(l)}</div>`).join('');R0.append(k);
+ const l=document.createElement('div');l.className='xl';l.innerHTML=L.slice(0,8).map(g=>`<div class="r"><span>${esc(g.n)}</span><i style="width:${Math.max(2,sal(g)/mx*100)}%"></i><span>${fmt(sal(g))}</span></div>`).join('');R0.append(l);
+ const p=document.createElement('p');p.className='small mut';p.textContent='Columnas detectadas: '+used+(L.length>8?`. Se muestran los 8 que más deben de ${L.length}.`:'.');R0.append(p);
+ const row=document.createElement('div');row.className='row';const b=document.createElement('button');b.className='pri';b.type='button';b.id='xLoad';b.textContent='Ver estos datos en el panel';row.append(b);R0.append(row);
+}
+function loadX(){
+ if(!XRES)return;tok++;step=-1;auto=false;running=false;closeCall();
+ S.ents=XRES.list.map((g,i)=>mkEnt(g.n,{id:'x'+i,e:g.e,d:g.d,r:g.r,dias:g.dias,h:[...g.h].sort((a,b)=>(a.f??1e9)-(b.f??1e9))}));S.imp=true;
+ filt='all';$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f==='all')));
+ initChat();render();drawSteps();$('#saldos').scrollIntoView({behavior:rm?'auto':'smooth'});
+}
+function sampleRows(){
+ const C=[['Hipermercados Sol',[[48,30,2],[52,36,1],[44,28,3],[50,31,0]]],['Frutas Ribera',[[36,20,1],[40,26,2],[38,22,0]]],['Cash Duero',[[24,22,0],[26,24,1],[22,21,0]]],['Transportes Norte Express',[[20,8,0],[18,6,1]]]];
+ const L=[];C.forEach(([c,ms],ci)=>ms.forEach((m,i)=>L.push([40-ci*3-i*9,c,...m])));
+ let n=5401;const rows=[['Fecha','Albarán','Cliente','Palés entregados','Palés devueltos','Rotos']];
+ L.sort((a,b)=>b[0]-a[0]).forEach(r=>{const d=new Date();d.setDate(d.getDate()-r[0]);rows.push([p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear(),String(n++),r[1],r[2],r[3],r[4]])});
+ return rows.map(r=>r.join('\t')).join('\n');
+}
+function xRun(rows){try{showX(analyze(rows));$('#xN').textContent=''}catch(e){$('#xN').innerHTML='<span class="err"></span>';$('#xN').firstChild.textContent=e.message}}
+// Lector de .xlsx sin librerías: el archivo es un zip con XML dentro
+async function readXlsx(buf){
+ const u=new Uint8Array(buf),dv=new DataView(buf),td=new TextDecoder();
+ let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw new Error('Ese archivo no parece un Excel .xlsx. Guárdalo como .xlsx o CSV, o copia las filas y pégalas.');
+ const n=dv.getUint16(e+10,true),F={};let p=dv.getUint32(e+16,true);
+ for(let i=0;i<n&&dv.getUint32(p,true)===0x02014b50;i++){const nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);F[td.decode(u.subarray(p+46,p+46+nl))]={m:dv.getUint16(p+10,true),c:dv.getUint32(p+20,true),o:dv.getUint32(p+42,true)};p+=46+nl+xl+cl}
+ const get=async name=>{const f=F[name];if(!f)return null;const s=f.o+30+dv.getUint16(f.o+26,true)+dv.getUint16(f.o+28,true),d=u.subarray(s,s+f.c);if(f.m===0)return td.decode(d);return await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()};
+ const X=s=>new DOMParser().parseFromString(s,'application/xml');
+ const ss=[],sst=await get('xl/sharedStrings.xml');
+ if(sst)for(const si of X(sst).getElementsByTagName('si'))ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join(''));
+ let path='xl/worksheets/sheet1.xml';
+ try{const wb=X(await get('xl/workbook.xml')),rel=X(await get('xl/_rels/workbook.xml.rels')),rid=wb.getElementsByTagName('sheet')[0].getAttribute('r:id');for(const r of rel.getElementsByTagName('Relationship'))if(r.getAttribute('Id')===rid){const t=r.getAttribute('Target');path=t.startsWith('/')?t.slice(1):'xl/'+t.replace(/^\.\//,'')}}catch(x){}
+ const sh=await get(path);if(!sh)throw new Error('No encuentro la primera hoja del Excel. Prueba a guardarlo como CSV.');
+ const rows=[];
+ for(const r of X(sh).getElementsByTagName('row')){const row=[];
+  for(const c of r.getElementsByTagName('c')){let ci=0;for(const ch of (c.getAttribute('r')||'').replace(/\d+/g,''))ci=ci*26+ch.charCodeAt(0)-64;ci=ci?ci-1:row.length;
+   const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val='';
+   if(t==='s')val=ss[+(v&&v.textContent)]??'';else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(v){const nv=Number(v.textContent);val=t==='str'||t==='e'||isNaN(nv)?v.textContent:nv}
+   row[ci]=val}
+  for(let i=0;i<row.length;i++)if(row[i]===undefined)row[i]='';
+  rows.push(row)}
+ return rows;
+}
+
+/* ---------- CSV ---------- */
+let DL=null;use('downloads').then(d=>{DL=d});
+function csv(){const H=['Contacto','Tipo','Europalés que nos deben','Medios palés','Palés de alquiler','Les debemos','Valor (€)','Días sin movimiento','Estado'];const q=v=>{const s=String(v);return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return [H,...sortE().map(x=>[x.n,x.t,isP(x)?0:sal(x),x.med,x.alq,x.deb,Math.round(isP(x)?-x.deb*pre:val(x)),x.dias,st(x)[0]])].map(r=>r.map(q).join(';')).join('\r\n')}
+
+/* ---------- Reglas, logo, reset y tema ---------- */
+function writeRules(){for(const [k,s] of Object.entries(RIN))$(s).value=R[k];$('#rCall').checked=R.call;$('#rCob').checked=R.cob;$('#rPre').value=pre}
+function readRules(){for(const [k,s] of Object.entries(RIN)){const v=parseFloat($(s).value);if(v>=0)R[k]=v}R.call=$('#rCall').checked;R.cob=$('#rCob').checked;render()}
+function setPre(v,from){if(!(v>=0))return;pre=v;ls.set('pc-pre',String(v));if(from!=='#pre')$('#pre').value=v;if(from!=='#rPre')$('#rPre').value=v;render()}
+function setLogo(u){const on=!!u;['#cobI','#hLogo'].forEach(s=>{if(on)$(s).src=u;else $(s).removeAttribute('src')});$('#cob').hidden=!on;$('#hLogo').hidden=!on;$('#logoX').hidden=!on;$('#logoB').textContent=on?'Cambiar logo':'Logo del cliente'}
+async function logoData(f){
+ try{const b=await createImageBitmap(f);const sc=Math.min(1,360/b.width,120/b.height);const c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*sc));c.height=Math.max(1,Math.round(b.height*sc));c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/png')}
+ catch(e){return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsDataURL(f)})}
+}
+function resetAll(){
+ tok++;step=-1;running=false;fxTxt='';closeCall();
+ load();R={...RDEF};writeRules();filt='all';src='';busy=false;
+ $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f==='all')));
+ ['#fCli','#fE','#fD','#fR'].forEach(i=>$(i).value='');$('#fAlb').value=nextA;note('');
+ showPrev('<div class="ph0">Aquí aparecerá el albarán mientras la IA lo lee.</div>');$('#prev').classList.remove('scan');
+ if(!$('#dlg').hidden)closeFicha();
+ initChat();render();drawSteps();
+}
+function effMode(){const r=document.documentElement;if(r.dataset.mode)return r.dataset.mode;const t=r.dataset.theme;if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+function modeLabel(){$('#modeT').textContent=effMode()==='dark'?'Modo claro':'Modo oscuro'}
+new MutationObserver(modeLabel).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-mode']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',modeLabel);
+
+/* ---------- Eventos ---------- */
+function fromHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}return SECTIONS.includes(h)?'':h.replace(/-/g,' ').trim()}
+function setEmp(v){emp=v||'Tu empresa';render();greet()}
+$('#emp').addEventListener('input',()=>{setEmp($('#emp').value.trim());ls.set('pc-emp',emp)});
+$('#emp').addEventListener('change',()=>{const s=slug(emp);try{if(s&&emp!=='Tu empresa'&&slug(fromHash())!==s)location.hash=s}catch(e){}});
+addEventListener('hashchange',()=>{const h=fromHash();if(h&&slug(h)!==slug(emp)){$('#emp').value=h;setEmp(h)}});
+$('#pre').addEventListener('input',()=>setPre(parseFloat($('#pre').value),'#pre'));
+$('#rPre').addEventListener('input',()=>setPre(parseFloat($('#rPre').value),'#rPre'));
+[...Object.values(RIN),'#rCall','#rCob'].forEach(s=>$(s).addEventListener('input',readRules));
+$('#logoB').addEventListener('click',()=>$('#logoF').click());
+$('#logoF').addEventListener('change',async()=>{const f=$('#logoF').files[0];$('#logoF').value='';if(!f)return;try{const u=await logoData(f);setLogo(u);ls.set('pc-logo',u)}catch(e){}});
+$('#logoX').addEventListener('click',()=>{setLogo(null);ls.del('pc-logo')});
+$('#mode').addEventListener('click',()=>{const m=effMode()==='dark'?'light':'dark';document.documentElement.dataset.mode=m;ls.set('pc-mode',m);modeLabel()});
+$('#rst').addEventListener('click',()=>{auto=false;resetAll()});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.go).scrollIntoView({behavior:rm?'auto':'smooth'})));
+['#cSal','#cPct','#cHor','#cCh','#cRec','#cHr'].forEach(i=>$(i).addEventListener('input',calc));
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;$$('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));render()}));
+$('#tb').addEventListener('click',e=>{
+ const r=e.target.closest('[data-rec]');if(r){reclaim(r.dataset.rec);return}
+ const dv=e.target.closest('[data-dev]');if(dv){const x=byId(dv.dataset.dev);if(x){x.prog=fmt(x.deb)+' palés el lunes';TH.ge.push({a:1,t:`Devolución de ${fmt(x.deb)} europalés a ${x.n} metida en la ruta del lunes.`,h:hora()});render();draw();flash(x.id)}return}
+ const f=e.target.closest('[data-ficha]');if(f)openFicha(f.dataset.ficha,f);
+});
+$('#ag').addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b)return;const id=b.dataset.id,a=b.dataset.ag;
+ if(a==='msg')reclaim(id);else if(a==='soft')reclaim(id,false,'soft');else if(a==='call'){toPhone();runCall(id,{speak:true})}else if(a==='cob')openFicha(id,b,'cargo')});
+$('#agCp').addEventListener('click',()=>copy(resumen(),$('#agN'),'Resumen copiado.'));
+$('#csvB').addEventListener('click',async()=>{const data=csv();if(WEB){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.download='saldos-europales.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#csvN').textContent='Descargado.';return}if(!DL){copy(data,$('#csvN'),'Copiado: pégalo en Excel.');return}try{await DL.save({filename:'saldos-europales.csv',data:'\ufeff'+data});$('#csvN').textContent='Descargado.'}catch(e){$('#csvN').textContent=e&&e.code==='declined'?'':'No se ha podido descargar aquí.'}});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='cl'&&!clId){const s=sortE().filter(y=>!isP(y));const x=s.find(y=>['bad','cob'].includes(st(y)[1]))||s[0];if(x){reclaim(x.id,true);return}}tab(b.dataset.t)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const c=CH[cur][+b.dataset.chip];if(c[0]==='f'){if(!typing.ch)samplePhoto(tok).catch(()=>{});return}const th=cur;if(typing[th])return;if(th==='cl'&&!clId)return;push(th,{w:th==='cl'?(byId(clId).c||'Cliente'):WHO[th],t:c[1]});agent(th,()=>th==='cl'?brainCl(c[1]):brainEq(c[1]),tok).catch(()=>{})});
+$('#sendF').addEventListener('submit',e=>{e.preventDefault();const i=$('#txt');send(i.value);i.value=''});
+$('#clip').addEventListener('click',()=>$('#fileCh').click());
+$('#fileCh').addEventListener('change',()=>{const f=$('#fileCh').files[0];$('#fileCh').value='';if(f)photoToChat(f)});
+$('#cEnd').addEventListener('click',closeCall);
+$('#cSpk').addEventListener('click',()=>{if(!TTS)return;try{if(TTS.active()){TTS.stop().catch(()=>{});return}}catch(e){}if(callId)runCall(callId,{speak:true})});
+$('#tNext').addEventListener('click',()=>{if(step<0)startTour();else next()});
+$('#tGo').addEventListener('click',()=>{auto=false;$('#como').scrollIntoView({behavior:rm?'auto':'smooth'});startTour()});
+$('#tAuto').addEventListener('click',()=>{auto=!auto;drawSteps();if(auto&&!running){if(step<0||step>=STEPS.length-1)startTour();else next()}});
+$('#tCom').addEventListener('change',()=>{ls.set('pc-com',$('#tCom').checked?'1':'0');drawSteps()});
+$('#dX').addEventListener('click',closeFicha);$('#dBg').addEventListener('click',closeFicha);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden){e.preventDefault();closeFicha()}});
+$('#dRec').addEventListener('click',()=>{const id=ficha;closeFicha();reclaim(id)});
+$('#dCar').addEventListener('click',()=>{fMode='cargo';drawFicha();$('#dP').scrollIntoView({block:'nearest'})});
+$('#dCon').addEventListener('click',()=>{fMode='conc';drawFicha();$('#dP').scrollIntoView({block:'nearest'})});
+$('#dCp').addEventListener('click',()=>{const x=byId(ficha);if(x)copy(extracto(x),$('#dN'),'Extracto copiado. Pégalo en un WhatsApp o un correo al cliente.')});
+$('#dP').addEventListener('click',e=>{const x=byId(ficha);if(!x)return;
+ if(e.target.closest('#dAv')){const id=ficha;closeFicha();reclaim(id,false,'cargo')}
+ else if(e.target.closest('#dCc'))copy(`Cargo por palés no devueltos · ${x.n}\n`+cargoLines(x).map(([l,v])=>`${l}: ${eur(v)}`).join('\n')+`\nTotal: ${eur(val(x))}`,$('#dN'),'Cargo copiado.')});
+$('#upF').addEventListener('change',()=>{const f=$('#upF').files[0];$('#upF').value='';readFile(f)});
+const dz=$('#drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const f=e.dataTransfer.files[0];if(f&&/^image\//.test(f.type))readFile(f)});
+$('#fEx').addEventListener('click',async()=>{if(busy)return;busy=true;const s=SAMPLES[si++%SAMPLES.length],x=byId(s.id)||S.ents.find(y=>!isP(y)),a=String(nextA);showPrev(paperHTML({a,cli:x.n,e:s.e,d:s.d,r:s.r,ch:s.ch}));$('#prev').classList.add('scan');note('Leyendo el albarán de ejemplo…');await new Promise(r=>setTimeout(r,rm?100:1200));$('#prev').classList.remove('scan');await fill({cli:x.n,a,e:s.e,d:s.d,r:s.r});src='Albarán de ejemplo';note('Leído. Revisa los datos y pulsa «Guardar movimiento».');busy=false});
+$('#fSave').addEventListener('click',()=>{
+ const v=id=>Math.max(0,parseInt($(id).value,10)||0);
+ const e=v('#fE'),d=v('#fD'),r=v('#fR'),nm=$('#fCli').value.trim();
+ if(!nm){note('Pon el cliente o transportista.');return}
+ if(!e&&!d&&!r){note('Pon al menos una cantidad de palés.');return}
+ const x=entByName(nm)||newEnt(nm);
+ addMov(x.id,e,d,r,src||'Manual',$('#fAlb').value.trim()||String(nextA));
+ note(`Guardado. ${x.n} queda con ${fmt(bal(x))} palés pendientes.`);
+ ['#fCli','#fE','#fD','#fR'].forEach(i=>$(i).value='');src='';
+});
+$('#xEx').addEventListener('click',()=>{$('#xT').value=sampleRows();xRun(parseText($('#xT').value))});
+$('#xGo').addEventListener('click',()=>{const t=$('#xT').value;if(!t.trim()){$('#xN').textContent='Elige un archivo o pega las filas primero.';return}xRun(parseText(t))});
+$('#xCp').addEventListener('click',()=>copy('Fecha;Albarán;Cliente;Palés entregados;Palés devueltos;Rotos',$('#xN'),'Cabecera copiada: pégala en la primera fila de tu Excel.'));
+$('#xF').addEventListener('change',async()=>{
+ const f=$('#xF').files[0];if(!f)return;$('#xN').textContent='Leyendo '+f.name+'…';
+ try{
+  if(/\.xls$/i.test(f.name))throw new Error('Los .xls antiguos no se pueden leer aquí: guárdalo como .xlsx o CSV, o copia las filas y pégalas.');
+  if(/\.xlsx$/i.test(f.name))xRun(await readXlsx(await f.arrayBuffer()));
+  else xRun(parseText(await f.text()));
+ }catch(e){$('#xN').textContent=e.message||'No he podido leer ese archivo.'}
+});
+$('#xR').addEventListener('click',e=>{if(e.target.closest('#xLoad'))loadX()});
+
+/* ---------- Arranque ---------- */
+load();
+let qE='';try{qE=(new URLSearchParams(location.search).get('empresa')||'').trim().slice(0,60)}catch(e){}
+const hE=qE||fromHash(),sE=ls.get('pc-emp');
+emp=hE?(sE&&slug(sE)===slug(hE)?sE:hE):(sE||'Tu empresa');
+const sp=parseFloat(ls.get('pc-pre'));if(sp>=0)pre=sp;
+$('#emp').value=emp;$('#pre').value=pre;$('#fAlb').value=nextA;
+$('#tCom').checked=ls.get('pc-com')==='1';
+const lg=ls.get('pc-logo');if(lg&&/^data:image\//.test(lg))setLogo(lg);
+writeRules();initChat();render();drawSteps();modeLabel();
+}
+</script>
+</body>
+</html>
