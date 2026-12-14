@@ -113,7 +113,10 @@ export const MENU: GrupoMenu[] = [
 
 // Páginas locales (agencia en cada zona). Van en el pie y en el sitemap, no en
 // el menú de arriba.
-export const ZONAS = [{ href: "/agencia-ia-lorca", titulo: "Agencia de IA en Lorca" }];
+export const ZONAS = [
+  { href: "/agencia-ia-lorca", titulo: "Agencia de IA en Lorca" },
+  { href: "/agencia-ia-murcia", titulo: "Agencia de IA en Murcia" },
+];
 
 export const MENU_SIMPLE = [
   { href: "/demos", titulo: "Demos" },

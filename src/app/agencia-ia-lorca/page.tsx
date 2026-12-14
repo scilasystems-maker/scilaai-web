@@ -254,7 +254,9 @@ export default function AgenciaLorca() {
                 </span>
                 <span>
                   <span className="block font-semibold">En persona</span>
-                  <span className="block text-muted">Lorca, sus pedanías y la Región de Murcia: Águilas, Puerto Lumbreras, Totana, Murcia, Cartagena…</span>
+                  <span className="block text-muted">
+                    Lorca, sus pedanías y <Link href="/agencia-ia-murcia" className="enlace">la Región de Murcia</Link>: Águilas, Puerto Lumbreras, Totana, Murcia, Cartagena…
+                  </span>
                 </span>
               </li>
               <li className="grid grid-cols-[2.75rem_1fr] items-start gap-4">

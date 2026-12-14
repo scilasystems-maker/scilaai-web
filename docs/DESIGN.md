@@ -6,7 +6,7 @@ Tokens en `src/app/globals.css`; componentes en `src/components`. Si cambia el c
 
 **Tú cierras. Scila sigue.** El negocio cierra y el agente trabaja de noche: la web es clara y limpia (de día), y la **noche** (índigo profundo) aparece solo donde Scila trabaja: la escena de la portada, Scila Intelligence, «Así trabajamos» y el cierre de cada página. La silueta del logo, enorme y casi transparente, vive en las bandas de noche.
 
-Las páginas locales (`/agencia-ia-lorca`) abren con una cabecera de noche: Lorca dibujada (el cerro del castillo y la ciudad con ventanas encendidas, `src/components/zonas/SiluetaLorca.tsx`), quieta, y la cabecera de la web se pone de noche mientras se ve (`CabeceraNoche`). Los anillos de «dónde trabajamos» están en `RadarZonas.tsx`.
+Las páginas locales (`/agencia-ia-lorca`, `/agencia-ia-murcia`) abren con una cabecera de noche: la ciudad dibujada (Lorca con el cerro del castillo; Murcia con la torre de la catedral, el río y el puente; ventanas encendidas; `src/components/zonas/`), quieta, y la cabecera de la web se pone de noche mientras se ve (`CabeceraNoche`). Los anillos de «dónde trabajamos» están en `RadarZonas.tsx`.
 
 Un solo momento de movimiento sin que el visitante lo pida: la conversación de WhatsApp de la portada (se reproduce una vez y se queda quieta). Todo lo demás se mueve solo cuando el visitante actúa (pestañas, acordeones, demos, calculadoras).
 
