@@ -154,7 +154,7 @@ export const DEMOS: Demo[] = [
       { titulo: "Pruébalo tú, con IA de verdad", texto: "Escribe o dicta un trabajo como si fueras el técnico y mira cómo se rellena el parte en directo. Si falta algo, el agente te lo pregunta." },
       { titulo: "Audio, texto o fotos", texto: "El técnico cuenta el trabajo por WhatsApp, sin apps ni formularios. El agente transcribe el audio y saca el cliente, el horario, los trabajos y el material." },
       { titulo: "Pregunta lo que falta", texto: "Si falta un dato o un punto del checklist de la revisión, lo pregunta en el momento. Y de la foto de la placa saca la marca, el modelo y el número de serie del equipo." },
-      { titulo: "En el idioma del técnico", texto: "Si tu técnico habla árabe, rumano u otro idioma, el agente le contesta en el suyo y el parte sale en español." },
+      { titulo: "En el idioma del técnico", texto: "Si tu técnico habla árabe, inglés, rumano u otro idioma, el agente le contesta en el suyo y el parte sale en español." },
       { titulo: "Firma del cliente y PDF", texto: "El cliente firma en el móvil y recibe el parte en PDF por email, con las fotos del trabajo." },
       { titulo: "La oficina lo recibe listo", texto: "Horas, material e importe de cada parte, listos para pasar a tu programa de facturación o a tu Excel." },
       { titulo: "Resumen diario para el jefe", texto: "Cada tarde, por WhatsApp: partes del día, horas, importe, lo que falta por firmar y lo que ha quedado pendiente." },

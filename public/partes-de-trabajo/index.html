@@ -9,7 +9,7 @@
 <title>Partes de trabajo con IA por WhatsApp — Scila AI</title>
 <!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /partes-de-trabajo/demo).
      Todo sale de nuestro dominio (fuentes y jsPDF): nada de CDN ni de Google Fonts.
-     No guarda nada en el navegador. Enlaces: ?empresa=Nombre&caso=caldera|aire|electricidad|limpieza|jardineria.
+     No guarda nada en el navegador. Enlaces: ?empresa=Nombre&caso=caldera|aire|electricidad|limpieza|solar|arabe|ingles|rumano.
      «Pruébalo tú» habla con /api/partes (instrucciones y clave en el servidor) y dicta con la voz del navegador.
      Se genera con webify_partes.py a partir de la demo del artefacto de Claude. -->
 <meta name="description" content="Prueba cómo el técnico manda un audio o una foto por WhatsApp y la IA rellena el parte con horas, material y firma del cliente, listo para facturar. Datos de ejemplo.">
@@ -88,6 +88,9 @@ button{cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
 .chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.chips.sub{margin-top:10px;padding-left:14px;border-left:2px solid var(--line)}
+.chip.idi::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.chip.idi[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
 .chip.ai{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:8px}
 .chip.ai .vivo{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.02em;color:#fff;background:var(--grad);border-radius:99px;padding:2px 8px}
 .chip.ai .vivo::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
@@ -137,6 +140,7 @@ button{cursor:pointer}
   <h1>El técnico manda un audio. El parte se hace solo.</h1>
   <p class="lead">Un agente de IA en el WhatsApp de la empresa que convierte audios, fotos y mensajes de los técnicos en partes de trabajo completos, firmados por el cliente y listos para facturar. Elige un caso y míralo en directo.</p>
   <div class="chips" id="chips" role="group" aria-label="Casos de ejemplo"></div>
+  <div class="chips sub" id="chipsIdi" role="group" aria-label="Técnicos que hablan otros idiomas" hidden></div>
   <p class="note" id="hnote">Casos, clientes y precios de ejemplo.</p>
 
   <div class="stage">
@@ -279,7 +283,7 @@ table.of{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
   <div class="scroll ofw">
     <table class="of"><thead><tr><th>Parte</th><th>Hora</th><th>Técnico</th><th>Cliente</th><th>Servicio</th><th class="n">Horas</th><th class="n">Importe</th><th>Estado</th></tr></thead><tbody id="otb"></tbody></table>
   </div>
-  <div class="orow"><span class="note">Partes de ejemplo. Mano de obra a 38 €/h (limpieza a 18 €/h y jardinería a 22 €/h).</span><button class="btn" id="csv" hidden>Exportar para facturación (.csv)</button></div>
+  <div class="orow"><span class="note">Partes de ejemplo. Mano de obra a 38 €/h (limpieza a 18 €/h, jardinería a 22 €/h y pintura a 25 €/h).</span><button class="btn" id="csv" hidden>Exportar para facturación (.csv)</button></div>
   <div class="jefe">
     <div><h3>Y el jefe lo recibe resumido cada tarde</h3><p>A las 19:00 el agente le manda por WhatsApp el resumen del día: partes, horas, importe, lo que falta por firmar y lo que ha quedado pendiente. Se actualiza con cada caso que reproduces.</p></div>
     <div class="jcard"><div class="wa-h"><div class="av">IA</div><div><b>Agente de partes</b><small>Resumen diario · 19:00</small></div></div><div class="jmsg" id="jefe"></div></div>
@@ -457,7 +461,8 @@ const CAT=[
  ['DIF','Diferencial 40 A 30 mA',42,'ud'],['MAG','Magnetotérmico 16 A',11.5,'ud'],['C6','Cable 6 mm²',1.85,'m'],
  ['C25','Cable 2,5 mm²',0.95,'m'],['SCH','Base de enchufe Schuko 16 A',7.4,'ud'],['LED','Pantalla LED 120 cm',24,'ud'],
  ['DES','Desengrasante industrial',4.1,'L'],['BOL','Bolsa de residuos industrial',0.9,'ud'],['MIC','Bayeta de microfibra',1.2,'ud'],
- ['ASP','Aspersor emergente de riego',12.5,'ud'],['ABO','Abono granulado (saco 25 kg)',18.9,'ud']
+ ['ASP','Aspersor emergente de riego',12.5,'ud'],['ABO','Abono granulado (saco 25 kg)',18.9,'ud'],
+ ['MC4','Conector MC4 (pareja)',4.9,'ud'],['CON','Condensador de bomba de piscina',12.9,'ud'],['CLO','Cloro en pastillas',6.8,'kg'],['PIN','Pintura plástica blanca',4.5,'L']
 ];
 const cat={};CAT.forEach(([r,d,p,u])=>cat[r]={d,p,u});
 const M=(r,c)=>({ref:r,desc:cat[r].d,cant:c,ud:cat[r].u});
@@ -505,7 +510,7 @@ const SC=[
  {f:'s',k:'sign',h:'13:24',x:'José Gil ha firmado el parte'},
  {f:'a',h:'13:24',x:'Parte firmado. Las 10 h de limpieza y el material quedan listos para facturar.'}
 ]},
-{id:'jard',label:'Jardinería · técnico en árabe',tec:'Youssef B.',num:'P-0416',tarifa:22,msgs:[
+{id:'jard',idi:true,label:'Árabe · jardinería',tec:'Youssef B.',num:'P-0416',tarifa:22,msgs:[
  {f:'t',k:'audio',h:'13:40',d:'0:24',lang:'árabe',x:'السلام عليكم، ساليت الخدمة فالفيلا ديال السيد ميلر، كامينو لا بارّوكيا رقم 7. قطعت الشجيرات ونقيت المسبح وبدلت جوج ديال الرشاشات ديال السقي حيت كانو مهرسين. بديت مع التسعة وساليت مع الوحدة. واستعملت شكارة ديال السماد.',es:'He terminado en la villa del señor Miller, Camino La Parroquia 7. He podado los setos, he limpiado la piscina y he cambiado dos aspersores de riego que estaban rotos. Empecé a las nueve y terminé a la una. He usado un saco de abono.'},
  {f:'a',h:'13:41',x:'شكرا يا يوسف. سجّلت التقرير للسيد ميلر: من 9:00 إلى 13:00، رشاشان وكيس سماد. هل بقي شيء معلّق؟',es:'Gracias, Youssef. He registrado el parte del Sr. Miller: de 9:00 a 13:00, dos aspersores y un saco de abono. ¿Queda algo pendiente?',set:{cliente:'David Miller',direccion:'Camino La Parroquia 7',servicio:'Mantenimiento de jardín y piscina',entrada:'09:00',salida:'13:00',trabajos:'Poda de setos, limpieza de la piscina y sustitución de 2 aspersores de riego averiados. Aplicación de abono.',mat:[M('ASP',2),M('ABO',1)]}},
  {f:'t',k:'text',h:'13:42',x:'الضو ديال الجردة خاسر، خاصو طريسيان.',es:'La luz del jardín está rota, hace falta un electricista.'},
@@ -513,6 +518,30 @@ const SC=[
  {f:'a',h:'13:42',x:'حسنا، أضفت ذلك إلى الملاحظات وسأبلغ المكتب. أرسلت إلى السيد ميلر رابط التوقيع.',es:'De acuerdo, lo he añadido a observaciones y aviso a la oficina. Le he enviado al Sr. Miller el enlace para firmar.',set:{fotos:['farola_jardin.jpg'],obs:'Luz exterior del jardín averiada (foto adjunta).',prox:'Enviar electricista a revisar la iluminación del jardín.',firmante:'David Miller'}},
  {f:'s',k:'sign',h:'13:45',x:'David Miller ha firmado el parte'},
  {f:'a',h:'13:45',x:'تم التوقيع. التقرير عند المكتب بالإسبانية وجاهز للفوترة.',es:'Firmado. El parte ya está en la oficina, en español y listo para facturar.'}
+]},
+{id:'solar',label:'Placas solares',tec:'Javier S.',num:'P-0417',msgs:[
+ {f:'t',k:'audio',h:'12:10',d:'0:36',x:'Ya he terminado el mantenimiento de las placas de la familia Ortega, en el camino de los Pinos 14. He limpiado los doce paneles y he revisado las conexiones. El inversor daba error de aislamiento: era un conector MC4 quemado en la segunda fila, lo he cambiado. Ahora produce bien, cuatro coma dos kilovatios a mediodía. De nueve a once y media.'},
+ {f:'t',k:'photo',h:'12:10',x:'conector_quemado.jpg'},
+ {f:'a',h:'12:11',x:'Hecho, Javier. Parte P-0417 para la familia Ortega: de 9:00 a 11:30, limpieza de 12 paneles, revisión de conexiones y cambio de un conector MC4 quemado, con la foto. ¿Me mandas la placa del inversor para el registro de la instalación?',set:{cliente:'Familia Ortega',direccion:'Camino de los Pinos 14',servicio:'Mantenimiento de instalación solar',entrada:'09:00',salida:'11:30',trabajos:'Mantenimiento de la instalación fotovoltaica: limpieza de 12 paneles y revisión de conexiones. El inversor daba error de aislamiento por un conector MC4 quemado en la segunda fila; se sustituye. Producción comprobada: 4,2 kW a mediodía.',mat:[M('MC4',1)],fotos:['conector_quemado.jpg'],ckt:'Comprobaciones',check:[{t:'Limpieza de paneles',v:'12 paneles',ok:1},{t:'Conexiones',v:'revisadas',ok:1},{t:'Error de aislamiento del inversor',v:'resuelto',ok:1},{t:'Producción',v:'4,2 kW a mediodía',ok:1}]}},
+ {f:'t',k:'photo',h:'12:12',x:'placa_inversor.jpg'},
+ {f:'a',h:'12:12',x:'Leída la placa: inversor Huawei SUN2000-5KTL-L1, n.º de serie HV2210074512. ¿Firma la señora Ortega?',set:{equipo:'Inversor Huawei SUN2000-5KTL-L1 · N.º de serie HV2210074512',fotos:['conector_quemado.jpg','placa_inversor.jpg'],prox:'Sin pendientes.',firmante:'Lucía Ortega'}},
+ {f:'t',k:'text',h:'12:13',x:'Sí, está aquí'},
+ {f:'s',k:'sign',h:'12:14',x:'Lucía Ortega ha firmado el parte'},
+ {f:'a',h:'12:14',x:'Firmado y enviado a la familia Ortega por email. La oficina ya lo tiene para facturar.'}
+]},
+{id:'ing',idi:true,label:'Inglés · piscinas',tec:'Mark T.',num:'P-0418',msgs:[
+ {f:'t',k:'audio',h:'15:05',d:'0:27',lang:'inglés',x:'Hi, all done at the Smiths\' villa, Urbanización Los Almendros 12. The pool pump kept tripping, so I replaced the capacitor and cleaned the sand filter, backwash done. I also added two kilos of chlorine tablets. I was there from ten to half eleven.',es:'Hola, terminado en la villa de los Smith, Urbanización Los Almendros 12. La bomba de la piscina saltaba, así que he cambiado el condensador y he limpiado el filtro de arena, con contralavado. También he echado dos kilos de cloro en pastillas. Estuve de diez a once y media.'},
+ {f:'a',h:'15:06',x:'Thanks, Mark. Job sheet P-0418 for the Smiths: 10:00 to 11:30, new pump capacitor, sand filter cleaned with backwash and 2 kg of chlorine tablets. Is Mr Smith signing?',es:'Gracias, Mark. Parte P-0418 para los Smith: de 10:00 a 11:30, condensador nuevo en la bomba, filtro de arena limpio con contralavado y 2 kg de cloro en pastillas. ¿Firma el señor Smith?',set:{cliente:'Familia Smith',direccion:'Urb. Los Almendros 12',servicio:'Mantenimiento de piscina',entrada:'10:00',salida:'11:30',trabajos:'La bomba de la piscina hacía saltar la protección: se sustituye su condensador. Limpieza del filtro de arena con contralavado y aporte de 2 kg de cloro en pastillas.',mat:[M('CON',1),M('CLO',2)],prox:'Sin pendientes.',firmante:'Sr. Smith'}},
+ {f:'t',k:'text',h:'15:07',x:'Yes, he\'s here.',es:'Sí, está aquí.'},
+ {f:'s',k:'sign',h:'15:08',x:'Sr. Smith ha firmado el parte'},
+ {f:'a',h:'15:08',x:'Done. The job sheet is signed and the office has it, in Spanish, ready to invoice.',es:'Hecho. El parte está firmado y la oficina lo tiene, en español, listo para facturar.'}
+]},
+{id:'rum',idi:true,label:'Rumano · pintura',tec:'Ionuț D.',num:'P-0419',tarifa:25,msgs:[
+ {f:'t',k:'audio',h:'14:20',d:'0:22',lang:'rumano',x:'Am terminat la apartamentul doamnei Pérez, pe strada Granada 8, 3A. Am zugrăvit sufrageria și holul, în două straturi, și am folosit cincisprezece litri de vopsea albă. Am lucrat de la opt la două.',es:'He terminado en el piso de la señora Pérez, en la calle Granada 8, 3.º A. He pintado el salón y el pasillo, a dos manos, y he usado quince litros de pintura blanca. He trabajado de ocho a dos.'},
+ {f:'a',h:'14:21',x:'Mulțumesc, Ionuț. Am înregistrat lucrarea pentru doamna Pérez: de la 8:00 la 14:00, sufrageria și holul în două straturi, 15 litri de vopsea albă. Semnează doamna Pérez?',es:'Gracias, Ionuț. He registrado el trabajo de la señora Pérez: de 8:00 a 14:00, salón y pasillo a dos manos, 15 litros de pintura blanca. ¿Firma la señora Pérez?',set:{cliente:'Sra. Pérez',direccion:'C/ Granada 8, 3.º A',servicio:'Pintura',entrada:'08:00',salida:'14:00',trabajos:'Pintura del salón y del pasillo con pintura plástica blanca, a dos manos.',mat:[M('PIN',15)],prox:'Sin pendientes.',firmante:'Sra. Pérez'}},
+ {f:'t',k:'text',h:'14:22',x:'Da, e aici.',es:'Sí, está aquí.'},
+ {f:'s',k:'sign',h:'14:23',x:'Sra. Pérez ha firmado el parte'},
+ {f:'a',h:'14:23',x:'Perfect. Raportul e semnat și a ajuns la birou, în spaniolă, pregătit pentru facturare.',es:'Perfecto. El parte está firmado y ya está en la oficina, en español, listo para facturar.'}
 ]}
 ];
 
@@ -526,7 +555,7 @@ function lines(p){return(p.mat||[]).map(m=>{const c=cat[m.ref];const pr=c?c.p:(m
 function totals(p){const mo=hrs(p)*(p.tarifa||RATE);const ma=lines(p).reduce((s,l)=>s+(l.imp||0),0);return{mo,ma,t:mo+ma}}
 function chg(keys){const s=new Set(keys);if(s.has('entrada')||s.has('salida')||s.has('personas')){s.add('horario');s.add('horas')}return s}
 let gid=0;
-const PLACAS={placa_caldera:['JUNKERS','Cerapur ZWB 24-1','N.º serie 7736 5011 88','24 kW · 230 V · 50 Hz','Gas natural G20 · 20 mbar'],placa_split:['DAIKIN','FTXM35R2V1B','N.º serie J004512','R32 · 0,76 kg · 3,5 kW','230 V · 50 Hz · IP24']};
+const PLACAS={placa_caldera:['JUNKERS','Cerapur ZWB 24-1','N.º serie 7736 5011 88','24 kW · 230 V · 50 Hz','Gas natural G20 · 20 mbar'],placa_split:['DAIKIN','FTXM35R2V1B','N.º serie J004512','R32 · 0,76 kg · 3,5 kW','230 V · 50 Hz · IP24'],placa_inversor:['HUAWEI','SUN2000-5KTL-L1','N.º serie HV2210074512','5 kW · 230 V · 50 Hz','IP65 · 2 MPPT']};
 function plateSvg(n,small){const d=PLACAS[String(n).replace(/\.\w+$/,'')]||PLACAS.placa_caldera;const t=(x,y,sz,w,c,v)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" font-family="Inter,sans-serif">${v}</text>`;return `<svg class="${small?'':'ph'}" viewBox="0 0 200 150" role="img" aria-label="Foto ${esc(n)}"><rect width="200" height="150" fill="#3a3f4f"/><rect x="20" y="16" width="160" height="104" rx="6" fill="#cdd0d8" stroke="#8a8fa3" stroke-width="2"/><circle cx="30" cy="26" r="3" fill="#8a8fa3"/><circle cx="170" cy="26" r="3" fill="#8a8fa3"/>${t(34,42,14,700,'#1d2030',d[0])}${t(34,60,10.5,600,'#1d2030',d[1])}${t(34,76,9,400,'#1d2030',d[2])}${t(34,91,9,400,'#1d2030',d[3])}${t(34,106,8,400,'#4b5063',d[4])}${small?'':`<rect y="128" width="200" height="22" fill="#000a"/>${t(8,143,11,400,'#fff',esc(n))}`}</svg>`}
 function photoSvg(n,small){if(String(n).startsWith('placa'))return plateSvg(n,small);if(!String(n).startsWith('caldera'))return fotoSvg(n,small);gid++;return `<svg class="${small?'':'ph'}" viewBox="0 0 200 150" role="img" aria-label="Foto ${esc(n)}"><defs><linearGradient id="g${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#454a60"/><stop offset="1" stop-color="#1c1f2b"/></linearGradient></defs><rect width="200" height="150" fill="url(#g${gid})"/><rect x="60" y="18" width="80" height="104" rx="9" fill="#dcdee6"/><rect x="60" y="18" width="80" height="16" rx="8" fill="#c3c6d2"/><circle cx="100" cy="62" r="17" fill="#fff" stroke="#8a8fa3" stroke-width="3"/><path d="M100 62l10-8" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/><rect x="76" y="92" width="48" height="8" rx="4" fill="#9aa0b4"/>${small?'':`<rect y="128" width="200" height="22" fill="#000a"/><text x="8" y="143" font-size="11" fill="#fff" font-family="Inter,sans-serif">${esc(n)}</text>`}</svg>`}
 
@@ -535,7 +564,7 @@ function fotoSvg(n,small){gid++;return `<svg class="${small?'':'ph'}" viewBox="0
 
 function renderParte(p,ch=new Set()){
   P=p;
-  const f=(k,lab,val,w)=>`<div class="f${w?' w':''}"><label>${lab}</label><div class="${ch.has(k)?'hl':''}">${val?esc(val):'<span class="sk"></span>'}</div></div>`;
+  const f=(k,lab,val,w)=>`<div class="f${w?' w':''}"><label>${lab}</label><div class="${ch.has(k)?'hl':''}">${val?esc(val):(p.firma?'<span class="emp">—</span>':'<span class="sk"></span>')}</div></div>`;
   const L=lines(p),T=totals(p),h=hrs(p);
   $('#pnum').textContent=p.num||'';
   $('#pfe').textContent=`${HOY} · Técnico: ${p.tec||'—'}`;
@@ -652,7 +681,8 @@ CK.forEach(k=>$('#c_'+k).addEventListener('input',renderCalc));
 
 /* ---------- Modo demo ---------- */
 function setMode(){
-  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(mode==='demo'?b.dataset.id===cur.id:b.dataset.id==='ai')));
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(mode==='demo'?(b.dataset.id==='idiomas'?!!cur.idi:b.dataset.id===cur.id):b.dataset.id==='ai')));
+  if(mode==='demo'&&cur.idi)verIdiomas(true);
   const ai=mode==='ai';
   $('#inp').disabled=!ai;$('#snd').disabled=!ai;
   $('#inp').placeholder=ai?'Escribe como si fueras el técnico…':'Modo demostración: dale a Reproducir';
@@ -885,16 +915,20 @@ $('#mail').addEventListener('click',e=>{if(e.target.id==='mail')$('#mail').hidde
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mail').hidden=true});
 
 /* ---------- Arranque ---------- */
-$('#chips').innerHTML=SC.map(s=>`<button class="chip" data-id="${s.id}" aria-pressed="false">${esc(s.label)}</button>`).join('')+`<button class="chip ai" data-id="ai" id="chAI" aria-pressed="false" hidden><span class="vivo">IA en vivo</span>Pruébalo tú: escribe o dicta</button>`;
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.id==='ai'){startAI();return}const sc=SC.find(s=>s.id===b.dataset.id);if(sc)play(sc,false)});
+const chipCaso=s=>`<button class="chip" data-id="${s.id}" aria-pressed="false">${esc(s.label)}</button>`;
+function verIdiomas(si){$('#chipsIdi').hidden=!si;$('#chIdi').setAttribute('aria-expanded',String(si))}
+$('#chipsIdi').innerHTML=SC.filter(s=>s.idi).map(chipCaso).join('');
+$('#chips').innerHTML=SC.filter(s=>!s.idi).map(chipCaso).join('')+`<button class="chip idi" data-id="idiomas" id="chIdi" aria-pressed="false" aria-expanded="false" aria-controls="chipsIdi">Otros idiomas</button>`+`<button class="chip ai" data-id="ai" id="chAI" aria-pressed="false" hidden><span class="vivo">IA en vivo</span>Pruébalo tú: escribe o dicta</button>`;
+const pulsarCaso=e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.id==='ai'){startAI();return}if(b.dataset.id==='idiomas'){verIdiomas($('#chipsIdi').hidden);return}const sc=SC.find(s=>s.id===b.dataset.id);if(sc)play(sc,false)};
+$('#chips').addEventListener('click',pulsarCaso);$('#chipsIdi').addEventListener('click',pulsarCaso);
 $('#play').addEventListener('click',()=>play(cur,false));
 $('#fast').addEventListener('click',()=>play(cur,true));
 $('#newp').addEventListener('click',startAI);
 const coIn=$('#co');coIn.value=store.get('partes_co',coIn.value);
-// Enlaces para comerciales: ?empresa=Nombre&caso=caldera|aire|electricidad|limpieza|jardineria
+// Enlaces para comerciales: ?empresa=Nombre&caso=caldera|aire|electricidad|limpieza|solar|arabe|ingles|rumano
 const QS=new URLSearchParams(location.search);
 if(WEB){const e=QS.get('empresa');if(e)coIn.value=e.slice(0,40)}
-const CASOS={caldera:'cal',fontaneria:'cal',aire:'aire',climatizacion:'aire',electricidad:'elec',limpieza:'limp',jardineria:'jard'};
+const CASOS={caldera:'cal',fontaneria:'cal',aire:'aire',climatizacion:'aire',electricidad:'elec',limpieza:'limp',solar:'solar',placas:'solar',fotovoltaica:'solar',arabe:'jard',jardineria:'jard',ingles:'ing',piscinas:'ing',rumano:'rum',pintura:'rum'};
 const pedido=(QS.get('caso')||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const INICIO=SC.find(x=>x.id===CASOS[pedido])||SC[0];
 const syncCo=()=>{$('#pco').textContent=co();$('.wa-h b').textContent=`Agente de partes · ${co()}`;renderJefe()};

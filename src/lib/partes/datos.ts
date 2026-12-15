@@ -25,6 +25,10 @@ export const CATALOGO: Articulo[] = [
   { ref: "MIC", nombre: "Bayeta de microfibra", precio: 1.2, unidad: "ud" },
   { ref: "ASP", nombre: "Aspersor emergente de riego", precio: 12.5, unidad: "ud" },
   { ref: "ABO", nombre: "Abono granulado (saco 25 kg)", precio: 18.9, unidad: "ud" },
+  { ref: "MC4", nombre: "Conector MC4 (pareja)", precio: 4.9, unidad: "ud" },
+  { ref: "CON", nombre: "Condensador de bomba de piscina", precio: 12.9, unidad: "ud" },
+  { ref: "CLO", nombre: "Cloro en pastillas", precio: 6.8, unidad: "kg" },
+  { ref: "PIN", nombre: "Pintura plástica blanca", precio: 4.5, unidad: "L" },
 ];
 
 export const POR_REF = new Map(CATALOGO.map((a) => [a.ref, a]));
@@ -38,6 +42,8 @@ export const FICHA_CLIENTES = [
   { nombre: "Construcciones Hermanos Gil", direccion: "Pol. Los Pinos, nave 7" },
   { nombre: "David Miller", direccion: "Camino La Parroquia 7" },
   { nombre: "Comunidad Edificio Alameda", direccion: "C/ Alameda 21" },
+  { nombre: "Familia Ortega", direccion: "Camino de los Pinos 14" },
+  { nombre: "Familia Smith", direccion: "Urb. Los Almendros 12" },
 ];
 
 // Técnico de «Pruébalo tú» y su certificado de gases fluorados (de ejemplo)

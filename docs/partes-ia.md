@@ -1,6 +1,6 @@
 # «Pruébalo tú» de la demo de partes de trabajo
 
-En `/partes-de-trabajo/demo`, el botón **«Pruébalo tú: escribe o dicta»** deja al visitante hacer de técnico: escribe o dicta un trabajo y el parte se rellena en directo con la IA. Los casos grabados (caldera, aire, electricidad, limpieza y jardinería) no usan la IA y funcionan siempre.
+En `/partes-de-trabajo/demo`, el botón **«Pruébalo tú: escribe o dicta»** deja al visitante hacer de técnico: escribe o dicta un trabajo y el parte se rellena en directo con la IA. Los casos grabados (caldera, aire, electricidad, limpieza, placas solares y, en «Otros idiomas», árabe, inglés y rumano) no usan la IA y funcionan siempre.
 
 ## Cómo funciona
 
