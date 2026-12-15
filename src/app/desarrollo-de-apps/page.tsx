@@ -103,9 +103,9 @@ export default function DesarrolloDeApps() {
       <Seccion id="apps">
         <Encabezado
           titulo="Apps hechas por nosotros. Tócalas."
-          entrada="Cinco apps con negocios inventados que funcionan en tu navegador. Pulsa, cambia cosas y mira cómo trabajarían en el tuyo."
+          entrada="Seis apps con negocios inventados que funcionan en tu navegador. Pulsa, cambia cosas y mira cómo trabajarían en el tuyo."
         />
-        {/* Las demos y una tarjeta para pedir la tuya (3 + 3 en el ordenador). En el móvil, en fila para deslizar: apiladas alargaban mucho la página */}
+        {/* Las demos y una tarjeta para pedir la tuya (de tres en tres en el ordenador). En el móvil, en fila para deslizar: apiladas alargaban mucho la página */}
         <div className="sin-barra -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {DEMOS.map((d) => (
             <article key={d.slug} className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-[1.25rem] border border-line bg-raised sm:w-auto">

@@ -117,6 +117,29 @@ export const DEMOS: Demo[] = [
     whatsapp: "Hola, he visto la demo de control de palés y quiero verla con mis clientes y mis albaranes.",
   },
   {
+    slug: "partes-de-trabajo",
+    nombre: "Partes de trabajo",
+    sector: "Empresas de servicios",
+    titulo: "El técnico manda un audio y el parte se hace solo",
+    tituloSeo: "Partes de trabajo con IA por WhatsApp",
+    descripcionSeo:
+      "El técnico manda un audio, una foto o un mensaje por WhatsApp y la IA rellena el parte con horas, material y firma del cliente, listo para facturar.",
+    entrada:
+      "Tus técnicos cuentan por WhatsApp lo que han hecho, con un audio, un texto o fotos, como ya hacen con su encargado. El agente rellena el parte, pregunta lo que falta, se lo manda al cliente para firmar y la oficina lo recibe listo para facturar.",
+    resumen: "Audios y fotos de WhatsApp convertidos en partes firmados y listos para facturar.",
+    captura: "/capturas/partes-de-trabajo.webp",
+    funciones: [
+      { titulo: "Audio, texto o fotos", texto: "El técnico cuenta el trabajo por WhatsApp, sin apps ni formularios. El agente transcribe el audio y saca el cliente, el horario, los trabajos y el material." },
+      { titulo: "Pregunta lo que falta", texto: "Si falta un dato o un punto del checklist de la revisión, lo pregunta en el momento. Y de la foto de la placa saca la marca, el modelo y el número de serie del equipo." },
+      { titulo: "En el idioma del técnico", texto: "Si tu técnico habla árabe, rumano u otro idioma, el agente le contesta en el suyo y el parte sale en español." },
+      { titulo: "Firma del cliente y PDF", texto: "El cliente firma en el móvil y recibe el parte en PDF por email, con las fotos del trabajo." },
+      { titulo: "La oficina lo recibe listo", texto: "Horas, material e importe de cada parte, listos para pasar a tu programa de facturación o a tu Excel." },
+      { titulo: "Resumen diario para el jefe", texto: "Cada tarde, por WhatsApp: partes del día, horas, importe, lo que falta por firmar y lo que ha quedado pendiente." },
+    ],
+    simulado: "Empresa, técnicos, clientes y precios ficticios. Los audios, el WhatsApp, la firma y el email están simulados: nada de lo que pulses se envía a nadie.",
+    whatsapp: "Hola, he visto la demo de partes de trabajo y quiero verla con mis técnicos y mis partes.",
+  },
+  {
     slug: "edificio-de-agentes",
     nombre: "Edificio de agentes",
     sector: "Cualquier empresa",
