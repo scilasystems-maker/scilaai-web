@@ -105,7 +105,7 @@ export default function DesarrolloDeApps() {
           titulo="Apps hechas por nosotros. Tócalas."
           entrada="Seis apps con negocios inventados que funcionan en tu navegador. Pulsa, cambia cosas y mira cómo trabajarían en el tuyo."
         />
-        {/* Las demos y una tarjeta para pedir la tuya (de tres en tres en el ordenador). En el móvil, en fila para deslizar: apiladas alargaban mucho la página */}
+        {/* Las demos, de tres en tres en el ordenador. En el móvil, en fila para deslizar: apiladas alargaban mucho la página */}
         <div className="sin-barra -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {DEMOS.map((d) => (
             <article key={d.slug} className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-[1.25rem] border border-line bg-raised sm:w-auto">
@@ -129,20 +129,22 @@ export default function DesarrolloDeApps() {
               </div>
             </article>
           ))}
-          {/* Cierra la rejilla: con 5 demos quedan dos filas de tres. Si cambia el número de demos, revisar */}
-          <article className="flex w-[78%] shrink-0 snap-start flex-col justify-between rounded-[1.25rem] border border-dashed border-line bg-surface p-6 sm:w-auto">
-            <div>
-              <Icono nombre="app" className="h-8 w-8 text-brand-ink dark:text-brand-strong" />
-              <h3 className="mt-4 text-[1.3rem] font-semibold leading-snug">¿Tu sector no está?</h3>
-              <p className="mt-2 text-muted">Cuéntanos cómo trabajáis y te decimos qué app os ahorraría más trabajo.</p>
-            </div>
-            <a href={enlaceWhatsApp(MENSAJE)} target="_blank" rel="noopener" className="boton boton-principal mt-6 self-start">
-              <Icono nombre="whatsapp" />
-              Cuéntanos tu idea
-            </a>
-          </article>
         </div>
         <p className="ejemplo mt-5">Capturas y apps con datos de ejemplo: nada de lo que pulses se envía a nadie. <span className="sm:hidden">Desliza para verlas todas.</span></p>
+        {/* Franja aparte, fuera de la rejilla: así no la descuadra aunque cambie el número de demos */}
+        <div className="mt-8 flex flex-col gap-5 rounded-[1.25rem] border border-dashed border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div className="flex gap-4">
+            <Icono nombre="app" className="mt-0.5 h-8 w-8 shrink-0 text-brand-ink dark:text-brand-strong" />
+            <div>
+              <h3 className="text-[1.3rem] font-semibold leading-snug">¿Tu sector no está?</h3>
+              <p className="mt-1 text-muted">Cuéntanos cómo trabajáis y te decimos qué app os ahorraría más trabajo.</p>
+            </div>
+          </div>
+          <a href={enlaceWhatsApp(MENSAJE)} target="_blank" rel="noopener" className="boton boton-principal shrink-0 self-start sm:self-auto">
+            <Icono nombre="whatsapp" />
+            Cuéntanos tu idea
+          </a>
+        </div>
       </Seccion>
 
       <Seccion id="incluye" tono="gris">

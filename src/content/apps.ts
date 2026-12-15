@@ -212,7 +212,7 @@ export const FAQ_APP = [
   { p: "Ya tengo una app, ¿me la mejoráis?", r: "Sí. La miramos, te decimos qué conviene mejorar o si sale mejor rehacerla, y te pasamos presupuesto." },
   {
     p: "¿Tenéis ejemplos de apps?",
-    r: "Sí: en esta página tienes cinco apps hechas por nosotros para tocar, un restaurante con carta QR, un estudio de cocinas con IA, un programa de fichajes y nóminas, un control de palés para transporte y un edificio de agentes. Los negocios son inventados.",
+    r: "Sí: en esta página tienes seis apps hechas por nosotros para tocar, un restaurante con carta QR, un estudio de cocinas con IA, un programa de fichajes y nóminas, un control de palés para transporte, partes de trabajo por WhatsApp para empresas de servicios y un edificio de agentes. Los negocios son inventados.",
   },
   { p: "¿Trabajáis con negocios de fuera de Lorca?", r: "Sí. Estamos en Lorca (Murcia), pero trabajamos a distancia con negocios de toda España." },
 ];
