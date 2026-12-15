@@ -682,7 +682,6 @@ CK.forEach(k=>$('#c_'+k).addEventListener('input',renderCalc));
 /* ---------- Modo demo ---------- */
 function setMode(){
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(mode==='demo'?(b.dataset.id==='idiomas'?!!cur.idi:b.dataset.id===cur.id):b.dataset.id==='ai')));
-  if(mode==='demo'&&cur.idi)verIdiomas(true);
   const ai=mode==='ai';
   $('#inp').disabled=!ai;$('#snd').disabled=!ai;
   $('#inp').placeholder=ai?'Escribe como si fueras el técnico…':'Modo demostración: dale a Reproducir';
@@ -691,7 +690,7 @@ function setMode(){
   $('.wa-h b').textContent=`Agente de partes · ${co()}`;
 }
 async function play(sc,instant){
-  const my=++run;mode='demo';cur=sc;
+  const my=++run;mode='demo';cur=sc;verIdiomas(!!sc.idi);
   if(listening&&D)D.stop().catch(()=>{});
   setMode();$('#mail').hidden=true;chat.innerHTML='';typing(false);strokes=[];drawAll();sigOn=false;cv.classList.remove('on');$('#sgb').hidden=true;
   const p={num:sc.num,tec:sc.tec,personas:1,tarifa:sc.tarifa||RATE};
@@ -721,7 +720,7 @@ const hayIA=()=>iaWeb||!!S;
 
 function startAI(){
   if(!hayIA())return;
-  ++run;mode='ai';setMode();$('#mail').hidden=true;chat.innerHTML='';typing(false);strokes=[];drawAll();busy=false;hist=[];pendImg=null;$('#att').classList.remove('on');
+  ++run;mode='ai';verIdiomas(false);setMode();$('#mail').hidden=true;chat.innerHTML='';typing(false);strokes=[];drawAll();busy=false;hist=[];pendImg=null;$('#att').classList.remove('on');
   sigOn=false;cv.classList.remove('on');$('#sgb').hidden=true;
   renderParte({num:'P-0'+(aiN++),tec:'Tú (demo)',personas:1,tarifa:RATE,imgs:[]});
   const hi=`Hola, soy el agente de partes de ${co()}. Cuéntame el trabajo que acabas de terminar como se lo contarías a tu encargado: cliente, qué has hecho, horario y material.${D?' Puedes escribir o dictar con el micro.':''} Si lo prefieres, escríbeme en tu idioma.`;
