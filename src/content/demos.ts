@@ -107,9 +107,9 @@ export const DEMOS: Demo[] = [
     captura: "/capturas/control-de-palets.webp",
     funciones: [
       { titulo: "Albarán por WhatsApp", texto: "El camionero manda la foto del albarán firmado o escribe cuántos palés deja y recoge. La IA lo apunta y pregunta si algo no está claro." },
-      { titulo: "Saldo de cada cliente", texto: "Lo que te debe cada cliente y transportista, lo que debes tú a tus proveedores y lo que vale, con el extracto albarán por albarán." },
+      { titulo: "Saldo y límite de cada cliente", texto: "Lo que te debe cada cliente y transportista, su límite pactado y un aviso en cuanto lo pasa, con el extracto albarán por albarán. También lo que debes tú a tus proveedores." },
       { titulo: "Reclama, llama y cobra", texto: "El agente escribe a quien acumula palés, le llama si no contesta y prepara el cargo si no los devuelve, siempre con aviso antes." },
-      { titulo: "Tú pones las reglas", texto: "A partir de cuántos palés o días se reclama, cada cuánto se repite el aviso y cuándo se cobra. Cambias una regla y ves qué hará hoy el agente." },
+      { titulo: "Registro y cuadre del mes", texto: "Cada entrada y salida queda apuntada con el camión, el cliente y el albarán. A final de mes ves cuántos salieron, cuántos volvieron y quién tiene los que faltan." },
       { titulo: "Diferencias aclaradas", texto: "Si un cliente no está de acuerdo, se compara su recuento con tus albaranes y se ve en cuáles está la diferencia. Las fotos de los palés rotos quedan como prueba." },
       { titulo: "Tu Excel de albaranes", texto: "Sube tu Excel o CSV de albaranes y mira cuántos palés te deben de verdad, quién más y desde cuándo. Se calcula en tu navegador." },
     ],

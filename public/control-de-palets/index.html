@@ -131,7 +131,7 @@ tbody tr:last-child td{border-bottom:0}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin-bottom:20px}
 .flow span{background:var(--pan2);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
 .flow i{color:var(--vio);font-style:normal}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:24px}
 .kpi{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mut)}
 .kpi b{display:block;font:700 clamp(22px,2.3vw,30px)/1.1 Sora,sans-serif;color:var(--ink);margin-bottom:4px;white-space:nowrap}
 .kpi.hot b{color:var(--bad)}
@@ -151,7 +151,7 @@ tbody tr:last-child td{border-bottom:0}
     <div class="kpis">
       <div class="kpi hot"><b id="kRec">2</b>contactos para reclamar hoy</div>
       <div class="kpi"><b id="kCob">1.440 €</b>listos para cobrar</div>
-      <div class="kpi"><b id="kTop">65 %</b>de los palés, en solo 3 contactos</div>
+      <div class="kpi"><b id="kLim">4</b>contactos pasados de su límite</div>
       <div class="kpi"><b id="kOld">308</b>palés llevan más de 30 días fuera</div>
     </div>
   </div>
@@ -311,6 +311,13 @@ tbody tr:last-child td{border-bottom:0}
 .sum b{font:700 clamp(22px,2.4vw,28px)/1.1 Sora,sans-serif}
 .sum small{font-size:13px;color:var(--mut)}
 .sum .dv b{color:var(--warn)}
+.cq{position:relative}
+.cq dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:4px 0 0;font-size:14px}
+.cq dt{color:var(--mut)}.cq dd{margin:0;text-align:right;font:700 18px/1.25 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.cq dd#cqF{color:var(--bad)}
+.sello{justify-self:start;margin-top:6px;font:700 12px/1 Sora,sans-serif;font-style:normal;letter-spacing:.02em;color:var(--bad);border:2px solid var(--bad);border-radius:6px;padding:4px 8px;rotate:-4deg}
+.sello.ok{color:var(--cy);border-color:var(--cy)}
+.lim{font-size:13px;color:var(--mut)}.lim.over{color:var(--bad);font-weight:600}
 .wk{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .wk b{display:block;font-weight:600}
 #wkB{display:flex;align-items:flex-end;gap:4px;height:100px;margin-top:10px}
@@ -327,7 +334,7 @@ tbody tr:last-child td{border-bottom:0}
 .bar span{font-variant-numeric:tabular-nums;font-weight:600}
 .bar small{font-weight:400;color:var(--mut);font-size:13px}
 .st{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
-.st.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.st.cob{background:var(--bad);color:#fff}.st.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}.st.ok{background:color-mix(in srgb,var(--cy) 14%,transparent);color:var(--cy)}.st.prog{background:color-mix(in srgb,var(--vio) 16%,transparent);color:var(--vio)}
+.st.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}.st.cob{background:var(--bad);color:#fff}.st.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}.st.ok{background:color-mix(in srgb,var(--cy) 14%,transparent);color:var(--cy)}.st.prog{background:color-mix(in srgb,var(--vio) 16%,transparent);color:var(--vio)}.st.lim{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
 #tb tr td{transition:background .6s}
 #tb tr.hit td{background:color-mix(in srgb,var(--vio) 16%,transparent)}
 td button{font-size:14px;padding:0 14px}
@@ -342,6 +349,12 @@ td button{font-size:14px;padding:0 14px}
 .dk b{display:block;font:700 24px/1.1 Sora,sans-serif;color:var(--ink)}
 .dk div.s b{font-size:16px;line-height:1.3}
 .ex td,.ex th{padding:8px;white-space:nowrap}
+.limf{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:6px 14px;align-items:end;margin:0 0 16px}
+.limf .small{grid-column:1/-1}
+.limbar{height:12px;border-radius:99px;background:var(--pan2);overflow:hidden;margin-bottom:16px}
+.limbar i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.limbar i.over{background:var(--bad)}
+@media(max-width:600px){.limf{grid-template-columns:minmax(0,1fr)}.limbar{margin-bottom:0}}
 .ex tr.tot td,.ct tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 .ex tr.dif td{background:color-mix(in srgb,var(--warn) 20%,transparent)}
 .dp{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
@@ -360,7 +373,7 @@ td button{font-size:14px;padding:0 14px}
     <div class="sum">
       <div><span>Nos deben</span><b id="sNos"></b><small id="sNos2"></small></div>
       <div class="dv"><span>Debemos nosotros</span><b id="sDeb"></b><small id="sDeb2"></small></div>
-      <div><span>Neto a favor</span><b id="sNet"></b><small id="sNet2"></small></div>
+      <div class="cq"><span id="cqT">Cuadre del mes</span><dl><dt>Salieron</dt><dd id="cqS"></dd><dt>Volvieron</dt><dd id="cqV"></dd><dt>Faltan</dt><dd id="cqF"></dd></dl><em class="sello" id="cqE"></em></div>
     </div>
     <div class="wk" id="wk"><b id="wkT"></b><span class="small mut">Evolución de ejemplo, últimas 12 semanas</span><div id="wkB"></div><div class="wk-x small mut"><span>Hace 12 semanas</span><span>Hoy</span></div></div>
   </div>
@@ -372,6 +385,7 @@ td button{font-size:14px;padding:0 14px}
   <div class="dlg-p" role="dialog" aria-modal="true" aria-labelledby="dT">
     <div class="dlg-h"><div><h3 id="dT"></h3><span class="small mut" id="dS"></span></div><button type="button" id="dX">Cerrar</button></div>
     <div class="dk" id="dK"></div>
+    <div class="limf" id="dLimW"><label class="f" for="dLim">Límite de palés pactado con este cliente<input id="dLim" type="number" min="0" inputmode="numeric" placeholder="Sin límite"></label><div class="limbar"><i id="dLimB"></i></div><span class="small mut" id="dLimT"></span></div>
     <div class="scroll"><table class="ex"><thead><tr><th>Fecha</th><th>Albarán</th><th class="num" id="dH1">Entreg.</th><th class="num" id="dH2">Devuel.</th><th class="num">Rotos</th><th class="num">Saldo</th></tr></thead><tbody id="dB"></tbody></table></div>
     <div class="ev" id="dEv"></div>
     <div class="row"><button class="pri" type="button" id="dRec">Reclamar por WhatsApp</button><button type="button" id="dCar">Preparar cargo</button><button type="button" id="dCon">Comparar con su recuento</button><button type="button" id="dCp">Copiar extracto</button></div>
@@ -406,7 +420,8 @@ td button{font-size:14px;padding:0 14px}
         <label class="f" for="rRep">Repetir el aviso cada (días)<input id="rRep" type="number" min="1" inputmode="numeric"></label>
         <label class="f" for="rCallH">Llamar si no contesta en (horas)<input id="rCallH" type="number" min="1" inputmode="numeric"></label>
       </div>
-      <label class="sw" for="rCall" style="margin-top:10px"><input type="checkbox" id="rCall"> Llamar con el agente de voz si no contestan</label>
+      <label class="sw" for="rLim" style="margin-top:10px"><input type="checkbox" id="rLim"> Avisarte cuando un cliente se pasa de su límite pactado</label>
+      <label class="sw" for="rCall"><input type="checkbox" id="rCall"> Llamar con el agente de voz si no contestan</label>
       <label class="sw" for="rCob"><input type="checkbox" id="rCob"> Cobrar los palés que no se devuelven</label>
       <div class="rgrid" style="margin-top:4px"><label class="f" for="rCobD">Cobrar a partir de (días sin devolver)<input id="rCobD" type="number" min="1" inputmode="numeric"></label></div>
       <h3 style="margin-top:24px">Precio por tipo de palé</h3>
@@ -437,7 +452,7 @@ td button{font-size:14px;padding:0 14px}
 .drop:hover,.drop.over{border-color:var(--vio)}
 .drop b{font-family:Sora,sans-serif;font-size:17px}
 .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.fg .s2{grid-column:span 2}
+.fg .s2{grid-column:span 2}.fg .s3{grid-column:1/-1}
 .prev{position:relative;min-height:300px;display:grid;place-items:center;border-radius:16px;background:var(--pan);border:1px solid var(--line);padding:18px;overflow:hidden}
 .prev img{max-width:100%;max-height:460px;border-radius:8px;display:block}
 .prev .paper{width:100%;max-width:420px}
@@ -460,6 +475,7 @@ td button{font-size:14px;padding:0 14px}
       <label class="f" for="fE">Entregados<input id="fE" type="number" min="0" inputmode="numeric" placeholder="0"></label>
       <label class="f" for="fD">Devueltos bien<input id="fD" type="number" min="0" inputmode="numeric" placeholder="0"></label>
       <label class="f" for="fR">Rotos<input id="fR" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      <label class="f s3" for="fCam">Camión<select id="fCam"><option value="0">4521 KLM · Manolo</option><option value="1">7790 HBN · Toni</option><option value="2">3318 JTR · Luis</option><option value="3">5604 LCD · Paco</option><option value="-1">Otro camión o sin camión</option></select></label>
     </div>
     <datalist id="dl"></datalist>
     <div class="row"><button class="pri" id="fSave" type="button">Guardar movimiento</button></div>
@@ -496,10 +512,16 @@ textarea{min-height:130px;resize:vertical;white-space:pre;overflow-wrap:normal;o
 </section>
 
 <section class="band" id="movs" style="padding-top:0">
-<style>.org{display:inline-block;font-size:13px;color:var(--mut);background:var(--pan2);border-radius:99px;padding:2px 10px}</style>
+<style>.org{display:inline-block;font-size:13px;color:var(--mut);background:var(--pan2);border-radius:99px;padding:2px 10px}
+#lg td span.small,#lg td b{display:block}
+.mv{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;margin:1px 4px 1px 0;white-space:nowrap}
+.mv.s{background:color-mix(in srgb,var(--vio) 15%,transparent);color:var(--vio)}.mv.e{background:color-mix(in srgb,var(--cy) 15%,transparent);color:var(--cy)}
+.vivo{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.vivo i{width:9px;height:9px;border-radius:50%;background:var(--cy);animation:lat 1.6s ease-in-out infinite}
+@keyframes lat{50%{opacity:.3}}</style>
 <div class="in">
-  <div class="sec-h"><div><h2>Últimos movimientos</h2><p class="mut">Lo que entra por WhatsApp, por foto, por Excel o a mano queda aquí con su número de albarán.</p></div></div>
-  <div class="tbl"><table class="stack"><thead><tr><th>Fecha</th><th>Albarán</th><th>Contacto</th><th class="num">Entregados</th><th class="num">Devueltos</th><th class="num">Rotos</th><th>Origen</th></tr></thead><tbody id="lg"></tbody></table></div>
+  <div class="sec-h"><div><h2>Registro de entradas y salidas</h2><p class="mut">Cada palé que sale o vuelve queda apuntado solo: qué camión, qué cliente, cuántos palés y con qué albarán.</p></div><span class="vivo"><i></i>En directo</span></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Fecha</th><th>Camión</th><th>Contacto</th><th>Movimiento</th><th class="num">Salen</th><th class="num">Entran</th><th class="num">Rotos</th><th>Origen</th></tr></thead><tbody id="lg"></tbody></table></div>
 </div>
 </section>
 
@@ -543,6 +565,21 @@ input[type=range]{accent-color:var(--vio);padding:0;border:0;background:none}
 </div>
 </section>
 
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <div class="t-h"><span class="t-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true"><rect x="2" y="5" width="20" height="3" rx="1"/><rect x="3" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="17" y="10" width="4" height="4"/><rect x="2" y="16" width="20" height="3" rx="1"/></svg></span><b>Control de palés</b><span class="small mut">ahora</span></div>
+  <p class="t-t" id="toT"></p><p class="small mut" id="toS"></p>
+  <div class="row"><button class="pri" type="button" id="toY">Sí, recuérdaselo</button><button type="button" id="toN">Ahora no</button></div>
+</div>
+<style>
+.toast{position:fixed;right:16px;top:16px;z-index:60;width:min(380px,calc(100% - 32px));background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px #0005;padding:14px 16px;animation:tin .35s ease-out}
+html[data-web="1"] .toast{top:84px}
+@keyframes tin{from{transform:translateY(-14px);opacity:0}}
+.t-h{display:flex;align-items:center;gap:8px;font-size:14px}.t-h .mut{margin-left:auto}
+.t-ic{width:24px;height:24px;border-radius:7px;background:var(--grad);display:grid;place-items:center}
+.t-t{font-weight:600;font-size:16px;margin-top:8px}
+.toast .row{margin-top:10px}
+.toast.ok #toY{background:var(--cy)}
+</style>
 <footer class="band foot">
 <style>.foot{border-top:1px solid var(--line)}.foot .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}.foot h2{font-size:clamp(24px,3vw,32px);max-width:24ch}.foot a:not(.btn){color:var(--cy)}.foot .ct{display:grid;gap:4px}</style>
 <div class="in">
@@ -578,22 +615,24 @@ const SECTIONS=['como','saldos','reglas','foto','excel','movs','calc','agente'];
 const ROT='<svg class="rot" viewBox="0 0 200 120" role="img" aria-label="Foto de palés rotos"><rect width="200" height="120" fill="#cfc6b6"/><rect y="86" width="200" height="34" fill="#a89f90"/><g fill="#c8934f"><rect x="12" y="30" width="78" height="12"/><polygon points="94,30 122,37 119,48 91,42"/><rect x="128" y="30" width="62" height="12"/><rect x="16" y="42" width="22" height="26"/><rect x="164" y="42" width="22" height="26"/><rect x="12" y="68" width="178" height="11"/></g><rect x="88" y="42" width="24" height="26" fill="#7a5530"/><path d="M119 37l7-7M117 47l9 3M60 72l6 4" stroke="#3a2a1a" stroke-width="2"/><circle cx="106" cy="40" r="22" fill="none" stroke="#e0115f" stroke-width="3"/></svg>';
 
 const BASE=[
- {id:'hv',n:'Supermercados Huerta Viva',t:'Cliente',c:'Carmen',k:['huerta viva','huerta'],e:2460,d:2050,r:64,dias:21,med:24,alq:0,deb:0,av:null},
- {id:'al',n:'Distribuciones Altozano',t:'Cliente',c:'Andrés',k:['altozano'],e:1820,d:1610,r:22,dias:9,med:0,alq:40,deb:0,av:null},
- {id:'fv',n:'Frutas del Valle SAT',t:'Cliente',c:'Rosa',k:['frutas del valle','valle'],e:1340,d:1152,r:41,dias:34,med:18,alq:0,deb:0,av:3},
- {id:'ca',n:'Cash Almendro',t:'Cliente',c:'Paco',k:['almendro'],e:960,d:870,r:8,dias:5,med:0,alq:0,deb:0,av:null},
- {id:'ma',n:'Conservas Marisol',t:'Cliente',c:'Lucía',k:['marisol'],e:780,d:742,r:5,dias:12,med:6,alq:0,deb:0,av:null},
- {id:'cz',n:'Bodegas Cerro Azul',t:'Cliente',c:'Javier',k:['cerro azul','cerro'],e:520,d:492,r:0,dias:3,med:0,alq:0,deb:0,av:null},
- {id:'rs',n:'Transportes Ruta Sur',t:'Transportista',c:'Miguel',k:['ruta sur'],e:1150,d:1020,r:18,dias:16,med:0,alq:20,deb:30,av:1},
- {id:'fa',n:'Logística Faro Azul',t:'Transportista',c:'Elena',k:['faro azul','faro'],e:640,d:520,r:12,dias:46,med:0,alq:0,deb:0,av:9},
- {id:'ol',n:'Trans Olivar Express',t:'Transportista',c:'Raúl',k:['olivar'],e:410,d:380,r:3,dias:2,med:0,alq:0,deb:12,av:null},
+ {id:'hv',n:'Supermercados Huerta Viva',t:'Cliente',c:'Carmen',k:['huerta viva','huerta'],e:2460,d:2050,r:64,dias:21,med:24,alq:0,deb:0,av:null,lim:410},
+ {id:'al',n:'Distribuciones Altozano',t:'Cliente',c:'Andrés',k:['altozano'],e:1820,d:1610,r:22,dias:9,med:0,alq:40,deb:0,av:null,lim:200},
+ {id:'fv',n:'Frutas del Valle SAT',t:'Cliente',c:'Rosa',k:['frutas del valle','valle'],e:1340,d:1152,r:41,dias:34,med:18,alq:0,deb:0,av:3,lim:150},
+ {id:'ca',n:'Cash Almendro',t:'Cliente',c:'Paco',k:['almendro'],e:960,d:870,r:8,dias:5,med:0,alq:0,deb:0,av:null,lim:80},
+ {id:'ma',n:'Conservas Marisol',t:'Cliente',c:'Lucía',k:['marisol'],e:780,d:742,r:5,dias:12,med:6,alq:0,deb:0,av:null,lim:60},
+ {id:'cz',n:'Bodegas Cerro Azul',t:'Cliente',c:'Javier',k:['cerro azul','cerro'],e:520,d:492,r:0,dias:3,med:0,alq:0,deb:0,av:null,lim:60},
+ {id:'rs',n:'Transportes Ruta Sur',t:'Transportista',c:'Miguel',k:['ruta sur'],e:1150,d:1020,r:18,dias:16,med:0,alq:20,deb:30,av:1,lim:150},
+ {id:'fa',n:'Logística Faro Azul',t:'Transportista',c:'Elena',k:['faro azul','faro'],e:640,d:520,r:12,dias:46,med:0,alq:0,deb:0,av:9,lim:80},
+ {id:'ol',n:'Trans Olivar Express',t:'Transportista',c:'Raúl',k:['olivar'],e:410,d:380,r:3,dias:2,med:0,alq:0,deb:12,av:null,lim:60},
  {id:'hs',n:'Harinas del Sureste',t:'Proveedor',c:'Tomás',k:['harinas'],e:0,d:0,r:0,dias:8,med:0,alq:0,deb:120,av:null},
  {id:'em',n:'Envases Mediterráneo',t:'Proveedor',c:'Inma',k:['envases'],e:0,d:0,r:0,dias:19,med:0,alq:0,deb:66,av:null}
 ];
 const FIX={ol:{e:20,d:18,r:1,o:'Foto por WhatsApp'},cz:{e:12,d:12,r:0,o:'Mensaje del camionero'},ca:{e:30,d:22,r:0,o:'Mensaje del camionero'},al:{e:26,d:14,r:2,o:'Manual'},ma:{e:16,d:10,r:0,o:'Foto por WhatsApp'}};
 const ORIG=['Foto por WhatsApp','Mensaje del camionero','Manual'];
-const SAMPLES=[{id:'al',e:18,d:11,r:2,ch:'Manolo'},{id:'ca',e:30,d:24,r:1,ch:'Toni'},{id:'fa',e:0,d:40,r:4,ch:'Elena R.'}];
-const RDEF={vP:100,vD:14,rP:300,rD:30,rep:3,call:true,callH:48,cob:true,cobD:45,pm:7,pa:18};
+const SAMPLES=[{id:'al',e:18,d:11,r:2,ch:'Manolo',cam:0},{id:'ca',e:30,d:24,r:1,ch:'Toni',cam:1},{id:'fa',e:0,d:40,r:4,ch:'Luis',cam:2}];
+const FLEET=[{p:'4521 KLM',n:'Manolo'},{p:'7790 HBN',n:'Toni'},{p:'3318 JTR',n:'Luis'},{p:'5604 LCD',n:'Paco'}];
+const camOf=i=>i>=0&&FLEET[i]?{cam:FLEET[i].p,ch:FLEET[i].n}:{cam:'',ch:''};
+const RDEF={vP:100,vD:14,rP:300,rD:30,rep:3,lim:true,call:true,callH:48,cob:true,cobD:45,pm:7,pa:18};
 const RIN={vP:'#rvP',vD:'#rvD',rP:'#rrP',rD:'#rrD',rep:'#rRep',callH:'#rCallH',cobD:'#rCobD',pm:'#rPm',pa:'#rPa'};
 
 let S,R={...RDEF},nextA=1187,emp='Tu empresa',pre=12,filt='all',cur='ch',clId=null,src='',si=0,uid=0,tok=0,step=-1,auto=false,running=false,fxTxt='',opener=null,ficha=null,fMode=null,XRES=null,cAmt=0;
@@ -609,9 +648,11 @@ const st=x=>{
  const s=sal(x);if(x.prog)return['Recogida: '+x.prog,'prog'];
  if(R.cob&&s>0&&x.dias>=R.cobD)return['Cobrar','cob'];
  if(s>0&&(s>=R.rP||x.dias>=R.rD))return['Reclamar ya','bad'];
+ if(overL(x)>0)return['Pasa su límite','lim'];
  if(s>0&&(s>=R.vP||x.dias>=R.vD))return['Vigilar','warn'];
  return['Al día','ok'];
 };
+function overL(x){return R.lim&&!isP(x)&&x.lim!=null?Math.max(0,sal(x)-x.lim):0}
 const needCall=x=>R.call&&!isP(x)&&['bad','cob'].includes(st(x)[1])&&x.av!=null&&x.av*24>=R.callH;
 const W=(ms,t)=>new Promise((res,rej)=>setTimeout(()=>t!=null&&t!==tok?rej('stop'):res(),rm?Math.min(ms,150):ms));
 
@@ -625,7 +666,7 @@ function load(){
    if(i===0&&FIX[x.id])m={...FIX[x.id]};
    else if(isP(x)){const e=10+Math.floor(q()*24);m={e,d:Math.max(0,e-2-Math.floor(q()*12)),r:0,o:ORIG[Math.floor(q()*3)]}}
    else{const e=x.t==='Transportista'&&q()<.3?0:12+Math.floor(q()*22);m={e,d:Math.max(0,e-4-Math.floor(q()*10)+(q()<.25?9:0)),r:q()<.35?1+Math.floor(q()*3):0,o:ORIG[Math.floor(q()*3)]}}
-   m.f=f;x.h.push(m);all.push(m);f+=3+Math.floor(q()*6);
+   Object.assign(m,camOf(isP(x)?-1:Math.floor(q()*FLEET.length)));m.f=f;x.h.push(m);all.push(m);f+=3+Math.floor(q()*6);
   }
  }
  all.sort((a,b)=>b.f-a.f);
@@ -633,7 +674,7 @@ function load(){
  nextA=1187;
 }
 function entByName(nm){const n=norm(nm);if(n.length<3)return null;return S.ents.find(x=>{const a=norm(x.n);return a===n||a.includes(n)||n.includes(a)||x.k.some(k=>k.length>3&&n.includes(k))})||null}
-function mkEnt(n,o){return{id:'n'+(++uid),n:String(n).trim().slice(0,60),t:/transport|logist/.test(norm(n))?'Transportista':'Cliente',c:'',k:[norm(n)],e:0,d:0,r:0,dias:0,med:0,alq:0,deb:0,av:null,prog:null,h:[],ev:[],...o}}
+function mkEnt(n,o){return{id:'n'+(++uid),n:String(n).trim().slice(0,60),t:/transport|logist/.test(norm(n))?'Transportista':'Cliente',c:'',k:[norm(n)],e:0,d:0,r:0,dias:0,med:0,alq:0,deb:0,av:null,lim:null,prog:null,h:[],ev:[],...o}}
 function newEnt(nm){const x=mkEnt(nm);S.ents.push(x);return x}
 
 /* ---------- Pintar ---------- */
@@ -645,27 +686,27 @@ function render(){
  $('#svVal').textContent=eur(vT);$('#svRot').textContent=fmt(rot);
  $('#kRec').textContent=C.filter(x=>st(x)[1]==='bad').length;
  $('#kCob').textContent=eur(C.filter(x=>st(x)[1]==='cob').reduce((a,x)=>a+val(x),0));
- $('#kTop').textContent=(tot>0?Math.round(top/tot*100):0)+' %';
+ $('#kLim').textContent=C.filter(x=>overL(x)>0).length;
  $('#kOld').textContent=fmt(C.filter(x=>x.dias>30).reduce((a,x)=>a+Math.max(0,sal(x)),0));
  $('#sNos').textContent=fmt(tot);
  $('#sNos2').textContent='europalés'+(med||alq?`, y ${fmt(med)} medios y ${fmt(alq)} de alquiler`:'')+` · ${eur(vT)}`;
  $('#sDeb').textContent=fmt(deb);
- $('#sDeb2').textContent=`europalés a proveedores y transportistas · ${eur(deb*pre)}`;
- $('#sNet').textContent=fmt(tot-deb);
- $('#sNet2').textContent=`europalés · ${eur(vT-deb*pre)} a nuestro favor`;
+ $('#sDeb2').textContent=`europalés a proveedores y transportistas · ${eur(deb*pre)} · neto a favor: ${fmt(tot-deb)}`;
+ const Q=cuadre();$('#cqT').textContent='Cuadre de '+Q.mes;$('#cqS').textContent=fmt(Q.s);$('#cqV').textContent=fmt(Q.v);$('#cqF').textContent=fmt(Math.max(0,Q.s-Q.v))+' palés';$('#cqE').textContent=Q.s>Q.v?'No cuadra':'Cuadra';$('#cqE').className='sello'+(Q.s>Q.v?'':' ok');
  drawWk(tot);
  const mx=Math.max(1,...S.ents.map(bal));
  $('#tb').innerHTML=sortE().filter(x=>filt==='all'||x.t===filt).map(x=>{
   const [l,c]=st(x),p=isP(x),b=bal(x),sub=[];
-  if(!p){if(x.med)sub.push('+'+fmt(x.med)+' medios');if(x.alq)sub.push('+'+fmt(x.alq)+' de alquiler');if(x.deb)sub.push('les debemos '+fmt(x.deb))}
-  return `<tr data-id="${esc(x.id)}"><td class="nm"><button type="button" data-ficha="${esc(x.id)}">${esc(x.n)}</button><span class="small mut">${esc(x.t)}${x.c?' · '+esc(x.c):''}</span></td><td><div class="bar${p?' dv':''}"><i style="width:${Math.max(2,b/mx*70)}%"></i><span>${fmt(b)}${p?' <small>les debemos</small>':''}</span></div>${sub.length?`<div class="small mut">${esc(sub.join(' · '))}</div>`:''}</td><td class="num">${p?'−'+eur(x.deb*pre):eur(val(x))}</td><td>${cap(dtxt(x.dias))}</td><td><span class="st ${c}">${esc(l)}</span></td><td>${p?`<button type="button" data-dev="${esc(x.id)}">Devolver en ruta</button>`:`<button type="button" data-rec="${esc(x.id)}">Reclamar</button>`}</td></tr>`}).join('');
+  if(!p){if(x.med)sub.push('+'+fmt(x.med)+' medios');if(x.alq)sub.push('+'+fmt(x.alq)+' de alquiler');if(x.deb)sub.push('les debemos '+fmt(x.deb))}const ov=overL(x),lm=!p&&x.lim!=null&&R.lim?`<div class="lim${ov?' over':''}">Límite ${fmt(x.lim)}${ov?` · ${fmt(ov)} de más`:''}</div>`:'';
+  return `<tr data-id="${esc(x.id)}"><td class="nm"><button type="button" data-ficha="${esc(x.id)}">${esc(x.n)}</button><span class="small mut">${esc(x.t)}${x.c?' · '+esc(x.c):''}</span></td><td><div class="bar${p?' dv':''}"><i style="width:${Math.max(2,b/mx*70)}%"></i><span>${fmt(b)}${p?' <small>les debemos</small>':''}</span></div>${lm}${sub.length?`<div class="small mut">${esc(sub.join(' · '))}</div>`:''}</td><td class="num">${p?'−'+eur(x.deb*pre):eur(val(x))}</td><td>${cap(dtxt(x.dias))}</td><td><span class="st ${c}">${esc(l)}</span></td><td>${p?`<button type="button" data-dev="${esc(x.id)}">Devolver en ruta</button>`:`<button type="button" data-rec="${esc(x.id)}">Reclamar</button>`}</td></tr>`}).join('');
  const L=[];for(const x of S.ents)for(const m of x.h)L.push([m,x]);
  L.sort((p,q)=>(p[0].f??1e9)-(q[0].f??1e9)||(parseInt(q[0].a,10)||0)-(parseInt(p[0].a,10)||0));
- $('#lg').innerHTML=L.slice(0,8).map(([m,x])=>`<tr><td>${fdate(m)}</td><td>${esc(m.a)}</td><td>${esc(x.n)}</td><td class="num">${m.e}</td><td class="num">${m.d}</td><td class="num">${m.r}</td><td><span class="org">${esc(m.o)}</span></td></tr>`).join('');
+ $('#lg').innerHTML=L.slice(0,10).map(([m,x])=>{const P=isP(x),sl=P?m.d:m.e,en=P?m.e:m.d;return `<tr><td>${fdate(m)}<span class="small mut">Albarán ${esc(m.a)}</span></td><td>${m.cam?`<b>${esc(m.cam)}</b><span class="small mut">${esc(m.ch||'')}</span>`:'—'}</td><td>${esc(x.n)}</td><td>${sl?'<span class="mv s">Salida</span>':''}${en||m.r?'<span class="mv e">Entrada</span>':''}</td><td class="num">${sl}</td><td class="num">${en}</td><td class="num">${m.r}</td><td><span class="org">${esc(m.o)}</span></td></tr>`}).join('');
  $('#dl').innerHTML=S.ents.map(x=>`<option value="${esc(x.n)}"></option>`).join('');
  agenda();calc();
  if(ficha&&!$('#dlg').hidden)drawFicha();
 }
+function cuadre(){const now=new Date(),mo=now.getMonth(),yr=now.getFullYear();let s=0,v=0;for(const x of S.ents){if(isP(x))continue;for(const m of x.h){if(m.f==null)continue;const d=new Date();d.setDate(d.getDate()-m.f);if(d.getMonth()===mo&&d.getFullYear()===yr){s+=m.e;v+=m.d}}}return{s,v,mes:now.toLocaleDateString('es-ES',{month:'long'})}}
 const fdate=m=>m.f==null?'—':m.f===0&&m.h?'Hoy '+m.h:dAgo(m.f);
 function drawWk(T){
  if(S.imp){$('#wk').hidden=true;return}$('#wk').hidden=false;
@@ -676,29 +717,34 @@ function drawWk(T){
 }
 function agenda(){
  const C=S.ents.filter(x=>!isP(x));
- const calls=C.filter(needCall),msgs=C.filter(x=>st(x)[1]==='bad'&&!needCall(x)&&(x.av==null||x.av>=R.rep)),soft=C.filter(x=>st(x)[1]==='warn'&&(x.av==null||x.av>=R.rep)),cob=C.filter(x=>st(x)[1]==='cob'),ruta=S.ents.filter(x=>x.prog);
+ const lims=C.filter(x=>st(x)[1]==='lim'&&(x.av==null||x.av>=R.rep)),calls=C.filter(needCall),msgs=C.filter(x=>st(x)[1]==='bad'&&!needCall(x)&&(x.av==null||x.av>=R.rep)),soft=C.filter(x=>st(x)[1]==='warn'&&(x.av==null||x.av>=R.rep)),cob=C.filter(x=>st(x)[1]==='cob'),ruta=S.ents.filter(x=>x.prog);
  const cobE=cob.reduce((a,x)=>a+val(x),0);
  const pl=(n,a,b)=>n+' '+(n===1?a:b);
- $('#agSum').textContent=`Hoy enviará ${pl(msgs.length+soft.length,'mensaje','mensajes')}, hará ${pl(calls.length,'llamada','llamadas')} y preparará ${pl(cob.length,'cargo','cargos')}${cob.length?' por '+eur(cobE):''}.`;
+ $('#agSum').textContent=`Hoy enviará ${pl(msgs.length+soft.length+lims.length,'mensaje','mensajes')}, hará ${pl(calls.length,'llamada','llamadas')} y preparará ${pl(cob.length,'cargo','cargos')}${cob.length?' por '+eur(cobE):''}.`;
  const G=(t,L,fn,btn,act)=>`<div class="ag-g"><h4>${t} <span>${L.length}</span></h4>${L.length?`<ul>${L.map(x=>`<li><span>${fn(x)}</span>${btn?`<button type="button" data-ag="${act}" data-id="${esc(x.id)}">${btn}</button>`:''}</li>`).join('')}</ul>`:'<p class="small mut">Nada hoy.</p>'}</div>`;
- $('#ag').innerHTML=G('Reclamaciones por WhatsApp',msgs,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Enviar ahora','msg')
+ $('#ag').innerHTML=(R.lim?G('Clientes pasados de su límite',lims,x=>`${esc(x.n)} · tiene ${fmt(sal(x))} de ${fmt(x.lim)} (+${fmt(overL(x))})`,'Recordárselo','lim'):'')+G('Reclamaciones por WhatsApp',msgs,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Enviar ahora','msg')
   +G('Recordatorios amables',soft,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Enviar','soft')
   +(R.call?G('Llamadas con el agente de voz',calls,x=>`${esc(x.n)} · no contestó al WhatsApp de ${dtxt(x.av)}`,'Escuchar la llamada','call'):'')
   +(R.cob?G('Cargos por palés no devueltos',cob,x=>`${esc(x.n)} · ${eur(val(x))} · ${x.dias} días`,'Ver cargo','cob'):'')
   +G('Ruta del camionero',ruta,x=>isP(x)?`Devolver europalés a ${esc(x.n)} · ${esc(x.prog)}`:`Recoger en ${esc(x.n)} · ${esc(x.prog)}`,null);
 }
 
-function addMov(id,e,d,r,o,a){
+function addMov(id,e,d,r,o,a,ci){
  const x=byId(id);if(!x)return null;
+ const was=overL(x);
  x.e+=e;x.d+=d;x.r+=r;x.dias=0;
  if(d>0&&x.prog&&!/^\d/.test(x.prog))x.prog=null;
  const alb=String(a||nextA).slice(0,24);
- x.h.unshift({f:0,h:hora(),a:alb,e,d,r,o});
+ x.h.unshift({f:0,h:hora(),a:alb,e,d,r,o,...camOf(ci??-1)});
  const na=parseInt(alb,10);if(na>=nextA&&na<nextA+500)nextA=na+1;
  $('#fAlb').value=nextA;
  render();flash(id);
+ if(!was&&overL(x)>0)showToast(x);
  return x;
 }
+let toId=null,toTm=null;
+function showToast(x){toId=x.id;$('#toast').classList.remove('ok');$('#toT').textContent=`${x.n} tiene ${fmt(overL(x))} palés de más`;$('#toS').textContent=`Límite: ${fmt(x.lim)} · Tiene: ${fmt(sal(x))}. ¿Se lo recordamos?`;$('#toY').textContent='Sí, recuérdaselo';$('#toY').disabled=false;$('#toast').hidden=false;clearTimeout(toTm);toTm=setTimeout(hideToast,15000)}
+function hideToast(){clearTimeout(toTm);$('#toast').hidden=true;toId=null}
 function flash(id){const tr=document.querySelector(`#tb tr[data-id="${id}"]`);if(tr){tr.classList.add('hit');setTimeout(()=>tr.classList.remove('hit'),1800)}}
 
 function calc(){
@@ -716,17 +762,18 @@ function findEnt(n){return S.ents.find(x=>x.k.some(k=>n.includes(k)))||S.ents.fi
 function grab(n,kw){let m=n.match(new RegExp('(?:'+kw+')\\w*\\s*:?\\s*(\\d+)'));if(m)return +m[1];m=n.match(new RegExp('(\\d+)\\s*(?:(?:euro)?pal\\w*\\s*)?(?:'+kw+')'));return m?+m[1]:null}
 function resumen(){
  const C=S.ents.filter(x=>!isP(x)),srt=[...C].sort((a,b)=>sal(b)-sal(a)),tot=C.reduce((a,x)=>a+sal(x),0),vT=C.reduce((a,x)=>a+val(x),0),deb=S.ents.reduce((a,x)=>a+x.deb,0);
- const bad=C.filter(x=>st(x)[1]==='bad'),cob=C.filter(x=>st(x)[1]==='cob'),pr=S.ents.filter(x=>x.prog);
- return `Resumen para gerencia: nos deben ${fmt(tot)} europalés (${eur(vT)} contando todos los tipos) y nosotros debemos ${fmt(deb)}. Los que más deben: ${srt.slice(0,3).map(x=>x.n+' ('+fmt(sal(x))+')').join(', ')}.`
+ const bad=C.filter(x=>st(x)[1]==='bad'),cob=C.filter(x=>st(x)[1]==='cob'),pr=S.ents.filter(x=>x.prog),ov=C.filter(x=>overL(x)>0),Q=cuadre();
+ return `Resumen para gerencia: nos deben ${fmt(tot)} europalés (${eur(vT)} contando todos los tipos) y nosotros debemos ${fmt(deb)}. Los que más deben: ${srt.slice(0,3).map(x=>x.n+' ('+fmt(sal(x))+')').join(', ')}. Este mes salieron ${fmt(Q.s)} y volvieron ${fmt(Q.v)}`+(Q.s>Q.v?`: faltan ${fmt(Q.s-Q.v)}.`:', así que cuadra.')
+  +(ov.length?` Pasados de su límite: ${ov.map(x=>x.n+' (+'+fmt(overL(x))+')').join(', ')}.`:'')
   +(pr.length?` En ruta: ${pr.map(x=>x.n+' ('+x.prog+')').join(', ')}.`:'')
   +(cob.length?` Cargos preparados: ${cob.map(x=>x.n+' ('+eur(val(x))+')').join(', ')}.`:'')
   +(bad.length?` Para reclamar: ${bad.map(x=>x.n).join(', ')}.`:' Nadie pendiente de reclamar.');
 }
-function brainEq(t){
+function brainEq(t,ci=-1){
  const n=norm(t),x=findEnt(n);
  const e=grab(n,'entreg|dej|descarg'),d=grab(n,'recog|devuel|retir'),r=grab(n,'rot|mal estado|sin epal|no epal');
  if(x&&!isP(x)&&(e!==null||d!==null||r!==null)){
-  const a=String(nextA);addMov(x.id,e||0,d||0,r||0,'Mensaje del camionero',a);
+  const a=String(nextA);addMov(x.id,e||0,d||0,r||0,'Mensaje del camionero',a,ci);
   const ps=[];if(e)ps.push(e+' entregados');if(d)ps.push(d+' recogidos');if(r)ps.push(r+' rotos');
   return `Anotado en el albarán ${a}: ${ps.join(', ')} en ${x.n}. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`;
  }
@@ -746,12 +793,13 @@ function brainCl(t){
  return `Gracias${cc(x)}. ¿Cuántos palés podéis tener preparados y qué día os viene bien que pasemos?`;
 }
 const reclaimText=x=>{const s=sal(x);return s>0?`Hola${cc(x)}. ${yo()} Según nuestros albaranes tenéis ${fmt(s)} europalés nuestros pendientes de devolver${x.dias>7?', y el último movimiento fue '+dtxt(x.dias):''}. ¿Cuántos podéis tener preparados y qué día pasamos a recogerlos? Si algo no os cuadra, os mando el extracto albarán por albarán.`:`Hola${cc(x)}. ${yo()} Vuestra cuenta de europalés está al día. Gracias por devolverlos a tiempo.`};
+const limText=x=>`Hola${cc(x)}. ${yo()} Ahora mismo tenéis ${fmt(sal(x))} europalés nuestros y lo pactado son ${fmt(x.lim)}: os pasáis en ${fmt(overL(x))}. ¿Cuántos podéis tener preparados y qué día pasamos a recogerlos?`;
 const softText=x=>`Hola${cc(x)}. ${yo()} Solo un recordatorio: ahora mismo tenéis ${fmt(sal(x))} europalés nuestros. Cuando tengáis unos cuantos preparados, decídnoslo y el camión los recoge en su ruta.`;
 const cargoMsg=x=>`Hola${cc(x)}. ${yo()} Lleváis ${x.dias} días sin devolver ${fmt(sal(x))} europalés. Según las condiciones acordadas, el ${dAgo(-3)} os pasaremos un cargo de ${eur(val(x))}${x.med||x.alq?'':` (${fmt(sal(x))} × ${preTxt(pre)})`}. Si los devolvéis antes, lo anulamos sin problema. ¿Qué día pasamos a recogerlos?`;
 const CH={ch:[['f','Mandar foto de un albarán de ejemplo'],['t','Entregados 20, recogidos 12 en Cash Almendro'],['t','Recogidos 30, 4 rotos en Ruta Sur']],cl:[['t','El jueves os tenemos preparados 300'],['t','No creo que tengamos tantos'],['t','Pasad mañana por la mañana']],ge:[['t','Resumen de hoy'],['t','¿Cuánto nos debe Frutas del Valle?'],['t','¿Cuántos palés debemos nosotros?'],['t','¿Quién lleva más de 30 días sin devolver?']]};
 const WHO={ch:'Manolo · camionero',ge:'Gerencia'};
 
-function mini(p){return `<div class="mini"><b>Albarán nº ${esc(p.a)}</b><div>${esc(p.cli)}</div><dl><dt>Entregados</dt><dd>${esc(p.e)}</dd><dt>Devueltos</dt><dd>${esc(p.d)}</dd><dt>Rotos</dt><dd>${esc(p.r)}</dd></dl><div class="sig">${esc(p.ch)}</div></div>`}
+function mini(p){return `<div class="mini"><b>Albarán nº ${esc(p.a)}</b><div>${esc(p.cli)}</div>${p.cam?`<div>Camión ${esc(p.cam)}</div>`:''}<dl><dt>Entregados</dt><dd>${esc(p.e)}</dd><dt>Devueltos</dt><dd>${esc(p.d)}</dd><dt>Rotos</dt><dd>${esc(p.r)}</dd></dl><div class="sig">${esc(p.ch)}</div></div>`}
 function bub(m){
  if(m.sys)return `<div class="sys">${esc(m.t)}</div>`;
  let b='';if(m.img)b+=mini(m.img);if(m.rot)b+=ROT;if(m.src)b+=`<img src="${esc(m.src)}" alt="Foto del albarán">`;if(m.t)b+=`<span>${esc(m.t)}</span>`;
@@ -775,19 +823,19 @@ function send(t){
  t=t.trim();const th=cur;if(!t||typing[th])return;
  if(th==='cl'&&!clId)return;
  push(th,{w:th==='cl'?(byId(clId).c||'Cliente'):th==='ch'?'Tú · camionero':'Gerencia',t});
- agent(th,()=>th==='cl'?brainCl(t):brainEq(t),tok).catch(()=>{});
+ agent(th,()=>th==='cl'?brainCl(t):brainEq(t,th==='ch'?0:-1),tok).catch(()=>{});
 }
 function toPhone(){$('#agente').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}
 function reclaim(id,stay,kind){
  const x=byId(id);if(!x||isP(x))return;clId=id;x.av=0;TH.cl=[];tab('cl');
  if(!stay)toPhone();
  render();
- agent('cl',()=>kind==='soft'?softText(x):kind==='cargo'?cargoMsg(x):reclaimText(x),tok).catch(()=>{});
+ agent('cl',()=>kind==='soft'?softText(x):kind==='cargo'?cargoMsg(x):kind==='lim'?limText(x):reclaimText(x),tok).catch(()=>{});
 }
 async function samplePhoto(t){
  const s=SAMPLES[si++%SAMPLES.length],x=byId(s.id)||S.ents.find(y=>!isP(y)),a=String(nextA);
- push('ch',{w:'Tú · camionero',img:{a,cli:x.n,e:s.e,d:s.d,r:s.r,ch:s.ch}});
- await agent('ch',()=>{addMov(x.id,s.e,s.d,s.r,'Foto por WhatsApp',a);return `Leído. Albarán ${a} · ${x.n}: ${s.e} entregados, ${s.d} devueltos en buen estado`+(s.r?` y ${s.r} rotos`:'')+`. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`},t);
+ push('ch',{w:'Tú · camionero',img:{a,cli:x.n,e:s.e,d:s.d,r:s.r,ch:s.ch,cam:FLEET[s.cam].p}});
+ await agent('ch',()=>{addMov(x.id,s.e,s.d,s.r,'Foto por WhatsApp',a,s.cam);return `Leído. Albarán ${a} · ${x.n}: ${s.e} entregados, ${s.d} devueltos en buen estado`+(s.r?` y ${s.r} rotos`:'')+`. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`},t);
 }
 function greet(){
  if(TH.ch[0])TH.ch[0].t=`Hola, soy el agente de palés de ${empIn()}. Mandadme la foto del albarán o escribidme cuántos palés dejáis y recogéis en cada sitio, y llevo las cuentas al día.`;
@@ -832,7 +880,7 @@ function closeCall(){callSeq++;callShow=null;clearInterval(callIv);$('#call').hi
 /* ---------- Lectura de albarán con IA ---------- */
 let SMP=null;
 const smp=()=>SMP||(SMP=use('sample'));
-const PROMPT='Eres el lector de albaranes de una empresa de transporte española. En la imagen hay (o debería haber) un albarán de entrega. Extrae los datos del intercambio de europalés y responde solo con un objeto JSON con estas claves: "es_albaran" (true o false), "cliente" (empresa donde se entrega o destinatario, o null), "albaran" (número de albarán como texto, o null), "fecha" (como aparece, o null), "entregados" (palés o europalés entregados con mercancía, número o null), "devueltos" (palés vacíos devueltos o recogidos en buen estado, número o null), "rotos" (palés devueltos rotos, sin sello EPAL o no intercambiables, número o null) y "nota" (una frase corta en español si algo es dudoso o ilegible; si no, cadena vacía). Si solo aparece el total devuelto y cuántos están rotos, resta los rotos para "devueltos". No inventes números: si no se ven, pon null. Ejemplo: {"es_albaran":true,"cliente":"Supermercados Ejemplo","albaran":"1187","fecha":"14/12/2026","entregados":24,"devueltos":14,"rotos":2,"nota":""}';
+const PROMPT='Eres el lector de albaranes de una empresa de transporte española. En la imagen hay (o debería haber) un albarán de entrega. Extrae los datos del intercambio de europalés y responde solo con un objeto JSON con estas claves: "es_albaran" (true o false), "cliente" (empresa donde se entrega o destinatario, o null), "albaran" (número de albarán como texto, o null), "fecha" (como aparece, o null), "entregados" (palés o europalés entregados con mercancía, número o null), "devueltos" (palés vacíos devueltos o recogidos en buen estado, número o null), "rotos" (palés devueltos rotos, sin sello EPAL o no intercambiables, número o null), "matricula" (matrícula del camión si aparece, o null) y "nota" (una frase corta en español si algo es dudoso o ilegible; si no, cadena vacía). Si solo aparece el total devuelto y cuántos están rotos, resta los rotos para "devueltos". No inventes números: si no se ven, pon null. Ejemplo: {"es_albaran":true,"cliente":"Supermercados Ejemplo","albaran":"1187","fecha":"14/12/2026","entregados":24,"devueltos":14,"rotos":2,"matricula":"4521 KLM","nota":""}';
 const ERR={not_granted:'No se ha dado permiso para usar la IA en esta página.',sampling_disabled:'La IA no está disponible en esta cuenta.',rate_limited:'Demasiadas lecturas seguidas. Prueba otra vez en un momento.',image_rejected:'No he podido abrir esa foto. Prueba con otra en JPG o PNG.',invalid_json:'No he sabido leerlo bien. Prueba con una foto más nítida y de frente.',refused:'No he podido leer esa imagen. Prueba con otra.',session_expired:'Hay que volver a iniciar sesión en Claude.',images_unavailable:'Esta vista no puede enviar fotos a la IA.',empty_completion:'No he sacado nada de esa foto. Prueba con otra más nítida.'};
 async function toImg(f,lim){
  if(lim.images.mediaTypes.includes(f.type)&&f.size<=lim.images.maxInputBytes)return f;
@@ -845,7 +893,7 @@ async function readAlb(f){
  const lim=await s.limits().catch(()=>null);if(!lim||!lim.images)return{ok:false,why:ERR.images_unavailable+' Prueba con el albarán de ejemplo.'};
  let img;try{img=await toImg(f,lim)}catch(e){return{ok:false,why:'No he podido abrir esa foto. Prueba con otra en JPG o PNG.'}}
  try{const r=await s.json(PROMPT,{images:[img]});if(!r||typeof r!=='object')throw{code:'invalid_json'};
-  return{ok:true,data:{es:r.es_albaran!==false,cli:r.cliente?String(r.cliente).slice(0,60):'',a:r.albaran?String(r.albaran).slice(0,24):'',e:toN(r.entregados),d:toN(r.devueltos),r:toN(r.rotos),nota:r.nota?String(r.nota).slice(0,200):''}}}
+  return{ok:true,data:{es:r.es_albaran!==false,cli:r.cliente?String(r.cliente).slice(0,60):'',a:r.albaran?String(r.albaran).slice(0,24):'',e:toN(r.entregados),d:toN(r.devueltos),r:toN(r.rotos),cam:r.matricula?String(r.matricula).slice(0,16):'',nota:r.nota?String(r.nota).slice(0,200):''}}}
  catch(e){if(e&&(e.code==='not_granted'||e.code==='sampling_disabled'))aiState(false);return{ok:false,why:ERR[e&&e.code]||'No he podido leer el albarán ahora mismo. Inténtalo otra vez.'}}
 }
 function aiState(ok){const b=$('#aiB');b.textContent=ok?'Lectura real con IA activada: sube una foto y la lee de verdad.':'En esta vista la lectura real no está disponible; usa el albarán de ejemplo.';b.className='badge'+(ok?' on':'')}
@@ -861,7 +909,7 @@ async function photoToChat(f){
   if(!r.es)msg='Eso no parece un albarán. Prueba con una foto del albarán firmado.';
   else{const x=entByName(r.cli)||(r.cli?newEnt(r.cli):null);
    if(!x)msg=`He leído el albarán${r.a?' nº '+r.a:''}, pero no veo el nombre del cliente. ¿A qué cliente corresponde?`;
-   else{const a=r.a||String(nextA);addMov(x.id,r.e||0,r.d||0,r.r||0,'Foto por WhatsApp',a);
+   else{const a=r.a||String(nextA),fi=FLEET.findIndex(c=>r.cam&&norm(r.cam).replace(/\s/g,'')===norm(c.p).replace(/\s/g,''));addMov(x.id,r.e||0,r.d||0,r.r||0,'Foto por WhatsApp',a,fi>=0?fi:0);
     msg=`Leído. Albarán ${a} · ${x.n}: ${r.e??0} entregados, ${r.d??0} devueltos en buen estado`+(r.r?` y ${r.r} rotos`:'')+`. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`+(r.nota?' Ojo: '+r.nota:'');}}}
  TH.ch.push({a:1,t:msg,h:hora()});draw();
 }
@@ -870,20 +918,20 @@ async function photoToChat(f){
 const INTRO={t:'Un día normal con PaléControl',p:'Manolo, camionero de la empresa, entrega en un supermercado. Pulsa «Empezar el ejemplo» y mira cómo se apunta, se reclama y se cobra todo solo. El ejemplo arranca con los datos de muestra.',n:'Antes de empezar, pregunta: ¿cuántos palés movéis al mes y cuántos creéis que no vuelven? Apunta los números para la calculadora del final.'};
 let before=0,tAlb='1187';
 const STEPS=[
- {t:'El camionero descarga en el cliente',p:'Manolo deja 24 europalés con mercancía en Supermercados Huerta Viva y se lleva 16 vacíos. Dos de esos 16 están rotos.',n:'Pregunta: ¿cómo apuntáis hoy los palés que deja el camionero? Casi siempre es papel o un Excel que alguien rellena a mano.',
-  run:async t=>{tab('ch');push('ch',{sys:1,t:'Hoy · Manolo descarga en Supermercados Huerta Viva, muelle 3'});await W(400,t)},
+ {t:'El camionero descarga en el cliente',p:'Manolo, con el camión 4521 KLM, deja 24 europalés con mercancía en Supermercados Huerta Viva y se lleva 16 vacíos. Dos de esos 16 están rotos.',n:'Pregunta: ¿cómo apuntáis hoy los palés que deja el camionero? Casi siempre es papel o un Excel que alguien rellena a mano.',
+  run:async t=>{tab('ch');push('ch',{sys:1,t:'Hoy · Manolo (camión 4521 KLM) descarga en Supermercados Huerta Viva, muelle 3'});await W(400,t)},
   fx:()=>'Sin control, este albarán acabaría en una carpeta y nadie sabría que Huerta Viva debe 10 palés más.'},
  {t:'Manda la foto del albarán por WhatsApp',p:'No teclea nada: hace una foto al albarán firmado y la manda al número del agente, como se la mandaría a un compañero.',n:'Destaca que el camionero no instala nada ni aprende nada nuevo: usa el WhatsApp que ya tiene.',
-  run:async t=>{tab('ch');tAlb=String(nextA);await W(300,t);push('ch',{w:WHO.ch,img:{a:tAlb,cli:'Supermercados Huerta Viva',e:24,d:14,r:2,ch:'Manolo'},t:'Albarán de Huerta Viva'})},
+  run:async t=>{tab('ch');tAlb=String(nextA);await W(300,t);push('ch',{w:WHO.ch,img:{a:tAlb,cli:'Supermercados Huerta Viva',e:24,d:14,r:2,ch:'Manolo',cam:'4521 KLM'},t:'Albarán de Huerta Viva'})},
   fx:()=>'La foto llega al agente de palés.'},
  {t:'La IA lee el albarán y guarda las pruebas',p:'Saca el cliente, el número de albarán y los palés entregados, devueltos y rotos. Si algo no está claro, pregunta, y guarda la foto de los rotos como prueba.',n:'Si tienes un albarán suyo a mano, hazle una foto luego en «Pruébalo con un albarán de verdad»: la IA lo lee de verdad.',
   run:async t=>{tab('ch');await agent('ch',`Leído. Albarán ${tAlb} · Supermercados Huerta Viva: 24 entregados, 14 devueltos en buen estado y 2 rotos. ¿Te has traído los 2 rotos? Si puedes, mándame una foto.`,t);await W(1300,t);push('ch',{w:WHO.ch,rot:1,t:'Me los he traído, aquí los tienes'});await agent('ch',()=>{const x=byId('hv');if(x)x.ev.unshift({f:0,h:hora(),t:'2 palés rotos · albarán '+tAlb});return 'Perfecto. Foto guardada como prueba en la ficha de Huerta Viva y palés apuntados como rotos.'},t)},
   fx:()=>'Leído en segundos, sin pasar nada a mano, y con la foto de los rotos guardada por si el cliente lo discute.'},
- {t:'El saldo se actualiza solo',p:'Huerta Viva pasa a deber 10 palés más. Se ve al momento en la tabla, en su ficha y en los últimos movimientos.',n:'Abre la ficha de Huerta Viva (pulsa su nombre en la tabla) y enseña el extracto y la foto de los rotos.',
-  run:async t=>{const x=byId('hv');before=sal(x);await W(300,t);addMov('hv',24,14,2,'Foto por WhatsApp',tAlb)},
-  fx:()=>{const x=byId('hv');return `En el panel: Supermercados Huerta Viva pasa de ${fmt(before)} a ${fmt(sal(x))} europalés pendientes.`}},
- {t:'El agente reclama al cliente',p:'Huerta Viva ya debe más de 400 palés, así que el agente le escribe por WhatsApp sin que nadie tenga que acordarse.',n:'Pregunta: ¿quién reclama hoy los palés en vuestra empresa y cada cuánto lo hace?',
-  run:async t=>{const x=byId('hv');clId='hv';x.av=0;TH.cl=[];tab('cl');await agent('cl',()=>reclaimText(x),t);await W(1500,t);push('cl',{w:'Carmen · Huerta Viva',t:'Hola, el jueves os tenemos 300 preparados en el muelle 3'});await agent('cl',()=>brainCl('el jueves 300'),t)},
+ {t:'Se registra y te avisa',p:'La salida y la entrada quedan registradas con el camión y el albarán. Huerta Viva pasa a deber 10 palés más y se pasa de los 410 que tiene pactados, así que te llega un aviso.',n:'Señala el aviso que acaba de salir arriba: así le llega al gerente cuando un cliente se pasa de su límite. Luego abre la ficha de Huerta Viva y enseña el extracto y la foto de los rotos.',
+  run:async t=>{const x=byId('hv');before=sal(x);await W(300,t);addMov('hv',24,14,2,'Foto por WhatsApp',tAlb,0);if($('#toast').hidden&&overL(x)>0)showToast(x);await W(800,t)},
+  fx:()=>{const x=byId('hv');return `En el panel: Supermercados Huerta Viva pasa de ${fmt(before)} a ${fmt(sal(x))} europalés, ${fmt(overL(x))} por encima de su límite. El movimiento sale en el registro de entradas y salidas.`}},
+ {t:'Pulsas «Sí» y el agente reclama',p:'El aviso pregunta si se lo recordáis. Con un toque, el agente le escribe por WhatsApp y acuerda la recogida, sin que nadie tenga que perseguir a nadie.',n:'Pregunta: ¿quién reclama hoy los palés en vuestra empresa y cada cuánto lo hace?',
+  run:async t=>{const x=byId('hv');if($('#toast').hidden)showToast(x);await W(1200,t);$('#toast').classList.add('ok');$('#toY').textContent='Recordatorio enviado';$('#toY').disabled=true;await W(1000,t);hideToast();clId='hv';x.av=0;TH.cl=[];tab('cl');await agent('cl',()=>limText(x),t);await W(1500,t);push('cl',{w:'Carmen · Huerta Viva',t:'Hola, el jueves os tenemos 300 preparados en el muelle 3'});await agent('cl',()=>brainCl('el jueves 300'),t)},
   fx:()=>'En el panel: Huerta Viva queda como «Recogida: 300 palés el jueves».'},
  {t:'El camionero lo tiene en su ruta',p:'El agente avisa al camionero que pasa por allí el jueves, para que no vuelva con el camión vacío.',n:'Recalca que la recogida aprovecha una ruta que ya existe: no hay viajes extra.',
   run:async t=>{tab('ch');await agent('ch','Manolo, el jueves en Supermercados Huerta Viva recoges 300 europalés vacíos en el muelle 3. Te lo dejo apuntado en la ruta.',t);await W(1100,t);push('ch',{w:WHO.ch,t:'Ok, el jueves los cargo'})},
@@ -896,7 +944,7 @@ const STEPS=[
   fx:()=>`Cargo preparado por ${eur(cAmt)}. Con el aviso, Faro Azul devuelve 80 el lunes; si no lo hace, el cargo sale solo.`},
  {t:'Gerencia recibe el resumen',p:'Cada lunes, o cuando lo pide, el gerente recibe en su WhatsApp lo que nos deben, lo que debemos, qué hay en ruta y qué cargos hay preparados.',n:'Cierra con la calculadora del final usando sus números, y ofrece analizar su Excel de albaranes.',
   run:async t=>{tab('ge');await agent('ge',resumen,t)},
-  fx:()=>'Y así cada día: cada palé que sale queda apuntado hasta que vuelve.'}
+  fx:()=>{const Q=cuadre();return `Y a final de mes sabes exactamente dónde está cada palé: este mes salieron ${fmt(Q.s)} y volvieron ${fmt(Q.v)}, y sabes quién tiene los que faltan.`}}
 ];
 function drawSteps(){
  const done=step>=STEPS.length-1&&!running,s=step<0?INTRO:STEPS[step];
@@ -934,6 +982,7 @@ function drawFicha(){
  const p=isP(x),B=bal(x),net=x.h.reduce((a,m)=>a+m.e-m.d,0);let run=B-net;
  $('#dT').textContent=x.n;$('#dS').textContent=x.t+(x.c?' · contacto: '+x.c:'');
  const tiles=p?[[fmt(x.deb),'europalés que les debemos'],[eur(x.deb*pre),'valor'],[st(x)[0],'estado']]:[[fmt(sal(x)),'europalés pendientes'],[eur(val(x)),'valor, todos los tipos'],x.med||x.alq?[`${fmt(x.med)} · ${fmt(x.alq)}`,'medios · de alquiler']:[fmt(x.r),'devueltos rotos'],[st(x)[0],'estado']];
+ const lw=!p&&R.lim;$('#dLimW').hidden=!lw;if(lw){const il=$('#dLim');if(document.activeElement!==il)il.value=x.lim??'';const ov=overL(x),pc=x.lim?Math.min(100,sal(x)/x.lim*100):0;$('#dLimB').style.width=(x.lim!=null?Math.max(2,pc):0)+'%';$('#dLimB').className=ov?'over':'';$('#dLimT').textContent=x.lim==null?'Sin límite pactado: pon uno y el agente te avisará cuando lo pase.':ov?`Tiene ${fmt(sal(x))} de ${fmt(x.lim)}: ${fmt(ov)} palés de más.`:`Tiene ${fmt(sal(x))} de ${fmt(x.lim)}: en regla.`}
  $('#dK').innerHTML=tiles.map(([b,l],i)=>`<div${i===tiles.length-1?' class="s"':''}><b>${esc(b)}</b>${esc(l)}</div>`).join('');
  $('#dH1').textContent=p?'Nos dan':'Entreg.';$('#dH2').textContent=p?'Devolvemos':'Devuel.';
  const dif=fMode==='conc'&&!p&&x.h.length>=3?concil(x):null,difA=new Set(dif?dif.items.map(i=>i.a):[]);
@@ -958,7 +1007,7 @@ function copy(t,el,ok){try{navigator.clipboard.writeText(t).then(()=>el.textCont
 
 /* ---------- Formulario de albarán ---------- */
 function showPrev(html){$('#prev').innerHTML=html}
-function paperHTML(p){return `<div class="paper"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px"><b>Albarán de entrega nº ${esc(p.a)}</b><span>Fecha: <span class="hw">${esc(dAgo(0))}</span></span></div><div>Cliente: ${esc(p.cli)}</div><dl><dt>Europalés entregados</dt><dd>${esc(p.e)}</dd><dt>Europalés devueltos</dt><dd>${esc(p.d)}</dd><dt>Rotos o sin sello EPAL</dt><dd>${esc(p.r)}</dd><dt>Firma del camionero</dt><dd>${esc(p.ch)}</dd></dl></div>`}
+function paperHTML(p){return `<div class="paper"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px"><b>Albarán de entrega nº ${esc(p.a)}</b><span>Fecha: <span class="hw">${esc(dAgo(0))}</span></span></div><div>Cliente: ${esc(p.cli)}</div>${p.cam?`<div>Camión: ${esc(p.cam)}</div>`:''}<dl><dt>Europalés entregados</dt><dd>${esc(p.e)}</dd><dt>Europalés devueltos</dt><dd>${esc(p.d)}</dd><dt>Rotos o sin sello EPAL</dt><dd>${esc(p.r)}</dd><dt>Firma del camionero</dt><dd>${esc(p.ch)}</dd></dl></div>`}
 let busy=false;
 function note(t){$('#note').textContent=t}
 async function fill(v){
@@ -969,6 +1018,7 @@ async function readFile(f){
  showPrev(`<img src="${esc(URL.createObjectURL(f))}" alt="Foto del albarán subida">`);$('#prev').classList.add('scan');
  note('La IA está leyendo el albarán… puede tardar unos segundos.');
  const res=await readAlb(f);$('#prev').classList.remove('scan');
+ if(res.ok&&res.data.cam){const fi=FLEET.findIndex(c=>norm(res.data.cam).replace(/\s/g,'')===norm(c.p).replace(/\s/g,''));$('#fCam').value=String(fi);}
  if(!res.ok){note(res.why);busy=false;return}
  const r=res.data;
  if(!r.es){note('Eso no parece un albarán. Prueba con otra foto.');busy=false;return}
@@ -977,7 +1027,7 @@ async function readFile(f){
 }
 
 /* ---------- Excel ---------- */
-const COLS=[['fec',/fech|date|^dia/],['alb',/albar|^n[ºo°.]?\s|numero|doc/],['rot',/rot|mal estado|defect|no epal|danad/],['dev',/devuel|recog|retorn|vaci|entrad/],['ent',/entreg|salid|cargad|enviad|servid/],['cli',/client|destinat|empresa|contacto|razon|nombre|transportista/]];
+const COLS=[['fec',/fech|date|^dia/],['alb',/albar|^n[ºo°.]?\s|numero|doc/],['cam',/matric|camion|vehicul/],['rot',/rot|mal estado|defect|no epal|danad/],['dev',/devuel|recog|retorn|vaci|entrad/],['ent',/entreg|salid|cargad|enviad|servid/],['cli',/client|destinat|empresa|contacto|razon|nombre|transportista/]];
 function splitRow(l,del){const out=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===del){out.push(c);c=''}else c+=ch}out.push(c);return out.map(s=>s.trim())}
 function parseText(t){const L=t.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!L.length)return[];const h=L[0];const del=h.includes('\t')?'\t':(h.split(';').length>=h.split(',').length?';':',');return L.map(l=>splitRow(l,del))}
 function mapCols(head){const H=head.map(h=>norm(h));const m={},used=new Set();for(const [k,re] of COLS){const i=H.findIndex((h,j)=>!used.has(j)&&re.test(h));if(i>=0){m[k]=i;used.add(i)}}return m}
@@ -994,7 +1044,7 @@ function analyze(rows){
   const e=m.ent!=null?num(r[m.ent]):0,d=m.dev!=null?num(r[m.dev]):0,ro=m.rot!=null?num(r[m.rot]):0;
   const dt=m.fec!=null?pDate(r[m.fec]):null,f=dt?daysAgo(dt):null;
   let g=by.get(norm(cl));if(!g){g={n:cl.slice(0,60),e:0,d:0,r:0,h:[]};by.set(norm(cl),g)}
-  g.e+=e;g.d+=d;g.r+=ro;g.h.push({f,a:m.alb!=null?String(r[m.alb]??'').trim().slice(0,24)||'—':'—',e,d,r:ro,o:'Excel'});n++;
+  g.e+=e;g.d+=d;g.r+=ro;g.h.push({f,a:m.alb!=null?String(r[m.alb]??'').trim().slice(0,24)||'—':'—',cam:m.cam!=null?String(r[m.cam]??'').trim().slice(0,16):'',ch:'',e,d,r:ro,o:'Excel'});n++;
  }
  if(!n)throw new Error('No he encontrado filas con cliente.');
  const list=[...by.values()].map(g=>{const fs=g.h.map(x=>x.f).filter(x=>x!=null);return{...g,dias:fs.length?Math.min(...fs):0}});
@@ -1002,7 +1052,7 @@ function analyze(rows){
 }
 function showX(res){
  XRES=res;const L=[...res.list].sort((a,b)=>sal(b)-sal(a)),tot=L.reduce((a,g)=>a+Math.max(0,sal(g)),0),mx=Math.max(1,...L.map(sal)),old=L.filter(g=>g.dias>30&&sal(g)>0).length;
- const names={cli:'cliente',ent:'entregados',dev:'devueltos',rot:'rotos',fec:'fecha',alb:'albarán'};
+ const names={cli:'cliente',ent:'entregados',dev:'devueltos',rot:'rotos',fec:'fecha',alb:'albarán',cam:'camión'};
  const used=Object.entries(res.m).map(([k,i])=>`${names[k]} → «${String(res.head[i]).slice(0,30)}»`).join(', ');
  const R0=$('#xR');R0.innerHTML='';
  const h=document.createElement('h3');h.textContent=`Según estos albaranes, te deben ${fmt(tot)} europalés: ${eur(tot*pre)}.`;R0.append(h);
@@ -1012,7 +1062,7 @@ function showX(res){
  const row=document.createElement('div');row.className='row';const b=document.createElement('button');b.className='pri';b.type='button';b.id='xLoad';b.textContent='Ver estos datos en el panel';row.append(b);R0.append(row);
 }
 function loadX(){
- if(!XRES)return;tok++;step=-1;auto=false;running=false;closeCall();
+ if(!XRES)return;tok++;step=-1;auto=false;running=false;closeCall();hideToast();
  S.ents=XRES.list.map((g,i)=>mkEnt(g.n,{id:'x'+i,e:g.e,d:g.d,r:g.r,dias:g.dias,h:[...g.h].sort((a,b)=>(a.f??1e9)-(b.f??1e9))}));S.imp=true;
  filt='all';$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f==='all')));
  initChat();render();drawSteps();$('#saldos').scrollIntoView({behavior:rm?'auto':'smooth'});
@@ -1055,8 +1105,8 @@ let DL=null;use('downloads').then(d=>{DL=d});
 function csv(){const H=['Contacto','Tipo','Europalés que nos deben','Medios palés','Palés de alquiler','Les debemos','Valor (€)','Días sin movimiento','Estado'];const q=v=>{const s=String(v);return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return [H,...sortE().map(x=>[x.n,x.t,isP(x)?0:sal(x),x.med,x.alq,x.deb,Math.round(isP(x)?-x.deb*pre:val(x)),x.dias,st(x)[0]])].map(r=>r.map(q).join(';')).join('\r\n')}
 
 /* ---------- Reglas, logo, reset y tema ---------- */
-function writeRules(){for(const [k,s] of Object.entries(RIN))$(s).value=R[k];$('#rCall').checked=R.call;$('#rCob').checked=R.cob;$('#rPre').value=pre}
-function readRules(){for(const [k,s] of Object.entries(RIN)){const v=parseFloat($(s).value);if(v>=0)R[k]=v}R.call=$('#rCall').checked;R.cob=$('#rCob').checked;render()}
+function writeRules(){for(const [k,s] of Object.entries(RIN))$(s).value=R[k];$('#rCall').checked=R.call;$('#rCob').checked=R.cob;$('#rLim').checked=R.lim;$('#rPre').value=pre}
+function readRules(){for(const [k,s] of Object.entries(RIN)){const v=parseFloat($(s).value);if(v>=0)R[k]=v}R.call=$('#rCall').checked;R.cob=$('#rCob').checked;R.lim=$('#rLim').checked;if(!R.lim)hideToast();render()}
 function setPre(v,from){if(!(v>=0))return;pre=v;ls.set('pc-pre',String(v));if(from!=='#pre')$('#pre').value=v;if(from!=='#rPre')$('#rPre').value=v;render()}
 function setLogo(u){const on=!!u;['#cobI','#hLogo'].forEach(s=>{if(on)$(s).src=u;else $(s).removeAttribute('src')});$('#cob').hidden=!on;$('#hLogo').hidden=!on;$('#logoX').hidden=!on;$('#logoB').textContent=on?'Cambiar logo':'Logo del cliente'}
 async function logoData(f){
@@ -1064,10 +1114,10 @@ async function logoData(f){
  catch(e){return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsDataURL(f)})}
 }
 function resetAll(){
- tok++;step=-1;running=false;fxTxt='';closeCall();
+ tok++;step=-1;running=false;fxTxt='';closeCall();hideToast();
  load();R={...RDEF};writeRules();filt='all';src='';busy=false;
  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f==='all')));
- ['#fCli','#fE','#fD','#fR'].forEach(i=>$(i).value='');$('#fAlb').value=nextA;note('');
+ ['#fCli','#fE','#fD','#fR'].forEach(i=>$(i).value='');$('#fAlb').value=nextA;$('#fCam').value='0';note('');
  showPrev('<div class="ph0">Aquí aparecerá el albarán mientras la IA lo lee.</div>');$('#prev').classList.remove('scan');
  if(!$('#dlg').hidden)closeFicha();
  initChat();render();drawSteps();
@@ -1085,7 +1135,7 @@ $('#emp').addEventListener('change',()=>{const s=slug(emp);try{if(s&&emp!=='Tu e
 addEventListener('hashchange',()=>{const h=fromHash();if(h&&slug(h)!==slug(emp)){$('#emp').value=h;setEmp(h)}});
 $('#pre').addEventListener('input',()=>setPre(parseFloat($('#pre').value),'#pre'));
 $('#rPre').addEventListener('input',()=>setPre(parseFloat($('#rPre').value),'#rPre'));
-[...Object.values(RIN),'#rCall','#rCob'].forEach(s=>$(s).addEventListener('input',readRules));
+[...Object.values(RIN),'#rCall','#rCob','#rLim'].forEach(s=>$(s).addEventListener('input',readRules));
 $('#logoB').addEventListener('click',()=>$('#logoF').click());
 $('#logoF').addEventListener('change',async()=>{const f=$('#logoF').files[0];$('#logoF').value='';if(!f)return;try{const u=await logoData(f);setLogo(u);ls.set('pc-logo',u)}catch(e){}});
 $('#logoX').addEventListener('click',()=>{setLogo(null);ls.del('pc-logo')});
@@ -1100,11 +1150,11 @@ $('#tb').addEventListener('click',e=>{
  const f=e.target.closest('[data-ficha]');if(f)openFicha(f.dataset.ficha,f);
 });
 $('#ag').addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b)return;const id=b.dataset.id,a=b.dataset.ag;
- if(a==='msg')reclaim(id);else if(a==='soft')reclaim(id,false,'soft');else if(a==='call'){toPhone();runCall(id,{speak:true})}else if(a==='cob')openFicha(id,b,'cargo')});
+ if(a==='msg')reclaim(id);else if(a==='soft')reclaim(id,false,'soft');else if(a==='lim')reclaim(id,false,'lim');else if(a==='call'){toPhone();runCall(id,{speak:true})}else if(a==='cob')openFicha(id,b,'cargo')});
 $('#agCp').addEventListener('click',()=>copy(resumen(),$('#agN'),'Resumen copiado.'));
 $('#csvB').addEventListener('click',async()=>{const data=csv();if(WEB){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.download='saldos-europales.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#csvN').textContent='Descargado.';return}if(!DL){copy(data,$('#csvN'),'Copiado: pégalo en Excel.');return}try{await DL.save({filename:'saldos-europales.csv',data:'\ufeff'+data});$('#csvN').textContent='Descargado.'}catch(e){$('#csvN').textContent=e&&e.code==='declined'?'':'No se ha podido descargar aquí.'}});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='cl'&&!clId){const s=sortE().filter(y=>!isP(y));const x=s.find(y=>['bad','cob'].includes(st(y)[1]))||s[0];if(x){reclaim(x.id,true);return}}tab(b.dataset.t)});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const c=CH[cur][+b.dataset.chip];if(c[0]==='f'){if(!typing.ch)samplePhoto(tok).catch(()=>{});return}const th=cur;if(typing[th])return;if(th==='cl'&&!clId)return;push(th,{w:th==='cl'?(byId(clId).c||'Cliente'):WHO[th],t:c[1]});agent(th,()=>th==='cl'?brainCl(c[1]):brainEq(c[1]),tok).catch(()=>{})});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const c=CH[cur][+b.dataset.chip];if(c[0]==='f'){if(!typing.ch)samplePhoto(tok).catch(()=>{});return}const th=cur;if(typing[th])return;if(th==='cl'&&!clId)return;push(th,{w:th==='cl'?(byId(clId).c||'Cliente'):WHO[th],t:c[1]});const ci=FLEET.findIndex(f=>String(c[0]).includes(f.n));agent(th,()=>th==='cl'?brainCl(c[1]):brainEq(c[1],th==='ch'?ci:-1),tok).catch(()=>{})});
 $('#sendF').addEventListener('submit',e=>{e.preventDefault();const i=$('#txt');send(i.value);i.value=''});
 $('#clip').addEventListener('click',()=>$('#fileCh').click());
 $('#fileCh').addEventListener('change',()=>{const f=$('#fileCh').files[0];$('#fileCh').value='';if(f)photoToChat(f)});
@@ -1114,6 +1164,9 @@ $('#tNext').addEventListener('click',()=>{if(step<0)startTour();else next()});
 $('#tGo').addEventListener('click',()=>{auto=false;$('#como').scrollIntoView({behavior:rm?'auto':'smooth'});startTour()});
 $('#tAuto').addEventListener('click',()=>{auto=!auto;drawSteps();if(auto&&!running){if(step<0||step>=STEPS.length-1)startTour();else next()}});
 $('#tCom').addEventListener('change',()=>{ls.set('pc-com',$('#tCom').checked?'1':'0');drawSteps()});
+$('#dLim').addEventListener('input',()=>{const x=byId(ficha);if(!x)return;const v=$('#dLim').value.trim();x.lim=v===''?null:Math.max(0,parseInt(v,10)||0);render()});
+$('#toY').addEventListener('click',()=>{const id=toId;hideToast();if(id)reclaim(id,false,'lim')});
+$('#toN').addEventListener('click',hideToast);
 $('#dX').addEventListener('click',closeFicha);$('#dBg').addEventListener('click',closeFicha);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden){e.preventDefault();closeFicha()}});
 $('#dRec').addEventListener('click',()=>{const id=ficha;closeFicha();reclaim(id)});
@@ -1128,14 +1181,14 @@ const dz=$('#drop');
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
 dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const f=e.dataTransfer.files[0];if(f&&/^image\//.test(f.type))readFile(f)});
-$('#fEx').addEventListener('click',async()=>{if(busy)return;busy=true;const s=SAMPLES[si++%SAMPLES.length],x=byId(s.id)||S.ents.find(y=>!isP(y)),a=String(nextA);showPrev(paperHTML({a,cli:x.n,e:s.e,d:s.d,r:s.r,ch:s.ch}));$('#prev').classList.add('scan');note('Leyendo el albarán de ejemplo…');await new Promise(r=>setTimeout(r,rm?100:1200));$('#prev').classList.remove('scan');await fill({cli:x.n,a,e:s.e,d:s.d,r:s.r});src='Albarán de ejemplo';note('Leído. Revisa los datos y pulsa «Guardar movimiento».');busy=false});
+$('#fEx').addEventListener('click',async()=>{if(busy)return;busy=true;const s=SAMPLES[si++%SAMPLES.length],x=byId(s.id)||S.ents.find(y=>!isP(y)),a=String(nextA);showPrev(paperHTML({a,cli:x.n,e:s.e,d:s.d,r:s.r,ch:s.ch,cam:FLEET[s.cam].p}));$('#prev').classList.add('scan');note('Leyendo el albarán de ejemplo…');await new Promise(r=>setTimeout(r,rm?100:1200));$('#prev').classList.remove('scan');$('#fCam').value=String(s.cam);await fill({cli:x.n,a,e:s.e,d:s.d,r:s.r});src='Albarán de ejemplo';note('Leído. Revisa los datos y pulsa «Guardar movimiento».');busy=false});
 $('#fSave').addEventListener('click',()=>{
  const v=id=>Math.max(0,parseInt($(id).value,10)||0);
  const e=v('#fE'),d=v('#fD'),r=v('#fR'),nm=$('#fCli').value.trim();
  if(!nm){note('Pon el cliente o transportista.');return}
  if(!e&&!d&&!r){note('Pon al menos una cantidad de palés.');return}
  const x=entByName(nm)||newEnt(nm);
- addMov(x.id,e,d,r,src||'Manual',$('#fAlb').value.trim()||String(nextA));
+ addMov(x.id,e,d,r,src||'Manual',$('#fAlb').value.trim()||String(nextA),+$('#fCam').value);
  note(`Guardado. ${x.n} queda con ${fmt(bal(x))} palés pendientes.`);
  ['#fCli','#fE','#fD','#fR'].forEach(i=>$(i).value='');src='';
 });
