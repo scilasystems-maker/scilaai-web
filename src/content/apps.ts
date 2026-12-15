@@ -167,6 +167,7 @@ export const DEMOS_COMO_APP: Record<string, string[]> = {
   cocinas: ["Programa a medida", "Con IA"],
   "fichaje-y-nominas": ["Programa a medida", "Con IA"],
   "edificio-de-agentes": ["Panel", "Con IA"],
+  "control-de-palets": ["Programa a medida", "Con IA"],
 };
 
 export const INCLUYE_APP = [
@@ -210,7 +211,7 @@ export const FAQ_APP = [
   { p: "Ya tengo una app, ¿me la mejoráis?", r: "Sí. La miramos, te decimos qué conviene mejorar o si sale mejor rehacerla, y te pasamos presupuesto." },
   {
     p: "¿Tenéis ejemplos de apps?",
-    r: "Sí: en esta página tienes cuatro apps hechas por nosotros para tocar, un restaurante con carta QR, un estudio de cocinas con IA, un programa de fichajes y nóminas y un edificio de agentes. Los negocios son inventados.",
+    r: "Sí: en esta página tienes cinco apps hechas por nosotros para tocar, un restaurante con carta QR, un estudio de cocinas con IA, un programa de fichajes y nóminas, un control de palés para transporte y un edificio de agentes. Los negocios son inventados.",
   },
   { p: "¿Trabajáis con negocios de fuera de Lorca?", r: "Sí. Estamos en Lorca (Murcia), pero trabajamos a distancia con negocios de toda España." },
 ];

@@ -122,6 +122,16 @@ const SECTORES = [
     href: "/fichaje-y-nominas",
     cta: "Abrir la demo de fichajes",
   },
+  {
+    id: "transporte",
+    etiqueta: "Transporte y distribución",
+    titulo: "Cada palé que sale, controlado hasta que vuelve",
+    texto: "El camionero manda la foto del albarán por WhatsApp y la IA la lee. El saldo de palés de cada cliente se actualiza solo, y el agente reclama a quien acumula.",
+    puntos: ["Albaranes leídos por WhatsApp", "Saldo y límite de cada cliente", "Reclama, llama y prepara el cargo"],
+    captura: "/capturas/control-de-palets.webp",
+    href: "/control-de-palets",
+    cta: "Abrir la demo de palés",
+  },
 ];
 
 export default function Inicio() {

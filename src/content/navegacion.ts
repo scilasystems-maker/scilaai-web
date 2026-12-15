@@ -26,7 +26,8 @@ export type NombreIcono =
   | "lupa"
   | "corazon"
   | "cubo"
-  | "app";
+  | "app"
+  | "camion";
 
 export const MENU: GrupoMenu[] = [
   {
@@ -84,6 +85,12 @@ export const MENU: GrupoMenu[] = [
         titulo: "Fichajes, turnos y nóminas",
         texto: "Control horario y cuadrantes con IA",
         icono: "reloj",
+      },
+      {
+        href: "/control-de-palets",
+        titulo: "Transporte y palés",
+        texto: "Albaranes por WhatsApp y saldo de palés",
+        icono: "camion",
       },
     ],
   },

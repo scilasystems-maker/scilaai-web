@@ -65,6 +65,13 @@ const TRAZOS: Record<string, React.ReactNode> = {
       <path d="M4 7.4l8 4.6 8-4.6M12 12v9.2" />
     </>
   ),
+  camion: (
+    <>
+      <path d="M3 6.5h10.5v9H3zM13.5 9.5h4l3 3.2v2.8h-7" />
+      <circle cx="7" cy="17.2" r="1.8" />
+      <circle cx="17" cy="17.2" r="1.8" />
+    </>
+  ),
   app: (
     <>
       <rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" />
