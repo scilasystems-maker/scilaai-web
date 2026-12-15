@@ -9,7 +9,8 @@
 <title>Partes de trabajo con IA por WhatsApp — Scila AI</title>
 <!-- Subpágina de scilaai.com: la sirve next.config.ts (rewrite de /partes-de-trabajo/demo).
      Todo sale de nuestro dominio (fuentes y jsPDF): nada de CDN ni de Google Fonts.
-     No guarda nada en el navegador: el nombre de la empresa va en la dirección (?empresa=…).
+     No guarda nada en el navegador. Enlaces: ?empresa=Nombre&caso=caldera|aire|electricidad|limpieza|jardineria.
+     «Pruébalo tú» habla con /api/partes (instrucciones y clave en el servidor) y dicta con la voz del navegador.
      Se genera con webify_partes.py a partir de la demo del artefacto de Claude. -->
 <meta name="description" content="Prueba cómo el técnico manda un audio o una foto por WhatsApp y la IA rellena el parte con horas, material y firma del cliente, listo para facturar. Datos de ejemplo.">
 <link rel="canonical" href="https://scilaai.com/partes-de-trabajo/demo">
@@ -87,8 +88,12 @@ button{cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
 .chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
-.chip.ai{border-color:var(--cy);color:var(--cy)}
-.chip.ai[aria-pressed=true]{color:#fff}
+.chip.ai{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.chip.ai .vivo{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.02em;color:#fff;background:var(--grad);border-radius:99px;padding:2px 8px}
+.chip.ai .vivo::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+.chip.ai[aria-pressed=true]{background:var(--grad);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ainote{max-width:370px;margin:10px auto 0;text-align:center}
 .hero .note{margin:10px 0 24px}
 .stage{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
@@ -119,8 +124,8 @@ button{cursor:pointer}
 @keyframes blink{50%{opacity:.25}}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 .comp{display:flex;gap:6px;padding:10px;background:var(--wah);border-top:1px solid var(--line);align-items:center}
-.comp input{flex:1;background:var(--scr);border:1px solid var(--line);border-radius:99px;padding:10px 14px;font-size:16px}
-.comp input:disabled{opacity:.6}
+.comp textarea{flex:1;background:var(--scr);border:1px solid var(--line);border-radius:20px;padding:10px 14px;font-size:16px;line-height:1.35;resize:none;min-height:44px;max-height:120px;font-family:inherit}
+.comp textarea:disabled{opacity:.6}
 .ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
 .ib.g{background:var(--ibg);color:var(--ink)}
 .ib.on{background:var(--cy);color:var(--bg)}
@@ -142,8 +147,8 @@ button{cursor:pointer}
         <form class="comp" id="comp">
           <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
           <button type="button" class="ib g" id="att" aria-label="Adjuntar foto" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-          <input id="inp" autocomplete="off" placeholder="Modo demostración: dale a Reproducir" disabled aria-label="Mensaje del técnico">
-          <button type="button" class="ib g" id="mic" aria-label="Dictar mensaje" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <textarea id="inp" rows="1" maxlength="1200" placeholder="Modo demostración: dale a Reproducir" disabled aria-label="Mensaje del técnico"></textarea>
+          <button type="button" class="ib g" id="mic" aria-label="Dictar mensaje" title="Dictar con el reconocimiento de voz de tu navegador" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
           <button class="ib" id="snd" aria-label="Enviar" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button>
         </form>
       </div></div>
@@ -154,6 +159,7 @@ button{cursor:pointer}
       <div class="ctl" id="actl" hidden>
         <button class="btn" id="newp">Empezar otro parte</button><button type="button" id="rst" hidden>Reiniciar</button>
       </div>
+      <p class="note ainote" id="ainote" hidden>Lo que escribas lo procesa nuestra IA para rellenar el parte. No pongas datos reales de clientes. El dictado usa el reconocimiento de voz de tu navegador.</p>
     </div>
 
 <style>
@@ -191,6 +197,14 @@ canvas.sg.on{border:2px solid #5b3fd6;cursor:crosshair}
 .sgr small{color:#5f5a74;font-size:13px}
 .b2{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #d6d2e6;background:#fff;color:#16131f;font-weight:600}
 .b2.pri{background:#16131f;color:#fff;border-color:#16131f}
+.falta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0;font-size:13.5px}
+.falta b{color:#7a4d00}
+.falta span{background:#fff1cc;color:#7a4d00;border-radius:99px;padding:3px 10px;font-weight:600}
+.gasg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 18px;font-size:14.5px}
+.gasg em{display:block;font-style:normal;font-size:12px;color:#6b6780}
+.tg{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.tg.tecnico{color:#9a5b00}.tg.pendiente{color:#b42318}
+@media(max-width:600px){canvas.sg{height:150px}}
 .b2:disabled{opacity:.5}
 .ck{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 18px;font-size:14.5px}
 .ck span{display:inline-block;width:20px;font-weight:700;color:#b45309}
@@ -244,6 +258,7 @@ table.of{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
 .pill.ok{background:rgba(52,211,153,.15);color:var(--ok)}
 .pill.pe{background:rgba(251,191,36,.15);color:var(--pe)}
 .orow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:700px){.ofw{overflow:visible}table.of{min-width:0}.of thead{display:none}.of tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--card)}.of td{border:0;padding:3px 0}.of td::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute)}.of .n{text-align:left}}
 .jefe{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
 @media(max-width:820px){.jefe{grid-template-columns:minmax(0,1fr)}}
 .jefe h3{font-size:clamp(22px,3vw,30px)}
@@ -261,7 +276,7 @@ table.of{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
     <div class="kpi"><b id="k3">0 €</b><span>listos para facturar (sin IVA)</span></div>
     <div class="kpi acc"><b id="k4">0 min</b><span>de papeleo ahorrados hoy, con los minutos de la calculadora</span></div>
   </div>
-  <div class="scroll">
+  <div class="scroll ofw">
     <table class="of"><thead><tr><th>Parte</th><th>Hora</th><th>Técnico</th><th>Cliente</th><th>Servicio</th><th class="n">Horas</th><th class="n">Importe</th><th>Estado</th></tr></thead><tbody id="otb"></tbody></table>
   </div>
   <div class="orow"><span class="note">Partes de ejemplo. Mano de obra a 38 €/h (limpieza a 18 €/h y jardinería a 22 €/h).</span><button class="btn" id="csv" hidden>Exportar para facturación (.csv)</button></div>
@@ -305,10 +320,13 @@ table.of{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
 .rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff55}
 .rg b{display:block;font:700 24px Sora,sans-serif}
 .rg span{font-size:14px}
+.rec{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff55}
+.rec b{display:block;font:700 28px Sora,sans-serif}
+.rec span{font-size:14px}
 </style>
 <section class="sec" id="calc"><div class="wrap">
   <h2>Calcula las horas que recuperas cada mes</h2>
-  <p class="sub">Pon los números de la empresa. El cálculo solo cuenta el tiempo de rellenar y pasar partes; no incluye el material que hoy se queda sin facturar ni los partes que se pierden.</p>
+  <p class="sub">Pon los números de la empresa. El cálculo cuenta el tiempo de rellenar y pasar partes. Si quieres, añade el material que hoy se queda sin facturar: lo verás aparte, como dinero recuperado.</p>
   <div class="calc">
     <div class="ins">
       <label>Técnicos o personal de campo <input type="number" id="c_tec" min="1" max="500" value="6" inputmode="numeric"></label>
@@ -317,6 +335,7 @@ table.of{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
       <label>Minutos por parte con el agente <input type="number" id="c_mg" min="0" max="60" value="2" inputmode="numeric"></label>
       <label>Coste de una hora de trabajo (€) <input type="number" id="c_ch" min="1" max="200" value="20" inputmode="decimal"></label>
       <label>Días laborables al mes <input type="number" id="c_dias" min="1" max="31" value="21" inputmode="numeric"></label>
+      <label>Material que hoy se queda sin facturar (€/mes, opcional) <input type="number" id="c_mat" min="0" max="1000000" placeholder="0" inputmode="decimal"></label>
     </div>
     <div class="res" aria-live="polite">
       <div class="big" id="r_h">0 h</div>
@@ -327,7 +346,65 @@ table.of{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
         <div><b id="r_j">0</b><span>jornadas de 8 h al mes</span></div>
         <div><b id="r_p">0</b><span>partes al mes que hace el agente</span></div>
       </div>
+      <div class="rec" id="r_rec" hidden><b id="r_m">0 €</b><span>al mes de dinero recuperado: material que vuelve a facturarse (<span id="r_ma">0 €</span> al año). Va aparte del tiempo.</span></div>
     </div>
+  </div>
+</div></section>
+
+<style>
+.cmp{margin-top:24px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.cmp table{width:100%;border-collapse:collapse;min-width:720px}
+.cmp th,.cmp td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.cmp thead th{font-size:13px;color:var(--mute);font-weight:600}
+.cmp tbody th{font-weight:600;width:24%}
+.cmp td{color:var(--mute)}
+.cmp td.us,.cmp th.us{color:var(--ink);background:rgba(106,85,245,.14)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+@media(max-width:700px){.cmp{border:0;background:none;overflow:visible}.cmp table{min-width:0}.cmp thead{display:none}.cmp tr{display:grid;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:var(--card)}.cmp th,.cmp td{border:0;width:auto!important;padding:9px 14px}.cmp tbody th{background:var(--ibg)}.cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mute)}}
+.faq{margin-top:22px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:600;font-size:17px;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:24px;color:var(--mute);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:-4px 0 18px;color:var(--mute);max-width:70ch}
+.precio{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:24px 26px}
+.precio h2{font-size:clamp(24px,3vw,30px)}
+.precio p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.precio a{display:inline-grid;place-items:center;text-decoration:none}
+</style>
+<section class="sec" id="frente"><div class="wrap">
+  <h2>Frente a lo que hay</h2>
+  <p class="sub">Las apps de partes también tienen firma y funcionan sin conexión. La diferencia: el técnico no rellena nada y no cambias de programa, porque lo complementamos.</p>
+  <div class="cmp"><table>
+   <thead><tr><th scope="col"><span class="sr">Qué se compara</span></th><th scope="col">Papel o Excel</th><th scope="col">App de partes tradicional</th><th scope="col" class="us">Agente de partes Scila</th></tr></thead>
+   <tbody>
+   <tr><th scope="row">Qué tiene que instalar el técnico</th><td data-l="Papel o Excel">Nada: libreta, papel o el Excel de la oficina</td><td data-l="App de partes tradicional">La app de partes en su móvil, con su usuario</td><td class="us" data-l="Agente de partes Scila">Nada: usa el WhatsApp que ya tiene</td></tr>
+   <tr><th scope="row">Cómo rellena el parte</th><td data-l="Papel o Excel">A mano, y la oficina lo pasa luego al ordenador</td><td data-l="App de partes tradicional">Un formulario en la app, campo a campo</td><td class="us" data-l="Agente de partes Scila">Manda un audio, un texto o fotos; el agente rellena el parte y pregunta lo que falta</td></tr>
+   <tr><th scope="row">Idiomas</th><td data-l="Papel o Excel">El de la plantilla</td><td data-l="App de partes tradicional">Los que traiga la app</td><td class="us" data-l="Agente de partes Scila">Habla en su idioma y el parte sale en español</td></tr>
+   <tr><th scope="row">Firma del cliente</th><td data-l="Papel o Excel">En el papel</td><td data-l="App de partes tradicional">Sí, en el móvil del técnico</td><td class="us" data-l="Agente de partes Scila">Sí, desde un enlace en el móvil del cliente, con copia por email</td></tr>
+   <tr><th scope="row">Sin cobertura</th><td data-l="Papel o Excel">Sí: es papel</td><td data-l="App de partes tradicional">Sí: muchas guardan el parte y lo envían después</td><td class="us" data-l="Agente de partes Scila">Sí: WhatsApp guarda el mensaje y lo envía al recuperar la señal; el parte se crea entonces</td></tr>
+   <tr><th scope="row">Conexión con la facturación</th><td data-l="Papel o Excel">Alguien pasa los datos a mano</td><td data-l="App de partes tradicional">Con su propio programa o con integraciones, según la app</td><td class="us" data-l="Agente de partes Scila">Excel o CSV, o lo conectamos con tu programa: no cambias de programa</td></tr>
+   <tr><th scope="row">Tiempo de implantación</th><td data-l="Papel o Excel">Ninguno: ya lo usas</td><td data-l="App de partes tradicional">Dar de alta a cada técnico, instalar la app y enseñarle a usarla</td><td class="us" data-l="Agente de partes Scila">[PLAZO DE IMPLANTACIÓN: CONFIRMAR]. Los técnicos no tienen que aprender nada nuevo</td></tr>
+   </tbody></table></div>
+</div></section>
+
+<section class="sec" id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+   <details><summary>¿Y si no hay cobertura?</summary><p>WhatsApp guarda el mensaje y lo envía al recuperar la señal. El parte se crea en ese momento.</p></details>
+   <details><summary>¿Tengo que cambiar mi programa de facturación?</summary><p>No. Lo exportamos a Excel o CSV, o lo conectamos con tu programa, que es el que emite las facturas (y debe estar adaptado a Verifactu).</p></details>
+   <details><summary>¿Los técnicos tienen que instalar algo?</summary><p>No. Usan el WhatsApp que ya tienen.</p></details>
+   <details><summary>¿Y si la IA se equivoca?</summary><p>La oficina revisa el parte y lo puede corregir antes de mandarlo a firmar y de facturarlo.</p></details>
+   <details><summary>¿Cómo firma el cliente?</summary><p>Desde un enlace en su móvil. La firma queda registrada con la fecha y la hora, y el cliente recibe una copia del parte por email.</p></details>
+   <details><summary>¿Dónde se guardan los datos?</summary><p>[RESPUESTA REAL: dónde se alojan, si es en la UE, cumplimiento RGPD]</p></details>
+  </div>
+</div></section>
+
+<section class="sec" id="precio"><div class="wrap">
+  <div class="precio">
+    <div><h2>Cuánto cuesta</h2><p>Implantación desde [PRECIO IMPLANTACIÓN] € y cuota desde [PRECIO MENSUAL] €/mes [por empresa / por técnico: CONFIRMAR], sin IVA [y sin permanencia: CONFIRMAR].</p></div>
+    <a class="btn" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20saber%20el%20precio%20del%20agente%20de%20partes%20de%20trabajo%20para%20mi%20empresa.">Pedir precio para mi empresa</a>
   </div>
 </div></section>
 
@@ -399,26 +476,29 @@ const SC=[
 {id:'aire',label:'Aire acondicionado',tec:'Laura M.',num:'P-0413',msgs:[
  {f:'t',k:'text',h:'11:17',x:'Terminado lo de la Gestoría Martínez. 3 splits: filtros nuevos y limpieza de baterías. A uno le he metido 400 g de R32. De 8:30 a 11:15'},
  {f:'t',k:'photo',h:'11:17',x:'filtros_splits.jpg'},
- {f:'a',h:'11:18',x:'Perfecto, Laura. Parte P-0413 para Gestoría Martínez (dirección sacada de su ficha): 3 splits, 2 h 45 min, 3 filtros y 0,4 kg de R32. Para cerrar el checklist de mantenimiento me faltan desagües y temperatura de impulsión. ¿Y en qué equipo fue la recarga?',set:{cliente:'Gestoría Martínez y Asociados',direccion:'Av. de la Libertad 52, 1ª planta',servicio:'Mantenimiento de climatización',entrada:'08:30',salida:'11:15',trabajos:'Mantenimiento de 3 equipos split: sustitución de filtros, limpieza de baterías y recarga de gas R32 en uno de los equipos.',mat:[M('FIL',3),M('R32',0.4)],fotos:['filtros_splits.jpg'],check:[{t:'Filtros',v:'sustituidos (3)',ok:1},{t:'Baterías',v:'limpias',ok:1},{t:'Carga de gas',v:'recarga 0,4 kg R32',ok:1},{t:'Desagües',v:'pendiente',ok:0},{t:'Temperatura de impulsión',v:'pendiente',ok:0}]}},
- {f:'t',k:'audio',h:'11:19',d:'0:19',x:'Desagües limpios en los tres. Impulsión a 9 grados más o menos. La recarga, en el de la sala de reuniones, que enfriaba poco. Puede que tenga una microfuga, habría que volver a mirarlo en un mes.'},
- {f:'a',h:'11:19',x:'Checklist completo. Anotado también: recarga en la sala de reuniones por bajo rendimiento, posible microfuga y revisión en 30 días, que te dejo en la agenda. ¿Firma Pilar Martínez?',set:{check:[{t:'Filtros',v:'sustituidos (3)',ok:1},{t:'Baterías',v:'limpias',ok:1},{t:'Carga de gas',v:'recarga 0,4 kg R32',ok:1},{t:'Desagües',v:'limpios',ok:1},{t:'Temperatura de impulsión',v:'9 °C aprox.',ok:1}],trabajos:'Mantenimiento de 3 equipos split: sustitución de filtros y limpieza de baterías. Recarga de 0,4 kg de R32 en el equipo de la sala de reuniones por bajo rendimiento.',obs:'Posible microfuga en el equipo de la sala de reuniones.',prox:'Revisión de la fuga en 30 días (ya en agenda).',firmante:'Pilar Martínez'}},
+ {f:'a',h:'11:18',x:'Perfecto, Laura. Parte P-0413 para Gestoría Martínez (dirección sacada de su ficha): 3 splits, 2 h 45 min, 3 filtros y 0,4 kg de R32. Para cerrar el checklist y el registro del gas me faltan desagües, temperatura de impulsión y en qué equipo fue la recarga.',set:{cliente:'Gestoría Martínez y Asociados',direccion:'Av. de la Libertad 52, 1ª planta',servicio:'Mantenimiento de climatización',entrada:'08:30',salida:'11:15',trabajos:'Mantenimiento de 3 equipos split: sustitución de filtros, limpieza de baterías y recarga de gas R32 en uno de los equipos.',mat:[M('FIL',3),M('R32',0.4)],fotos:['filtros_splits.jpg'],gas:{tipo:'R32',cargado:0.4,recuperado:null,cert:'A1 · n.º EJEMPLO-0311'},check:[{t:'Filtros',v:'sustituidos (3)',ok:1},{t:'Baterías',v:'limpias',ok:1},{t:'Carga de gas',v:'recarga 0,4 kg R32',ok:1},{t:'Desagües',v:'pendiente',ok:0},{t:'Temperatura de impulsión',v:'pendiente',ok:0}]}},
+ {f:'t',k:'audio',h:'11:19',d:'0:24',x:'Desagües limpios en los tres. Impulsión a 9 grados más o menos. La recarga, en el de la sala de reuniones, que enfriaba poco. Puede que tenga una microfuga, habría que volver a mirarlo en un mes. No he recuperado gas, solo he cargado. Te mando la placa.'},
+ {f:'t',k:'photo',h:'11:19',x:'placa_split.jpg'},
+ {f:'a',h:'11:19',x:'Checklist completo. Registro del gas: split Daikin de la sala de reuniones, 0,4 kg de R32 cargados, nada recuperado y tu n.º de certificado. La revisión de la microfuga te queda en la agenda en 30 días. ¿Firma Pilar Martínez?',set:{equipo:'Split Daikin FTXM35R (sala de reuniones) · N.º de serie J004512',gas:{tipo:'R32',cargado:0.4,recuperado:0,cert:'A1 · n.º EJEMPLO-0311'},fotos:['filtros_splits.jpg','placa_split.jpg'],check:[{t:'Filtros',v:'sustituidos (3)',ok:1},{t:'Baterías',v:'limpias',ok:1},{t:'Carga de gas',v:'recarga 0,4 kg R32',ok:1},{t:'Desagües',v:'limpios',ok:1},{t:'Temperatura de impulsión',v:'9 °C aprox.',ok:1}],trabajos:'Mantenimiento de 3 equipos split: sustitución de filtros y limpieza de baterías. Recarga de 0,4 kg de R32 en el equipo de la sala de reuniones por bajo rendimiento.',obs:'Posible microfuga en el equipo de la sala de reuniones.',prox:'Revisión de la fuga en 30 días (ya en agenda).',firmante:'Pilar Martínez'}},
  {f:'t',k:'text',h:'11:20',x:'Sí'},
  {f:'s',k:'sign',h:'11:21',x:'Pilar Martínez ha firmado el parte'},
  {f:'a',h:'11:21',x:'Listo, parte firmado y en la oficina. La revisión de la fuga queda en tu agenda dentro de 30 días.'}
 ]},
 {id:'elec',label:'Electricidad',tec:'Pedro G.',num:'P-0414',msgs:[
  {f:'t',k:'audio',h:'13:05',d:'0:29',x:'Estoy en el bar El Rincón, en la plaza de España. Saltaba el diferencial cada dos por tres. Era la línea de la cocina, tenía un empalme quemado. He cambiado el diferencial de 40 y he rehecho el empalme con dos metros de cable de seis. De doce a una.'},
- {f:'a',h:'13:06',x:'Parte P-0414 para Bar El Rincón: cambio de diferencial de 40 A y reparación de la línea de cocina, de 12:00 a 13:00, con 2 m de cable de 6 mm². ¿Queda todo funcionando o hay algo pendiente?',set:{cliente:'Bar El Rincón',direccion:'Pl. de España 3',servicio:'Avería eléctrica',entrada:'12:00',salida:'13:00',trabajos:'Disparo frecuente del diferencial por un empalme quemado en la línea de cocina. Se sustituye el diferencial de 40 A 30 mA y se rehace el empalme con cable de 6 mm².',mat:[M('DIF',1),M('C6',2)]}},
- {f:'t',k:'text',h:'13:07',x:'Todo ok. Ah, y la toma de la campana estaba quemada, la he cambiado también'},
+ {f:'a',h:'13:06',x:'Parte P-0414 para Bar El Rincón: cambio de diferencial de 40 A y reparación de la línea de cocina, de 12:00 a 13:00, con 2 m de cable de 6 mm². ¿Has probado el diferencial con el botón de test?',set:{cliente:'Bar El Rincón',direccion:'Pl. de España 3',servicio:'Avería eléctrica',entrada:'12:00',salida:'13:00',trabajos:'Disparo frecuente del diferencial por un empalme quemado en la línea de cocina. Se sustituye el diferencial de 40 A 30 mA y se rehace el empalme con cable de 6 mm².',mat:[M('DIF',1),M('C6',2)]}},
+ {f:'t',k:'text',h:'13:07',x:'Sí, salta bien con el test y funciona todo. Ah, y la toma de la campana estaba quemada, la he cambiado también'},
  {f:'t',k:'photo',h:'13:07',x:'toma_campana.jpg'},
- {f:'a',h:'13:07',x:'Añadida al parte la base de enchufe de la campana, con la foto. ¿Firma Francisco Ruiz, el encargado?',set:{trabajos:'Disparo frecuente del diferencial por un empalme quemado en la línea de cocina. Se sustituye el diferencial de 40 A 30 mA, se rehace el empalme con cable de 6 mm² y se cambia la base de enchufe de la campana extractora, que estaba quemada.',mat:[M('DIF',1),M('C6',2),M('SCH',1)],fotos:['toma_campana.jpg'],obs:'Instalación funcionando correctamente al terminar.',prox:'Sin pendientes.',firmante:'Francisco Ruiz'}},
+ {f:'a',h:'13:07',x:'Apuntada la prueba del diferencial y añadida la base de enchufe de la campana, con la foto. ¿Firma Francisco Ruiz, el encargado?',set:{ckt:'Comprobaciones',check:[{t:'Prueba del diferencial (botón de test)',v:'correcta',ok:1},{t:'Funcionamiento de la instalación',v:'correcto',ok:1}],trabajos:'Disparo frecuente del diferencial por un empalme quemado en la línea de cocina. Se sustituye el diferencial de 40 A 30 mA, se rehace el empalme con cable de 6 mm² y se cambia la base de enchufe de la campana extractora, que estaba quemada.',mat:[M('DIF',1),M('C6',2),M('SCH',1)],fotos:['toma_campana.jpg'],obs:'Instalación funcionando correctamente al terminar.',prox:'Sin pendientes.',firmante:'Francisco Ruiz'}},
  {f:'t',k:'text',h:'13:08',x:'Sí, está aquí'},
  {f:'s',k:'sign',h:'13:08',x:'Francisco Ruiz ha firmado el parte'},
  {f:'a',h:'13:09',x:'Firmado y enviado al bar por email. La oficina ya lo tiene para facturar.'}
 ]},
 {id:'limp',label:'Limpieza',tec:'Rosa P.',num:'P-0415',tarifa:18,msgs:[
  {f:'t',k:'audio',h:'13:20',d:'0:33',x:'Hola, ya hemos acabado la limpieza de fin de obra en la nave siete del polígono Los Pinos. Hemos estado Fátima y yo de ocho a una. Hemos gastado cinco litros de desengrasante, seis bolsas grandes y diez bayetas. Los cristales de arriba no se han podido hacer, hace falta la plataforma.'},
- {f:'a',h:'13:21',x:'Gracias, Rosa. Parte P-0415 para Construcciones Hermanos Gil (nave 7 de Los Pinos): 2 personas de 8:00 a 13:00, 10 h en total, con 5 L de desengrasante, 6 bolsas y 10 bayetas. ¿Qué día os viene hacer los cristales altos con plataforma?',set:{cliente:'Construcciones Hermanos Gil',direccion:'Pol. Los Pinos, nave 7',servicio:'Limpieza de fin de obra',entrada:'08:00',salida:'13:00',personas:2,trabajos:'Limpieza de fin de obra de la nave con un equipo de 2 personas. Quedan pendientes los cristales altos.',mat:[M('DES',5),M('BOL',6),M('MIC',10)]}},
+ {f:'t',k:'photo',h:'13:20',x:'nave_antes.jpg'},
+ {f:'t',k:'photo',h:'13:20',x:'nave_despues.jpg'},
+ {f:'a',h:'13:21',x:'Gracias, Rosa. Parte P-0415 para Construcciones Hermanos Gil (nave 7 de Los Pinos): 2 personas de 8:00 a 13:00, 10 h en total, con 5 L de desengrasante, 6 bolsas y 10 bayetas, con las 2 fotos. ¿Qué día os viene hacer los cristales altos con plataforma?',set:{cliente:'Construcciones Hermanos Gil',direccion:'Pol. Los Pinos, nave 7',servicio:'Limpieza de fin de obra',entrada:'08:00',salida:'13:00',personas:2,trabajos:'Limpieza de fin de obra de la nave con un equipo de 2 personas. Quedan pendientes los cristales altos.',mat:[M('DES',5),M('BOL',6),M('MIC',10)],fotos:['nave_antes.jpg','nave_despues.jpg']}},
  {f:'t',k:'text',h:'13:22',x:'El jueves por la mañana'},
  {f:'a',h:'13:22',x:'Hecho: cristales altos el jueves por la mañana. Os lo pongo en la agenda y aviso a la oficina para reservar la plataforma. ¿Firma José Gil?',set:{obs:'Cristales altos pendientes: necesitan plataforma elevadora.',prox:'Jueves por la mañana: cristales altos con plataforma (reservar).',firmante:'José Gil'}},
  {f:'t',k:'text',h:'13:23',x:'Sí, ya está aquí'},
@@ -442,12 +522,16 @@ const co=()=>$('#co').value.trim()||'Tu empresa';
 function hrs(p){if(!p.entrada||!p.salida)return 0;const t=s=>{const[a,b]=String(s).split(':').map(Number);return a*60+(b||0)};const m=t(p.salida)-t(p.entrada);return m>0?m/60*(p.personas||1):0}
 const fH=h=>{const m=Math.round(h*60);if(!m)return '';return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0')+' min':''}`};
 const fN=n=>(+n).toLocaleString('es-ES',{maximumFractionDigits:2});
-function lines(p){return(p.mat||[]).map(m=>{const c=cat[m.ref];const pr=c?c.p:null;return{...m,pr,imp:pr==null?null:pr*m.cant}})}
+function lines(p){return(p.mat||[]).map(m=>{const c=cat[m.ref];const pr=c?c.p:(m.precio!=null&&isFinite(m.precio)&&m.precio>0?+m.precio:null);const og=c?'catalogo':(pr==null?'pendiente':'tecnico');return{...m,pr,og,imp:pr==null?null:pr*m.cant}})}
 function totals(p){const mo=hrs(p)*(p.tarifa||RATE);const ma=lines(p).reduce((s,l)=>s+(l.imp||0),0);return{mo,ma,t:mo+ma}}
 function chg(keys){const s=new Set(keys);if(s.has('entrada')||s.has('salida')||s.has('personas')){s.add('horario');s.add('horas')}return s}
 let gid=0;
-function plateSvg(n,small){const t=(x,y,sz,w,c,v)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" font-family="Inter,sans-serif">${v}</text>`;return `<svg class="${small?'':'ph'}" viewBox="0 0 200 150" role="img" aria-label="Foto ${esc(n)}"><rect width="200" height="150" fill="#3a3f4f"/><rect x="20" y="16" width="160" height="104" rx="6" fill="#cdd0d8" stroke="#8a8fa3" stroke-width="2"/><circle cx="30" cy="26" r="3" fill="#8a8fa3"/><circle cx="170" cy="26" r="3" fill="#8a8fa3"/>${t(34,42,14,700,'#1d2030','JUNKERS')}${t(34,60,10.5,600,'#1d2030','Cerapur ZWB 24-1')}${t(34,76,9,400,'#1d2030','N.º serie 7736 5011 88')}${t(34,91,9,400,'#1d2030','24 kW · 230 V · 50 Hz')}${t(34,106,8,400,'#4b5063','Gas natural G20 · 20 mbar')}${small?'':`<rect y="128" width="200" height="22" fill="#000a"/>${t(8,143,11,400,'#fff',esc(n))}`}</svg>`}
-function photoSvg(n,small){if(String(n).startsWith('placa'))return plateSvg(n,small);gid++;return `<svg class="${small?'':'ph'}" viewBox="0 0 200 150" role="img" aria-label="Foto ${esc(n)}"><defs><linearGradient id="g${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#454a60"/><stop offset="1" stop-color="#1c1f2b"/></linearGradient></defs><rect width="200" height="150" fill="url(#g${gid})"/><rect x="60" y="18" width="80" height="104" rx="9" fill="#dcdee6"/><rect x="60" y="18" width="80" height="16" rx="8" fill="#c3c6d2"/><circle cx="100" cy="62" r="17" fill="#fff" stroke="#8a8fa3" stroke-width="3"/><path d="M100 62l10-8" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/><rect x="76" y="92" width="48" height="8" rx="4" fill="#9aa0b4"/>${small?'':`<rect y="128" width="200" height="22" fill="#000a"/><text x="8" y="143" font-size="11" fill="#fff" font-family="Inter,sans-serif">${esc(n)}</text>`}</svg>`}
+const PLACAS={placa_caldera:['JUNKERS','Cerapur ZWB 24-1','N.º serie 7736 5011 88','24 kW · 230 V · 50 Hz','Gas natural G20 · 20 mbar'],placa_split:['DAIKIN','FTXM35R2V1B','N.º serie J004512','R32 · 0,76 kg · 3,5 kW','230 V · 50 Hz · IP24']};
+function plateSvg(n,small){const d=PLACAS[String(n).replace(/\.\w+$/,'')]||PLACAS.placa_caldera;const t=(x,y,sz,w,c,v)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" font-family="Inter,sans-serif">${v}</text>`;return `<svg class="${small?'':'ph'}" viewBox="0 0 200 150" role="img" aria-label="Foto ${esc(n)}"><rect width="200" height="150" fill="#3a3f4f"/><rect x="20" y="16" width="160" height="104" rx="6" fill="#cdd0d8" stroke="#8a8fa3" stroke-width="2"/><circle cx="30" cy="26" r="3" fill="#8a8fa3"/><circle cx="170" cy="26" r="3" fill="#8a8fa3"/>${t(34,42,14,700,'#1d2030',d[0])}${t(34,60,10.5,600,'#1d2030',d[1])}${t(34,76,9,400,'#1d2030',d[2])}${t(34,91,9,400,'#1d2030',d[3])}${t(34,106,8,400,'#4b5063',d[4])}${small?'':`<rect y="128" width="200" height="22" fill="#000a"/>${t(8,143,11,400,'#fff',esc(n))}`}</svg>`}
+function photoSvg(n,small){if(String(n).startsWith('placa'))return plateSvg(n,small);if(!String(n).startsWith('caldera'))return fotoSvg(n,small);gid++;return `<svg class="${small?'':'ph'}" viewBox="0 0 200 150" role="img" aria-label="Foto ${esc(n)}"><defs><linearGradient id="g${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#454a60"/><stop offset="1" stop-color="#1c1f2b"/></linearGradient></defs><rect width="200" height="150" fill="url(#g${gid})"/><rect x="60" y="18" width="80" height="104" rx="9" fill="#dcdee6"/><rect x="60" y="18" width="80" height="16" rx="8" fill="#c3c6d2"/><circle cx="100" cy="62" r="17" fill="#fff" stroke="#8a8fa3" stroke-width="3"/><path d="M100 62l10-8" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/><rect x="76" y="92" width="48" height="8" rx="4" fill="#9aa0b4"/>${small?'':`<rect y="128" width="200" height="22" fill="#000a"/><text x="8" y="143" font-size="11" fill="#fff" font-family="Inter,sans-serif">${esc(n)}</text>`}</svg>`}
+
+// Foto de ejemplo genérica (las del caso de la caldera llevan su dibujo)
+function fotoSvg(n,small){gid++;return `<svg class="${small?'':'ph'}" viewBox="0 0 200 150" role="img" aria-label="Foto ${esc(n)}"><defs><linearGradient id="g${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7a99"/><stop offset="1" stop-color="#2b3245"/></linearGradient></defs><rect width="200" height="150" fill="url(#g${gid})"/><circle cx="150" cy="40" r="13" fill="#f4d58d"/><path d="M0 118l48-46 34 30 30-24 88 60H0z" fill="#1f2533"/><path d="M0 128l70-38 50 30 80-20v50H0z" fill="#151a26"/>${small?'':`<rect y="128" width="200" height="22" fill="#000a"/><text x="8" y="143" font-size="11" fill="#fff" font-family="Inter,sans-serif">${esc(n)}</text>`}</svg>`}
 
 function renderParte(p,ch=new Set()){
   P=p;
@@ -460,9 +544,10 @@ function renderParte(p,ch=new Set()){
   est.className='st'+(p.firma?' f':p.cliente?' p':'');
   const horario=p.entrada&&p.salida?`${p.entrada} – ${p.salida}${p.personas>1?` · ${p.personas} personas`:''}`:'';
   const fotos=p.imgs&&p.imgs.length?p.imgs.map(u=>`<img src="${u}" alt="Foto del trabajo">`).join(''):(Array.isArray(p.fotos)?p.fotos:[]).map(n=>photoSvg(n,true)).join('');
-  $('#pbody').innerHTML=`<div class="pg">${f('cliente','Cliente',p.cliente)}${f('direccion','Dirección',p.direccion)}${f('servicio','Servicio',p.servicio)}${f('horario','Horario',horario)}${f('horas','Horas totales',fH(h))}${p.equipo?f('equipo','Equipo',p.equipo,1):''}${f('trabajos','Trabajos realizados',p.trabajos,1)}${p.check?`<div class="f w"><label>Checklist de mantenimiento</label><div class="${ch.has('check')?'hl':''}"><ul class="ck">${p.check.map(c=>`<li class="${c.ok?'ok':''}"><span>${c.ok?'✓':'○'}</span>${esc(c.t)}: <em>${esc(c.v)}</em></li>`).join('')}</ul></div></div>`:''}</div>
+  const fg=v=>v==null?'sin indicar':`${fN(v)} kg`;
+  $('#pbody').innerHTML=`${p.faltan&&p.faltan.length?`<div class="falta" role="status"><b>Falta:</b>${p.faltan.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="pg">${f('cliente','Cliente',p.cliente)}${f('direccion','Dirección',p.direccion)}${f('servicio','Servicio',p.servicio)}${f('horario','Horario',horario)}${f('horas','Horas totales',fH(h))}${p.equipo?f('equipo','Equipo',p.equipo,1):''}${p.gas?`<div class="f w"><label>Gas refrigerante · registro del equipo</label><div class="${ch.has('gas')?'hl':''}"><div class="gasg"><span><em>Gas</em>${esc(p.gas.tipo||'sin indicar')}</span><span><em>Cargado</em>${esc(fg(p.gas.cargado))}</span><span><em>Recuperado</em>${esc(fg(p.gas.recuperado))}</span><span><em>Certificado del técnico</em>${esc(p.gas.cert||'sin indicar')}</span></div></div></div>`:''}${f('trabajos','Trabajos realizados',p.trabajos,1)}${p.check?`<div class="f w"><label>${esc(p.ckt||'Checklist de mantenimiento')}</label><div class="${ch.has('check')?'hl':''}"><ul class="ck">${p.check.map(c=>`<li class="${c.ok?'ok':''}"><span>${c.ok?'✓':'○'}</span>${esc(c.t)}: <em>${esc(c.v)}</em></li>`).join('')}</ul></div></div>`:''}</div>
   <h4>Materiales</h4>
-  <div class="mt ${ch.has('mat')?'hl':''}">${L.length?`<table><thead><tr><th>Material</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th></tr></thead><tbody>${L.map(l=>`<tr><td>${esc(l.desc)}</td><td class="n">${esc(fN(l.cant)+' '+l.ud)}</td><td class="n">${l.pr==null?'a valorar':esc(eur(l.pr))}</td><td class="n">${l.imp==null?'—':esc(eur(l.imp))}</td></tr>`).join('')}</tbody></table>`:'<p class="emp">Sin materiales todavía</p>'}</div>
+  <div class="mt ${ch.has('mat')?'hl':''}">${L.length?`<table><thead><tr><th>Material</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th></tr></thead><tbody>${L.map(l=>`<tr><td>${esc(l.desc)}${l.og==='catalogo'?'':`<small class="tg ${l.og}">${l.og==='tecnico'?'Fuera de catálogo · precio del técnico, revisar':'Fuera de catálogo · precio pendiente'}</small>`}</td><td class="n">${esc(fN(l.cant)+' '+l.ud)}</td><td class="n">${l.pr==null?'pendiente':esc(eur(l.pr))}</td><td class="n">${l.imp==null?'—':esc(eur(l.imp))}</td></tr>`).join('')}</tbody></table>`:'<p class="emp">Sin materiales todavía</p>'}${L.some(l=>l.pr==null)?'<p class="emp">Hay material con precio pendiente: no está sumado en el total.</p>':''}</div>
   <div class="pg">
     <div class="f w"><label>Fotos adjuntas</label><div class="${ch.has('fotos')||ch.has('imgs')?'hl':''}">${fotos?`<div class="fot">${fotos}</div>`:'<span class="emp">Ninguna</span>'}</div></div>
     ${f('obs','Observaciones',p.obs,1)}${f('prox','Próxima acción',p.prox,1)}
@@ -488,7 +573,7 @@ function setSig(on){sigOn=on;cv.classList.toggle('on',on);$('#sgb').hidden=!on;r
 $('#sgx').addEventListener('click',()=>{strokes=[];drawAll()});
 $('#sgok').addEventListener('click',()=>{
   if(!strokes.some(s=>s.length>2)){$('#sgc').textContent='Falta la firma: dibújala en el recuadro';return}
-  P.firma=true;P.hf=now();P.firmante=P.firmante||P.cliente;setSig(false);renderParte(P,new Set(['firma']));office(P,true);
+  P.firma=true;P.hf=now();P.firmante=P.firmante||P.cliente;P.faltan=[];setSig(false);renderParte(P,new Set(['firma']));office(P,true);
   addMsg({f:'s',k:'sign',h:now(),x:`${P.firmante} ha firmado el parte`});
   addMsg({f:'a',h:now(),x:'Parte firmado y enviado al cliente por email. Ya está en la oficina para facturar.'});
 });
@@ -535,7 +620,7 @@ function renderOffice(nw){
   $('#k2').textContent=fH(rows.reduce((s,r)=>s+r.horas,0))||'0 h';
   $('#k3').textContent=eur(rows.reduce((s,r)=>s+r.imp,0));
   $('#k4').textContent=fH(rows.length*Math.max(0,c.ma-c.mg)/60)||'0 min';
-  $('#otb').innerHTML=rows.map(r=>`<tr class="${r.num===nw?'new':''}"><td>${esc(r.num)}</td><td>${esc(r.h)}</td><td>${esc(r.tec)}</td><td>${esc(r.cliente)}</td><td>${esc(r.serv)}</td><td class="n">${esc(fH(r.horas)||'—')}</td><td class="n">${esc(eur(r.imp))}</td><td><span class="pill ${r.est==='Firmado'?'ok':'pe'}">${esc(r.est)}</span></td></tr>`).join('');
+  $('#otb').innerHTML=rows.map(r=>`<tr class="${r.num===nw?'new':''}"><td data-l="Parte">${esc(r.num)}</td><td data-l="Hora">${esc(r.h)}</td><td data-l="Técnico">${esc(r.tec)}</td><td data-l="Cliente">${esc(r.cliente)}</td><td data-l="Servicio">${esc(r.serv)}</td><td class="n" data-l="Horas">${esc(fH(r.horas)||'—')}</td><td class="n" data-l="Importe">${esc(eur(r.imp))}</td><td data-l="Estado"><span class="pill ${r.est==='Firmado'?'ok':'pe'}">${esc(r.est)}</span></td></tr>`).join('');
   renderJefe();
 }
 function renderJefe(){
@@ -550,7 +635,7 @@ function renderJefe(){
 }
 
 /* ---------- Calculadora ---------- */
-const CK=['tec','ppd','ma','mg','ch','dias'];
+const CK=['tec','ppd','ma','mg','ch','dias','mat'];
 const saved=store.get('partes_calc',null);
 if(saved)CK.forEach(k=>{if(saved[k]!=null)$('#c_'+k).value=saved[k]});
 function calc(){const o={};CK.forEach(k=>{o[k]=Math.max(0,parseFloat($('#c_'+k).value)||0)});return o}
@@ -560,6 +645,7 @@ function renderCalc(){
   $('#r_e').textContent=eur(Math.round(e));$('#r_a').textContent=eur(Math.round(e*12));
   $('#r_j').textContent=(h/8).toLocaleString('es-ES',{maximumFractionDigits:1});
   $('#r_p').textContent=Math.round(pm).toLocaleString('es-ES');
+  $('#r_rec').hidden=!(c.mat>0);$('#r_m').textContent=eur(Math.round(c.mat));$('#r_ma').textContent=eur(Math.round(c.mat*12));
   store.set('partes_calc',c);renderOffice(null);
 }
 CK.forEach(k=>$('#c_'+k).addEventListener('input',renderCalc));
@@ -570,7 +656,7 @@ function setMode(){
   const ai=mode==='ai';
   $('#inp').disabled=!ai;$('#snd').disabled=!ai;
   $('#inp').placeholder=ai?'Escribe como si fueras el técnico…':'Modo demostración: dale a Reproducir';
-  $('#mic').hidden=!(ai&&D);$('#att').hidden=!(ai&&canImg);
+  $('#mic').hidden=!(ai&&D);$('#att').hidden=!(ai&&(canImg||iaWeb));$('#ainote').hidden=!ai;
   $('#dctl').hidden=ai;$('#actl').hidden=!ai;
   $('.wa-h b').textContent=`Agente de partes · ${co()}`;
 }
@@ -595,20 +681,48 @@ async function play(sc,instant){
 }
 
 /* ---------- Modo IA en vivo ---------- */
-let S=null,D=null,canImg=false,listening=false,base='',busy=false,hist=[],pendImg=null,aiN=420;
+// Dentro de Claude: la IA de Claude (sample) y su dictado. En scilaai.com: nuestro
+// servidor (/api/partes, con las instrucciones y la clave allí) y la voz del navegador.
+let S=null,D=null,canImg=false,listening=false,base='',busy=false,hist=[],pendImg=null,aiN=420,iaWeb=false;
 const cl=window.claude;
 const use=n=>cl&&cl.use?Promise.resolve(cl.use(n)).catch(()=>null):Promise.resolve(null);
+const NO_IA='La IA en vivo no está disponible ahora mismo, prueba los casos de ejemplo.';
+const hayIA=()=>iaWeb||!!S;
 
 function startAI(){
-  ++run;mode='ai';setMode();chat.innerHTML='';typing(false);strokes=[];drawAll();busy=false;hist=[];pendImg=null;$('#att').classList.remove('on');
+  if(!hayIA())return;
+  ++run;mode='ai';setMode();$('#mail').hidden=true;chat.innerHTML='';typing(false);strokes=[];drawAll();busy=false;hist=[];pendImg=null;$('#att').classList.remove('on');
   sigOn=false;cv.classList.remove('on');$('#sgb').hidden=true;
   renderParte({num:'P-0'+(aiN++),tec:'Tú (demo)',personas:1,tarifa:RATE,imgs:[]});
-  const hi=`Hola, soy el agente de partes de ${co()}. Cuéntame el trabajo que acabas de terminar como se lo contarías a tu encargado: cliente, qué has hecho, horario y material.${D?' Puedes escribir o dictar con el micro.':''}${canImg?' También puedes mandarme fotos.':''} Si lo prefieres, escríbeme en tu idioma.`;
-  addMsg({f:'a',h:now(),x:hi});hist.push('Agente: '+hi);
+  const hi=`Hola, soy el agente de partes de ${co()}. Cuéntame el trabajo que acabas de terminar como se lo contarías a tu encargado: cliente, qué has hecho, horario y material.${D?' Puedes escribir o dictar con el micro.':''} Si lo prefieres, escríbeme en tu idioma.`;
+  addMsg({f:'a',h:now(),x:hi});hist.push({rol:'agente',texto:hi});
   $('#inp').focus();
 }
 const hm=v=>{const m=String(v||'').match(/^(\d{1,2})[:.h](\d{2})/);return m&&+m[1]<24&&+m[2]<60?m[1].padStart(2,'0')+':'+m[2]:''};
 const S2=(v,n=500)=>v==null?'':String(v).slice(0,n);
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
+// Parte de la página ↔ formato que entiende la IA
+const aIA=p=>({cliente:p.cliente||'',direccion:p.direccion||'',servicio:p.servicio||'',equipo:p.equipo||'',entrada:p.entrada||'',salida:p.salida||'',personas:p.personas||1,trabajos:p.trabajos||'',
+  materiales:(p.mat||[]).map(m=>({ref:m.ref||'',nombre:m.desc,cantidad:m.cant,unidad:m.ud,precio:m.ref?null:(m.precio??null),origen:m.ref?'catalogo':(m.precio!=null?'tecnico':'pendiente')})),
+  gas:p.gas?{tipo:p.gas.tipo||'',cargado_kg:p.gas.cargado,recuperado_kg:p.gas.recuperado}:null,fotos:(p.imgs||[]).length,observaciones:p.obs||'',proxima:p.prox||'',firmante:p.firmante||''});
+const deIA=q=>{q=q&&typeof q==='object'?q:{};const g=q.gas&&typeof q.gas==='object'?q.gas:null;return{cliente:S2(q.cliente,120),direccion:S2(q.direccion,160),servicio:S2(q.servicio,120),equipo:S2(q.equipo,160),entrada:hm(q.entrada),salida:hm(q.salida),personas:Math.min(30,Math.max(1,parseInt(q.personas)||1)),trabajos:S2(q.trabajos,700),obs:S2(q.observaciones,400),prox:S2(q.proxima,300),firmante:S2(q.firmante,80),
+  mat:Array.isArray(q.materiales)?q.materiales.slice(0,25).map(m=>{m=m||{};const ref=cat[String(m.ref)]?String(m.ref):'';const c=parseFloat(String(m.cantidad??m.cant).replace(',','.'));const pr=num(m.precio);return{ref,desc:ref?cat[ref].d:S2(m.nombre??m.desc,100),cant:isFinite(c)&&c>0?c:1,ud:ref?cat[ref].u:(S2(m.unidad??m.ud,8)||'ud'),precio:ref||pr==null||pr<=0?null:pr}}).filter(m=>m.desc):[],
+  gas:g&&(g.tipo||g.cargado_kg!=null||g.recuperado_kg!=null)?{tipo:S2(g.tipo,20)||'sin indicar',cargado:num(g.cargado_kg),recuperado:num(g.recuperado_kg),cert:S2(g.certificado,60)}:null}};
+
+async function pedirIA(img){
+  if(iaWeb){
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
+    try{
+      const r=await fetch('/api/partes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({empresa:co(),mensajes:hist.slice(-14),parte:aIA(P)}),signal:ctl.signal});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw{code:r.status===429?'rate_limited':'web',message:j&&j.mensaje};
+      return j;
+    }finally{clearTimeout(t)}
+  }
+  const opts={modelTier:'quick',cache:false};if(img)opts.images=[img];
+  const o=(await S.json(buildPrompt(!!img),opts))||{};
+  return{respuesta:o.reply,respuesta_es:o.reply_es,estado:o.listo===true?'enviar_a_firma':'preguntando',faltan:[],parte:o.parte};
+}
 function buildPrompt(hasImg){
   const pp={cliente:P.cliente||'',direccion:P.direccion||'',servicio:P.servicio||'',equipo:P.equipo||'',entrada:P.entrada||'',salida:P.salida||'',personas:P.personas||1,trabajos:P.trabajos||'',materiales:(P.mat||[]).map(m=>({ref:m.ref,desc:m.desc,cant:m.cant,ud:m.ud})),fotos:(P.imgs||[]).length,observaciones:P.obs||'',proxima:P.prox||'',firmante:P.firmante||''};
   return `Eres el agente de partes de trabajo de la empresa de servicios "${co()}". Los técnicos te escriben por WhatsApp al terminar un trabajo (texto, audio transcrito o fotos) y tú rellenas el parte de trabajo por ellos. Hoy es ${HOY}.
@@ -620,7 +734,7 @@ Parte actual (JSON):
 ${JSON.stringify(pp)}
 
 Conversación hasta ahora (la última línea es el mensaje nuevo):
-${hist.slice(-14).join('\n')}
+${hist.slice(-14).map(m=>(m.rol==='tecnico'?'Técnico: ':'Agente: ')+m.texto).join('\n')}
 
 ${hasImg?'El técnico acaba de mandar la foto adjunta. Úsala solo si aporta datos al parte (equipo, avería, material, albarán de proveedor) y di en tu respuesta qué has sacado de ella.\n\n':''}Reglas:
 - Actualiza el parte con lo que diga el técnico. Conserva lo que ya había salvo que lo corrija.
@@ -638,39 +752,44 @@ Responde solo con este JSON:
 }
 async function send(e){
   if(e)e.preventDefault();
-  if(mode!=='ai'||busy||!S)return;
+  if(mode!=='ai'||busy||!hayIA())return;
   const txt=$('#inp').value.trim(),img=pendImg;
   if(!txt&&!img)return;
   if(listening&&D)D.stop().catch(()=>{});
-  $('#inp').value='';base='';pendImg=null;$('#att').classList.remove('on');
+  $('#inp').value='';ajustar();base='';pendImg=null;$('#att').classList.remove('on');
   if(img){const u=URL.createObjectURL(img);addMsg({f:'t',k:'photo',h:now(),img:u});P.imgs=[...(P.imgs||[]),u];renderParte(P,new Set(['imgs']))}
   if(txt)addMsg({f:'t',k:'text',h:now(),x:txt});
-  hist.push('Técnico: '+(txt||'')+(img?' [manda una foto]':''));
+  hist.push({rol:'tecnico',texto:(txt||'')+(img?(txt?'\n':'')+'[Ha adjuntado una foto]':'')});
   busy=true;typing(true);const my=run;
-  const opts={modelTier:'quick',cache:false};if(img)opts.images=[img];
   try{
-    const out=await S.json(buildPrompt(!!img),opts);
+    const o=(await pedirIA(img))||{};
     if(my!==run)return;
-    const o=out&&typeof out==='object'?out:{},q=o.parte&&typeof o.parte==='object'?o.parte:{};
-    const np={cliente:S2(q.cliente,120),direccion:S2(q.direccion,160),servicio:S2(q.servicio,120),equipo:S2(q.equipo,160),entrada:hm(q.entrada),salida:hm(q.salida),personas:Math.min(30,Math.max(1,parseInt(q.personas)||1)),trabajos:S2(q.trabajos,700),obs:S2(q.observaciones,400),prox:S2(q.proxima,300),firmante:S2(q.firmante,80),
-      mat:Array.isArray(q.materiales)?q.materiales.slice(0,20).map(m=>{m=m||{};const ref=cat[String(m.ref)]?String(m.ref):'';const c=parseFloat(String(m.cant).replace(',','.'));return{ref,desc:ref?cat[ref].d:S2(m.desc,100),cant:isFinite(c)&&c>0?c:1,ud:ref?cat[ref].u:(S2(m.ud,8)||'ud')}}).filter(m=>m.desc):[]};
-    const ch=[];for(const k in np){const was=P[k]??(k==='mat'?[]:k==='personas'?1:'');if(JSON.stringify(np[k])!==JSON.stringify(was))ch.push(k)}
-    Object.assign(P,np);if(P.cliente&&!P.hora)P.hora=now();
     typing(false);
-    const reply=S2(o.reply,600)||'Apuntado.';
-    addMsg({f:'a',h:now(),x:reply,es:S2(o.reply_es,600)});hist.push('Agente: '+reply);
-    renderParte(P,chg(ch));office(P,true);
-    if(o.listo===true&&!P.firma&&!sigOn){setSig(true);addMsg({f:'s',h:now(),x:'Enlace de firma enviado al cliente: firma en el parte de la derecha'})}
+    const reply=S2(o.respuesta,900)||'Apuntado.';
+    addMsg({f:'a',h:now(),x:reply,es:S2(o.respuesta_es,900)});hist.push({rol:'agente',texto:reply});
+    if(o.estado!=='fuera_de_tema'){
+      const np=deIA(o.parte);
+      const ch=[];for(const k in np){const was=P[k]??(k==='mat'?[]:k==='personas'?1:k==='gas'?null:'');if(JSON.stringify(np[k])!==JSON.stringify(was))ch.push(k)}
+      Object.assign(P,np);P.faltan=Array.isArray(o.faltan)?o.faltan.slice(0,8).map(x=>S2(x,60)).filter(Boolean):[];
+      if(P.cliente&&!P.hora)P.hora=now();
+      renderParte(P,chg(ch));office(P,true);
+    }
+    if(o.estado==='enviar_a_firma'&&!P.firma&&!sigOn){setSig(true);addMsg({f:'s',h:now(),x:`Enlace de firma enviado a ${P.firmante||P.cliente||'el cliente'}: firma en el recuadro del parte`})}
   }catch(err){
     if(my!==run)return;
     typing(false);
+    if(hist.length&&hist[hist.length-1].rol==='tecnico')hist.pop();
     const c=err&&err.code;
-    if(c==='not_granted'||c==='sampling_disabled'||c==='capability_disabled'||c==='capability_removed'||c==='not_declared'){S=null;$('#chAI').hidden=true;addMsg({f:'a',h:now(),x:'La IA en vivo no está disponible aquí. Prueba los casos de ejemplo.'})}
-    else if(c==='rate_limited')addMsg({f:'a',h:now(),x:'Voy un poco saturado. Espera un momento y vuelve a enviarlo.'});
+    if(c==='not_granted'||c==='sampling_disabled'||c==='capability_disabled'||c==='capability_removed'||c==='not_declared'){S=null;$('#chAI').hidden=true;addMsg({f:'a',h:now(),x:NO_IA})}
+    else if(c==='rate_limited')addMsg({f:'a',h:now(),x:(err&&err.message)||'Voy un poco saturado. Espera un momento y vuelve a enviarlo.'});
     else if(c==='images_unavailable'||c==='image_rejected')addMsg({f:'a',h:now(),x:'No he podido leer esa foto. Cuéntamelo por texto o prueba con otra.'});
-    else addMsg({f:'a',h:now(),x:'No me ha llegado bien. ¿Me lo vuelves a mandar?'});
-  }finally{if(my===run){busy=false}}
+    else addMsg({f:'a',h:now(),x:NO_IA});
+  }finally{if(my===run)busy=false}
 }
+const inpEl=$('#inp');
+function ajustar(){inpEl.style.height='auto';inpEl.style.height=Math.min(inpEl.scrollHeight,120)+'px'}
+inpEl.addEventListener('input',ajustar);
+inpEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
 $('#comp').addEventListener('submit',send);
 $('#att').addEventListener('click',()=>$('#file').click());
 $('#file').addEventListener('change',e=>{const fl=e.target.files&&e.target.files[0];e.target.value='';if(!fl)return;pendImg=fl;$('#att').classList.add('on');$('#inp').placeholder='Foto lista. Añade un mensaje o pulsa enviar';$('#inp').focus()});
@@ -678,8 +797,27 @@ $('#mic').addEventListener('click',()=>{
   if(!D)return;
   if(listening){D.stop().catch(()=>{});return}
   base=$('#inp').value?$('#inp').value.trim()+' ':'';
-  D.start().catch(err=>{if(err&&err.code==='not_granted')$('#mic').hidden=true;D=err&&err.code==='not_granted'?null:D});
+  D.start().catch(err=>{if(err&&err.code==='not_granted'){$('#mic').hidden=true;D=null}});
 });
+// Voz del navegador (Web Speech) con la misma forma que el dictado de Claude
+function vozNavegador(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;
+  let rec=null,fP=()=>{},fF=()=>{},fS=()=>{};
+  return{onPartial(f){fP=f},onFinal(f){fF=f},onState(f){fS=f},
+    start(){return new Promise((ok,mal)=>{try{rec=new R();rec.lang='es-ES';rec.interimResults=true;rec.continuous=true;
+      rec.onstart=()=>{fS({state:'listening'});ok()};
+      rec.onresult=ev=>{let par='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fF({text:r[0].transcript.trim()});else par+=r[0].transcript}fP({text:par})};
+      rec.onerror=ev=>{fS({state:'idle',reason:ev.error});if(ev.error==='not-allowed'||ev.error==='service-not-allowed')mal({code:'not_granted'})};
+      rec.onend=()=>fS({state:'idle',reason:'stopped'});
+      rec.start()}catch(err){mal(err)}})},
+    stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}};
+}
+function conectarVoz(d){if(!d)return;D=d;
+  d.onPartial(({text})=>{$('#inp').value=base+text;ajustar()});
+  d.onFinal(({text})=>{base+=text+' ';$('#inp').value=base;ajustar()});
+  d.onState(({state})=>{listening=state==='listening';$('#mic').classList.toggle('rec',listening);$('#mic').setAttribute('aria-label',listening?'Parar dictado':'Dictar mensaje')});
+  if(mode==='ai')setMode()}
+function mostrarIA(){$('#chAI').hidden=false;$('#hnote').textContent='Casos, clientes y precios de ejemplo. Con «Pruébalo tú» la IA rellena el parte en vivo con lo que escribas o dictes.'}
 
 /* ---------- PDF y email ---------- */
 let jsP=null;
@@ -703,17 +841,20 @@ async function makePdf(p){
   const F=[['Cliente',p.cliente],['Dirección',p.direccion],['Servicio',p.servicio],['Horario',p.entrada&&p.salida?`${p.entrada} - ${p.salida}${p.personas>1?` (${p.personas} personas)`:''}`:''],['Horas totales',fH(h)],['Fotos adjuntas',String(nf)]];
   for(let i=0;i<F.length;i+=2){need(14);let n=1;for(let j=0;j<2&&i+j<F.length;j++){const x=M+j*(CW/2);lab(F[i+j][0],x,y);n=Math.max(n,val(F[i+j][1],x,y+5,CW/2-6))}y+=7+n*5}
   const block=(l,v)=>{if(!v)return;const ls=d.splitTextToSize(clean(v),CW);need(9+ls.length*5);lab(l,M,y);d.setFont('helvetica','normal');d.setFontSize(10.5);ink();d.text(ls,M,y+5);y+=9+ls.length*5};
-  block('Equipo',p.equipo);block('Trabajos realizados',p.trabajos);
-  if(p.check){need(8+p.check.length*5);lab('Checklist de mantenimiento',M,y);y+=5;d.setFontSize(10.5);p.check.forEach(c=>{d.setFont('helvetica','bold');if(c.ok)d.setTextColor(4,120,87);else d.setTextColor(180,83,9);T(c.ok?'OK':'--',M,y);d.setFont('helvetica','normal');ink();T(`${c.t}: ${c.v}`,M+10,y);y+=5});y+=4}
+  block('Equipo',p.equipo);
+  if(p.gas){const g=v=>v==null?'sin indicar':`${fN(v)} kg`;block('Gas refrigerante · registro del equipo',`Gas: ${p.gas.tipo||'sin indicar'} · Cargado: ${g(p.gas.cargado)} · Recuperado: ${g(p.gas.recuperado)} · Certificado del técnico: ${p.gas.cert||'sin indicar'}`)}
+  block('Trabajos realizados',p.trabajos);
+  if(p.check){need(8+p.check.length*5);lab(p.ckt||'Checklist de mantenimiento',M,y);y+=5;d.setFontSize(10.5);p.check.forEach(c=>{d.setFont('helvetica','bold');if(c.ok)d.setTextColor(4,120,87);else d.setTextColor(180,83,9);T(c.ok?'OK':'--',M,y);d.setFont('helvetica','normal');ink();T(`${c.t}: ${c.v}`,M+10,y);y+=5});y+=4}
   const L=lines(p),Tt=totals(p);
   need(16);lab('Materiales',M,y);y+=5;
   if(L.length){d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(107,103,128);T('Material',M,y);T('Cant.',M+112,y,{align:'right'});T('Precio',M+145,y,{align:'right'});T('Importe',W-M,y,{align:'right'});y+=2;d.setDrawColor(220);d.setLineWidth(.2);d.line(M,y,W-M,y);y+=5;d.setFontSize(10);ink();
-    L.forEach(l=>{need(7);T(l.desc,M,y);T(`${fN(l.cant)} ${l.ud}`,M+112,y,{align:'right'});T(l.pr==null?'a valorar':eur(l.pr),M+145,y,{align:'right'});T(l.imp==null?'-':eur(l.imp),W-M,y,{align:'right'});y+=6})}
+    L.forEach(l=>{need(7);T(l.desc+(l.og==='tecnico'?' (precio del técnico, revisar)':l.og==='pendiente'?' (precio pendiente)':''),M,y);T(`${fN(l.cant)} ${l.ud}`,M+112,y,{align:'right'});T(l.pr==null?'pendiente':eur(l.pr),M+145,y,{align:'right'});T(l.imp==null?'-':eur(l.imp),W-M,y,{align:'right'});y+=6})}
   else{d.setFontSize(10);ink();T('Sin materiales',M,y);y+=6}
   y+=3;block('Observaciones',p.obs);block('Próxima acción',p.prox);
   need(28);d.setDrawColor(22,19,31);d.setLineWidth(.5);d.line(M,y,W-M,y);y+=6;d.setFont('helvetica','normal');d.setFontSize(10);gray();
   T(`Mano de obra (${fH(h)||'0 h'} x ${p.tarifa||RATE} €/h): ${eur(Tt.mo)}`,W-M,y,{align:'right'});y+=5;T(`Materiales: ${eur(Tt.ma)}`,W-M,y,{align:'right'});y+=7;
-  d.setFont('helvetica','bold');d.setFontSize(14);ink();T(`Total sin IVA: ${eur(Tt.t)}`,W-M,y,{align:'right'});y+=10;
+  d.setFont('helvetica','bold');d.setFontSize(14);ink();T(`Importe orientativo, sin IVA: ${eur(Tt.t)}`,W-M,y,{align:'right'});y+=5;
+  d.setFont('helvetica','normal');d.setFontSize(9);gray();T('El IVA se aplica en la factura, según el tipo que corresponda.',W-M,y,{align:'right'});y+=8;
   const r=cv.getBoundingClientRect(),bw=80,bh=Math.min(40,Math.max(18,bw*(r.height/(r.width||1))));
   need(bh+16);lab('Firma del cliente',M,y);y+=3;d.setDrawColor(189,184,212);d.setLineWidth(.3);d.rect(M,y,bw,bh);
   d.setDrawColor(29,26,85);d.setLineWidth(.6);strokes.forEach(s=>{for(let i=1;i<s.length;i++)d.line(M+s[i-1].x*bw,y+s[i-1].y*bh,M+s[i].x*bw,y+s[i].y*bh)});
@@ -733,7 +874,7 @@ function openMail(){
   $('#mfrom').textContent=`Agente de partes · ${co()}`;
   $('#mto').textContent=`${who} (email de su ficha de cliente)`;
   $('#msub').textContent=`Parte de trabajo ${p.num} · ${co()}`;
-  $('#mbody').textContent=`Hola, ${nom}:\n\nTe enviamos el parte del trabajo realizado hoy, ${HOY}, por ${p.tec}${p.servicio?` (${p.servicio.toLowerCase()})`:''}.\n\n${p.trabajos||''}\n\nHorario: ${p.entrada||'-'} - ${p.salida||'-'} · ${fH(hrs(p))||'-'}\nImporte: ${eur(totals(p).t)} (sin IVA)\n\nTienes el parte completo, con las fotos y tu firma, en el PDF adjunto.\n\nUn saludo,\n${co()}`;
+  $('#mbody').textContent=`Hola, ${nom}:\n\nTe enviamos el parte del trabajo realizado hoy, ${HOY}, por ${p.tec}${p.servicio?` (${p.servicio.toLowerCase()})`:''}.\n\n${p.trabajos||''}\n\nHorario: ${p.entrada||'-'} - ${p.salida||'-'} · ${fH(hrs(p))||'-'}\nImporte orientativo: ${eur(totals(p).t)}, sin IVA. El IVA se aplica en la factura.\n\nTienes el parte completo, con las fotos y tu firma, en el PDF adjunto.\n\nUn saludo,\n${co()}`;
   $('#matt').textContent=`Adjunto: Parte ${p.num}.pdf`;
   $('#mpdf').hidden=!dl;
   $('#mail').hidden=false;$('#mx').focus();
@@ -744,25 +885,27 @@ $('#mail').addEventListener('click',e=>{if(e.target.id==='mail')$('#mail').hidde
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mail').hidden=true});
 
 /* ---------- Arranque ---------- */
-$('#chips').innerHTML=SC.map(s=>`<button class="chip" data-id="${s.id}" aria-pressed="false">${esc(s.label)}</button>`).join('')+`<button class="chip ai" data-id="ai" id="chAI" aria-pressed="false" hidden>Pruébalo tú: escribe o dicta</button>`;
+$('#chips').innerHTML=SC.map(s=>`<button class="chip" data-id="${s.id}" aria-pressed="false">${esc(s.label)}</button>`).join('')+`<button class="chip ai" data-id="ai" id="chAI" aria-pressed="false" hidden><span class="vivo">IA en vivo</span>Pruébalo tú: escribe o dicta</button>`;
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.id==='ai'){startAI();return}const sc=SC.find(s=>s.id===b.dataset.id);if(sc)play(sc,false)});
 $('#play').addEventListener('click',()=>play(cur,false));
 $('#fast').addEventListener('click',()=>play(cur,true));
 $('#newp').addEventListener('click',startAI);
 const coIn=$('#co');coIn.value=store.get('partes_co',coIn.value);
+// Enlaces para comerciales: ?empresa=Nombre&caso=caldera|aire|electricidad|limpieza|jardineria
+const QS=new URLSearchParams(location.search);
+if(WEB){const e=QS.get('empresa');if(e)coIn.value=e.slice(0,40)}
+const CASOS={caldera:'cal',fontaneria:'cal',aire:'aire',climatizacion:'aire',electricidad:'elec',limpieza:'limp',jardineria:'jard'};
+const pedido=(QS.get('caso')||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+const INICIO=SC.find(x=>x.id===CASOS[pedido])||SC[0];
 const syncCo=()=>{$('#pco').textContent=co();$('.wa-h b').textContent=`Agente de partes · ${co()}`;renderJefe()};
-if(WEB){const e=new URLSearchParams(location.search).get('empresa');if(e)coIn.value=e.slice(0,40)}
 coIn.addEventListener('input',()=>{store.set('partes_co',coIn.value);syncCo();if(WEB){try{const u=new URL(location.href);const v=coIn.value.trim();v?u.searchParams.set('empresa',v):u.searchParams.delete('empresa');history.replaceState(null,'',u)}catch(e){}}});
-$('#rst').addEventListener('click',()=>{rows=BASE.map(r=>({prox:'',...r}));play(SC[0],true);scrollTo(0,0)});
-syncCo();renderCalc();play(SC[0],true);
+$('#rst').addEventListener('click',()=>{rows=BASE.map(r=>({prox:'',...r}));play(INICIO,true);scrollTo(0,0)});
+syncCo();renderCalc();play(INICIO,true);
 
-use('sample').then(s=>{if(!s)return;S=s;$('#chAI').hidden=false;$('#hnote').textContent='Casos, clientes y precios de ejemplo. Con «Pruébalo tú» la IA rellena el parte en vivo con lo que escribas.';
+if(WEB){fetch('/api/partes',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.disponible){iaWeb=true;mostrarIA()}}).catch(()=>{});conectarVoz(vozNavegador())}
+use('sample').then(s=>{if(!s)return;S=s;mostrarIA();
   Promise.resolve(s.limits&&s.limits()).then(l=>{canImg=!!(l&&l.images);if(mode==='ai')setMode()}).catch(()=>{})});
-use('dictation').then(d=>{if(!d)return;D=d;
-  d.onPartial(({text})=>{$('#inp').value=base+text});
-  d.onFinal(({text})=>{base+=text+' ';$('#inp').value=base});
-  d.onState(({state})=>{listening=state==='listening';$('#mic').classList.toggle('rec',listening);$('#mic').setAttribute('aria-label',listening?'Parar dictado':'Dictar mensaje')});
-  if(mode==='ai')setMode()});
+use('dictation').then(d=>{if(d)conectarVoz(d)});
 const fbDl=cl?null:{save:({filename,data})=>{const bl=data instanceof Blob?data:new Blob([data],{type:'text/csv'});const u=URL.createObjectURL(bl);const l=document.createElement('a');l.href=u;l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return Promise.resolve({status:'saved'})}};
 const DLP=use('downloads').then(d=>{d=d||fbDl;if(d){dl=d;$('#csv').hidden=false;renderParte(P);setTimeout(()=>loadPdf().catch(()=>{}),1500)}return d});
 $('#csv').addEventListener('click',async()=>{
@@ -773,6 +916,28 @@ $('#csv').addEventListener('click',async()=>{
   try{await dl.save({filename:`partes-${HOY.replace(/\//g,'-')}.csv`,data:csv})}catch(e){}
 });
 }
+</script>
+<style>
+@media(max-width:639px){body{padding-bottom:9.5rem}}
+.sd-flotantes{transition:opacity .2s}
+html.sd-tapa .sd-flotantes{opacity:0;visibility:hidden}
+</style>
+<script>
+// En la web, los botones flotantes se apartan cuando taparían el móvil, la firma o el email
+(()=>{const h=document.documentElement;let raf=0,foco=false;
+const choca=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+const TOCABLE='a,button,input,textarea,select,summary,canvas,.chip,.res,.tot,.kpi,.precio';
+const mira=()=>{raf=0;const f=document.querySelector('.sd-flotantes');if(!f)return;const r=f.getBoundingClientRect();
+ const mail=document.querySelector('#mail');let tapa=foco||!!(mail&&!mail.hidden);
+ if(!tapa)for(const q of ['.phone','#parte .sig','#parte .pact']){const e=document.querySelector(q);if(e&&choca(r,e.getBoundingClientRect())){tapa=true;break}}
+ // y si debajo hay algo que se pueda tocar (botones, enlaces, campos, el resultado de la calculadora…)
+ if(!tapa&&r.width)for(const fx of [.12,.5,.88]){for(const fy of [.12,.5,.88]){for(const e of document.elementsFromPoint(r.left+r.width*fx,r.top+r.height*fy)){if(f.contains(e))continue;if(e.closest(TOCABLE))tapa=true;break}if(tapa)break}if(tapa)break}
+ h.classList.toggle('sd-tapa',tapa)};
+const pide=()=>{if(!raf)raf=requestAnimationFrame(mira)};
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);
+try{new MutationObserver(pide).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+const t=document.querySelector('#inp');if(t){t.addEventListener('focus',()=>{foco=true;pide()});t.addEventListener('blur',()=>{foco=false;pide()})}
+setTimeout(pide,600)})();
 </script>
 </body>
 </html>

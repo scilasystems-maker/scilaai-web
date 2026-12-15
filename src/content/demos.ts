@@ -23,6 +23,8 @@ export type Demo = {
   tituloFunciones?: string;
   comparativa?: { titulo: string; entrada: string; columnas: string[]; filas: { fila: string; valores: string[] }[] };
   precio?: string;
+  // Las que lleven un marcador [ … ] se ven, pero no van a los datos estructurados
+  preguntas?: { p: string; r: string }[];
 };
 
 export const DEMOS: Demo[] = [
@@ -149,6 +151,7 @@ export const DEMOS: Demo[] = [
     resumen: "Audios y fotos de WhatsApp convertidos en partes firmados y listos para facturar.",
     captura: "/capturas/partes-de-trabajo.webp",
     funciones: [
+      { titulo: "Pruébalo tú, con IA de verdad", texto: "Escribe o dicta un trabajo como si fueras el técnico y mira cómo se rellena el parte en directo. Si falta algo, el agente te lo pregunta." },
       { titulo: "Audio, texto o fotos", texto: "El técnico cuenta el trabajo por WhatsApp, sin apps ni formularios. El agente transcribe el audio y saca el cliente, el horario, los trabajos y el material." },
       { titulo: "Pregunta lo que falta", texto: "Si falta un dato o un punto del checklist de la revisión, lo pregunta en el momento. Y de la foto de la placa saca la marca, el modelo y el número de serie del equipo." },
       { titulo: "En el idioma del técnico", texto: "Si tu técnico habla árabe, rumano u otro idioma, el agente le contesta en el suyo y el parte sale en español." },
@@ -156,8 +159,34 @@ export const DEMOS: Demo[] = [
       { titulo: "La oficina lo recibe listo", texto: "Horas, material e importe de cada parte, listos para pasar a tu programa de facturación o a tu Excel." },
       { titulo: "Resumen diario para el jefe", texto: "Cada tarde, por WhatsApp: partes del día, horas, importe, lo que falta por firmar y lo que ha quedado pendiente." },
     ],
-    simulado: "Empresa, técnicos, clientes y precios ficticios. Los audios, el WhatsApp, la firma y el email están simulados: nada de lo que pulses se envía a nadie.",
+    simulado: "Empresa, técnicos, clientes y precios ficticios. Los audios, el WhatsApp, la firma y el email están simulados: nada se envía a nadie. En «Pruébalo tú», lo que escribes lo procesa nuestra IA para rellenar el parte: no pongas datos reales.",
     whatsapp: "Hola, he visto la demo de partes de trabajo y quiero verla con mis técnicos y mis partes.",
+    tituloFunciones: "Lo que vas a poder tocar",
+    comparativa: {
+      titulo: "Frente a lo que hay",
+      entrada: "Las apps de partes también tienen firma y funcionan sin conexión. La diferencia: el técnico no rellena nada y no cambias de programa, porque lo complementamos.",
+      columnas: ["Papel o Excel", "App de partes tradicional", "Agente de partes Scila"],
+      filas: [
+        { fila: "Qué tiene que instalar el técnico", valores: ["Nada: libreta, papel o el Excel de la oficina", "La app de partes en su móvil, con su usuario", "Nada: usa el WhatsApp que ya tiene"] },
+        { fila: "Cómo rellena el parte", valores: ["A mano, y la oficina lo pasa luego al ordenador", "Un formulario en la app, campo a campo", "Manda un audio, un texto o fotos; el agente rellena el parte y pregunta lo que falta"] },
+        { fila: "Idiomas", valores: ["El de la plantilla", "Los que traiga la app", "Habla en su idioma y el parte sale en español"] },
+        { fila: "Firma del cliente", valores: ["En el papel", "Sí, en el móvil del técnico", "Sí, desde un enlace en el móvil del cliente, con copia por email"] },
+        { fila: "Sin cobertura", valores: ["Sí: es papel", "Sí: muchas guardan el parte y lo envían después", "Sí: WhatsApp guarda el mensaje y lo envía al recuperar la señal; el parte se crea entonces"] },
+        { fila: "Conexión con la facturación", valores: ["Alguien pasa los datos a mano", "Con su propio programa o con integraciones, según la app", "Excel o CSV, o lo conectamos con tu programa: no cambias de programa"] },
+        { fila: "Tiempo de implantación", valores: ["Ninguno: ya lo usas", "Dar de alta a cada técnico, instalar la app y enseñarle a usarla", "[PLAZO DE IMPLANTACIÓN: CONFIRMAR]. Los técnicos no tienen que aprender nada nuevo"] },
+      ],
+    },
+    preguntas: [
+      { p: "¿Y si no hay cobertura?", r: "WhatsApp guarda el mensaje y lo envía al recuperar la señal. El parte se crea en ese momento." },
+      { p: "¿Tengo que cambiar mi programa de facturación?", r: "No. Lo exportamos a Excel o CSV, o lo conectamos con tu programa, que es el que emite las facturas (y debe estar adaptado a Verifactu)." },
+      { p: "¿Los técnicos tienen que instalar algo?", r: "No. Usan el WhatsApp que ya tienen." },
+      { p: "¿Y si la IA se equivoca?", r: "La oficina revisa el parte y lo puede corregir antes de mandarlo a firmar y de facturarlo." },
+      { p: "¿Cómo firma el cliente?", r: "Desde un enlace en su móvil. La firma queda registrada con la fecha y la hora, y el cliente recibe una copia del parte por email." },
+      // La rellena Juanfra: el marcador se queda tal cual hasta entonces
+      { p: "¿Dónde se guardan los datos?", r: "[RESPUESTA REAL: dónde se alojan, si es en la UE, cumplimiento RGPD]" },
+    ],
+    // Las cifras las pone Juanfra: los marcadores se quedan tal cual hasta entonces
+    precio: "Implantación desde [PRECIO IMPLANTACIÓN] € y cuota desde [PRECIO MENSUAL] €/mes [por empresa / por técnico: CONFIRMAR], sin IVA [y sin permanencia: CONFIRMAR].",
   },
   {
     slug: "edificio-de-agentes",

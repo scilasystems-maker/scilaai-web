@@ -46,6 +46,7 @@ Los QR y enlaces antiguos a `/<demo>#ancla` (por ejemplo `/ia-para-restaurantes#
 - Piezas comunes: `src/components/secciones/Bloques.tsx` (Seccion, Encabezado, CabeceraPagina, Pasos, Rejilla, Preguntas, BandaFinal, JsonLd), `src/components/planes/` (selector de plan, explorador, tabla comparativa, calculadoras, glosario en ventanita), `src/components/escenas/` (móvil de WhatsApp, llamada con ficha, hoja).
 - Cabecera y pie: `src/components/layout/`. El menú y el pie salen de `src/content/navegacion.ts`.
 - Chat y WhatsApp flotantes: `src/components/chat/Flotantes.tsx` y `src/app/api/chat/route.ts`. Todo en `docs/chat-ia.md`.
+- «Pruébalo tú» de la demo de partes: `src/app/api/partes/route.ts` y `src/lib/partes/`. Todo en `docs/partes-ia.md`.
 
 ### Añadir una página
 
@@ -66,7 +67,7 @@ Los artículos los escribe Claude y Cristóbal los revisa y da el ok antes de pu
 
 Su carpeta en `public/<slug>/` (con `index.html`, rutas absolutas `/<slug>/…` y `og.jpg`), su entrada en `src/content/demos.ts`, el slug en `DEMOS_APP` (`next.config.ts`), su captura en `public/capturas/` y `src/app/<slug>/page.tsx` (copiar el de otra demo).
 
-La de control de palés (`public/control-de-palets/index.html`) se genera a partir de la demo del artefacto de Claude: en la web lleva `data-web="1"` (no guarda nada en el navegador, el nombre va en `?empresa=`, sin lectura real de fotos ni voz, el CSV se descarga y el Excel `.xlsx` se lee sin librerías). La de partes de trabajo (`public/partes-de-trabajo/index.html`) igual, con `webify_partes.py`: casos grabados (también un técnico en árabe), checklist, placa del equipo, resumen para el jefe y PDF del parte con jsPDF 2.5.1 servido desde `public/partes-de-trabajo/`; la IA en vivo y el dictado solo funcionan dentro de Claude.
+La de control de palés (`public/control-de-palets/index.html`) se genera a partir de la demo del artefacto de Claude: en la web lleva `data-web="1"` (no guarda nada en el navegador, el nombre va en `?empresa=`, sin lectura real de fotos ni voz, el CSV se descarga y el Excel `.xlsx` se lee sin librerías). La de partes de trabajo (`public/partes-de-trabajo/index.html`) igual: casos grabados (también un técnico en árabe), checklist, placa del equipo, registro del gas refrigerante, resumen para el jefe y PDF del parte con jsPDF 2.5.1 servido desde `public/partes-de-trabajo/`. Su «Pruébalo tú» habla con `/api/partes` (instrucciones, catálogo y ficha de clientes en `src/lib/partes/`, ver `docs/partes-ia.md`) y dicta con la voz del navegador (solo esa página tiene permiso de micrófono en `next.config.ts`). Enlaces para comerciales: `/partes-de-trabajo/demo?empresa=Nombre&caso=aire`.
 
 Todas las demos llevan lo común de `public/comun/` (copiar de otra demo): en el `<head>`, el script del tema (misma clave `scila-tema` que la web), `scila-demo.css` y `scila-demo.js`; arriba, la barra `.sd-barra` (logo, «Demo guiada», «Reiniciar» y claro/oscuro); el script pone los botones flotantes (WhatsApp y «Pregúntale a Scila», con el mismo `/api/chat`). Los botones de la barra se enlazan a la demo con `data-act`/`data-a` (si la demo ya los tiene), `data-sd-click="#id"`, `data-sd-reiniciar` o `data-sd-tour` (pasos en `window.SCILA_TOUR`). El modo claro de cada demo está en su `<style id="tema-claro">`; el oscuro es su diseño original. En la vista solo del móvil (`body.solo`) no salen barra ni flotantes.
 
@@ -82,7 +83,7 @@ Todas las demos llevan lo común de `public/comun/` (copiar de otra demo): en el
 
 ## Despliegue
 
-Igual que antes: VPS de Hostinger con EasyPanel, `Dockerfile` multi-etapa con `output: "standalone"`. Guía en `docs/despliegue.md`. Variables nuevas: las del chat (`CHAT_AGENT_URL`, `CHAT_AGENT_TOKEN`, `ANTHROPIC_API_KEY`, `CHAT_MODELO`, `CHAT_TOPE_DIARIO`), todas opcionales.
+Igual que antes: VPS de Hostinger con EasyPanel, `Dockerfile` multi-etapa con `output: "standalone"`. Guía en `docs/despliegue.md`. Variables nuevas: las del chat (`CHAT_AGENT_URL`, `CHAT_AGENT_TOKEN`, `ANTHROPIC_API_KEY`, `CHAT_MODELO`, `CHAT_TOPE_DIARIO`) y las de «Pruébalo tú» de la demo de partes (`PARTES_MODELO`, `PARTES_TOPE_DIARIO`), todas opcionales.
 
 ## Forma de trabajar
 

@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RedireccionAncla } from "@/components/demos/RedireccionAncla";
-import { BandaFinal, Encabezado, JsonLd, Rejilla, Seccion } from "@/components/secciones/Bloques";
+import { BandaFinal, Encabezado, JsonLd, Preguntas, Rejilla, Seccion } from "@/components/secciones/Bloques";
 import { BotonPreguntar } from "@/components/secciones/BotonPreguntar";
 import { Icono } from "@/components/ui/Icono";
 import { DEMOS, demoPorSlug } from "@/content/demos";
-import { URL_SITIO, enlaceWhatsApp, migas } from "@/lib/sitio";
+import { URL_SITIO, enlaceWhatsApp, faqSchema, migas } from "@/lib/sitio";
 
 // Presentación de una demo: qué es, qué hace y el botón que abre la
 // aplicación (/<slug>/demo). La aplicación no se toca: es la misma de antes.
@@ -13,6 +13,7 @@ export function PresentacionDemo({ slug }: { slug: string }) {
   const d = demoPorSlug(slug);
   const app = `/${d.slug}/demo`;
   const otras = DEMOS.filter((x) => x.slug !== d.slug);
+  const preguntasListas = (d.preguntas ?? []).filter((q) => !q.r.includes("["));
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -25,6 +26,8 @@ export function PresentacionDemo({ slug }: { slug: string }) {
         isPartOf: { "@id": `${URL_SITIO}/#empresa` },
       },
       migas({ nombre: "Demos", ruta: "/demos" }, { nombre: d.nombre, ruta: `/${d.slug}` }),
+      // Solo las preguntas ya contestadas (sin marcadores [ … ])
+      ...(preguntasListas.length ? [faqSchema(`/${d.slug}#preguntas`, preguntasListas)] : []),
     ],
   };
 
@@ -108,6 +111,8 @@ export function PresentacionDemo({ slug }: { slug: string }) {
           </table>
         </Seccion>
       )}
+
+      {d.preguntas && <Preguntas preguntas={d.preguntas} />}
 
       {d.precio && (
         <Seccion>

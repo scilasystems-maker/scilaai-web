@@ -90,6 +90,12 @@ const nextConfig: NextConfig = {
         source: `/${demo}/demo`,
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       })),
+      // La demo de partes deja usar el micrófono a la propia página, para dictar
+      // en «Pruébalo tú» (el resto de la web sigue sin micrófono)
+      {
+        source: "/partes-de-trabajo/demo",
+        headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), browsing-topics=()" }],
+      },
       // Otro host (el dominio de pruebas, la IP del VPS…): fuera de buscadores
       {
         source: "/:path*",
