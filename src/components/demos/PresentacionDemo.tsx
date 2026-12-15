@@ -5,7 +5,7 @@ import { BandaFinal, Encabezado, JsonLd, Rejilla, Seccion } from "@/components/s
 import { BotonPreguntar } from "@/components/secciones/BotonPreguntar";
 import { Icono } from "@/components/ui/Icono";
 import { DEMOS, demoPorSlug } from "@/content/demos";
-import { URL_SITIO, migas } from "@/lib/sitio";
+import { URL_SITIO, enlaceWhatsApp, migas } from "@/lib/sitio";
 
 // Presentación de una demo: qué es, qué hace y el botón que abre la
 // aplicación (/<slug>/demo). La aplicación no se toca: es la misma de antes.
@@ -69,13 +69,60 @@ export function PresentacionDemo({ slug }: { slug: string }) {
       </section>
 
       <Seccion>
-        <Encabezado titulo="Lo que vas a poder tocar." entrada="Todo funciona en tu navegador con datos inventados. Ábrela en el ordenador para verla entera; en el móvil también se puede usar." />
+        <Encabezado titulo={d.tituloFunciones ?? "Lo que vas a poder tocar."} entrada="Todo funciona en tu navegador con datos inventados. Ábrela en el ordenador para verla entera; en el móvil también se puede usar." />
         <Rejilla elementos={d.funciones} />
         <a href={app} className="boton boton-principal mt-14">
           <Icono nombre="ojo" />
           Abrir la demo
         </a>
       </Seccion>
+
+      {d.comparativa && (
+        <Seccion tono="gris">
+          <Encabezado titulo={d.comparativa.titulo} entrada={d.comparativa.entrada} />
+          {/* En el móvil cada fila pasa a ser una tarjeta con el nombre de la columna encima */}
+          <table className="mt-10 block w-full text-left text-[0.95rem] md:table md:overflow-hidden md:rounded-[1.25rem] md:border md:border-line md:bg-raised">
+            <thead className="hidden md:table-header-group">
+              <tr>
+                <th className="p-4" scope="col"><span className="sr-only">Qué se compara</span></th>
+                {d.comparativa.columnas.map((c, i) => (
+                  <th key={c} scope="col" className={`p-4 font-semibold ${i === d.comparativa!.columnas.length - 1 ? "bg-brand-soft" : "text-muted"}`}>{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="grid gap-3 md:table-row-group">
+              {d.comparativa.filas.map((f) => (
+                <tr key={f.fila} className="block overflow-hidden rounded-[1rem] border border-line bg-raised md:table-row md:rounded-none md:border-0 md:border-t">
+                  <th scope="row" className="block bg-surface px-4 py-3 font-semibold md:table-cell md:bg-transparent md:p-4 md:align-top">{f.fila}</th>
+                  {f.valores.map((v, i) => {
+                    const nuestra = i === f.valores.length - 1;
+                    return (
+                      <td key={i} data-l={d.comparativa!.columnas[i]} className={`block px-4 py-2.5 before:block before:text-xs before:font-semibold before:content-[attr(data-l)] md:table-cell md:p-4 md:align-top md:before:hidden ${nuestra ? "bg-brand-soft before:text-brand-ink" : "text-muted before:text-muted"}`}>
+                        {v}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Seccion>
+      )}
+
+      {d.precio && (
+        <Seccion>
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[1.5rem] border border-line bg-raised p-6 md:p-8">
+            <div className="max-w-2xl">
+              <h2 className="h3">Cuánto cuesta</h2>
+              <p className="entrada mt-3">{d.precio}</p>
+            </div>
+            <a href={enlaceWhatsApp(`Hola, quiero saber el precio de «${d.nombre}» para mi empresa.`)} target="_blank" rel="noopener" className="boton boton-secundario">
+              <Icono nombre="whatsapp" />
+              Pedir precio para mi empresa
+            </a>
+          </div>
+        </Seccion>
+      )}
 
       <Seccion tono="gris">
         <h2 className="h3">Otras demos</h2>

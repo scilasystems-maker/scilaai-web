@@ -19,6 +19,10 @@ export type Demo = {
   // Enlaces antiguos con #: /<slug>#mesa → /<slug>/demo#mesa (QR impresos)
   anclas?: string[];
   whatsapp: string;
+  // Opcionales, solo para la demo que los tenga (las demás se ven igual que siempre)
+  tituloFunciones?: string;
+  comparativa?: { titulo: string; entrada: string; columnas: string[]; filas: { fila: string; valores: string[] }[] };
+  precio?: string;
 };
 
 export const DEMOS: Demo[] = [
@@ -102,19 +106,35 @@ export const DEMOS: Demo[] = [
     descripcionSeo:
       "La IA lee los albaranes que manda el camionero, lleva el saldo de europalés de cada cliente y reclama, llama y prepara el cargo de los que no vuelven.",
     entrada:
-      "El camionero manda la foto del albarán por WhatsApp, la IA la lee y el saldo de palés de cada cliente se actualiza solo. Cuando alguien acumula palés, el agente le escribe, le llama si no contesta y prepara el cargo si no los devuelve.",
+      "El camionero manda la foto del albarán por WhatsApp, la IA la lee y el saldo de palés de cada cliente se actualiza solo. Cuando alguien acumula palés, el agente le escribe, le llama si no contesta y prepara el cargo si no los devuelve, siempre con el «Sí» de gerencia antes.",
     resumen: "Albaranes por WhatsApp, saldo de palés por cliente y reclamación automática.",
     captura: "/capturas/control-de-palets.webp",
     funciones: [
-      { titulo: "Albarán por WhatsApp", texto: "El camionero manda la foto del albarán firmado o escribe cuántos palés deja y recoge. La IA lo apunta y pregunta si algo no está claro." },
+      { titulo: "Albarán por WhatsApp", texto: "El camionero manda la foto del albarán firmado o escribe, a su manera, cuántos palés deja, recoge y vienen rotos. Antes de apuntar, la IA le enseña lo que ha entendido y pregunta si algo no está claro." },
       { titulo: "Saldo y límite de cada cliente", texto: "Lo que te debe cada cliente y transportista, su límite pactado y un aviso en cuanto lo pasa, con el extracto albarán por albarán. También lo que debes tú a tus proveedores." },
-      { titulo: "Reclama, llama y cobra", texto: "El agente escribe a quien acumula palés, le llama si no contesta y prepara el cargo si no los devuelve, siempre con aviso antes." },
+      { titulo: "Reclama, llama y cobra", texto: "El asistente escribe a quien acumula palés, le llama si no contesta y prepara el cargo si no los devuelve. Se presenta como asistente automático de tu empresa y no sale nada sin el «Sí» de gerencia." },
       { titulo: "Registro y cuadre del mes", texto: "Cada entrada y salida queda apuntada con el camión, el cliente y el albarán. A final de mes ves cuántos salieron, cuántos volvieron y quién tiene los que faltan." },
       { titulo: "Diferencias aclaradas", texto: "Si un cliente no está de acuerdo, se compara su recuento con tus albaranes y se ve en cuáles está la diferencia. Las fotos de los palés rotos quedan como prueba." },
       { titulo: "Tu Excel de albaranes", texto: "Sube tu Excel o CSV de albaranes y mira cuántos palés te deben de verdad, quién más y desde cuándo. Se calcula en tu navegador." },
     ],
     simulado: "Empresa y clientes ficticios. WhatsApp, la llamada y los cargos están simulados: nada de lo que pulses se envía a nadie.",
     whatsapp: "Hola, he visto la demo de control de palés y quiero verla con mis clientes y mis albaranes.",
+    tituloFunciones: "Lo que vas a poder tocar",
+    comparativa: {
+      titulo: "Frente a lo que hay",
+      entrada: "Cómo se suelen llevar hoy los palés y qué cambia con PaléControl. Cada ERP o programa de transporte es distinto: compáralo con el tuyo.",
+      columnas: ["Excel o libreta", "Módulo de envases del ERP/TMS", "PaléControl"],
+      filas: [
+        { fila: "Cómo entra el dato", valores: ["Alguien lo pasa a mano desde los albaranes", "Lo teclea alguien en el programa: la oficina o el conductor, si tiene acceso", "El camionero manda la foto del albarán o un mensaje por WhatsApp y confirma lo que se apunta"] },
+        { fila: "Quién reclama", valores: ["Una persona, a mano", "Una persona, con los listados que saca el programa", "El asistente automático, por WhatsApp o por teléfono, después del «Sí» de gerencia"] },
+        { fila: "Saldo por cliente al día", valores: ["Si alguien lo actualiza", "Si los movimientos se meten a tiempo", "Se actualiza con cada albarán confirmado"] },
+        { fila: "Pruebas de los rotos", valores: ["Fotos sueltas en algún móvil, si las hay", "Depende del programa", "La foto queda en la ficha del cliente, junto a su albarán"] },
+        { fila: "Coste de implantación", valores: ["Ninguno: ya lo tienes", "El del módulo y su puesta en marcha, si tu programa lo tiene", "Desde [PRECIO IMPLANTACIÓN] €"] },
+        { fila: "Tiempo hasta que funciona", valores: ["Ya funciona", "Depende del proveedor del programa", "[PLAZO DE PUESTA EN MARCHA: CONFIRMAR]"] },
+      ],
+    },
+    // Las cifras las pone Juanfra: los marcadores se quedan tal cual hasta entonces
+    precio: "Implantación desde [PRECIO IMPLANTACIÓN] € y cuota desde [PRECIO MENSUAL] €/mes, sin IVA [y sin permanencia: CONFIRMAR].",
   },
   {
     slug: "partes-de-trabajo",

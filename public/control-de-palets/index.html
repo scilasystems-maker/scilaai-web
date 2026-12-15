@@ -109,7 +109,7 @@ tbody tr:last-child td{border-bottom:0}
     <span class="cob" id="cob" hidden><span class="small mut">para</span><img id="cobI" alt="Logo del cliente"></span>
   </div>
   <div class="cfg">
-    <label class="f" for="emp">Nombre de la empresa<input id="emp" value="Tu empresa" autocomplete="off"></label>
+    <label class="f" for="emp">Nombre de la empresa<input id="emp" placeholder="Distribuciones Ejemplo" autocomplete="organization"></label>
     <label class="f" for="pre">€ por europalé<input id="pre" type="number" min="0" step="0.5" value="12" inputmode="decimal"></label>
     <button id="logoB" type="button">Logo del cliente</button>
     <button id="logoX" type="button" hidden>Quitar logo</button>
@@ -139,13 +139,14 @@ tbody tr:last-child td{border-bottom:0}
 .pic .big{font:700 36px Sora,sans-serif;fill:var(--ink)}
 .pic .lab{font:500 16px Inter,sans-serif;fill:var(--mut)}
 .pic .red{fill:var(--bad)}
+.pic .des{font:600 17px Inter,sans-serif;fill:var(--ink)}
 </style>
 <div class="in">
   <div>
     <img class="hlogo" id="hLogo" alt="Logo del cliente" hidden>
     <span class="tag">Demo con datos de ejemplo</span>
-    <h1><span id="hEmp">Tu empresa</span> tiene <span id="hTot">1.244</span> europalés sin volver</h1>
-    <p class="lead">Una distribuidora de ejemplo con seis clientes, tres transportistas y dos proveedores. Cada albarán suma, cada devolución resta, y el agente reclama, llama y cobra lo que falta antes de que se dé por perdido.</p>
+    <h1><span id="hEmp">Distribuciones Ejemplo</span> tiene <span id="hTot">1.244</span> europalés sin volver</h1>
+    <p class="lead">Una distribuidora de ejemplo con seis clientes, tres transportistas y dos proveedores. Cada albarán suma, cada devolución resta, y el agente reclama, llama y cobra lo que falta antes de que se dé por perdido, siempre con el «Sí» de gerencia.</p>
     <div class="flow"><span>Foto del albarán</span><i>→</i><span>La IA lo lee</span><i>→</i><span>Saldo al día</span><i>→</i><span>Reclama, llama y cobra</span></div>
     <div class="row"><button class="pri" type="button" data-go="como">Ver cómo funciona</button><button type="button" data-go="excel">Analiza tus albaranes</button></div>
     <div class="kpis">
@@ -156,7 +157,7 @@ tbody tr:last-child td{border-bottom:0}
     </div>
   </div>
   <div class="pic">
-    <svg viewBox="-110 -228 460 486" role="img" aria-label="Pila alta de europalés que no han vuelto y una pila pequeña de palés rotos" style="--t:#e6bd7f;--g:#b98a50;--l:#c8934f;--r:#a57338;--o:#2b1d10">
+    <svg viewBox="-110 -262 460 520" role="img" aria-label="Pila alta de europalés que no han vuelto y una pila pequeña de palés rotos" style="--t:#e6bd7f;--g:#b98a50;--l:#c8934f;--r:#a57338;--o:#2b1d10">
       <defs>
         <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/><stop offset=".6" stop-color="#3b82f6" stop-opacity=".12"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
         <g id="p">
@@ -195,8 +196,9 @@ tbody tr:last-child td{border-bottom:0}
         <use href="#p" transform="translate(200,90)"/>
         <use href="#p" transform="translate(208,64) rotate(-6 40 60)"/>
       </g>
-      <text class="big" x="-100" y="-190" id="svVal">16.344 €</text>
-      <text class="lab" x="-100" y="-166">en palés que no han vuelto</text>
+      <text class="big" x="-100" y="-218" id="svVal">16.344 €</text>
+      <text class="des" x="-100" y="-192" id="svDes">1.244 europalés + 48 medios + 60 de alquiler</text>
+      <text class="lab" x="-100" y="-170">que no han vuelto</text>
       <text class="big red" x="216" y="22" id="svRot">173</text>
       <text class="lab" x="216" y="44">volvieron rotos</text>
     </svg>
@@ -234,6 +236,11 @@ tbody tr:last-child td{border-bottom:0}
 .msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
 .m{max-width:86%;padding:8px 11px;border-radius:14px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px #0001}
 .m small{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.m>span{white-space:pre-line;overflow-wrap:anywhere}
+.askb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.askb button{font-size:14px;padding:0 14px}
+.askb button:disabled{opacity:.45}
+.askb button[aria-pressed=true]{opacity:1;outline:2px solid var(--cy);outline-offset:1px}
 .m time{display:block;text-align:right;font-size:13px;color:var(--mut);margin-top:2px}
 .m.ag{align-self:flex-start;background:light-dark(#ffffff,#261d47);border-top-left-radius:4px}
 .m.ag small{color:light-dark(#5b30d6,#c9b8ff)}
@@ -271,7 +278,7 @@ tbody tr:last-child td{border-bottom:0}
     <div class="cur card">
       <div class="k" id="tN">Ejemplo guiado</div>
       <h3 id="tT">Un día normal con PaléControl</h3>
-      <p class="mut" id="tP">Manolo, camionero de la empresa, entrega en un supermercado. Pulsa «Empezar el ejemplo» y mira cómo se apunta, se reclama y se cobra todo solo.</p>
+      <p class="mut" id="tP">Manolo, camionero de la empresa, entrega en un supermercado. Pulsa «Empezar el ejemplo» y mira cómo se apunta, se reclama y se cobra, siempre con el «Sí» de gerencia antes de escribir o llamar a un cliente.</p>
       <div class="fx" id="tFx"></div>
       <div class="com" id="tC" hidden></div>
       <button type="button" id="tGo" hidden>Empezar el ejemplo desde el principio</button>
@@ -288,8 +295,8 @@ tbody tr:last-child td{border-bottom:0}
         <div class="chips" id="chips"></div>
         <form class="send" id="sendF"><button type="button" id="clip" aria-label="Mandar foto del albarán"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input id="txt" autocomplete="off" aria-label="Mensaje"><button class="pri" type="submit">Enviar</button></form>
         <input type="file" id="fileCh" accept="image/*" class="vh" tabindex="-1" aria-hidden="true">
-        <div class="call" id="call" hidden role="dialog" aria-label="Llamada del agente de voz">
-          <div class="who"><span class="av">IA</span><b id="callWho"></b><span class="tim"><span id="ctim">00:00</span> · llamada del agente de voz</span></div>
+        <div class="call" id="call" hidden role="dialog" aria-label="Llamada del asistente automático">
+          <div class="who"><span class="av">IA</span><b id="callWho"></b><span class="tim"><span id="ctim">00:00</span> · llamada del asistente automático</span></div>
           <div class="ctr" id="ctr" aria-live="polite"></div>
           <div class="cres" id="cres" hidden></div>
           <div class="row"><button type="button" id="cSpk" hidden>Escuchar con voz</button><button type="button" class="hang" id="cEnd">Colgar</button></div>
@@ -312,6 +319,7 @@ tbody tr:last-child td{border-bottom:0}
 .sum small{font-size:13px;color:var(--mut)}
 .sum .dv b{color:var(--warn)}
 .cq{position:relative}
+@media(max-width:440px){.sum .cq{grid-column:1/-1}}
 .cq dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:4px 0 0;font-size:14px}
 .cq dt{color:var(--mut)}.cq dd{margin:0;text-align:right;font:700 18px/1.25 Sora,sans-serif;font-variant-numeric:tabular-nums}
 .cq dd#cqF{color:var(--bad)}
@@ -363,6 +371,7 @@ td button{font-size:14px;padding:0 14px}
 .ev{margin-top:16px}
 .ev figure{display:inline-grid;gap:4px;margin:8px 12px 0 0;font-size:13px;color:var(--mut)}
 .ev svg{width:170px;border-radius:8px}
+.ev .nof{width:170px;height:102px;border-radius:8px;border:2px dashed var(--line);display:grid;place-items:center;font-size:13px;color:var(--mut)}
 </style>
 <div class="in">
   <div class="sec-h">
@@ -388,7 +397,7 @@ td button{font-size:14px;padding:0 14px}
     <div class="limf" id="dLimW"><label class="f" for="dLim">Límite de palés pactado con este cliente<input id="dLim" type="number" min="0" inputmode="numeric" placeholder="Sin límite"></label><div class="limbar"><i id="dLimB"></i></div><span class="small mut" id="dLimT"></span></div>
     <div class="scroll"><table class="ex"><thead><tr><th>Fecha</th><th>Albarán</th><th class="num" id="dH1">Entreg.</th><th class="num" id="dH2">Devuel.</th><th class="num">Rotos</th><th class="num">Saldo</th></tr></thead><tbody id="dB"></tbody></table></div>
     <div class="ev" id="dEv"></div>
-    <div class="row"><button class="pri" type="button" id="dRec">Reclamar por WhatsApp</button><button type="button" id="dCar">Preparar cargo</button><button type="button" id="dCon">Comparar con su recuento</button><button type="button" id="dCp">Copiar extracto</button></div>
+    <div class="row"><button class="pri" type="button" id="dRec">Preparar reclamación</button><button type="button" id="dCar">Preparar cargo</button><button type="button" id="dCon">Comparar con su recuento</button><button type="button" id="dCp">Copiar extracto</button></div>
     <div class="dp" id="dP" hidden></div>
     <p class="note" id="dN" aria-live="polite"></p>
   </div>
@@ -421,7 +430,7 @@ td button{font-size:14px;padding:0 14px}
         <label class="f" for="rCallH">Llamar si no contesta en (horas)<input id="rCallH" type="number" min="1" inputmode="numeric"></label>
       </div>
       <label class="sw" for="rLim" style="margin-top:10px"><input type="checkbox" id="rLim"> Avisarte cuando un cliente se pasa de su límite pactado</label>
-      <label class="sw" for="rCall"><input type="checkbox" id="rCall"> Llamar con el agente de voz si no contestan</label>
+      <label class="sw" for="rCall"><input type="checkbox" id="rCall"> Llamar con el asistente automático si no contestan</label>
       <label class="sw" for="rCob"><input type="checkbox" id="rCob"> Cobrar los palés que no se devuelven</label>
       <div class="rgrid" style="margin-top:4px"><label class="f" for="rCobD">Cobrar a partir de (días sin devolver)<input id="rCobD" type="number" min="1" inputmode="numeric"></label></div>
       <h3 style="margin-top:24px">Precio por tipo de palé</h3>
@@ -558,9 +567,9 @@ input[type=range]{accent-color:var(--vio);padding:0;border:0;background:none}
   </div>
   <div class="card res">
     <div class="mut">Ahora se pierden cada año unos</div>
-    <div class="big" id="cNow"></div>
+    <div class="big" id="cNow">21.600 €</div>
     <div id="cBars"></div>
-    <div class="save"><span class="mut">Ahorro estimado al año</span><b id="cSave"></b></div>
+    <div class="save"><span class="mut">Ahorro estimado al año</span><b id="cSave">11.664 €</b></div>
   </div>
 </div>
 </section>
@@ -579,7 +588,64 @@ html[data-web="1"] .toast{top:84px}
 .t-t{font-weight:600;font-size:16px;margin-top:8px}
 .toast .row{margin-top:10px}
 .toast.ok #toY{background:var(--cy)}
+.toast #toY.press{outline:3px solid var(--cy);outline-offset:2px}
 </style>
+<section class="band" id="frente">
+<style>
+.cmp{margin-top:20px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;-webkit-overflow-scrolling:touch}
+.cmp:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.cmp table{width:100%;border-collapse:collapse;min-width:680px}
+.cmp th,.cmp td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.cmp thead th{font-size:13px;color:var(--mut);font-weight:600;background:var(--pan)}
+.cmp tbody th{font-weight:600;width:22%}
+.cmp td{color:var(--mut)}
+.cmp td.us{color:var(--ink);background:color-mix(in srgb,var(--vio) 12%,transparent)}
+.cmp thead th.us{color:var(--ink);background:color-mix(in srgb,var(--vio) 18%,var(--pan))}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp tbody th{color:var(--ink)}
+@media(max-width:700px){
+.cmp{border:0;border-radius:0;overflow:visible}
+.cmp table{min-width:0}
+.cmp thead{display:none}
+.cmp tr{display:block;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.cmp th,.cmp td{display:block;border:0;padding:8px 14px}
+.cmp tbody th{width:auto;background:var(--pan);font-size:16px;padding:10px 14px}
+.cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.cmp td.us::before{color:var(--vio)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+}
+</style>
+<div class="in">
+  <div class="sec-h"><div><h2>Frente a lo que hay</h2><p class="mut">Cómo se suelen llevar hoy los palés y qué cambia con PaléControl. Cada ERP o programa de transporte es distinto: compáralo con el tuyo.</p></div></div>
+  <div class="cmp" tabindex="0" role="region" aria-labelledby="h-cmp"><table>
+    <caption class="vh" id="h-cmp">Comparativa entre Excel o libreta, el módulo de envases del ERP o TMS y PaléControl</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Excel o libreta</th><th scope="col">Módulo de envases del ERP/TMS</th><th scope="col" class="us">PaléControl</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cómo entra el dato</th><td data-l="Excel o libreta">Alguien lo pasa a mano desde los albaranes</td><td data-l="Módulo de envases del ERP/TMS">Lo teclea alguien en el programa: la oficina o el conductor, si tiene acceso</td><td class="us" data-l="PaléControl">El camionero manda la foto del albarán o un mensaje por WhatsApp y confirma lo que se apunta</td></tr>
+      <tr><th scope="row">Quién reclama</th><td data-l="Excel o libreta">Una persona, a mano</td><td data-l="Módulo de envases del ERP/TMS">Una persona, con los listados que saca el programa</td><td class="us" data-l="PaléControl">El asistente automático, por WhatsApp o por teléfono, después del «Sí» de gerencia</td></tr>
+      <tr><th scope="row">Saldo por cliente al día</th><td data-l="Excel o libreta">Si alguien lo actualiza</td><td data-l="Módulo de envases del ERP/TMS">Si los movimientos se meten a tiempo</td><td class="us" data-l="PaléControl">Se actualiza con cada albarán confirmado</td></tr>
+      <tr><th scope="row">Pruebas de los rotos</th><td data-l="Excel o libreta">Fotos sueltas en algún móvil, si las hay</td><td data-l="Módulo de envases del ERP/TMS">Depende del programa</td><td class="us" data-l="PaléControl">La foto queda en la ficha del cliente, junto a su albarán</td></tr>
+      <tr><th scope="row">Coste de implantación</th><td data-l="Excel o libreta">Ninguno: ya lo tienes</td><td data-l="Módulo de envases del ERP/TMS">El del módulo y su puesta en marcha, si tu programa lo tiene</td><td class="us" data-l="PaléControl">Desde [PRECIO IMPLANTACIÓN] €</td></tr>
+      <tr><th scope="row">Tiempo hasta que funciona</th><td data-l="Excel o libreta">Ya funciona</td><td data-l="Módulo de envases del ERP/TMS">Depende del proveedor del programa</td><td class="us" data-l="PaléControl">[PLAZO DE PUESTA EN MARCHA: CONFIRMAR]</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</section>
+
+<section class="band" id="precio" style="padding-top:0">
+<style>
+.price{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.price h2{font-size:clamp(24px,3vw,32px)}
+.price p{margin:6px 0 0;font-size:17px;max-width:60ch}
+</style>
+<div class="in">
+  <div class="card price">
+    <div><h2>Cuánto cuesta</h2><p>Implantación desde [PRECIO IMPLANTACIÓN] € y cuota desde [PRECIO MENSUAL] €/mes, sin IVA [y sin permanencia: CONFIRMAR].</p></div>
+    <a class="btn pri" href="https://wa.me/34641429738?text=Hola%2C%20quiero%20saber%20el%20precio%20de%20Pal%C3%A9Control%20para%20mi%20empresa">Pedir precio para mi empresa</a>
+  </div>
+</div>
+</section>
+
 <footer class="band foot">
 <style>.foot{border-top:1px solid var(--line)}.foot .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}.foot h2{font-size:clamp(24px,3vw,32px);max-width:24ch}.foot a:not(.btn){color:var(--cy)}.foot .ct{display:grid;gap:4px}</style>
 <div class="in">
@@ -603,20 +669,20 @@ const hora=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes()
 const dtxt=n=>n===0?'hoy':n===1?'ayer':'hace '+n+' días';
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const cc=x=>x.c?', '+x.c:'';
-const empIn=()=>emp==='Tu empresa'?'tu empresa':emp;
-const yo=()=>emp==='Tu empresa'?'Te escribo desde logística.':`Te escribo de ${emp}.`;
+const DEF_EMP='Distribuciones Ejemplo';
+const yo=()=>`Soy el asistente automático de ${emp} y llevo el control de los palés.`;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // En scilaai.com (data-web="1") no se guarda nada en el navegador: el nombre va en la dirección (?empresa=…)
 const WEB=document.documentElement.dataset.web==='1',MEM={};
 const ls=WEB?{get:k=>k in MEM?MEM[k]:null,set:(k,v)=>{MEM[k]=String(v)},del:k=>{delete MEM[k]}}:{get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const rng=s=>{let t=7;for(const c of s)t=(t*31+c.charCodeAt(0))>>>0;return()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^(t>>>15),1|t);r^=r+Math.imul(r^(r>>>7),61|r);return((r^(r>>>14))>>>0)/4294967296}};
 const use=n=>new Promise(r=>{try{r(window.claude&&window.claude.use?window.claude.use(n):null)}catch(e){r(null)}}).catch(()=>null);
-const SECTIONS=['como','saldos','reglas','foto','excel','movs','calc','agente'];
+const SECTIONS=['como','saldos','reglas','foto','excel','movs','calc','agente','frente','precio'];
 const ROT='<svg class="rot" viewBox="0 0 200 120" role="img" aria-label="Foto de palés rotos"><rect width="200" height="120" fill="#cfc6b6"/><rect y="86" width="200" height="34" fill="#a89f90"/><g fill="#c8934f"><rect x="12" y="30" width="78" height="12"/><polygon points="94,30 122,37 119,48 91,42"/><rect x="128" y="30" width="62" height="12"/><rect x="16" y="42" width="22" height="26"/><rect x="164" y="42" width="22" height="26"/><rect x="12" y="68" width="178" height="11"/></g><rect x="88" y="42" width="24" height="26" fill="#7a5530"/><path d="M119 37l7-7M117 47l9 3M60 72l6 4" stroke="#3a2a1a" stroke-width="2"/><circle cx="106" cy="40" r="22" fill="none" stroke="#e0115f" stroke-width="3"/></svg>';
 
 const BASE=[
- {id:'hv',n:'Supermercados Huerta Viva',t:'Cliente',c:'Carmen',k:['huerta viva','huerta'],e:2460,d:2050,r:64,dias:21,med:24,alq:0,deb:0,av:null,lim:410},
- {id:'al',n:'Distribuciones Altozano',t:'Cliente',c:'Andrés',k:['altozano'],e:1820,d:1610,r:22,dias:9,med:0,alq:40,deb:0,av:null,lim:200},
+ {id:'hv',n:'Supermercados Huerta Viva',t:'Cliente',c:'Carmen',k:['huerta viva','huerta'],e:2460,d:2050,r:64,dias:21,med:14,alq:0,deb:0,av:null,lim:410},
+ {id:'al',n:'Distribuciones Altozano',t:'Cliente',c:'Andrés',k:['altozano'],e:1820,d:1610,r:22,dias:9,med:10,alq:40,deb:0,av:null,lim:200},
  {id:'fv',n:'Frutas del Valle SAT',t:'Cliente',c:'Rosa',k:['frutas del valle','valle'],e:1340,d:1152,r:41,dias:34,med:18,alq:0,deb:0,av:3,lim:150},
  {id:'ca',n:'Cash Almendro',t:'Cliente',c:'Paco',k:['almendro'],e:960,d:870,r:8,dias:5,med:0,alq:0,deb:0,av:null,lim:80},
  {id:'ma',n:'Conservas Marisol',t:'Cliente',c:'Lucía',k:['marisol'],e:780,d:742,r:5,dias:12,med:6,alq:0,deb:0,av:null,lim:60},
@@ -631,11 +697,11 @@ const FIX={ol:{e:20,d:18,r:1,o:'Foto por WhatsApp'},cz:{e:12,d:12,r:0,o:'Mensaje
 const ORIG=['Foto por WhatsApp','Mensaje del camionero','Manual'];
 const SAMPLES=[{id:'al',e:18,d:11,r:2,ch:'Manolo',cam:0},{id:'ca',e:30,d:24,r:1,ch:'Toni',cam:1},{id:'fa',e:0,d:40,r:4,ch:'Luis',cam:2}];
 const FLEET=[{p:'4521 KLM',n:'Manolo'},{p:'7790 HBN',n:'Toni'},{p:'3318 JTR',n:'Luis'},{p:'5604 LCD',n:'Paco'}];
-const camOf=i=>i>=0&&FLEET[i]?{cam:FLEET[i].p,ch:FLEET[i].n}:{cam:'',ch:''};
+const camOf=i=>i&&typeof i==='object'?{cam:String(i.cam||''),ch:String(i.ch||'')}:i>=0&&FLEET[i]?{cam:FLEET[i].p,ch:FLEET[i].n}:{cam:'',ch:''};
 const RDEF={vP:100,vD:14,rP:300,rD:30,rep:3,lim:true,call:true,callH:48,cob:true,cobD:45,pm:7,pa:18};
 const RIN={vP:'#rvP',vD:'#rvD',rP:'#rrP',rD:'#rrD',rep:'#rRep',callH:'#rCallH',cobD:'#rCobD',pm:'#rPm',pa:'#rPa'};
 
-let S,R={...RDEF},nextA=1187,emp='Tu empresa',pre=12,filt='all',cur='ch',clId=null,src='',si=0,uid=0,tok=0,step=-1,auto=false,running=false,fxTxt='',opener=null,ficha=null,fMode=null,XRES=null,cAmt=0;
+let S,R={...RDEF},nextA=1187,emp=DEF_EMP,pre=12,filt='all',cur='ch',clId=null,src='',si=0,uid=0,tok=0,step=-1,auto=false,running=false,fxTxt='',opener=null,ficha=null,fMode=null,XRES=null,cAmt=0;
 const TH={ch:[],cl:[],ge:[]},typing={ch:false,cl:false,ge:false};
 const isP=x=>x.t==='Proveedor';
 const sal=x=>x.e-x.d;
@@ -683,7 +749,7 @@ function render(){
  const tot=C.reduce((a,x)=>a+sal(x),0),med=C.reduce((a,x)=>a+x.med,0),alq=C.reduce((a,x)=>a+x.alq,0),vT=C.reduce((a,x)=>a+val(x),0),deb=S.ents.reduce((a,x)=>a+x.deb,0),rot=S.ents.reduce((a,x)=>a+x.r,0);
  const top=[...C].sort((a,b)=>sal(b)-sal(a)).slice(0,3).reduce((a,x)=>a+Math.max(0,sal(x)),0);
  $('#hEmp').textContent=emp;$('#hTot').textContent=fmt(tot);
- $('#svVal').textContent=eur(vT);$('#svRot').textContent=fmt(rot);
+ $('#svVal').textContent=eur(vT);$('#svDes').textContent=`${fmt(tot)} europalés + ${fmt(med)} medios + ${fmt(alq)} de alquiler`;$('#svRot').textContent=fmt(rot);
  $('#kRec').textContent=C.filter(x=>st(x)[1]==='bad').length;
  $('#kCob').textContent=eur(C.filter(x=>st(x)[1]==='cob').reduce((a,x)=>a+val(x),0));
  $('#kLim').textContent=C.filter(x=>overL(x)>0).length;
@@ -701,12 +767,13 @@ function render(){
   return `<tr data-id="${esc(x.id)}"><td class="nm"><button type="button" data-ficha="${esc(x.id)}">${esc(x.n)}</button><span class="small mut">${esc(x.t)}${x.c?' · '+esc(x.c):''}</span></td><td><div class="bar${p?' dv':''}"><i style="width:${Math.max(2,b/mx*70)}%"></i><span>${fmt(b)}${p?' <small>les debemos</small>':''}</span></div>${lm}${sub.length?`<div class="small mut">${esc(sub.join(' · '))}</div>`:''}</td><td class="num">${p?'−'+eur(x.deb*pre):eur(val(x))}</td><td>${cap(dtxt(x.dias))}</td><td><span class="st ${c}">${esc(l)}</span></td><td>${p?`<button type="button" data-dev="${esc(x.id)}">Devolver en ruta</button>`:`<button type="button" data-rec="${esc(x.id)}">Reclamar</button>`}</td></tr>`}).join('');
  const L=[];for(const x of S.ents)for(const m of x.h)L.push([m,x]);
  L.sort((p,q)=>(p[0].f??1e9)-(q[0].f??1e9)||(parseInt(q[0].a,10)||0)-(parseInt(p[0].a,10)||0));
- $('#lg').innerHTML=L.slice(0,10).map(([m,x])=>{const P=isP(x),sl=P?m.d:m.e,en=P?m.e:m.d;return `<tr><td>${fdate(m)}<span class="small mut">Albarán ${esc(m.a)}</span></td><td>${m.cam?`<b>${esc(m.cam)}</b><span class="small mut">${esc(m.ch||'')}</span>`:'—'}</td><td>${esc(x.n)}</td><td>${sl?'<span class="mv s">Salida</span>':''}${en||m.r?'<span class="mv e">Entrada</span>':''}</td><td class="num">${sl}</td><td class="num">${en}</td><td class="num">${m.r}</td><td><span class="org">${esc(m.o)}</span></td></tr>`}).join('');
+ $('#lg').innerHTML=L.slice(0,10).map(([m,x])=>{const P=isP(x),sl=P?m.d:m.e,en=P?m.e:m.d;return `<tr><td>${fdate(m)}<span class="small mut">Albarán ${esc(m.a)}</span></td><td>${m.cam?`<b>${esc(m.cam)}</b><span class="small mut">${esc(m.ch||'')}</span>`:'—'}</td><td>${esc(x.n)}</td><td>${sl||(P?m.md||m.ad:m.me||m.ae)?'<span class="mv s">Salida</span>':''}${en||m.r||(P?m.me||m.ae:m.md||m.ad)?'<span class="mv e">Entrada</span>':''}</td><td class="num">${sl}${tyx(P?m.md:m.me,P?m.ad:m.ae)}</td><td class="num">${en}${tyx(P?m.me:m.md,P?m.ae:m.ad)}</td><td class="num">${m.r}</td><td><span class="org">${esc(m.o)}</span></td></tr>`}).join('');
  $('#dl').innerHTML=S.ents.map(x=>`<option value="${esc(x.n)}"></option>`).join('');
  agenda();calc();
  if(ficha&&!$('#dlg').hidden)drawFicha();
 }
 function cuadre(){const now=new Date(),mo=now.getMonth(),yr=now.getFullYear();let s=0,v=0;for(const x of S.ents){if(isP(x))continue;for(const m of x.h){if(m.f==null)continue;const d=new Date();d.setDate(d.getDate()-m.f);if(d.getMonth()===mo&&d.getFullYear()===yr){s+=m.e;v+=m.d}}}return{s,v,mes:now.toLocaleDateString('es-ES',{month:'long'})}}
+const tyx=(a,b)=>(a?`<span class="small mut">+${a} medios</span>`:'')+(b?`<span class="small mut">+${b} de alquiler</span>`:'');
 const fdate=m=>m.f==null?'—':m.f===0&&m.h?'Hoy '+m.h:dAgo(m.f);
 function drawWk(T){
  if(S.imp){$('#wk').hidden=true;return}$('#wk').hidden=false;
@@ -720,22 +787,23 @@ function agenda(){
  const lims=C.filter(x=>st(x)[1]==='lim'&&(x.av==null||x.av>=R.rep)),calls=C.filter(needCall),msgs=C.filter(x=>st(x)[1]==='bad'&&!needCall(x)&&(x.av==null||x.av>=R.rep)),soft=C.filter(x=>st(x)[1]==='warn'&&(x.av==null||x.av>=R.rep)),cob=C.filter(x=>st(x)[1]==='cob'),ruta=S.ents.filter(x=>x.prog);
  const cobE=cob.reduce((a,x)=>a+val(x),0);
  const pl=(n,a,b)=>n+' '+(n===1?a:b);
- $('#agSum').textContent=`Hoy enviará ${pl(msgs.length+soft.length+lims.length,'mensaje','mensajes')}, hará ${pl(calls.length,'llamada','llamadas')} y preparará ${pl(cob.length,'cargo','cargos')}${cob.length?' por '+eur(cobE):''}.`;
+ $('#agSum').textContent=`Hoy tiene preparados ${pl(msgs.length+soft.length+lims.length,'mensaje','mensajes')}, ${pl(calls.length,'llamada','llamadas')} y ${pl(cob.length,'cargo','cargos')}${cob.length?' por '+eur(cobE):''}. No sale nada hasta que gerencia pulsa «Sí».`;
  const G=(t,L,fn,btn,act)=>`<div class="ag-g"><h4>${t} <span>${L.length}</span></h4>${L.length?`<ul>${L.map(x=>`<li><span>${fn(x)}</span>${btn?`<button type="button" data-ag="${act}" data-id="${esc(x.id)}">${btn}</button>`:''}</li>`).join('')}</ul>`:'<p class="small mut">Nada hoy.</p>'}</div>`;
- $('#ag').innerHTML=(R.lim?G('Clientes pasados de su límite',lims,x=>`${esc(x.n)} · tiene ${fmt(sal(x))} de ${fmt(x.lim)} (+${fmt(overL(x))})`,'Recordárselo','lim'):'')+G('Reclamaciones por WhatsApp',msgs,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Enviar ahora','msg')
-  +G('Recordatorios amables',soft,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Enviar','soft')
-  +(R.call?G('Llamadas con el agente de voz',calls,x=>`${esc(x.n)} · no contestó al WhatsApp de ${dtxt(x.av)}`,'Escuchar la llamada','call'):'')
+ $('#ag').innerHTML=(R.lim?G('Clientes pasados de su límite',lims,x=>`${esc(x.n)} · tiene ${fmt(sal(x))} de ${fmt(x.lim)} (+${fmt(overL(x))})`,'Revisar y aprobar','lim'):'')+G('Reclamaciones por WhatsApp',msgs,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Revisar y aprobar','msg')
+  +G('Recordatorios amables',soft,x=>`${esc(x.n)} · ${fmt(sal(x))} palés`,'Revisar y aprobar','soft')
+  +(R.call?G('Llamadas del asistente automático',calls,x=>`${esc(x.n)} · no contestó al WhatsApp de ${dtxt(x.av)}`,'Revisar y aprobar','call'):'')
   +(R.cob?G('Cargos por palés no devueltos',cob,x=>`${esc(x.n)} · ${eur(val(x))} · ${x.dias} días`,'Ver cargo','cob'):'')
   +G('Ruta del camionero',ruta,x=>isP(x)?`Devolver europalés a ${esc(x.n)} · ${esc(x.prog)}`:`Recoger en ${esc(x.n)} · ${esc(x.prog)}`,null);
 }
 
-function addMov(id,e,d,r,o,a,ci){
+function addMov(id,e,d,r,o,a,ci,ty){
  const x=byId(id);if(!x)return null;
- const was=overL(x);
- x.e+=e;x.d+=d;x.r+=r;x.dias=0;
- if(d>0&&x.prog&&!/^\d/.test(x.prog))x.prog=null;
+ const was=overL(x),T={me:0,md:0,ae:0,ad:0};if(ty)for(const k in T)T[k]=Math.max(0,+ty[k]||0);
+ x.e+=e;x.d+=d;x.r+=r;x.med+=T.me-T.md;x.alq+=T.ae-T.ad;x.dias=0;
+ if((d>0||T.md>0||T.ad>0)&&x.prog&&!/^\d/.test(x.prog))x.prog=null;
  const alb=String(a||nextA).slice(0,24);
- x.h.unshift({f:0,h:hora(),a:alb,e,d,r,o,...camOf(ci??-1)});
+ x.h.unshift({f:0,h:hora(),a:alb,e,d,r,o,...T,...camOf(ci??-1)});
+ if(r>0&&!isP(x))x.ev.unshift({f:0,h:hora(),t:`${r} ${r===1?'palé roto':'palés rotos'} · albarán ${alb}`,n:r,a:alb,foto:false});
  const na=parseInt(alb,10);if(na>=nextA&&na<nextA+500)nextA=na+1;
  $('#fAlb').value=nextA;
  render();flash(id);
@@ -743,7 +811,7 @@ function addMov(id,e,d,r,o,a,ci){
  return x;
 }
 let toId=null,toTm=null;
-function showToast(x){toId=x.id;$('#toast').classList.remove('ok');$('#toT').textContent=`${x.n} tiene ${fmt(overL(x))} palés de más`;$('#toS').textContent=`Límite: ${fmt(x.lim)} · Tiene: ${fmt(sal(x))}. ¿Se lo recordamos?`;$('#toY').textContent='Sí, recuérdaselo';$('#toY').disabled=false;$('#toast').hidden=false;clearTimeout(toTm);toTm=setTimeout(hideToast,15000)}
+function showToast(x){toId=x.id;$('#toast').classList.remove('ok');$('#toT').textContent=`${x.n} tiene ${fmt(overL(x))} palés de más`;$('#toS').textContent=`Límite: ${fmt(x.lim)} · Tiene: ${fmt(sal(x))}. ¿Se lo recordamos? El asistente no escribe hasta que pulses «Sí».`;$('#toY').textContent='Sí, recuérdaselo';$('#toY').disabled=false;$('#toast').hidden=false;clearTimeout(toTm);toTm=setTimeout(hideToast,15000)}
 function hideToast(){clearTimeout(toTm);$('#toast').hidden=true;toId=null}
 function flash(id){const tr=document.querySelector(`#tb tr[data-id="${id}"]`);if(tr){tr.classList.add('hit');setTimeout(()=>tr.classList.remove('hit'),1800)}}
 
@@ -759,7 +827,6 @@ function calc(){
 
 /* ---------- Chat ---------- */
 function findEnt(n){return S.ents.find(x=>x.k.some(k=>n.includes(k)))||S.ents.find(y=>n.includes(norm(y.n)))}
-function grab(n,kw){let m=n.match(new RegExp('(?:'+kw+')\\w*\\s*:?\\s*(\\d+)'));if(m)return +m[1];m=n.match(new RegExp('(\\d+)\\s*(?:(?:euro)?pal\\w*\\s*)?(?:'+kw+')'));return m?+m[1]:null}
 function resumen(){
  const C=S.ents.filter(x=>!isP(x)),srt=[...C].sort((a,b)=>sal(b)-sal(a)),tot=C.reduce((a,x)=>a+sal(x),0),vT=C.reduce((a,x)=>a+val(x),0),deb=S.ents.reduce((a,x)=>a+x.deb,0);
  const bad=C.filter(x=>st(x)[1]==='bad'),cob=C.filter(x=>st(x)[1]==='cob'),pr=S.ents.filter(x=>x.prog),ov=C.filter(x=>overL(x)>0),Q=cuadre();
@@ -769,80 +836,293 @@ function resumen(){
   +(cob.length?` Cargos preparados: ${cob.map(x=>x.n+' ('+eur(val(x))+')').join(', ')}.`:'')
   +(bad.length?` Para reclamar: ${bad.map(x=>x.n).join(', ')}.`:' Nadie pendiente de reclamar.');
 }
-function brainEq(t,ci=-1){
- const n=norm(t),x=findEnt(n);
- const e=grab(n,'entreg|dej|descarg'),d=grab(n,'recog|devuel|retir'),r=grab(n,'rot|mal estado|sin epal|no epal');
- if(x&&!isP(x)&&(e!==null||d!==null||r!==null)){
-  const a=String(nextA);addMov(x.id,e||0,d||0,r||0,'Mensaje del camionero',a,ci);
-  const ps=[];if(e)ps.push(e+' entregados');if(d)ps.push(d+' recogidos');if(r)ps.push(r+' rotos');
-  return `Anotado en el albarán ${a}: ${ps.join(', ')} en ${x.n}. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`;
+/* ---------- Intérprete de mensajes del camionero (sin IA, en el navegador) ----------
+   Saca de cada mensaje: cliente, entregados, devueltos buenos, rotos, tipo de palé y albarán.
+   Si falta algo o hay dos clientes posibles, no apunta: pregunta. */
+const NUMW={cero:0,ninguno:0,ninguna:0,ningun:0,nada:0,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiun:21,veintiuno:21,veintiuna:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100};
+const PALW=/^(pale|pales|palet|palets|palle|palles|europale|europales|europalet|europalets|eur|epal|paleta|paletas|vacio|vacios)$/;
+const ROTW=/^(roto|rotos|rota|rotas|partido|partidos|partida|partidas|astillado|astillados|astillada|astilladas|chungo|chungos|chunga|chungas|malo|malos|mala|malas|estropeado|estropeados|defectuoso|defectuosos|inservible|inservibles|cascado|cascados|reventado|reventados)$/;
+const ENTW=/^(deje|dejado|dejados|dejo|dejamos|dejar|deja|dejan|descargo|descargado|descargados|descargue|descargar|descarga|descargamos|bajo|bajado|bajados|baje|bajar|bajamos|meto|metido|metidos|meti|meter|metemos|entrego|entregado|entregados|entregue|entregar|entrega|entregamos|sirvo|servido|servidos|servi)$/;
+const DEVW=/^(recojo|recogido|recogidos|recogi|recoger|recoge|recogemos|recogen|retiro|retirado|retirados|retire|retirar|devuelto|devueltos|devuelven|devolvieron|devuelve|devolver|devolvio|devuelvo|traigo|traido|traidos|traje|vuelven|volvieron)$/;
+const STOPN=new Set(['supermercados','supermercado','super','distribuciones','distribucion','sat','sl','sa','slu','cash','conservas','bodegas','bodega','transportes','transporte','trans','logistica','express','del','de','la','el','los','las','y','e','hnos','hermanos','cia','grupo','comercial','s','l']);
+const NOTNAME=new Set(['el','la','los','las','casa','ca','me','le','les','nos','he','ha','han','hemos','no','si','total','buen','bueno','buenos','mal','estado','medio','medios','alquiler','chep','lpr','azules','camion','ruta','muelle','almacen','nave','puerta','hoy','ayer','manana','tarde','noche','por','que','lo','mi','su','tu','este','esta','ese','esa','aqui','alli','ahi','cada','todo','todos','toda','todas','otro','otra','ellos','ellas','ella','eso','esto','sitio','mismo','misma','vuelta','seguida','momento','rato','cliente','total','parte','total']);
+const CONN=new Set(['y','e','pero','aunque','luego','despues','tambien','ademas','mas']);
+const INCL=/\b(estaba|estaban|venia|venian|de ellos|de ellas|de esos|de esas|entre ellos)\b/;
+const NOQ_B=/^(las|la|muelle|puerta|nave|dia|km|numero|linea|calle|n)$/,NOQ_A=/^(h|horas|hora|minutos|min|km|euros|kilos|kg|dias|dia|semanas|semana|meses|mes|anos)$/;
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function tokMatch(t,w){if(t===w)return true;if(t.length>=5&&w.startsWith(t))return true;if(t.length>=5&&w.length>=5&&lev(t,w)<=1)return true;if(t.length>=7&&lev(t,w)<=2)return true;return false}
+function entTokens(x){const all=norm(x.n).split(/[^a-z0-9ñ]+/).filter(Boolean);const ds=all.filter(w=>!STOPN.has(w)&&w.length>=3);return ds.length?ds:all.filter(w=>w.length>=3)}
+function fichas(text){
+ let s=norm(text).replace(/[º°]/g,'o');
+ s=s.replace(/\bmedia docena\b/g,' 6 ').replace(/\buna docena\b/g,' 12 ').replace(/\bdocena\b/g,' 12 ').replace(/\bun par( de)?\b/g,' 2 ').replace(/\bni (uno|una)\b/g,' 0 ');
+ const raw=s.match(/[a-z0-9ñ]+|[,.;:!?¿¡\n]/g)||[],out=[];
+ for(let i=0;i<raw.length;i++){
+  const w=raw[i];
+  if(/^\d+$/.test(w)){if(NOQ_B.test(raw[i-1]||'')||NOQ_A.test(raw[i+1]||'')||raw[i+1]===':'&&/^\d+$/.test(raw[i+2]||'')){out.push({w:'#'});if(raw[i+1]===':')i+=2;continue}out.push({w,n:+w});continue}
+  if(w in NUMW){
+   let n=NUMW[w];
+   if(n>=30&&n<=90&&raw[i+1]==='y'&&NUMW[raw[i+2]]>0&&NUMW[raw[i+2]]<10){n+=NUMW[raw[i+2]];i+=2}
+   if(w==='una'&&!(raw[i+1]&&(PALW.test(raw[i+1])||ROTW.test(raw[i+1])||/^(medi|alquil|estab|venia)/.test(raw[i+1])))){out.push({w});continue}
+   if(raw[i-1]==='las'||raw[i-1]==='la'){out.push({w:'#'});continue}
+   out.push({w,n});continue}
+  if(w==='un'&&raw[i+1]&&(PALW.test(raw[i+1])||ROTW.test(raw[i+1])||/^(medi|alquil)/.test(raw[i+1]))){out.push({w,n:1});continue}
+  out.push({w});
  }
- if(x&&isP(x))return `A ${x.n} le debemos ${fmt(x.deb)} europalés (${eur(x.deb*pre)}).`+(x.prog?` Devolución en ruta: ${x.prog}.`:' Si quieres, la meto en la ruta del lunes.');
- if(x)return `${x.n} tiene ${fmt(sal(x))} europalés pendientes (${eur(val(x))} con todos los tipos). Último movimiento: ${dtxt(x.dias)}.`+(['bad','cob'].includes(st(x)[1])?' Ya toca reclamarlos; si quieres, le escribo yo.':'');
- if(/debemos/.test(n)){const L=S.ents.filter(y=>y.deb>0);return L.length?`Debemos ${fmt(L.reduce((a,y)=>a+y.deb,0))} europalés: ${L.map(y=>y.n+' ('+fmt(y.deb)+')').join(', ')}.`:'No debemos palés a nadie.'}
- if(/30 dias|un mes|sin devolver/.test(n)){const L=S.ents.filter(y=>!isP(y)&&y.dias>30&&sal(y)>0);return L.length?`Llevan más de 30 días sin movimiento: ${L.map(y=>y.n+' ('+fmt(sal(y))+' palés, '+dtxt(y.dias)+')').join('; ')}.`:'Nadie lleva más de 30 días sin devolver.'}
- if(/resumen|debe|total|cuant|semana|hoy|quien/.test(n))return resumen();
- return 'Puedo apuntar entregas y recogidas, leer fotos de albaranes, decirte lo que debe cada cliente o reclamar palés. Prueba con: «entregados 20, recogidos 12 en Cash Almendro».';
+ return out;
+}
+function interpretar(text){
+ const r={items:[],amb:null,alb:'',cam:'',unknown:'',unkQty:false,hasVerb:false,hasQty:false,hasClient:false,question:false,inf:[]};
+ let t2=norm(text);
+ const ma=t2.match(/\b(?:albaran|alb|n[oº°]|numero)\s*\.?\s*:?\s*([a-z]?-?\d{2,10})\b/);
+ if(ma){r.alb=ma[1].toUpperCase();t2=t2.replace(ma[0],' ')}
+ const mp=t2.match(/\b(\d{4})\s?([bcdfghjklmnprstvwxyz]{3})\b/);
+ if(mp){r.cam=mp[1]+' '+mp[2].toUpperCase();t2=t2.replace(mp[0],' ')}
+ const T=fichas(t2);
+ r.question=/\?/.test(text)||/\b(cuanto|cuantos|cuantas|debe|deben|debemos|resumen|saldo|quien)\b/.test(t2);
+ // 1. Clientes nombrados, aunque estén abreviados o mal escritos
+ const spans=[];
+ for(const x of S.ents){
+  const toks=entTokens(x),pos=[];
+  T.forEach((f,i)=>{if(f.n==null&&f.w.length>=3&&!STOPN.has(f.w)&&toks.some(w=>tokMatch(f.w,w)))pos.push(i)});
+  if(!pos.length)continue;
+  let cur=[pos[0]];
+  const flush=()=>{const used=new Set();for(const i of cur){const w=toks.find(w=>tokMatch(T[i].w,w));if(w)used.add(w)}spans.push({x,a:cur[0],b:cur[cur.length-1],sc:used.size+(used.size===toks.length?.5:0)})};
+  for(let k=1;k<pos.length;k++){const gap=T.slice(cur[cur.length-1]+1,pos[k]);if(pos[k]-cur[cur.length-1]<=3&&gap.every(g=>STOPN.has(g.w)))cur.push(pos[k]);else{flush();cur=[pos[k]]}}
+  flush();
+ }
+ spans.sort((p,q)=>p.a-q.a||q.sc-p.sc);
+ const groups=[];
+ for(const s of spans){const g=groups.find(g=>s.a<=g.b&&s.b>=g.a);if(g){g.list.push(s);g.a=Math.min(g.a,s.a);g.b=Math.max(g.b,s.b)}else groups.push({a:s.a,b:s.b,list:[s]})}
+ const ments=groups.map(g=>{const best=Math.max(...g.list.map(s=>s.sc));return{a:g.a,b:g.b,ents:[...new Set(g.list.filter(s=>s.sc===best).map(s=>s.x))]}});
+ const amb=ments.find(m=>m.ents.length>1);
+ if(amb){r.amb={word:T.slice(amb.a,amb.b+1).map(f=>f.w).join(' '),ents:amb.ents.slice(0,4)};return r}
+ r.hasClient=ments.length>0;r.cli=ments.length?ments[0].ents[0]:null;
+ const F=[];
+ for(let i=0;i<T.length;){const m=ments.find(m=>m.a===i);if(m){F.push({c:m.ents[0]});i=m.b+1}else{F.push(T[i]);i++}}
+ // 2. Frases: se corta en comas, puntos, «y», «pero»…
+ const cl=[];let cur={t:[],contrast:false};
+ for(const f of F){if(f.w&&(/^[,.;:!?\n]$/.test(f.w)||CONN.has(f.w))){if(cur.t.length)cl.push(cur);cur={t:[],contrast:/^(pero|aunque)$/.test(f.w)};continue}if(f.w&&/^[¿¡]$/.test(f.w))continue;cur.t.push(f)}
+ if(cur.t.length)cl.push(cur);
+ const isW=(f,re)=>f&&f.w&&re.test(f.w);
+ const roleAt=(t,k)=>{const f=t[k];if(!f||!f.w)return null;
+  const prev=t.slice(Math.max(0,k-3),k).map(g=>g.w);
+  if(/^(dan|da|dado|dieron|dio|llevo|llevado|lleve|llevamos)$/.test(f.w)&&(prev.includes('me')||prev.includes('nos')))return 'dev';
+  if(/^(cargo|cargado|cargue|cargar|cargamos)$/.test(f.w)&&t.some(g=>isW(g,/^vacios?$/)))return 'dev';
+  if(DEVW.test(f.w))return 'dev';
+  if(ENTW.test(f.w))return 'ent';
+  return null};
+ // nombre que no es de ningún cliente: «en el mercadona»
+ const unkOf=t=>{for(let k=0;k<t.length;k++){if(!isW(t[k],/^(en|a|para|al)$/))continue;let j=k+1;while(isW(t[j],/^(el|la|los|las|casa|ca|de)$/))j++;const nm=[];
+   while(t[j]&&t[j].w&&t[j].n==null&&t[j].w!=='#'&&!ENTW.test(t[j].w)&&!DEVW.test(t[j].w)&&!PALW.test(t[j].w)&&!ROTW.test(t[j].w)&&!NOTNAME.has(t[j].w)&&!(t[j].w in NUMW)&&nm.length<3){nm.push(t[j].w);j++}
+   if(nm.length&&nm.join('').length>=3)return nm.join(' ')}return ''};
+ let lastRole=null;
+ for(const c of cl){
+  const t=c.t,cs=t.map((f,k)=>f.c?k:-1).filter(k=>k>=0),roles=t.map((f,k)=>roleAt(t,k));
+  if(roles.some(Boolean))r.hasVerb=true;
+  c.incl=c.contrast||INCL.test(t.map(f=>f.w||'').join(' '));
+  c.cli=cs.length?t[cs[0]].c:null;c.unk=c.cli?'':unkOf(t);if(c.unk&&!r.unknown)r.unknown=c.unk;
+  c.q=[];
+  for(let k=0;k<t.length;k++){
+   const f=t[k];if(f.n==null)continue;
+   r.hasQty=true;
+   let ty='eur';for(const g of t.slice(k+1,k+4)){if(!g.w)continue;if(g.n!=null)break;if(/^medi/.test(g.w)){ty='med';break}if(/^(alquiler|chep|lpr|azules)$/.test(g.w)){ty='alq';break}}
+   let rot=false;
+   for(let j=k+1;j<Math.min(t.length,k+4);j++){const g=t[j];if(g.n!=null)break;if(isW(g,ROTW)||g.w==='mal'&&isW(t[j+1],/^estado$/)||g.w==='no'&&isW(t[j+1],/^(vale|valen|sirve|sirven)$/)){rot=true;break}}
+   if(!rot)for(let j=k-1;j>=Math.max(0,k-2);j--){const g=t[j];if(g.n!=null)break;if(isW(g,ROTW)||g.w==='estado'&&isW(t[j-1],/^mal$/)){rot=true;break}}
+   let role=rot?'rot':null;
+   if(!role)for(let j=k-1;j>=0;j--)if(roles[j]){role=roles[j];break}
+   if(!role)for(let j=k+1;j<t.length;j++)if(roles[j]){role=roles[j];break}
+   let cli=null;if(cs.length){let bd=1e9;for(const j of cs){const dd=Math.abs(j-k)+(j<k?.5:0);if(dd<bd){bd=dd;cli=t[j].c}}}
+   c.q.push({n:f.n,ty,role,cli});
+  }
+  if(!c.q.length&&t.some(f=>f.w==='no')&&roles.some(x=>x==='dev')){c.q.push({n:0,ty:'eur',role:'dev',cli:c.cli});r.hasQty=true}
+  const own=roles.filter(Boolean);
+  for(const q of c.q)if(!q.role&&lastRole)q.role=lastRole;
+  if(own.length)lastRole=own[own.length-1];
+ }
+ // 3. Cada frase sin cliente se queda con el de la anterior o, si no hay, con el de la siguiente
+ let prev=null;for(const c of cl){if(c.cli)prev=c.cli;else if(c.unk)prev=null;else c.inh=prev}
+ let nxt=null;for(const c of [...cl].reverse()){if(c.cli)nxt=c.cli;else if(c.unk)nxt=null;else if(!c.inh)c.inh=nxt}
+ const by=new Map();
+ for(const c of cl)for(const q of c.q){
+  const x=q.cli||c.cli||c.inh;
+  if(!x){if(c.unk)r.unkQty=true;else r.noClient=true;continue}
+  if(!q.role){q.role='ent';r.inf.push({x,n:q.n,ty:q.ty})}
+  let it=by.get(x.id);if(!it){it={x,e:0,dt:0,ri:0,ra:0,me:0,md:0,ae:0,ad:0};by.set(x.id,it)}
+  if(q.role==='rot'){if(c.incl)it.ri+=q.n;else it.ra+=q.n}
+  else if(q.role==='ent'){if(q.ty==='med')it.me+=q.n;else if(q.ty==='alq')it.ae+=q.n;else it.e+=q.n}
+  else{if(q.ty==='med')it.md+=q.n;else if(q.ty==='alq')it.ad+=q.n;else it.dt+=q.n}
+ }
+ for(const it of by.values()){it.d=Math.max(0,it.dt-it.ri);it.r=it.ri+it.ra;it.over=it.ri>it.dt;r.items.push(it)}
+ return r;
+}
+/* ---------- Respuestas del agente ---------- */
+const sg=n=>n>0?'+'+fmt(n):n<0?'−'+fmt(-n):'0';
+const plr=(n,a,b)=>n===1?a:b;
+const list=(L,y)=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' '+y+' '+L[L.length-1];
+const capW=s=>String(s).split(' ').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' ');
+function itemTxt(it,alb){
+ const P=[it.x.n];if(alb)P.push('albarán '+alb);
+ const med=it.me||it.md,alq=it.ae||it.ad,eu=it.e||it.d||it.r||!(med||alq);
+ if(eu){P.push((med||alq?'europalés: ':'')+'entregados '+it.e);P.push('devueltos '+(it.d||it.r?`${it.d} ${plr(it.d,'bueno','buenos')}`+(it.r?` + ${it.r} ${plr(it.r,'roto','rotos')}`:''):'0'));P.push('saldo '+sg(it.e-it.d))}
+ if(med)P.push('medios: '+[it.me?'entregados '+it.me:'',it.md?'devueltos '+it.md:''].filter(Boolean).join(' · ')+' · saldo '+sg(it.me-it.md));
+ if(alq)P.push('de alquiler: '+[it.ae?'entregados '+it.ae:'',it.ad?'devueltos '+it.ad:''].filter(Boolean).join(' · ')+' · saldo '+sg(it.ae-it.ad));
+ return P.join(' · ');
+}
+function pendList(x){const L=[fmt(sal(x))+' europalés'];if(x.med)L.push(fmt(x.med)+' medios');if(x.alq)L.push(fmt(x.alq)+' de alquiler');return list(L,'y')}
+const pend=x=>`Saldo de ${x.n}: ${pendList(x)} pendientes (${eur(val(x))}).`;
+function camFor(th,r){if(r&&r.cam){const fi=FLEET.findIndex(c=>norm(c.p).replace(/\s/g,'')===norm(r.cam).replace(/\s/g,''));return fi>=0?fi:{cam:r.cam,ch:''}}return th==='ch'?0:-1}
+// Apunta lo confirmado y, si hay rotos, pide la foto como prueba
+function recItems(th,items,alb,o,ci,tk){
+ return async()=>{
+  const out=[],rot=[];
+  items.forEach((it,i)=>{const a=i===0&&alb?alb:String(nextA);addMov(it.x.id,it.e,it.d,it.r,o,a,ci,it);out.push(`Apuntado en el albarán ${a}. ${pend(it.x)}`);if(it.r)rot.push([it.x,it.r,a])});
+  await agent(th,out.join('\n'),tk);
+  if(rot.length){const [x,n,a]=rot[0];lastAsk[th]=await agentAsk(th,`${n===1?'El roto queda':'Los '+n+' rotos quedan'} como incidencia en la ficha de ${x.n}. ¿Me mandas una foto? La guardo como prueba por si hay que reclamar${plr(n,'lo','los')}.`,[{l:'Mandar la foto',silent:true,fn:w=>rotPhoto(th,x,a,tk,w)},{l:'Ahora no',fn:()=>agent(th,'Vale. Queda apuntado como incidencia sin foto; me la puedes mandar luego.',tk)}],tk)}
+ };
+}
+async function rotPhoto(th,x,a,tk,w){
+ push(th,{w:w||'Tú · camionero',rot:1,t:'Aquí tienes los rotos'});
+ await agent(th,()=>{const e=x.ev.find(e=>e.a===a&&e.foto===false);if(e)e.foto=true;if(ficha===x.id)drawFicha();return `Foto guardada como prueba en la ficha de ${x.n}, con el albarán ${a}. Si hay que reclamarlos, ya está todo.`},tk);
+}
+function corregir(th,txt,tk){if(txt&&cur===th)$('#txt').value=txt;return agent(th,txt?'Vale, no apunto nada. Te he dejado tu mensaje abajo para que lo cambies, o escríbemelo de otra forma.':'Vale, no apunto nada. Escríbeme cómo es (el cliente y los palés) o mándame otra foto.',tk)}
+// «He entendido: … ¿Lo apunto?» con [Sí] [Corregir]; si no está claro si los rotos van dentro de los devueltos, otro botón
+function confirmar(th,items,r,txt,ci,tk){
+ const alb=items.length===1?r.alb:'',prov=r.items.filter(it=>isP(it.x));
+ const head=items.length===1?`He entendido: ${itemTxt(items[0],alb)}.`:`He entendido ${items.length} apuntes:\n`+items.map((it,i)=>`${i+1}. ${itemTxt(it,'')}.`).join('\n');
+ const notes=[],inf=r.inf.filter(i=>items.some(it=>it.x===i.x)),amb=items.filter(it=>it.ra>0&&it.dt>0);
+ if(inf.length)notes.push(`Entiendo que has dejado ${list(inf.map(i=>`${i.n}${i.ty==='med'?' medios':i.ty==='alq'?' de alquiler':''} en ${i.x.n}`),'y')}, porque no dices si los dejas o los recoges.`);
+ for(const it of items)if(it.over)notes.push(`No me dices cuántos te han devuelto en ${it.x.n}: apunto ${plr(it.r,'el roto como devuelto roto','los rotos como devueltos rotos')}.`);
+ for(const it of amb)notes.push(`Cuento ${it.ra===1?'el roto':'los '+it.ra+' rotos'} aparte de los ${it.dt} devueltos${items.length>1?' en '+it.x.n:''}.`);
+ if(prov.length)notes.push(`Lo de ${prov[0].x.n} no lo apunto: es un proveedor y eso lo lleva la oficina.`);
+ const ask=[{l:'Sí',fn:recItems(th,items,alb,th==='ge'?'Manual':'Mensaje del camionero',camFor(th,r),tk)}];
+ if(amb.length)ask.push({l:amb.length===1?`${amb[0].ra===1?'El roto va':'Los '+amb[0].ra+' rotos van'} dentro de los ${amb[0].dt}`:'Los rotos van dentro',fn:async()=>{
+  for(const it of amb){it.ri+=it.ra;it.ra=0;it.d=Math.max(0,it.dt-it.ri);it.over=it.ri>it.dt}
+  typing[th]=true;draw();try{await W(700,tk)}finally{typing[th]=false}
+  const o=confirmar(th,items,r,txt,ci,tk);lastAsk[th]=askMsg(th,o.t,o.ask)}});
+ ask.push({l:'Corregir',fn:()=>corregir(th,txt,tk)});
+ return{t:head+(notes.length?'\n'+notes.join('\n'):'')+'\n'+(items.length===1?'¿Lo apunto?':'¿Los apunto?'),ask};
+}
+function reply(th,t,ci,tk){
+ let r=interpretar(t),txt=t;
+ if(ctx[th]&&!(r.items.length&&!r.unknown)){const m=ctx[th]+'. '+t,r2=interpretar(m);if(r2.items.length&&!r2.amb&&!(r2.unknown&&r2.unkQty)){r=r2;txt=m}}
+ ctx[th]=null;
+ if(r.amb){const w=r.amb.word,re=new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b');
+  return{t:`«${w}» puede ser ${list(r.amb.ents.map(x=>x.n),'o')}. ¿Cuál es? No apunto nada hasta saberlo.`,ask:r.amb.ents.map(x=>({l:x.n,fn:()=>respond(th,norm(txt).replace(re,norm(x.n)),ci,tk)}))}}
+ if(r.unknown&&(r.unkQty||!r.items.length)&&(r.hasVerb||r.hasQty)){const nm=capW(r.unknown);
+  return{t:`No tengo a «${nm}» entre tus clientes${r.hasQty?'':' y no me dices cuántos palés'}. ¿Es un cliente nuevo o te refieres a otro?${r.hasQty?'':' Dime también cuántos has dejado y cuántos te han devuelto.'} De momento no apunto nada.`,
+   ask:[{l:'Es un cliente nuevo',fn:()=>{newEnt(nm);render();return respond(th,txt,ci,tk)}},{l:'Es otro',fn:()=>agent(th,'Vale. Escríbeme el nombre del cliente y los palés, por ejemplo: «dejo 12 en Cash Almendro y recojo 5».',tk)}]}}
+ const prov=r.items.filter(it=>isP(it.x)),items=r.items.filter(it=>!isP(it.x));
+ if(prov.length&&!items.length){const x=prov[0];return{t:`${x.n} es un proveedor: a ellos les debemos ${fmt(x.deb)} europalés. Esos movimientos los apunta la oficina desde su ficha.`}}
+ if(items.length)return confirmar(th,items,r,txt,ci,tk);
+ const n=norm(t);
+ if(!r.hasClient&&(r.question||!r.hasQty)){
+  if(/debemos/.test(n)){const L=S.ents.filter(y=>y.deb>0);return{t:L.length?`Debemos ${fmt(L.reduce((a,y)=>a+y.deb,0))} europalés: ${L.map(y=>y.n+' ('+fmt(y.deb)+')').join(', ')}.`:'No debemos palés a nadie.'}}
+  if(/30 dias|un mes|sin devolver/.test(n)){const L=S.ents.filter(y=>!isP(y)&&y.dias>30&&sal(y)>0);return{t:L.length?`Llevan más de 30 días sin movimiento: ${L.map(y=>y.n+' ('+fmt(sal(y))+' palés, '+dtxt(y.dias)+')').join('; ')}.`:'Nadie lleva más de 30 días sin devolver.'}}
+  if(/resumen|debe|total|cuant|semana|hoy|quien/.test(n))return{t:resumen()};
+ }
+ if(r.noClient&&r.hasQty){ctx[th]=txt;return{t:'¿En qué cliente? Me dices los palés pero no dónde. Escríbeme el nombre y te enseño lo que voy a apuntar.'}}
+ if(r.hasClient&&!r.hasQty){const x=r.cli;
+  if(isP(x))return{t:`A ${x.n} le debemos ${fmt(x.deb)} europalés (${eur(x.deb*pre)}).`+(x.prog?` Devolución en ruta: ${x.prog}.`:' Si quieres, la meto en la ruta del lunes.')};
+  if(th==='ch'&&!r.question){ctx[th]=txt;return{t:`¿Cuántos palés has dejado en ${x.n} y cuántos te han devuelto? Ahora tiene ${fmt(sal(x))} europalés nuestros pendientes.`}}
+  return{t:`${x.n} tiene ${pendList(x)} pendientes (${eur(val(x))}). Último movimiento: ${dtxt(x.dias)}.`+(['bad','cob','lim'].includes(st(x)[1])?' Si quieres, te preparo el mensaje para reclamárselos y te lo enseño antes de enviarlo.':'')};
+ }
+ if(r.hasVerb){ctx[th]=txt;return{t:'¿Dónde y cuántos? Escríbeme el cliente y los palés, por ejemplo: «dejo 12 en Cash Almendro y recojo 5».'}}
+ if(/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|ey|que tal|saludos|buen dia)\b/.test(n))return{t:'¡Hola! Para apuntar palés, mándame la foto del albarán o escríbeme el cliente y lo que has dejado y recogido, por ejemplo: «he dejado 15 en Frutas del Valle y me han dado 8, uno estaba partido». Antes de apuntar nada, te enseño lo que he entendido.'};
+ return{t:th==='ge'?'No te he entendido. Puedo decirte cuánto debe un cliente, cuánto debemos nosotros o darte el resumen, y también apuntar palés, por ejemplo: «entregados 20, recogidos 12 en Cash Almendro».':'No te he entendido, así que no he apuntado nada. Escríbeme el cliente y los palés, por ejemplo: «descargo 20 en Huerta Viva, no me dan ninguno», o mándame la foto del albarán.'};
 }
 function brainCl(t){
  const x=byId(clId);if(!x)return 'Elige primero un cliente en la tabla y pulsa Reclamar.';
  const n=norm(t),m=n.match(/\d+/),w=/jueves/.test(n)?' el jueves':/lunes/.test(n)?' el lunes':/viernes/.test(n)?' el viernes':/manana/.test(n)?' mañana':'';
- if(m){const q=+m[0];x.prog=q+' palés'+w;x.av=null;render();const rest=sal(x)-q;return `Perfecto${cc(x)}. Dejo programada la recogida de ${q} palés${w}. Aviso al camionero de la ruta y os confirmo cuando estén cargados.`+(rest>0?` Quedarían ${fmt(rest)} pendientes; os los recuerdo la semana que viene.`:'')}
- if(/no creo|no tenemos|no hay|no nos salen|no puede|no cuadra|imposible/.test(n)){const a=(x.h[0]||{a:'—'}).a;return `Lo entiendo${cc(x)}. A vuestro nombre salen ${fmt(sal(x))} palés y el último albarán es el nº ${a}. Te mando el extracto albarán por albarán para que lo reviséis; si hay alguna diferencia, la corregimos.`}
- if(/pasad|venid|recog|cuando|manana/.test(n)){x.prog=(w.trim()||'por confirmar');x.av=null;render();return `Hecho${cc(x)}. Programo la recogida${w} y se lo paso al camionero. Serían ${fmt(sal(x))} palés; si tenéis menos preparados, dímelo y lo ajusto.`}
+ if(m){const q=+m[0];x.prog=q+' palés'+w;x.av=null;render();const rest=sal(x)-q;return `Perfecto${cc(x)}, muchas gracias. Dejo programada la recogida de ${q} palés${w}. Aviso al camionero de la ruta y os confirmo cuando estén cargados.`+(rest>0?` Quedarían ${fmt(rest)} pendientes; os los recuerdo la semana que viene.`:'')}
+ if(/no creo|no tenemos|no hay|no nos salen|no puede|no cuadra|imposible/.test(n)){const a=(x.h[0]||{a:'—'}).a;return `Lo entiendo${cc(x)}. A vuestro nombre salen ${fmt(sal(x))} palés y el último albarán es el nº ${a}. Os mando el extracto albarán por albarán para que lo reviséis; si hay alguna diferencia, la corregimos.`}
+ if(/pasad|venid|recog|cuando|manana/.test(n)){x.prog=(w.trim()||'por confirmar');x.av=null;render();return `Hecho${cc(x)}, gracias. Programo la recogida${w} y se lo paso al camionero. Serían ${fmt(sal(x))} palés; si tenéis menos preparados, decídmelo y lo ajusto.`}
  return `Gracias${cc(x)}. ¿Cuántos palés podéis tener preparados y qué día os viene bien que pasemos?`;
 }
-const reclaimText=x=>{const s=sal(x);return s>0?`Hola${cc(x)}. ${yo()} Según nuestros albaranes tenéis ${fmt(s)} europalés nuestros pendientes de devolver${x.dias>7?', y el último movimiento fue '+dtxt(x.dias):''}. ¿Cuántos podéis tener preparados y qué día pasamos a recogerlos? Si algo no os cuadra, os mando el extracto albarán por albarán.`:`Hola${cc(x)}. ${yo()} Vuestra cuenta de europalés está al día. Gracias por devolverlos a tiempo.`};
-const limText=x=>`Hola${cc(x)}. ${yo()} Ahora mismo tenéis ${fmt(sal(x))} europalés nuestros y lo pactado son ${fmt(x.lim)}: os pasáis en ${fmt(overL(x))}. ¿Cuántos podéis tener preparados y qué día pasamos a recogerlos?`;
-const softText=x=>`Hola${cc(x)}. ${yo()} Solo un recordatorio: ahora mismo tenéis ${fmt(sal(x))} europalés nuestros. Cuando tengáis unos cuantos preparados, decídnoslo y el camión los recoge en su ruta.`;
-const cargoMsg=x=>`Hola${cc(x)}. ${yo()} Lleváis ${x.dias} días sin devolver ${fmt(sal(x))} europalés. Según las condiciones acordadas, el ${dAgo(-3)} os pasaremos un cargo de ${eur(val(x))}${x.med||x.alq?'':` (${fmt(sal(x))} × ${preTxt(pre)})`}. Si los devolvéis antes, lo anulamos sin problema. ¿Qué día pasamos a recogerlos?`;
-const CH={ch:[['f','Mandar foto de un albarán de ejemplo'],['t','Entregados 20, recogidos 12 en Cash Almendro'],['t','Recogidos 30, 4 rotos en Ruta Sur']],cl:[['t','El jueves os tenemos preparados 300'],['t','No creo que tengamos tantos'],['t','Pasad mañana por la mañana']],ge:[['t','Resumen de hoy'],['t','¿Cuánto nos debe Frutas del Valle?'],['t','¿Cuántos palés debemos nosotros?'],['t','¿Quién lleva más de 30 días sin devolver?']]};
+const reclaimText=x=>{const s=sal(x);return s>0?`Hola${cc(x)}. ${yo()} Según nuestros albaranes tenéis ${fmt(s)} europalés nuestros pendientes de devolver${x.dias>7?', y el último movimiento fue '+dtxt(x.dias):''}. ¿Cuántos podéis tener preparados y qué día os viene bien que pasemos a recogerlos? Si algo no os cuadra, os mando el extracto albarán por albarán y lo revisamos.`:`Hola${cc(x)}. ${yo()} Vuestra cuenta de europalés está al día. Gracias por devolverlos a tiempo.`};
+const limText=x=>`Hola${cc(x)}. ${yo()} Ahora mismo tenéis ${fmt(sal(x))} europalés nuestros y lo pactado son ${fmt(x.lim)}, así que hay ${fmt(overL(x))} de más. ¿Qué día os viene bien que pasemos a recoger los que tengáis preparados?`;
+const softText=x=>`Hola${cc(x)}. ${yo()} Solo un recordatorio: ahora mismo tenéis ${fmt(sal(x))} europalés nuestros. Cuando tengáis unos cuantos preparados, decídnoslo y el camión los recoge en su ruta. Gracias.`;
+const cargoMsg=x=>`Hola${cc(x)}. ${yo()} Lleváis ${x.dias} días sin devolver ${fmt(sal(x))} europalés. Según las condiciones acordadas, si no vuelven antes del ${dAgo(-3)} os pasaremos un cargo de ${eur(val(x))}${x.med||x.alq?'':` (${fmt(sal(x))} × ${preTxt(pre)})`}. Si los devolvéis antes, no hay cargo. ¿Qué día os viene bien que pasemos a recogerlos?`;
+const rotText=x=>{const e=x.ev[0]||{n:x.r,a:(x.h[0]||{}).a||'—'};return `Hola${cc(x)}. ${yo()} En el albarán ${e.a} nos devolvisteis ${e.n} ${plr(e.n,'europalé roto','europalés rotos')}${e.foto===false?'':'; os mando la foto que hizo el camionero'}. ¿Los reponéis en la próxima recogida? Si no, según las condiciones acordadas, se facturan a ${preTxt(pre)} cada uno.`};
+const CH={ch:[['f','Mandar foto de un albarán de ejemplo'],['t','He dejado 15 en frutas del valle y me han dado 8, uno estaba partido'],['t','En altozano dejo doce y recojo cinco medios'],['t','Recogidos 30, 4 rotos en Ruta Sur']],cl:[['t','El jueves os tenemos preparados 300'],['t','No creo que tengamos tantos'],['t','Pasad mañana por la mañana']],ge:[['t','Resumen de hoy'],['t','¿Cuánto nos debe Frutas del Valle?'],['t','¿Cuántos palés debemos nosotros?'],['t','¿Quién lleva más de 30 días sin devolver?']]};
 const WHO={ch:'Manolo · camionero',ge:'Gerencia'};
+let CHN=[];
 
 function mini(p){return `<div class="mini"><b>Albarán nº ${esc(p.a)}</b><div>${esc(p.cli)}</div>${p.cam?`<div>Camión ${esc(p.cam)}</div>`:''}<dl><dt>Entregados</dt><dd>${esc(p.e)}</dd><dt>Devueltos</dt><dd>${esc(p.d)}</dd><dt>Rotos</dt><dd>${esc(p.r)}</dd></dl><div class="sig">${esc(p.ch)}</div></div>`}
-function bub(m){
+function bub(m,th){
  if(m.sys)return `<div class="sys">${esc(m.t)}</div>`;
  let b='';if(m.img)b+=mini(m.img);if(m.rot)b+=ROT;if(m.src)b+=`<img src="${esc(m.src)}" alt="Foto del albarán">`;if(m.t)b+=`<span>${esc(m.t)}</span>`;
- return `<div class="m ${m.a?'ag':'hu'}"><small>${esc(m.a?'Agente de palés':m.w)}</small>${b}<time>${esc(m.h||'')}</time></div>`;
+ const q=m.ask&&ASK[m.ask];
+ if(q)b+=`<div class="askb">${q.opts.map((o,i)=>`<button type="button" data-ask="${esc(m.ask)}" data-i="${i}"${i===0?' class="pri"':''}${q.done!=null?' disabled':''}${q.done===i?' aria-pressed="true"':''}>${esc(o.l)}</button>`).join('')}</div>`;
+ return `<div class="m ${m.a?'ag':'hu'}"><small>${esc(m.a?(th==='cl'?'Asistente automático · '+emp:'Agente de palés'):m.w)}</small>${b}<time>${esc(m.h||'')}</time></div>`;
 }
 function draw(){
- const box=$('#msgs'),x=clId?byId(clId):null;
- box.innerHTML=TH[cur].map(bub).join('')+(typing[cur]?'<div class="typing">Agente escribiendo…</div>':'');
+ const box=$('#msgs'),x=clId?byId(clId):null,empty=cur==='cl'&&!clId&&!TH.cl.length;
+ box.innerHTML=(empty?'<div class="sys">Aquí verás lo que el asistente le escribe al cliente cuando gerencia apruebe una reclamación.</div>':'')+TH[cur].map(m=>bub(m,cur)).join('')+(typing[cur]?'<div class="typing">Agente escribiendo…</div>':'');
  box.scrollTop=box.scrollHeight;
  $('#phName').textContent=cur==='cl'&&x?x.n:'Agente de palés';
- $('#phSub').textContent=cur==='ch'?'Chat con los camioneros':cur==='ge'?'Chat con gerencia y oficina':'El agente escribe '+(x&&x.c?'a '+x.c:'al cliente');
+ $('#phSub').textContent=cur==='ch'?'Chat con los camioneros':cur==='ge'?'Chat con gerencia y oficina':'El asistente automático escribe '+(x&&x.c?'a '+x.c:'al cliente');
  $('#txt').placeholder=cur==='ch'?'Escribe como el camionero…':cur==='ge'?'Pregunta como gerente…':'Responde como si fueras el cliente…';
  $('#clip').hidden=WEB||cur!=='ch';
- $('#chips').innerHTML=CH[cur].map((c,i)=>`<button type="button" data-chip="${i}">${esc(c[1])}</button>`).join('');
+ CHN=cur==='cl'&&!clId?[['r','Prepara una reclamación de ejemplo']]:CH[cur];
+ $('#chips').innerHTML=CHN.map((c,i)=>`<button type="button" data-chip="${i}">${esc(c[1])}</button>`).join('');
  $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===cur)));
 }
 function tab(t){cur=t;draw()}
 function push(th,m){TH[th].push({a:0,h:hora(),...m});draw()}
 async function agent(th,text,t){typing[th]=true;draw();try{await W(900,t)}finally{typing[th]=false}TH[th].push({a:1,t:typeof text==='function'?text():text,h:hora()});draw()}
+// Mensajes con botones: el agente no apunta, no escribe al cliente y no llama hasta que alguien pulsa «Sí»
+const ASK={},lastAsk={ch:null,cl:null,ge:null},ctx={ch:null,ge:null};let askN=0;
+function askMsg(th,t,opts,extra){const id='q'+(++askN);ASK[id]={th,opts,done:null};TH[th].push({a:1,t,h:hora(),ask:id,...extra});draw();return id}
+async function agentAsk(th,text,opts,t,extra){typing[th]=true;draw();try{await W(900,t)}finally{typing[th]=false}return askMsg(th,typeof text==='function'?text():text,opts,extra)}
+function answer(id,i,who){
+ const q=ASK[id];if(!q||q.done!=null)return Promise.resolve();const o=q.opts[i];if(!o)return Promise.resolve();
+ q.done=i;const w=who||(q.th==='ge'?'Gerencia':q.th==='cl'?((byId(clId)||{}).c||'Cliente'):'Tú · camionero');
+ if(!o.silent)TH[q.th].push({a:0,w,t:o.l,h:hora()});draw();
+ try{return Promise.resolve(o.fn&&o.fn(w)).catch(()=>{})}catch(e){console.error(e);return Promise.resolve()}
+}
+async function respond(th,t,ci,tk){
+ typing[th]=true;draw();try{await W(900,tk)}finally{typing[th]=false}
+ const o=reply(th,t,ci,tk);
+ if(o.ask)lastAsk[th]=askMsg(th,o.t,o.ask);else{TH[th].push({a:1,t:o.t,h:hora()});draw()}
+}
 function send(t){
  t=t.trim();const th=cur;if(!t||typing[th])return;
  if(th==='cl'&&!clId)return;
  push(th,{w:th==='cl'?(byId(clId).c||'Cliente'):th==='ch'?'Tú · camionero':'Gerencia',t});
- agent(th,()=>th==='cl'?brainCl(t):brainEq(t,th==='ch'?0:-1),tok).catch(()=>{});
+ if(th==='cl')agent(th,()=>brainCl(t),tok).catch(()=>{});
+ else respond(th,t,th==='ch'?0:-1,tok).catch(()=>{});
 }
 function toPhone(){$('#agente').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}
-function reclaim(id,stay,kind){
- const x=byId(id);if(!x||isP(x))return;clId=id;x.av=0;TH.cl=[];tab('cl');
+// Ya aprobado: el asistente escribe al cliente
+function reclaim(id,stay,kind,t){
+ const x=byId(id);if(!x||isP(x))return Promise.resolve();clId=id;x.av=0;TH.cl=[{sys:1,t:'Aprobado por gerencia · lo envía el asistente automático de '+emp}];tab('cl');
  if(!stay)toPhone();
  render();
- agent('cl',()=>kind==='soft'?softText(x):kind==='cargo'?cargoMsg(x):kind==='lim'?limText(x):reclaimText(x),tok).catch(()=>{});
+ return agent('cl',()=>kind==='soft'?softText(x):kind==='cargo'?cargoMsg(x):kind==='lim'?limText(x):kind==='rot'?rotText(x):reclaimText(x),t??tok).catch(()=>{});
+}
+const draftOf=(kind,x)=>kind==='soft'?softText(x):kind==='cargo'?cargoMsg(x):kind==='lim'?limText(x):kind==='rot'?rotText(x):reclaimText(x);
+// Antes de reclamar, llamar o avisar de un cargo, el agente pide permiso a gerencia
+async function pedirOk(kind,id,o={}){
+ const x=byId(id);if(!x||isP(x))return null;const t=o.t??tok;
+ tab('ge');if(!o.stay)toPhone();
+ const txt=kind==='call'?`${x.n} no contestó al WhatsApp de ${dtxt(x.av??3)}. ¿La llamo? En la llamada me presento como asistente automático de ${emp} y le pido una fecha para recoger sus ${fmt(sal(x))} europalés.`
+  :(kind==='cargo'?`${x.n} lleva ${x.dias} días sin devolver ${fmt(sal(x))} europalés. Según vuestras reglas, toca avisar del cargo de ${eur(val(x))}. `:kind==='rot'?`${x.n} nos devolvió palés rotos y la incidencia está en su ficha. `:'')+`Este es el mensaje que le mandaría a ${x.c||x.n}:\n«${draftOf(kind,x)}»\n¿Lo envío?`;
+ const id2=await agentAsk('ge',txt,[{l:kind==='call'?'Sí, llámala':'Sí, envíalo',fn:()=>kind==='call'?(o.stay||toPhone(),runCall(id,o.tour?{t}:{speak:true})):reclaim(id,o.stay,kind,t)},{l:'No',fn:()=>agent('ge',`Vale, no ${kind==='call'?'llamo':'envío nada'}. Lo dejo en «Lo que hará hoy el agente» por si cambias de idea.`,t)}],t);
+ lastAsk.ge=id2;return id2;
 }
 async function samplePhoto(t){
  const s=SAMPLES[si++%SAMPLES.length],x=byId(s.id)||S.ents.find(y=>!isP(y)),a=String(nextA);
  push('ch',{w:'Tú · camionero',img:{a,cli:x.n,e:s.e,d:s.d,r:s.r,ch:s.ch,cam:FLEET[s.cam].p}});
- await agent('ch',()=>{addMov(x.id,s.e,s.d,s.r,'Foto por WhatsApp',a,s.cam);return `Leído. Albarán ${a} · ${x.n}: ${s.e} entregados, ${s.d} devueltos en buen estado`+(s.r?` y ${s.r} rotos`:'')+`. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`},t);
+ const it={x,e:s.e,d:s.d,r:s.r,me:0,md:0,ae:0,ad:0};
+ lastAsk.ch=await agentAsk('ch',`Leído el albarán ${a}. He entendido: ${itemTxt(it)}. ¿Lo apunto?`,[{l:'Sí',fn:recItems('ch',[it],a,'Foto por WhatsApp',s.cam,t)},{l:'Corregir',fn:()=>corregir('ch','',t)}],t);
 }
 function greet(){
- if(TH.ch[0])TH.ch[0].t=`Hola, soy el agente de palés de ${empIn()}. Mandadme la foto del albarán o escribidme cuántos palés dejáis y recogéis en cada sitio, y llevo las cuentas al día.`;
- if(TH.ge[0])TH.ge[0].t=`Hola, soy el agente de palés de ${empIn()}. Pregúntame cuánto debe un cliente, cuánto debemos nosotros o pídeme el resumen.`;
+ if(TH.ch[0])TH.ch[0].t=`Hola, soy el asistente automático de palés de ${emp}. Mándame la foto del albarán o escríbeme cuántos palés dejas y recoges en cada sitio. Antes de apuntar nada, te enseño lo que he entendido.`;
+ if(TH.ge[0])TH.ge[0].t=`Hola, soy el asistente automático de palés de ${emp}. Pregúntame cuánto debe un cliente, cuánto debemos nosotros o pídeme el resumen. Antes de reclamar, llamar o avisar de un cargo, te pido permiso aquí.`;
  draw();
 }
-function initChat(){TH.ch=[{a:1,t:'',h:'08:00'}];TH.ge=[{a:1,t:'',h:'08:00'}];TH.cl=[];clId=null;cur='ch';typing.ch=typing.cl=typing.ge=false;greet()}
+function initChat(){TH.ch=[{a:1,t:'',h:'08:00'}];TH.ge=[{a:1,t:'',h:'08:00'}];TH.cl=[];clId=null;cur='ch';typing.ch=typing.cl=typing.ge=false;for(const k in ASK)delete ASK[k];lastAsk.ch=lastAsk.cl=lastAsk.ge=null;ctx.ch=ctx.ge=null;greet()}
 
 /* ---------- Llamada con voz ---------- */
 let TTS=null,callSeq=0,callIv=null,callShow=null,callId=null;
@@ -850,11 +1130,11 @@ use('tts').then(t=>{TTS=t;if(!t)return;try{t.onLine(({id})=>{const m=/^c(\d+)-(\
 function callLines(x){
  const s=sal(x),q=Math.max(10,Math.round(s*.6/10)*10);
  return{q,L:[
-  ['A',`Hola, buenos días. ¿Hablo con ${x.c||'el responsable del almacén'}? Le llamo ${emp==='Tu empresa'?'del departamento de logística':'de '+emp} por los europalés.`],
+  ['A',`Hola, buenos días. Soy el asistente automático de ${emp} y le llamo por los europalés. ¿Hablo con ${x.c||'el responsable del almacén'}?`],
   ['C','Sí, soy yo. Dígame.'],
-  ['A',`Según nuestros albaranes tienen ${fmt(s)} europalés nuestros pendientes de devolver. Les escribimos por WhatsApp ${dtxt(x.av??3)} y no hemos tenido respuesta. ¿Cuándo podemos pasar a recogerlos?`],
+  ['A',`Según nuestros albaranes tienen ${fmt(s)} europalés nuestros pendientes de devolver. Les escribimos por WhatsApp ${dtxt(x.av??3)} y no hemos tenido respuesta. ¿Qué día podemos pasar a recogerlos?`],
   ['C',`Uf, es verdad, se nos pasó. El viernes os puedo tener unos ${q}.`],
-  ['A',`Perfecto. Apunto la recogida de ${q} palés el viernes y le mando la confirmación por WhatsApp.`+(R.cob?` Le recuerdo que, según lo acordado, a partir de los ${R.cobD} días sin devolver los palés se facturan a ${String(pre).replace('.',',')} euros cada uno.`:'')+' Muchas gracias.'],
+  ['A',`Perfecto, apunto la recogida de ${q} palés el viernes y le mando la confirmación por WhatsApp.`+(R.cob?` Le recuerdo que, según las condiciones acordadas, a partir de los ${R.cobD} días sin devolver los palés se facturan a ${preTxt(pre)} cada uno.`:'')+' Si prefiere hablarlo con una persona de la oficina, se lo paso. Muchas gracias.'],
   ['C','Gracias. Hasta luego.']]};
 }
 async function runCall(id,o={}){
@@ -863,7 +1143,7 @@ async function runCall(id,o={}){
  $('#call').hidden=false;$('#callWho').textContent=(x.c?x.c+' · ':'')+x.n;$('#ctr').innerHTML='';$('#cres').hidden=true;$('#cEnd').textContent='Colgar';$('#cSpk').hidden=!TTS;
  let sec=0;clearInterval(callIv);$('#ctim').textContent='00:00';callIv=setInterval(()=>{sec++;$('#ctim').textContent=p2(Math.floor(sec/60))+':'+p2(sec%60)},1000);
  let shown=0;
- const show=i=>{while(shown<=i&&shown<L.length){const [w,tx]=L[shown];const p=document.createElement('p');if(w==='C')p.className='cli';const b=document.createElement('b');b.textContent=w==='A'?'Agente de voz':(x.c||'Cliente');p.append(b,document.createTextNode(tx));$('#ctr').append(p);shown++}$('#ctr').scrollTop=$('#ctr').scrollHeight};
+ const show=i=>{while(shown<=i&&shown<L.length){const [w,tx]=L[shown];const p=document.createElement('p');if(w==='C')p.className='cli';const b=document.createElement('b');b.textContent=w==='A'?'Asistente automático':(x.c||'Cliente');p.append(b,document.createTextNode(tx));$('#ctr').append(p);shown++}$('#ctr').scrollTop=$('#ctr').scrollHeight};
  callShow=show;
  let spoken=false;
  if(o.speak&&TTS){try{await TTS.speak(L.map(([w,tx],i)=>({text:tx,voice:w==='A'?'airy':'rounded',language:'es',id:'c'+my+'-'+i})));spoken=true}catch(e){}}
@@ -873,7 +1153,7 @@ async function runCall(id,o={}){
  clearInterval(callIv);
  x.prog=q+' palés el viernes';x.av=null;render();
  $('#cres').hidden=false;$('#cres').textContent=`Resultado: recogida de ${q} palés el viernes en ${x.n}. Confirmación enviada por WhatsApp.`;$('#cEnd').textContent='Cerrar';
- TH.ge.push({a:1,t:`Llamada hecha a ${x.n}${cc(x)}: recogida de ${q} palés el viernes.`,h:hora()});if(cur==='ge')draw();
+ TH.ge.push({a:1,t:`Llamada hecha a ${x.n}${cc(x)}, con tu «Sí»: recogida de ${q} palés el viernes.`,h:hora()});if(cur==='ge')draw();
 }
 function closeCall(){callSeq++;callShow=null;clearInterval(callIv);$('#call').hidden=true;if(TTS){try{if(TTS.active())TTS.stop().catch(()=>{})}catch(e){}}}
 
@@ -907,16 +1187,18 @@ async function photoToChat(f){
  if(!res.ok)msg=res.why;
  else{const r=res.data;
   if(!r.es)msg='Eso no parece un albarán. Prueba con una foto del albarán firmado.';
-  else{const x=entByName(r.cli)||(r.cli?newEnt(r.cli):null);
-   if(!x)msg=`He leído el albarán${r.a?' nº '+r.a:''}, pero no veo el nombre del cliente. ¿A qué cliente corresponde?`;
-   else{const a=r.a||String(nextA),fi=FLEET.findIndex(c=>r.cam&&norm(r.cam).replace(/\s/g,'')===norm(c.p).replace(/\s/g,''));addMov(x.id,r.e||0,r.d||0,r.r||0,'Foto por WhatsApp',a,fi>=0?fi:0);
-    msg=`Leído. Albarán ${a} · ${x.n}: ${r.e??0} entregados, ${r.d??0} devueltos en buen estado`+(r.r?` y ${r.r} rotos`:'')+`. Saldo pendiente: ${fmt(sal(x))} palés (${eur(sal(x)*pre)}).`+(r.nota?' Ojo: '+r.nota:'');}}}
+  else if(!r.cli)msg=`He leído el albarán${r.a?' nº '+r.a:''}, pero no veo el nombre del cliente. ¿A qué cliente corresponde? No apunto nada hasta saberlo.`;
+  else{const x=entByName(r.cli),a=r.a||String(nextA),fi=FLEET.findIndex(c=>r.cam&&norm(r.cam).replace(/\s/g,'')===norm(c.p).replace(/\s/g,'')),ci=fi>=0?fi:r.cam?{cam:r.cam,ch:''}:0;
+   const it={x:x||{n:r.cli},e:r.e||0,d:r.d||0,r:r.r||0,me:0,md:0,ae:0,ad:0};
+   lastAsk.ch=askMsg('ch',`Leído el albarán ${a}. He entendido: ${itemTxt(it)}.`+(x?'':` No tengo a ${r.cli} entre tus clientes: si lo apunto, lo doy de alta.`)+(r.nota?' Ojo: '+r.nota:'')+' ¿Lo apunto?',
+    [{l:'Sí',fn:()=>{if(!x)it.x=newEnt(r.cli);return recItems('ch',[it],a,'Foto por WhatsApp',ci,t)()}},{l:'Corregir',fn:()=>corregir('ch','',t)}]);
+   return}}
  TH.ch.push({a:1,t:msg,h:hora()});draw();
 }
 
 /* ---------- Ejemplo guiado ---------- */
-const INTRO={t:'Un día normal con PaléControl',p:'Manolo, camionero de la empresa, entrega en un supermercado. Pulsa «Empezar el ejemplo» y mira cómo se apunta, se reclama y se cobra todo solo. El ejemplo arranca con los datos de muestra.',n:'Antes de empezar, pregunta: ¿cuántos palés movéis al mes y cuántos creéis que no vuelven? Apunta los números para la calculadora del final.'};
-let before=0,tAlb='1187';
+const INTRO={t:'Un día normal con PaléControl',p:'Manolo, camionero de la empresa, entrega en un supermercado. Pulsa «Empezar el ejemplo» y mira cómo se apunta, se reclama y se cobra, siempre con el «Sí» de gerencia antes de escribir o llamar a un cliente. El ejemplo arranca con los datos de muestra.',n:'Antes de empezar, pregunta: ¿cuántos palés movéis al mes y cuántos creéis que no vuelven? Apunta los números para la calculadora del final.'};
+let before=0,tAlb='1187',tAsk=null;
 const STEPS=[
  {t:'El camionero descarga en el cliente',p:'Manolo, con el camión 4521 KLM, deja 24 europalés con mercancía en Supermercados Huerta Viva y se lleva 16 vacíos. Dos de esos 16 están rotos.',n:'Pregunta: ¿cómo apuntáis hoy los palés que deja el camionero? Casi siempre es papel o un Excel que alguien rellena a mano.',
   run:async t=>{tab('ch');push('ch',{sys:1,t:'Hoy · Manolo (camión 4521 KLM) descarga en Supermercados Huerta Viva, muelle 3'});await W(400,t)},
@@ -924,24 +1206,24 @@ const STEPS=[
  {t:'Manda la foto del albarán por WhatsApp',p:'No teclea nada: hace una foto al albarán firmado y la manda al número del agente, como se la mandaría a un compañero.',n:'Destaca que el camionero no instala nada ni aprende nada nuevo: usa el WhatsApp que ya tiene.',
   run:async t=>{tab('ch');tAlb=String(nextA);await W(300,t);push('ch',{w:WHO.ch,img:{a:tAlb,cli:'Supermercados Huerta Viva',e:24,d:14,r:2,ch:'Manolo',cam:'4521 KLM'},t:'Albarán de Huerta Viva'})},
   fx:()=>'La foto llega al agente de palés.'},
- {t:'La IA lee el albarán y guarda las pruebas',p:'Saca el cliente, el número de albarán y los palés entregados, devueltos y rotos. Si algo no está claro, pregunta, y guarda la foto de los rotos como prueba.',n:'Si tienes un albarán suyo a mano, hazle una foto luego en «Pruébalo con un albarán de verdad»: la IA lo lee de verdad.',
-  run:async t=>{tab('ch');await agent('ch',`Leído. Albarán ${tAlb} · Supermercados Huerta Viva: 24 entregados, 14 devueltos en buen estado y 2 rotos. ¿Te has traído los 2 rotos? Si puedes, mándame una foto.`,t);await W(1300,t);push('ch',{w:WHO.ch,rot:1,t:'Me los he traído, aquí los tienes'});await agent('ch',()=>{const x=byId('hv');if(x)x.ev.unshift({f:0,h:hora(),t:'2 palés rotos · albarán '+tAlb});return 'Perfecto. Foto guardada como prueba en la ficha de Huerta Viva y palés apuntados como rotos.'},t)},
-  fx:()=>'Leído en segundos, sin pasar nada a mano, y con la foto de los rotos guardada por si el cliente lo discute.'},
- {t:'Se registra y te avisa',p:'La salida y la entrada quedan registradas con el camión y el albarán. Huerta Viva pasa a deber 10 palés más y se pasa de los 410 que tiene pactados, así que te llega un aviso.',n:'Señala el aviso que acaba de salir arriba: así le llega al gerente cuando un cliente se pasa de su límite. Luego abre la ficha de Huerta Viva y enseña el extracto y la foto de los rotos.',
-  run:async t=>{const x=byId('hv');before=sal(x);await W(300,t);addMov('hv',24,14,2,'Foto por WhatsApp',tAlb,0);if($('#toast').hidden&&overL(x)>0)showToast(x);await W(800,t)},
-  fx:()=>{const x=byId('hv');return `En el panel: Supermercados Huerta Viva pasa de ${fmt(before)} a ${fmt(sal(x))} europalés, ${fmt(overL(x))} por encima de su límite. El movimiento sale en el registro de entradas y salidas.`}},
- {t:'Pulsas «Sí» y el agente reclama',p:'El aviso pregunta si se lo recordáis. Con un toque, el agente le escribe por WhatsApp y acuerda la recogida, sin que nadie tenga que perseguir a nadie.',n:'Pregunta: ¿quién reclama hoy los palés en vuestra empresa y cada cuánto lo hace?',
-  run:async t=>{const x=byId('hv');if($('#toast').hidden)showToast(x);await W(1200,t);$('#toast').classList.add('ok');$('#toY').textContent='Recordatorio enviado';$('#toY').disabled=true;await W(1000,t);hideToast();clId='hv';x.av=0;TH.cl=[];tab('cl');await agent('cl',()=>limText(x),t);await W(1500,t);push('cl',{w:'Carmen · Huerta Viva',t:'Hola, el jueves os tenemos 300 preparados en el muelle 3'});await agent('cl',()=>brainCl('el jueves 300'),t)},
+ {t:'La IA lee el albarán y pregunta antes de apuntar',p:'Saca el cliente, el número de albarán y los palés entregados, devueltos y rotos, y se lo enseña al camionero para que lo confirme con un toque. Si algo no está claro, pregunta en vez de inventar.',n:'Si tienes un albarán suyo a mano, hazle una foto luego en «Pruébalo con un albarán de verdad»: la IA lo lee de verdad.',
+  run:async t=>{tab('ch');const it={x:byId('hv'),e:24,d:14,r:2,me:0,md:0,ae:0,ad:0};tAsk=await agentAsk('ch',`Leído el albarán ${tAlb}. He entendido: ${itemTxt(it)}. ¿Lo apunto?`,[{l:'Sí',fn:recItems('ch',[it],tAlb,'Foto por WhatsApp',0,t)},{l:'Corregir',fn:()=>corregir('ch','',t)}],t)},
+  fx:()=>'No se apunta nada hasta que el camionero lo confirma. Si la IA ha leído algo mal, pulsa «Corregir».'},
+ {t:'Se apunta, se guarda la prueba y te avisa',p:'Manolo pulsa «Sí»: la salida y la entrada quedan registradas con el camión y el albarán, y la foto de los 2 rotos se guarda como prueba. Huerta Viva pasa a deber 10 palés más y se pasa de los 410 pactados, así que a gerencia le llega un aviso.',n:'Señala el aviso que acaba de salir arriba: así le llega al gerente cuando un cliente se pasa de su límite. Luego abre la ficha de Huerta Viva y enseña el extracto y la foto de los rotos.',
+  run:async t=>{const x=byId('hv');before=sal(x);tab('ch');await W(600,t);await answer(tAsk,0,WHO.ch);await W(1200,t);if(lastAsk.ch&&lastAsk.ch!==tAsk)await answer(lastAsk.ch,0,WHO.ch);await W(600,t);if($('#toast').hidden&&overL(x)>0)showToast(x)},
+  fx:()=>{const x=byId('hv');return `En el panel: Supermercados Huerta Viva pasa de ${fmt(before)} a ${fmt(sal(x))} europalés, ${fmt(overL(x))} por encima de su límite. Los 2 rotos quedan como incidencia con su foto, y el movimiento sale en el registro de entradas y salidas.`}},
+ {t:'Gerencia dice «Sí» y el agente reclama',p:'El aviso pregunta si se lo recordáis, y el agente no escribe a nadie hasta que pulsas «Sí». Con un toque, el asistente le escribe por WhatsApp, se presenta como asistente automático de la empresa y acuerda la recogida.',n:'Pregunta: ¿quién reclama hoy los palés en vuestra empresa y cada cuánto lo hace?',
+  run:async t=>{const x=byId('hv');if($('#toast').hidden)showToast(x);await W(1600,t);$('#toY').classList.add('press');await W(600,t);$('#toast').classList.add('ok');$('#toY').textContent='Aprobado';$('#toY').disabled=true;await W(900,t);hideToast();$('#toY').classList.remove('press');await reclaim('hv',true,'lim',t);await W(1500,t);push('cl',{w:'Carmen · Huerta Viva',t:'Hola, el jueves os tenemos 300 preparados en el muelle 3'});await agent('cl',()=>brainCl('el jueves 300'),t)},
   fx:()=>'En el panel: Huerta Viva queda como «Recogida: 300 palés el jueves».'},
  {t:'El camionero lo tiene en su ruta',p:'El agente avisa al camionero que pasa por allí el jueves, para que no vuelva con el camión vacío.',n:'Recalca que la recogida aprovecha una ruta que ya existe: no hay viajes extra.',
   run:async t=>{tab('ch');await agent('ch','Manolo, el jueves en Supermercados Huerta Viva recoges 300 europalés vacíos en el muelle 3. Te lo dejo apuntado en la ruta.',t);await W(1100,t);push('ch',{w:WHO.ch,t:'Ok, el jueves los cargo'})},
   fx:()=>'La recogida queda en la ruta del camionero (la ves en «Lo que hará hoy el agente»).'},
- {t:'Si no contesta, el agente llama',p:'Frutas del Valle no contestó al WhatsApp de hace 3 días. El agente de voz la llama, consigue una fecha y la apunta.',n:'Pulsa «Escuchar con voz» dentro de la llamada para que la oiga. Es nuestro agente de llamadas: también se contrata aparte.',
-  run:async t=>{await W(300,t);await runCall('fv',{t});await W(2600,t);closeCall()},
+ {t:'Si no contesta, pide permiso y llama',p:'Frutas del Valle no contestó al WhatsApp de hace 3 días. El agente pregunta a gerencia si la llama y, con el «Sí», la llama: se presenta como asistente automático, consigue una fecha y la apunta.',n:'Pulsa «Escuchar con voz» dentro de la llamada para que la oiga. Es nuestro agente de llamadas: también se contrata aparte.',
+  run:async t=>{const id=await pedirOk('call','fv',{t,stay:true,tour:true});await W(1600,t);await answer(id,0,'Gerencia');await W(2600,t);closeCall()},
   fx:()=>{const x=byId('fv');return `En el panel: Frutas del Valle queda como «Recogida: ${x&&x.prog?x.prog:'programada'}».`}},
- {t:'Y si no devuelve, se cobra',p:'Logística Faro Azul lleva 46 días sin devolver 120 palés. El agente prepara el cargo y avisa antes de mandarlo.',n:'Aclara que el cargo solo sale si así lo tienen pactado con el cliente. Las reglas las pone la empresa, más abajo.',
-  run:async t=>{const x=byId('fa');cAmt=val(x);clId='fa';x.av=0;TH.cl=[];tab('cl');await agent('cl',()=>cargoMsg(x),t);await W(1500,t);push('cl',{w:'Elena · Faro Azul',t:'Vale, vale. El lunes os devolvemos 80 y el resto esa semana'});await agent('cl',()=>brainCl('el lunes 80'),t)},
-  fx:()=>`Cargo preparado por ${eur(cAmt)}. Con el aviso, Faro Azul devuelve 80 el lunes; si no lo hace, el cargo sale solo.`},
+ {t:'Y si no devuelve, avisa del cargo',p:'Logística Faro Azul lleva 46 días sin devolver 120 palés. El agente prepara el aviso del cargo y se lo enseña a gerencia: solo sale con el «Sí».',n:'Aclara que el cargo solo sale si así lo tienen pactado con el cliente. Las reglas las pone la empresa, más abajo.',
+  run:async t=>{const x=byId('fa');cAmt=val(x);const id=await pedirOk('cargo','fa',{t,stay:true});await W(2200,t);await answer(id,0,'Gerencia');await W(1500,t);push('cl',{w:'Elena · Faro Azul',t:'Vale, vale. El lunes os devolvemos 80 y el resto esa semana'});await agent('cl',()=>brainCl('el lunes 80'),t)},
+  fx:()=>`Cargo preparado por ${eur(cAmt)} y aviso enviado con el «Sí» de gerencia. Faro Azul devuelve 80 el lunes; si no, el agente vuelve a preguntar antes de emitir el cargo.`},
  {t:'Gerencia recibe el resumen',p:'Cada lunes, o cuando lo pide, el gerente recibe en su WhatsApp lo que nos deben, lo que debemos, qué hay en ruta y qué cargos hay preparados.',n:'Cierra con la calculadora del final usando sus números, y ofrece analizar su Excel de albaranes.',
   run:async t=>{tab('ge');await agent('ge',resumen,t)},
   fx:()=>{const Q=cuadre();return `Y a final de mes sabes exactamente dónde está cada palé: este mes salieron ${fmt(Q.s)} y volvieron ${fmt(Q.v)}, y sabes quién tiene los que faltan.`}}
@@ -987,10 +1269,10 @@ function drawFicha(){
  $('#dH1').textContent=p?'Nos dan':'Entreg.';$('#dH2').textContent=p?'Devolvemos':'Devuel.';
  const dif=fMode==='conc'&&!p&&x.h.length>=3?concil(x):null,difA=new Set(dif?dif.items.map(i=>i.a):[]);
  const rows=[`<tr><td colspan="5">Saldo anterior</td><td class="num">${fmt(run)}</td></tr>`];
- for(const m of [...x.h].reverse()){run+=m.e-m.d;rows.push(`<tr${difA.has(m.a)?' class="dif"':''}><td>${fdate(m)}</td><td>${esc(m.a)}</td><td class="num">${m.e}</td><td class="num">${m.d}</td><td class="num">${m.r}</td><td class="num">${fmt(run)}</td></tr>`)}
+ for(const m of [...x.h].reverse()){run+=m.e-m.d;rows.push(`<tr${difA.has(m.a)?' class="dif"':''}><td>${fdate(m)}</td><td>${esc(m.a)}${m.me||m.md||m.ae||m.ad?`<span class="small mut" style="display:block">${[m.me||m.md?'medios '+sg(m.me-m.md):'',m.ae||m.ad?'alquiler '+sg(m.ae-m.ad):''].filter(Boolean).join(' · ')}</span>`:''}</td><td class="num">${m.e}</td><td class="num">${m.d}</td><td class="num">${m.r}</td><td class="num">${fmt(run)}</td></tr>`)}
  rows.push(`<tr class="tot"><td colspan="5">${p?'Les debemos':'Saldo pendiente'}</td><td class="num">${fmt(B)}</td></tr>`);
  $('#dB').innerHTML=rows.join('');
- $('#dEv').innerHTML=x.ev.length?'<h4>Pruebas guardadas</h4>'+x.ev.map(e=>`<figure>${ROT}<figcaption>${esc(e.t)} · ${esc(fdate(e))}</figcaption></figure>`).join(''):'';
+ $('#dEv').innerHTML=x.ev.length?'<h4>Palés rotos: incidencias y pruebas</h4>'+x.ev.slice(0,6).map(e=>`<figure>${e.foto===false?'<div class="nof">Sin foto todavía</div>':ROT}<figcaption>${esc(e.t)} · ${esc(fdate(e))}</figcaption></figure>`).join('')+(p?'':'<div class="row"><button type="button" id="dRot">Reclamar los rotos</button></div>'):'';
  $('#dRec').hidden=p;$('#dCar').hidden=p||sal(x)<=0;$('#dCon').hidden=p||x.h.length<3||B<20;
  const P=$('#dP');
  if(fMode==='cargo'&&!p&&sal(x)>0){P.hidden=false;P.innerHTML=cargoHTML(x)}
@@ -998,11 +1280,11 @@ function drawFicha(){
  else{P.hidden=true;P.innerHTML=''}
 }
 function cargoLines(x){const L=[[`${fmt(sal(x))} europalés × ${preTxt(pre)}`,sal(x)*pre]];if(x.med)L.push([`${fmt(x.med)} medios palés × ${preTxt(R.pm)}`,x.med*R.pm]);if(x.alq)L.push([`${fmt(x.alq)} palés de alquiler × ${preTxt(R.pa)}`,x.alq*R.pa]);return L}
-function cargoHTML(x){return `<h4>Cargo por palés no devueltos</h4><table class="ct"><tbody>${cargoLines(x).map(([l,v])=>`<tr><td>${esc(l)}</td><td class="num">${eur(v)}</td></tr>`).join('')}<tr class="tot"><td>Total del cargo</td><td class="num">${eur(val(x))}</td></tr></tbody></table><p class="small mut">Albaranes de referencia: ${x.h.slice(0,5).map(m=>esc(m.a)).join(', ')}. El cargo solo se emite si así está pactado con el cliente, y antes el agente le avisa.</p><div class="row"><button class="pri" type="button" id="dAv">Enviar aviso de cargo por WhatsApp</button><button type="button" id="dCc">Copiar cargo</button></div>`}
+function cargoHTML(x){return `<h4>Cargo por palés no devueltos</h4><table class="ct"><tbody>${cargoLines(x).map(([l,v])=>`<tr><td>${esc(l)}</td><td class="num">${eur(v)}</td></tr>`).join('')}<tr class="tot"><td>Total del cargo</td><td class="num">${eur(val(x))}</td></tr></tbody></table><p class="small mut">Albaranes de referencia: ${x.h.slice(0,5).map(m=>esc(m.a)).join(', ')}. El cargo solo se emite si así está pactado con el cliente. Antes, el agente le avisa, y ese aviso no sale sin el «Sí» de gerencia.</p><div class="row"><button class="pri" type="button" id="dAv">Preparar el aviso para aprobar</button><button type="button" id="dCc">Copiar cargo</button></div>`}
 function concHTML(x,d){return `<h4>Comparación con su recuento</h4><div class="dk"><div><b>${fmt(d.su)}</b>según el cliente</div><div><b>${fmt(bal(x))}</b>según vuestros albaranes</div><div class="s"><b>${fmt(d.k)} palés</b>de diferencia</div></div><p>La IA ha cruzado su listado con vuestros albaranes y ha encontrado de dónde sale la diferencia:</p><ul>${d.items.map(i=>`<li><b>Albarán ${esc(i.a)}</b> (${esc(fdate(i.m))}): ${esc(i.txt)}. Son ${i.n} palés.</li>`).join('')}</ul><p class="small mut">Ejemplo simulado. En la versión real, el cliente manda su listado o su Excel y la IA lo compara albarán por albarán; el agente le envía la foto de esos albaranes firmados.</p>`}
 function openFicha(id,btn,mode){ficha=id;fMode=mode||null;opener=btn||null;$('#dN').textContent='';$('#dlg').hidden=false;drawFicha();$('#dX').focus()}
 function closeFicha(){$('#dlg').hidden=true;ficha=null;fMode=null;if(opener&&document.contains(opener))opener.focus()}
-function extracto(x){const B=bal(x),net=x.h.reduce((a,m)=>a+m.e-m.d,0);let run=B-net;const L=[`Extracto de europalés · ${x.n}`,`${emp==='Tu empresa'?'':emp+' · '}${dAgo(0)}`,`Saldo anterior: ${fmt(run)}`];for(const m of [...x.h].reverse()){run+=m.e-m.d;L.push(`${fdate(m)} · Albarán ${m.a} · ${isP(x)?'Nos dan':'Entregados'} ${m.e} · ${isP(x)?'Devolvemos':'Devueltos'} ${m.d} · Rotos ${m.r} · Saldo ${fmt(run)}`)}L.push(isP(x)?`Les debemos: ${fmt(B)} palés`:`Saldo pendiente: ${fmt(B)} palés`);return L.join('\n')}
+function extracto(x){const B=bal(x),net=x.h.reduce((a,m)=>a+m.e-m.d,0);let run=B-net;const L=[`Extracto de europalés · ${x.n}`,`${emp} · ${dAgo(0)}`,`Saldo anterior: ${fmt(run)}`];for(const m of [...x.h].reverse()){run+=m.e-m.d;L.push(`${fdate(m)} · Albarán ${m.a} · ${isP(x)?'Nos dan':'Entregados'} ${m.e} · ${isP(x)?'Devolvemos':'Devueltos'} ${m.d} · Rotos ${m.r} · Saldo ${fmt(run)}`)}L.push(isP(x)?`Les debemos: ${fmt(B)} palés`:`Saldo pendiente: ${fmt(B)} palés`);return L.join('\n')}
 function copy(t,el,ok){try{navigator.clipboard.writeText(t).then(()=>el.textContent=ok,()=>el.textContent='No se ha podido copiar en este navegador.')}catch(e){el.textContent='No se ha podido copiar en este navegador.'}}
 
 /* ---------- Formulario de albarán ---------- */
@@ -1129,9 +1411,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',modeLabel);
 
 /* ---------- Eventos ---------- */
 function fromHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}return SECTIONS.includes(h)?'':h.replace(/-/g,' ').trim()}
-function setEmp(v){emp=v||'Tu empresa';render();greet()}
+function setEmp(v){emp=v||DEF_EMP;render();greet()}
 $('#emp').addEventListener('input',()=>{setEmp($('#emp').value.trim());ls.set('pc-emp',emp)});
-$('#emp').addEventListener('change',()=>{const s=slug(emp);try{if(s&&emp!=='Tu empresa'&&slug(fromHash())!==s)location.hash=s}catch(e){}});
+$('#emp').addEventListener('change',()=>{const s=slug(emp);try{if(s&&emp!==DEF_EMP&&slug(fromHash())!==s)location.hash=s}catch(e){}});
 addEventListener('hashchange',()=>{const h=fromHash();if(h&&slug(h)!==slug(emp)){$('#emp').value=h;setEmp(h)}});
 $('#pre').addEventListener('input',()=>setPre(parseFloat($('#pre').value),'#pre'));
 $('#rPre').addEventListener('input',()=>setPre(parseFloat($('#rPre').value),'#rPre'));
@@ -1145,16 +1427,22 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.go).sc
 ['#cSal','#cPct','#cHor','#cCh','#cRec','#cHr'].forEach(i=>$(i).addEventListener('input',calc));
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;$$('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));render()}));
 $('#tb').addEventListener('click',e=>{
- const r=e.target.closest('[data-rec]');if(r){reclaim(r.dataset.rec);return}
+ const r=e.target.closest('[data-rec]');if(r){const x=byId(r.dataset.rec);pedirOk(x&&st(x)[1]==='lim'?'lim':'msg',r.dataset.rec).catch(()=>{});return}
  const dv=e.target.closest('[data-dev]');if(dv){const x=byId(dv.dataset.dev);if(x){x.prog=fmt(x.deb)+' palés el lunes';TH.ge.push({a:1,t:`Devolución de ${fmt(x.deb)} europalés a ${x.n} metida en la ruta del lunes.`,h:hora()});render();draw();flash(x.id)}return}
  const f=e.target.closest('[data-ficha]');if(f)openFicha(f.dataset.ficha,f);
 });
 $('#ag').addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b)return;const id=b.dataset.id,a=b.dataset.ag;
- if(a==='msg')reclaim(id);else if(a==='soft')reclaim(id,false,'soft');else if(a==='lim')reclaim(id,false,'lim');else if(a==='call'){toPhone();runCall(id,{speak:true})}else if(a==='cob')openFicha(id,b,'cargo')});
+ if(a==='cob')openFicha(id,b,'cargo');else pedirOk(a,id).catch(()=>{})});
 $('#agCp').addEventListener('click',()=>copy(resumen(),$('#agN'),'Resumen copiado.'));
 $('#csvB').addEventListener('click',async()=>{const data=csv();if(WEB){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.download='saldos-europales.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#csvN').textContent='Descargado.';return}if(!DL){copy(data,$('#csvN'),'Copiado: pégalo en Excel.');return}try{await DL.save({filename:'saldos-europales.csv',data:'\ufeff'+data});$('#csvN').textContent='Descargado.'}catch(e){$('#csvN').textContent=e&&e.code==='declined'?'':'No se ha podido descargar aquí.'}});
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='cl'&&!clId){const s=sortE().filter(y=>!isP(y));const x=s.find(y=>['bad','cob'].includes(st(y)[1]))||s[0];if(x){reclaim(x.id,true);return}}tab(b.dataset.t)});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const c=CH[cur][+b.dataset.chip];if(c[0]==='f'){if(!typing.ch)samplePhoto(tok).catch(()=>{});return}const th=cur;if(typing[th])return;if(th==='cl'&&!clId)return;push(th,{w:th==='cl'?(byId(clId).c||'Cliente'):WHO[th],t:c[1]});const ci=FLEET.findIndex(f=>String(c[0]).includes(f.n));agent(th,()=>th==='cl'?brainCl(c[1]):brainEq(c[1],th==='ch'?ci:-1),tok).catch(()=>{})});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const c=CHN[+b.dataset.chip];if(!c)return;
+ if(c[0]==='f'){if(!typing.ch)samplePhoto(tok).catch(()=>{});return}
+ if(c[0]==='r'){const s=sortE().filter(y=>!isP(y));const x=s.find(y=>['bad','cob'].includes(st(y)[1]))||s[0];if(x)pedirOk('msg',x.id,{stay:true}).catch(()=>{});return}
+ const th=cur;if(typing[th])return;if(th==='cl'&&!clId)return;
+ push(th,{w:th==='cl'?(byId(clId).c||'Cliente'):th==='ch'?'Tú · camionero':'Gerencia',t:c[1]});
+ if(th==='cl')agent(th,()=>brainCl(c[1]),tok).catch(()=>{});else respond(th,c[1],th==='ch'?0:-1,tok).catch(()=>{});
+});
 $('#sendF').addEventListener('submit',e=>{e.preventDefault();const i=$('#txt');send(i.value);i.value=''});
 $('#clip').addEventListener('click',()=>$('#fileCh').click());
 $('#fileCh').addEventListener('change',()=>{const f=$('#fileCh').files[0];$('#fileCh').value='';if(f)photoToChat(f)});
@@ -1166,15 +1454,17 @@ $('#tAuto').addEventListener('click',()=>{auto=!auto;drawSteps();if(auto&&!runni
 $('#tCom').addEventListener('change',()=>{ls.set('pc-com',$('#tCom').checked?'1':'0');drawSteps()});
 $('#dLim').addEventListener('input',()=>{const x=byId(ficha);if(!x)return;const v=$('#dLim').value.trim();x.lim=v===''?null:Math.max(0,parseInt(v,10)||0);render()});
 $('#toY').addEventListener('click',()=>{const id=toId;hideToast();if(id)reclaim(id,false,'lim')});
+$('#msgs').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)answer(b.dataset.ask,+b.dataset.i)});
 $('#toN').addEventListener('click',hideToast);
 $('#dX').addEventListener('click',closeFicha);$('#dBg').addEventListener('click',closeFicha);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden){e.preventDefault();closeFicha()}});
-$('#dRec').addEventListener('click',()=>{const id=ficha;closeFicha();reclaim(id)});
+$('#dRec').addEventListener('click',()=>{const id=ficha;closeFicha();pedirOk('msg',id).catch(()=>{})});
+$('#dEv').addEventListener('click',e=>{if(e.target.closest('#dRot')){const id=ficha;closeFicha();pedirOk('rot',id).catch(()=>{})}});
 $('#dCar').addEventListener('click',()=>{fMode='cargo';drawFicha();$('#dP').scrollIntoView({block:'nearest'})});
 $('#dCon').addEventListener('click',()=>{fMode='conc';drawFicha();$('#dP').scrollIntoView({block:'nearest'})});
 $('#dCp').addEventListener('click',()=>{const x=byId(ficha);if(x)copy(extracto(x),$('#dN'),'Extracto copiado. Pégalo en un WhatsApp o un correo al cliente.')});
 $('#dP').addEventListener('click',e=>{const x=byId(ficha);if(!x)return;
- if(e.target.closest('#dAv')){const id=ficha;closeFicha();reclaim(id,false,'cargo')}
+ if(e.target.closest('#dAv')){const id=ficha;closeFicha();pedirOk('cargo',id).catch(()=>{})}
  else if(e.target.closest('#dCc'))copy(`Cargo por palés no devueltos · ${x.n}\n`+cargoLines(x).map(([l,v])=>`${l}: ${eur(v)}`).join('\n')+`\nTotal: ${eur(val(x))}`,$('#dN'),'Cargo copiado.')});
 $('#upF').addEventListener('change',()=>{const f=$('#upF').files[0];$('#upF').value='';readFile(f)});
 const dz=$('#drop');
@@ -1209,13 +1499,32 @@ $('#xR').addEventListener('click',e=>{if(e.target.closest('#xLoad'))loadX()});
 load();
 let qE='';try{qE=(new URLSearchParams(location.search).get('empresa')||'').trim().slice(0,60)}catch(e){}
 const hE=qE||fromHash(),sE=ls.get('pc-emp');
-emp=hE?(sE&&slug(sE)===slug(hE)?sE:hE):(sE||'Tu empresa');
+emp=hE?(sE&&slug(sE)===slug(hE)?sE:hE):(sE&&sE!=='Tu empresa'?sE:DEF_EMP);
 const sp=parseFloat(ls.get('pc-pre'));if(sp>=0)pre=sp;
-$('#emp').value=emp;$('#pre').value=pre;$('#fAlb').value=nextA;
+$('#emp').value=emp===DEF_EMP?'':emp;$('#pre').value=pre;$('#fAlb').value=nextA;
 $('#tCom').checked=ls.get('pc-com')==='1';
 const lg=ls.get('pc-logo');if(lg&&/^data:image\//.test(lg))setLogo(lg);
 writeRules();initChat();render();drawSteps();modeLabel();
 }
+</script>
+<style>
+@media(max-width:639px){body{padding-bottom:9.5rem}}
+.sd-flotantes{transition:opacity .2s}
+html.sd-tapa .sd-flotantes{opacity:0;visibility:hidden}
+</style>
+<script>
+// Los botones flotantes se apartan cuando taparían el móvil del chat, una ficha abierta o el aviso
+(()=>{const h=document.documentElement;let raf=0,foco=false;
+const choca=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+const mira=()=>{raf=0;const f=document.querySelector('.sd-flotantes');if(!f)return;const r=f.getBoundingClientRect();
+ const dlg=document.querySelector('#dlg');let tapa=foco||!!(dlg&&!dlg.hidden);
+ if(!tapa)for(const s of ['#agente','#toast']){const e=document.querySelector(s);if(e&&!e.hidden&&choca(r,e.getBoundingClientRect())){tapa=true;break}}
+ h.classList.toggle('sd-tapa',tapa)};
+const pide=()=>{if(!raf)raf=requestAnimationFrame(mira)};
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);
+try{new MutationObserver(pide).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+const t=document.querySelector('#txt');if(t){t.addEventListener('focus',()=>{foco=true;pide()});t.addEventListener('blur',()=>{foco=false;pide()})}
+setTimeout(pide,600)})();
 </script>
 </body>
 </html>
