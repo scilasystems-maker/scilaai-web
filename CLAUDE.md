@@ -27,7 +27,7 @@ Rehecha en diciembre de 2026 sobre la web anterior: misma infraestructura (Next.
 | `/paginas-web-3d` | Webs 3D + webs de ejemplo | `src/app/paginas-web-3d/` |
 | `/desarrollo-de-apps` | Apps (móvil, web instalable, a medida, con IA), sin precio; la cabecera es una app de ejemplo que se toca (`src/components/apps/MaquetaApp.tsx`) y las demos salen como apps hechas por nosotros | `src/app/desarrollo-de-apps/` |
 | `/agencia-ia-lorca`, `/agencia-ia-murcia` | Páginas locales de Lorca y de la Región de Murcia (en el pie, no en el menú: `ZONAS` de `navegacion.ts`; ciudades de noche en `src/components/zonas/`) | `src/app/agencia-ia-lorca/`, `src/app/agencia-ia-murcia/` |
-| `/ia-para-restaurantes`, `/cocinas`, `/fichaje-y-nominas`, `/control-de-palets`, `/edificio-de-agentes` | Presentación de cada demo | `src/app/<demo>/` → `PresentacionDemo` |
+| `/ia-para-restaurantes`, `/cocinas`, `/fichaje-y-nominas`, `/control-de-palets`, `/partes-de-trabajo`, `/edificio-de-agentes` | Presentación de cada demo | `src/app/<demo>/` → `PresentacionDemo` |
 | `/<demo>/demo` | La aplicación de la demo, **tal cual estaba** | `public/<demo>/index.html` (rewrite en `next.config.ts`) |
 | `/demos` | Todas las demos | `src/app/demos/` |
 | `/contacto` | Contacto y formulario | `src/app/contacto/` |
@@ -66,7 +66,7 @@ Los artículos los escribe Claude y Cristóbal los revisa y da el ok antes de pu
 
 Su carpeta en `public/<slug>/` (con `index.html`, rutas absolutas `/<slug>/…` y `og.jpg`), su entrada en `src/content/demos.ts`, el slug en `DEMOS_APP` (`next.config.ts`), su captura en `public/capturas/` y `src/app/<slug>/page.tsx` (copiar el de otra demo).
 
-La de control de palés (`public/control-de-palets/index.html`) se genera a partir de la demo del artefacto de Claude: en la web lleva `data-web="1"` (no guarda nada en el navegador, el nombre va en `?empresa=`, sin lectura real de fotos ni voz, el CSV se descarga y el Excel `.xlsx` se lee sin librerías).
+La de control de palés (`public/control-de-palets/index.html`) se genera a partir de la demo del artefacto de Claude: en la web lleva `data-web="1"` (no guarda nada en el navegador, el nombre va en `?empresa=`, sin lectura real de fotos ni voz, el CSV se descarga y el Excel `.xlsx` se lee sin librerías). La de partes de trabajo (`public/partes-de-trabajo/index.html`) igual, con `webify_partes.py`: casos grabados (también un técnico en árabe), checklist, placa del equipo, resumen para el jefe y PDF del parte con jsPDF 2.5.1 servido desde `public/partes-de-trabajo/`; la IA en vivo y el dictado solo funcionan dentro de Claude.
 
 Todas las demos llevan lo común de `public/comun/` (copiar de otra demo): en el `<head>`, el script del tema (misma clave `scila-tema` que la web), `scila-demo.css` y `scila-demo.js`; arriba, la barra `.sd-barra` (logo, «Demo guiada», «Reiniciar» y claro/oscuro); el script pone los botones flotantes (WhatsApp y «Pregúntale a Scila», con el mismo `/api/chat`). Los botones de la barra se enlazan a la demo con `data-act`/`data-a` (si la demo ya los tiene), `data-sd-click="#id"`, `data-sd-reiniciar` o `data-sd-tour` (pasos en `window.SCILA_TOUR`). El modo claro de cada demo está en su `<style id="tema-claro">`; el oscuro es su diseño original. En la vista solo del móvil (`body.solo`) no salen barra ni flotantes.
 

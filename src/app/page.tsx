@@ -132,6 +132,16 @@ const SECTORES = [
     href: "/control-de-palets",
     cta: "Abrir la demo de palés",
   },
+  {
+    id: "servicios",
+    etiqueta: "Empresas de servicios",
+    titulo: "El técnico manda un audio y el parte se hace solo",
+    texto: "Tus técnicos cuentan por WhatsApp lo que han hecho y la IA rellena el parte con horas y material. El cliente lo firma en el móvil y la oficina lo recibe listo para facturar.",
+    puntos: ["Audios, fotos y mensajes, sin apps", "Firma del cliente y parte en PDF", "Resumen diario para el jefe"],
+    captura: "/capturas/partes-de-trabajo.webp",
+    href: "/partes-de-trabajo",
+    cta: "Abrir la demo de partes",
+  },
 ];
 
 export default function Inicio() {
