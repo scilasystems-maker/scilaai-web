@@ -29,4 +29,4 @@ Interno, no se publica.
 5. **Instagram de Scila:** enlazarlo desde redes sociales cuando publique con regularidad.
 6. **Imágenes para compartir** (`public/og/*.jpg`): son las de la web anterior. Rehacerlas con el estilo nuevo cuando se pueda.
 7. **Lighthouse en móvil** en el dominio de pruebas antes de publicar, y corregir lo que baje de 90.
-8. **IA de la demo de fichajes y nóminas (`/api/rrhh`) y política de privacidad.** Usa la misma `ANTHROPIC_API_KEY` que el chat: en cuanto la clave está puesta, lo que escribe el visitante en el asistente, en el móvil y en las reglas del cuadrante va a nuestro servidor y a Anthropic (no se guarda). Añadirlo como canal junto con el chat (punto 1). Ver `docs/rrhh-ia.md`.
+8. **IA de la demo de fichajes y nóminas (`/api/rrhh`).** Apagada a propósito (16-12-2026): la demo contesta sin IA y no manda nada a Anthropic, así que no hace falta tocar la política por ella. Solo si algún día se enciende (`RRHH_ACTIVA=1`), añadirla como canal junto con el chat (punto 1). Ver `docs/rrhh-ia.md`.

@@ -47,7 +47,7 @@ Los QR y enlaces antiguos a `/<demo>#ancla` (por ejemplo `/ia-para-restaurantes#
 - Cabecera y pie: `src/components/layout/`. El menú y el pie salen de `src/content/navegacion.ts`.
 - Chat y WhatsApp flotantes: `src/components/chat/Flotantes.tsx` y `src/app/api/chat/route.ts`. Todo en `docs/chat-ia.md`.
 - «Pruébalo tú» de la demo de partes: `src/app/api/partes/route.ts` y `src/lib/partes/`. Todo en `docs/partes-ia.md`.
-- IA de la demo de fichajes, cuadrantes y nóminas (asistente del jefe, WhatsApp de la empleada y reglas del cuadrante): `src/app/api/rrhh/route.ts` y `src/lib/rrhh/`. Sin IA, la demo contesta con su propia lógica sin que se note. Todo en `docs/rrhh-ia.md`.
+- IA de la demo de fichajes, cuadrantes y nóminas (asistente del jefe, WhatsApp de la empleada y reglas del cuadrante): `src/app/api/rrhh/route.ts` y `src/lib/rrhh/`. **Apagada**: la demo contesta con su propia lógica; la IA de verdad irá en la versión real. Solo se enciende con `RRHH_ACTIVA=1`. Todo en `docs/rrhh-ia.md`.
 
 ### Añadir una página
 
@@ -84,7 +84,7 @@ Todas las demos llevan lo común de `public/comun/` (copiar de otra demo): en el
 
 ## Despliegue
 
-Igual que antes: VPS de Hostinger con EasyPanel, `Dockerfile` multi-etapa con `output: "standalone"`. Guía en `docs/despliegue.md`. Variables nuevas: las del chat (`CHAT_AGENT_URL`, `CHAT_AGENT_TOKEN`, `ANTHROPIC_API_KEY`, `CHAT_MODELO`, `CHAT_TOPE_DIARIO`) las de «Pruébalo tú» de la demo de partes (`PARTES_MODELO`, `PARTES_TOPE_DIARIO`) y las de la demo de fichajes (`RRHH_MODELO`, `RRHH_TOPE_DIARIO`), todas opcionales.
+Igual que antes: VPS de Hostinger con EasyPanel, `Dockerfile` multi-etapa con `output: "standalone"`. Guía en `docs/despliegue.md`. Variables nuevas: las del chat (`CHAT_AGENT_URL`, `CHAT_AGENT_TOKEN`, `ANTHROPIC_API_KEY`, `CHAT_MODELO`, `CHAT_TOPE_DIARIO`) las de «Pruébalo tú» de la demo de partes (`PARTES_MODELO`, `PARTES_TOPE_DIARIO`) y las de la demo de fichajes (`RRHH_ACTIVA`, apagada salvo que valga `1`, `RRHH_MODELO`, `RRHH_TOPE_DIARIO`), todas opcionales.
 
 ## Forma de trabajar
 

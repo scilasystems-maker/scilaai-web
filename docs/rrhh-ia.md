@@ -1,5 +1,7 @@
 # IA de la demo de fichajes, cuadrantes y nóminas
 
+> **Apagada (16-12-2026).** La demo es solo una demo: contesta con su propia lógica (`y_local.js` del artefacto), sin Claude. La empresa quiere la IA de verdad en la versión real, no en la demo. La ruta se queda preparada y solo se enciende con `RRHH_ACTIVA=1` en EasyPanel (además de `ANTHROPIC_API_KEY`). Aunque la web tenga la clave por el chat, la demo no la usa.
+
 En `/fichaje-y-nominas/demo`, tres partes hablan con nuestro servidor (`/api/rrhh`) y, si no hay IA, contestan con la lógica de la página, sin que el visitante vea ningún error:
 
 1. **Asistente del jefe** (pantalla «Asistente»): preguntas libres sobre la plantilla de ejemplo.
@@ -37,6 +39,7 @@ Sin IA (sin clave, sin cupo, límite del visitante o la IA no contesta a tiempo)
 
 ## Variables (EasyPanel)
 
+- `RRHH_ACTIVA`: `1` para que la demo use Claude. Vacía (lo normal): sin IA.
 - `ANTHROPIC_API_KEY`: la misma del chat. Sin ella, la demo funciona igual, sin IA.
 - `RRHH_MODELO` (opcional): por defecto, el de `CHAT_MODELO` o `claude-haiku-5-5`.
 - `RRHH_TOPE_DIARIO` (opcional): 300 por defecto.

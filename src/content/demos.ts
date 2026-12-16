@@ -99,7 +99,7 @@ export const DEMOS: Demo[] = [
       { titulo: "Registro listo para la Inspección", texto: "Entradas, pausas y salidas, y cada corrección con quién la pidió, quién la aprobó, cuándo y por qué. Con un acceso de solo lectura para la Inspección." },
       { titulo: "Equipo y vencimientos", texto: "Expedientes, contratos que vencen, formaciones que caducan y comunicados, con aviso 30 días antes." },
     ],
-    simulado: "Empresa y personas ficticias. Nada de lo que pulses se envía a nadie; las descargas se generan en tu navegador. En el asistente y en el móvil, lo que escribes lo procesa nuestra IA: no pongas datos reales.",
+    simulado: "Empresa y personas ficticias. Lo que pulses o escribas en la demo no se envía a nadie: el asistente y el móvil contestan con respuestas preparadas, y las descargas se generan en tu navegador.",
     whatsapp: "Hola, he visto la demo de fichajes, cuadrantes y nóminas y quiero verla con mi empresa.",
     comparativa: {
       titulo: "Frente a lo que hay",

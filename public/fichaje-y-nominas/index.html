@@ -3321,7 +3321,7 @@ function genDo(r,yes,by,rec){
       if(r.tout!=null)corLogAdd({e:r.e,k:r.k,campo:'Salida',antes:old&&old.tout!=null?tm(old.tout):'sin fichar',despues:tm(r.tout),why:r.why,pide:e.c+' ('+r.via+')',by:who});
       X.cor[key]=Object.assign({},X.cor[key],{tin:r.tin!=null?r.tin:(X.cor[key]||{}).tin,tout:r.tout!=null?r.tout:(X.cor[key]||{}).tout,by:who,why:r.why});
       if(r.k===TK&&me){if(r.tin!=null)st.per.tin=r.tin;if(r.tout!=null)st.per.tout=r.tout}
-      cache={};if(me){say('bot','Tu encargado ha <b>aprobado</b> la corrección: el fichaje del '+dTxt(d)+' queda con '+r.txt.split(': ').slice(1).join(': ')+'. En el registro consta quién la pidió, quién la aprobó, cuándo y por qué.');pingPhone()}
+      cache={};if(me){say('bot','Tu encargado ha <b>aprobado</b> la corrección: tu fichaje del '+dTxt(d)+' queda con '+lst([r.tin!=null?'entrada a las '+tm(r.tin):'',r.tout!=null?'salida a las '+tm(r.tout):''].filter(Boolean))+'. En el registro consta quién la pidió, quién la aprobó, cuándo y por qué.');pingPhone()}
       toast('Fichaje corregido. Queda en «Modificaciones del registro», con su motivo.')}
     else{if(me){say('bot','Tu encargado no ha aprobado la corrección del '+dTxt(fromK(r.k))+'. Habla con él para aclararlo.');pingPhone()}toast('Corrección rechazada. '+e.s+' ya lo sabe.')}
   }else if(r.t==='perm'){

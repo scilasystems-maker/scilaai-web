@@ -20,7 +20,9 @@ const error = (status: number, codigo: string) => Response.json({ error: codigo 
 // sigue con sus respuestas sin IA. Va con 200 para que el navegador no lo apunte como error.
 const sinIA = (motivo: string) => Response.json({ sinIA: true, motivo }, { headers: CABECERAS });
 
-const disponible = () => Boolean(process.env.ANTHROPIC_API_KEY) && quedaCupoDeRrhh();
+// Apagada por defecto: la demo es una demo y contesta con su propia lógica. Aunque la web tenga
+// ANTHROPIC_API_KEY (por el chat), esta ruta no usa Claude hasta que se pone RRHH_ACTIVA=1.
+const disponible = () => process.env.RRHH_ACTIVA === "1" && Boolean(process.env.ANTHROPIC_API_KEY) && quedaCupoDeRrhh();
 
 // La página pregunta al cargar si hay IA; si no, ni lo intenta
 export function GET() {
