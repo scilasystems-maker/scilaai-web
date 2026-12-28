@@ -214,6 +214,38 @@ export const DEMOS: Demo[] = [
     precio: "Implantación desde [PRECIO IMPLANTACIÓN] € y cuota desde [PRECIO MENSUAL] €/mes [por empresa / por técnico: CONFIRMAR], sin IVA [y sin permanencia: CONFIRMAR].",
   },
   {
+    slug: "analista-de-negocio",
+    nombre: "Analista de negocio",
+    sector: "Cualquier empresa",
+    titulo: "Cada mes, dónde ganas y dónde pierdes dinero",
+    tituloSeo: "Analista de negocio con IA para pymes",
+    descripcionSeo:
+      "Un agente de IA lee tus facturas y tus ventas y te dice cada mes dónde gana y dónde pierde dinero tu empresa, con tres decisiones. Demo para tocar.",
+    entrada:
+      "Mandas tus facturas, tus ventas y tus gastos por WhatsApp, en Excel, PDF o foto. El agente hace las cuentas y te entrega un informe corto: qué te deja dinero, por dónde se escapa y qué tres cosas haría este mes. Elige tu tipo de negocio y míralo.",
+    resumen: "Cada mes, dónde gana y dónde pierde dinero tu empresa, con tres decisiones.",
+    captura: "/capturas/analista-de-negocio.webp",
+    funciones: [
+      { titulo: "Por dónde se va el dinero", texto: "De lo que entra a lo que te queda, en un dibujo que se entiende de un vistazo. En rojo, el gasto que podrías evitar." },
+      { titulo: "Fugas con su cuenta", texto: "Horas sin facturar, citas falladas, proveedores que suben… Cada fuga se abre hasta la cuenta de la que sale." },
+      { titulo: "Tres decisiones, tú eliges", texto: "Activa las que aplicarías y mira cómo cambia tu beneficio. El agente propone y tú decides." },
+      { titulo: "Avisos el mismo día", texto: "Una subida de precio, una factura repetida o un cobro que se retrasa no esperan al informe del mes." },
+      { titulo: "Pregúntale por tus números", texto: "¿Quién me debe? ¿En qué gasto más? Contesta con la cifra y de dónde sale. Si no lo sabe, lo dice." },
+      { titulo: "Informe en una página", texto: "Para llevarlo a la gestoría o mandárselo a tu socio, en PDF." },
+      { titulo: "Prueba con tus cifras", texto: "Escribe cinco números de un mes y mira qué te queda y cuánto tienes que vender para no perder. Se calcula en tu navegador: no se envía nada." },
+    ],
+    simulado: "Empresas, cifras y documentos inventados. El asistente contesta con respuestas preparadas para la demo y no se envía nada a nadie.",
+    whatsapp: "Hola, he visto el analista de negocio y quiero saber dónde se me va el dinero.",
+    tituloFunciones: "Lo que vas a poder tocar",
+    preguntas: [
+      { p: "¿Sirve para mi tipo de negocio?", r: "Sí. El análisis es el mismo para cualquier empresa y se añaden los indicadores de tu sector. En la demo puedes ver restaurante, taller, tienda, transporte, clínica, peluquería, reformas, gimnasio, inmobiliaria y asesoría, o escribir el tuyo." },
+      { p: "¿Sustituye a mi gestoría?", r: "No. La contabilidad y los impuestos siguen siendo cosa de tu gestoría. Esto es un informe de gestión, para decidir con tus números delante." },
+      { p: "¿Qué tengo que darle?", r: "Ventas, facturas de compra, gastos fijos y coste de personal. Vale Excel, PDF o foto. Si falta algo, el agente te lo pide." },
+      { p: "¿Y si la IA se equivoca con las cuentas?", r: "Las cuentas las hace un programa, no la IA. La IA lee los documentos y explica el resultado, y cada cifra se puede seguir hasta su documento." },
+      { p: "¿Toma decisiones por mí?", r: "No. No paga, no cambia precios ni escribe a tus proveedores. Te propone qué hacer y tú decides." },
+    ],
+  },
+  {
     slug: "edificio-de-agentes",
     nombre: "Edificio de agentes",
     sector: "Cualquier empresa",

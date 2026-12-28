@@ -28,7 +28,8 @@ export type NombreIcono =
   | "cubo"
   | "app"
   | "camion"
-  | "documento";
+  | "documento"
+  | "grafico";
 
 export const MENU: GrupoMenu[] = [
   {
@@ -51,6 +52,12 @@ export const MENU: GrupoMenu[] = [
         titulo: "Agentes a medida",
         texto: "Presupuestos, facturas, albaranes, palés…",
         icono: "engranaje",
+      },
+      {
+        href: "/analista-de-negocio",
+        titulo: "Analista de negocio",
+        texto: "Dónde ganas y dónde pierdes, cada mes",
+        icono: "grafico",
       },
       {
         href: "/edificio-de-agentes",

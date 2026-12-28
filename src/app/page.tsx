@@ -93,6 +93,16 @@ const SECTORES = [
     cta: "Entrar en el edificio",
   },
   {
+    id: "numeros",
+    etiqueta: "Tus números",
+    titulo: "Dónde ganas y dónde pierdes, cada mes",
+    texto: "Mandas tus facturas y tus ventas por WhatsApp y el agente te dice qué te deja dinero, por dónde se escapa y qué tres cosas haría. Vale para cualquier empresa.",
+    puntos: ["Avisos cuando algo no puede esperar", "Informe del mes en una página", "Pruébalo con tus cifras"],
+    captura: "/capturas/analista-de-negocio.webp",
+    href: "/analista-de-negocio",
+    cta: "Abrir el analista",
+  },
+  {
     id: "restaurantes",
     etiqueta: "Restaurantes",
     titulo: "Carta QR, cocina y sala conectadas",

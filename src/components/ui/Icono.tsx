@@ -151,6 +151,7 @@ const TRAZOS: Record<string, React.ReactNode> = {
       <path d="M4 9.5h16M4 14.5h16M10 4v16" />
     </>
   ),
+  grafico: <path d="M4 4v15a1 1 0 0 0 1 1h15M8 15l3.5-4 3 2.5L20 7.5" />,
   chispa: <path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6zM18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />,
   escudo: (
     <>

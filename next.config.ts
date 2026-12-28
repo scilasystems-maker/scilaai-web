@@ -14,6 +14,7 @@ export const DEMOS_APP = [
   "cocinas",
   "control-de-palets",
   "partes-de-trabajo",
+  "analista-de-negocio",
 ] as const;
 
 // Origen de Umami (si está configurado), para permitirlo en la CSP

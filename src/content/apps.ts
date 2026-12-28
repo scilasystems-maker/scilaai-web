@@ -169,6 +169,7 @@ export const DEMOS_COMO_APP: Record<string, string[]> = {
   "edificio-de-agentes": ["Panel", "Con IA"],
   "control-de-palets": ["Programa a medida", "Con IA"],
   "partes-de-trabajo": ["Programa a medida", "Con IA"],
+  "analista-de-negocio": ["Panel", "Con IA"],
 };
 
 export const INCLUYE_APP = [
