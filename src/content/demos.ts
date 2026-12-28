@@ -41,7 +41,7 @@ export const DEMOS: Demo[] = [
     resumen: "Carta QR, cocina, sala y gestión conectadas en la misma pantalla.",
     captura: "/capturas/ia-para-restaurantes.webp",
     funciones: [
-      { titulo: "Carta QR con asistente", texto: "Fotos, alérgenos y un asistente que recomienda platos, también en inglés. Entiende alergias y dietas (celíaco, vegetariano, vegano, sin cerdo) y solo recomienda lo que le va a toda la mesa. Cocina lo ve en el ticket." },
+      { titulo: "Carta QR con asistente", texto: "Fotos, alérgenos y un asistente que recomienda platos, también en inglés. Entiende alergias, dietas y lo que no quieres en el plato («sin cilantro»): cocina lo ve en el ticket y la app lo recuerda para la próxima vez." },
       { titulo: "Menú del día", texto: "El cliente elige primero, segundo, postre y bebida en el móvil. Cada plato llega a cocina en su pase y la cuenta lo cobra a precio de menú. Tú lo cambias cada día." },
       { titulo: "Cocina plato a plato", texto: "Tickets por pases (entrantes, principales, postres). Cocina marca cada plato listo y el cliente ve en su móvil cómo va." },
       { titulo: "Sala y pago en la mesa", texto: "Plano de mesas con quién viene por primera vez y quién llama al camarero. El cliente paga desde el móvil, divide la cuenta si quiere y deja su reseña." },
