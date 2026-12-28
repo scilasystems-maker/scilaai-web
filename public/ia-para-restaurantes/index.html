@@ -12,7 +12,7 @@
      Demo independiente, con su CSS y su JavaScript en línea (sin globals.css ni el motor).
      Todo sale de nuestro dominio (fuentes y logo): nada de CDN ni de Google Fonts.
      No guarda nada en el navegador: al recargar, la demo empieza de cero. -->
-<meta name="description" content="Toca el móvil del cliente y mira cómo llega todo a cocina y sala: carta QR con fotos, asistente que recomienda platos, pago desde la mesa y avisos cuando el proveedor sube un precio. Demo con datos de ejemplo.">
+<meta name="description" content="Toca el móvil del cliente y mira cómo llega todo a cocina y sala: carta QR con fotos, menú del día, asistente que entiende alergias y dietas, pago desde la mesa y avisos cuando el proveedor sube un precio. Demo con datos de ejemplo.">
 <link rel="canonical" href="https://scilaai.com/ia-para-restaurantes">
 <meta name="theme-color" content="#0B0920">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -23,18 +23,18 @@
 <meta property="og:site_name" content="Scila AI">
 <meta property="og:url" content="https://scilaai.com/ia-para-restaurantes">
 <meta property="og:title" content="IA para restaurantes: del QR de la mesa a la cocina — Scila AI">
-<meta property="og:description" content="Carta QR con fotos, asistente de IA que recomienda platos, pedidos directos a cocina, pago desde el móvil y avisos de subidas del proveedor. Pruébalo con datos de ejemplo.">
+<meta property="og:description" content="Carta QR con fotos, menú del día, asistente de IA que entiende alergias y dietas, pedidos directos a cocina, pago desde el móvil y avisos de subidas del proveedor. Pruébalo con datos de ejemplo.">
 <meta property="og:image" content="https://scilaai.com/ia-para-restaurantes/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="El móvil de un cliente con la carta QR de un restaurante y la pantalla de cocina recibiendo el pedido">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IA para restaurantes: del QR de la mesa a la cocina — Scila AI">
-<meta name="twitter:description" content="Carta QR con fotos, asistente de IA que recomienda platos, pedidos directos a cocina, pago desde el móvil y avisos de subidas del proveedor. Pruébalo con datos de ejemplo.">
+<meta name="twitter:description" content="Carta QR con fotos, menú del día, asistente de IA que entiende alergias y dietas, pedidos directos a cocina, pago desde el móvil y avisos de subidas del proveedor. Pruébalo con datos de ejemplo.">
 <meta name="twitter:image" content="https://scilaai.com/ia-para-restaurantes/og.jpg">
 <link rel="preload" href="/ia-para-restaurantes/fuentes/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ia-para-restaurantes/fuentes/onest.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://scilaai.com/ia-para-restaurantes#pagina","url":"https://scilaai.com/ia-para-restaurantes","name":"IA para restaurantes: carta QR, pedidos a cocina y pago","description":"Demo interactiva de un sistema para restaurantes: carta QR con fotos y alérgenos, asistente que recomienda platos, pedidos directos a cocina, avisos a sala, pago desde el móvil y panel del dueño. Datos de ejemplo.","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","url":"https://scilaai.com/","name":"Scila AI"},"publisher":{"@id":"https://scilaai.com/#empresa"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://scilaai.com/"},{"@type":"ListItem","position":2,"name":"IA para restaurantes","item":"https://scilaai.com/ia-para-restaurantes"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://scilaai.com/ia-para-restaurantes#pagina","url":"https://scilaai.com/ia-para-restaurantes","name":"IA para restaurantes: carta QR, pedidos a cocina y pago","description":"Demo interactiva de un sistema para restaurantes: carta QR con fotos y alérgenos, menú del día, asistente que recomienda platos según las alergias y dietas de la mesa, pedidos directos a cocina, avisos a sala, pago desde el móvil y panel del dueño. Datos de ejemplo.","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","url":"https://scilaai.com/","name":"Scila AI"},"publisher":{"@id":"https://scilaai.com/#empresa"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://scilaai.com/"},{"@type":"ListItem","position":2,"name":"IA para restaurantes","item":"https://scilaai.com/ia-para-restaurantes"}]}]}</script>
 <style>
 /* Fuentes de la web (Fontsource, licencia OFL), servidas desde scilaai.com (RGPD) */
 @font-face{font-family:"Familjen Grotesk";src:url(/ia-para-restaurantes/fuentes/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -109,7 +109,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #39D8
 <div class="wrap">
 <div class="intro">
   <div class="il"><span class="safe"><i></i>Modo demo: no se envía nada de verdad</span><h1>Del QR de la mesa a la cocina, en tiempo real</h1>
-    <form class="biz" id="bizf"><label for="bn">Pruébala con tu restaurante</label><div class="bzr"><input id="bn" maxlength="32" placeholder="Nombre de tu local" autocomplete="off"><select id="bt" aria-label="Tipo de local"><option value="tapas">Bar de tapas</option><option value="pizza">Pizzería</option><option value="burger">Hamburguesería</option><option value="cafe">Cafetería</option></select><button class="btn pri">Probar</button></div><button type="button" class="lnkd" data-act="sample">Volver al restaurante de ejemplo</button></form></div>
+    <form class="biz" id="bizf"><label for="bn">Pruébala con tu restaurante</label><div class="bzr"><input id="bn" maxlength="32" placeholder="Nombre de tu local" autocomplete="off"><select id="bt" aria-label="Tipo de local"><option value="rest" selected>Restaurante</option><option value="tapas">Bar de tapas</option><option value="pizza">Pizzería</option><option value="burger">Hamburguesería</option><option value="cafe">Cafetería</option></select><button class="btn pri">Probar</button></div><button type="button" class="lnkd" data-act="sample">Volver al restaurante de ejemplo</button></form></div>
   <div class="ir">
     <div class="qrx"><div class="qri" id="qri" aria-hidden="true"></div><p><b>El cliente no descarga nada.</b> En cada mesa hay un QR: lo escanea con la cámara del móvil y la carta se abre al momento en su navegador. Pruébalo: escanea este con tu móvil y verás lo que ve tu cliente.</p></div>
     <p>Toca el móvil del cliente y mira cómo llega cada pedido a cocina, sala y gestión. O pulsa «Demo guiada» y te lo enseñamos paso a paso. Ejemplo con datos inventados.</p>
@@ -453,6 +453,7 @@ body.solo .ah{padding-top:12px}
   <div id="sumw"></div>
   <div id="supw"></div>
   <div id="planw"></div>
+  <div id="mdw"></div>
   <div id="recw"></div>
   <div class="avs"><h3>Carta y disponibilidad</h3><p>Apaga un plato agotado y desaparece al momento de la carta QR, del comandero y del asistente.</p><div class="avg" id="avl"></div></div>
 </section>
@@ -494,7 +495,7 @@ body.touring .intro{display:none}
 .foot a{color:var(--mu)}
 </style>
 <section class="contact" id="contacto"><div class="cw">
-  <div><h2>¿Lo quieres en tu restaurante?</h2><p>Lo montamos con tu carta (con fotos reales de tus platos), tus mesas y tu forma de trabajar: carta QR con asistente, pedidos directos a cocina, avisos a sala y pago desde el móvil. Cuéntanos cómo trabajas y te decimos cómo quedaría en tu local.</p></div>
+  <div><h2>¿Lo quieres en tu restaurante?</h2><p>Lo montamos con tu carta (con fotos reales de tus platos), tus mesas y tu forma de trabajar: carta QR con asistente, menú del día, pedidos directos a cocina, avisos a sala y pago desde el móvil. Cuéntanos cómo trabajas y te decimos cómo quedaría en tu local.</p></div>
   <div class="ways">
     <a href="https://wa.me/34641429738?text=Hola%2C%20he%20visto%20la%20demo%20del%20restaurante%20inteligente">WhatsApp o llamada <small>641 42 97 38</small></a>
     <a href="mailto:info@scilaai.com">Correo <small>info@scilaai.com</small></a>
@@ -520,30 +521,53 @@ const r2=v=>Math.round(v*100)/100;
 const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'ahora':'hace '+m+' min'};
 const pct=v=>Math.round(v*100)+' %';
 const CATS=['Tapas','Raciones','Bebidas','Postres'];
-const ALG=['Gluten','Lácteos','Huevo','Pescado','Moluscos','Frutos secos','Soja','Sésamo','Sulfitos'];
-const ALG_EN={Gluten:'Gluten','Lácteos':'Dairy',Huevo:'Egg',Pescado:'Fish',Moluscos:'Molluscs','Frutos secos':'Nuts',Soja:'Soy','Sésamo':'Sesame',Sulfitos:'Sulphites'};
+const ALG=['Gluten','Lácteos','Huevo','Pescado','Moluscos','Crustáceos','Frutos secos','Soja','Sésamo','Sulfitos','Mostaza','Apio'];
+const ALG_EN={Gluten:'Gluten','Lácteos':'Dairy',Huevo:'Egg',Pescado:'Fish',Moluscos:'Molluscs','Crustáceos':'Crustaceans','Frutos secos':'Nuts',Soja:'Soy','Sésamo':'Sesame',Sulfitos:'Sulphites',Mostaza:'Mustard',Apio:'Celery'};
 
 /* ---------- tipos de local: carta, proveedores y recomendaciones de cada uno ----------
    Los ids se repiten en todos (t = para empezar, r = principales, b = bebidas, p = postres)
    para que la demo guiada, el plan de visitas y los pedidos de ejemplo valgan para cualquiera. */
 const D=(id,c,n,ne,d,de,p,k,al,tg,a,u)=>({id,c,n,ne,d,de,p,k,al,tg,a,u});
 const TYPES={
+ rest:{label:'Restaurante',name:'Restaurante El Olivar',cats:{Tapas:['Entrantes','Starters'],Raciones:['Principales','Main courses'],Bebidas:['Bebidas','Drinks'],Postres:['Postres','Desserts']},
+  rec:{star:'r4',drink:'b2',pair:'r1',dessert:'p1'},plan:{r2:'t1',r3:'p2'},push:'r2',
+  md:{n:['Menú del día','Set menu of the day'],p:15.5,inc:['Incluye pan, bebida y postre','Bread, a drink and dessert included'],c:[[['Primero','First course'],['t1','t2','t4'],'Tapas'],[['Segundo','Main course'],['r2','r5','r3'],'Raciones'],[['Postre','Dessert'],['p2','p3']],[['Bebida','Drink'],['b1','b2','b3','b4']]]},
+  sup:[{g:'ternera',n:'Lomo de ternera',u:'kg',pc:.14,pv:'Cárnicas del Campo',f:21},{g:'dorada',n:'Dorada fresca',u:'kg',pc:.18,pv:'Pescados del Puerto',f:9.5},{g:'aceite',n:'Aceite de oliva virgen extra',u:'l',pc:.188,pv:'Aceites La Sierra',f:6.4}],
+  menu:[
+   D('t1','Tapas','Ensalada de la huerta','Garden salad','Tomate, lechuga, cebolla tierna, pepino y aceitunas','Tomato, lettuce, spring onion, cucumber and olives',7.9,1.8,[],['veg','ligero','compartir'],'greens',{aceite:.03}),
+   D('t2','Tapas','Salmorejo cordobés','Salmorejo (cold tomato cream)','Con huevo duro y virutas de jamón','With boiled egg and shavings of ham',7.5,1.6,['Gluten','Huevo'],['carne','cerdo','tipico'],'salmorejo',{aceite:.04}),
+   D('t3','Tapas','Gambas al ajillo','Garlic prawns','En cazuela de barro, con ajo y guindilla','In a clay dish, with garlic and chilli',13.5,4.6,['Crustáceos'],['pescado','compartir','picante','top'],'gambas',{aceite:.05}),
+   D('t4','Tapas','Verduras a la brasa con romesco','Chargrilled vegetables with romesco','Calabacín, berenjena, pimiento y cebolla','Courgette, aubergine, pepper and onion',10.5,2.6,['Frutos secos','Gluten'],['veg','ligero','compartir'],'verduras',{aceite:.04}),
+   D('r1','Raciones','Entrecot de ternera a la brasa','Chargrilled beef entrecôte','Con patatas panaderas y pimientos de Padrón','With sliced roast potatoes and Padrón peppers',22.5,8.2,[],['carne','top'],'steak',{ternera:.3}),
+   D('r2','Raciones','Dorada a la espalda','Butterflied sea bream','A la plancha, con ajo, perejil y patatas','Grilled, with garlic, parsley and potatoes',18.9,6.1,['Pescado'],['pescado','ligero'],'fillet',{dorada:.45,aceite:.03}),
+   D('r3','Raciones','Arroz de verduras de la huerta','Garden vegetable rice','Meloso, con alcachofa, pimiento y judía verde','Creamy, with artichoke, pepper and green beans',14.5,3.2,[],['veg','tipico','compartir'],'arroz',{aceite:.04}),
+   D('r4','Raciones','Cordero segureño al horno','Roast Segureño lamb','Paletilla asada despacio, con patatas y romero','Slow-roasted shoulder with potatoes and rosemary',24,9.4,[],['carne','tipico','top'],'cordero'),
+   D('r5','Raciones','Pollo de corral al ajillo','Free-range garlic chicken','Con ajos tiernos y vino blanco','With tender garlic and white wine',12.9,3.4,['Sulfitos'],['carne'],'wings',{aceite:.04}),
+   D('b1','Bebidas','Agua mineral','Mineral water','Botella de 50 cl','50 cl bottle',2.2,.4,[],['bebida'],'water'),
+   D('b2','Bebidas','Copa de tinto D.O. Jumilla','Glass of Jumilla red wine','Monastrell de la zona','Local Monastrell',3.8,1.1,['Sulfitos'],['bebida','tipico'],'wine'),
+   D('b3','Bebidas','Cerveza','Beer','Caña de barril bien fría','Ice-cold draught beer',2.8,.8,['Gluten'],['bebida'],'beer'),
+   D('b4','Bebidas','Refresco','Soft drink','Cola, naranja o limón','Cola, orange or lemon',2.5,.6,[],['bebida'],'soda'),
+   D('p1','Postres','Tarta de queso al horno','Baked cheesecake','Cremosa por dentro, con frutos rojos','Creamy inside, with red berries',7,1.9,['Lácteos','Huevo','Gluten'],['dulce','top'],'cake'),
+   D('p2','Postres','Flan de huevo casero','Homemade egg flan','Con caramelo y un poco de nata','With caramel and a little cream',5,1,['Huevo','Lácteos'],['dulce','tipico'],'flan'),
+   D('p3','Postres','Fruta de temporada','Seasonal fruit','Naranja, melón o piña, según el día','Orange, melon or pineapple, depending on the day',4.5,1,[],['dulce','ligero'],'fruta')]},
  tapas:{label:'Bar de tapas',name:'Taberna El Candil',cats:{Tapas:['Tapas','Tapas'],Raciones:['Raciones','Main plates'],Bebidas:['Bebidas','Drinks'],Postres:['Postres','Desserts']},
   rec:{star:'t3',drink:'b2',pair:'r3',dessert:'p1'},plan:{r2:'t1',r3:'p1'},push:'r2',
+  md:{n:['Menú del día','Set menu of the day'],p:13.5,inc:['Incluye pan, bebida y postre','Bread, a drink and dessert included'],c:[[['Primero','First course'],['r4','r6','t2'],'Tapas'],[['Segundo','Main course'],['r3','r2','t4'],'Raciones'],[['Postre','Dessert'],['p1','p2']],[['Bebida','Drink'],['b1','b2','b3','b4']]]},
   sup:[{g:'salmon',n:'Salmón fresco',u:'kg',pc:.194,pv:'Pescados del Puerto',f:18},{g:'aceite',n:'Aceite de oliva virgen extra',u:'l',pc:.188,pv:'Aceites La Sierra',f:6.4},{g:'pulpo',n:'Pulpo cocido',u:'kg',pc:.158,pv:'Mariscos Bahía',f:24}],
   menu:[
-   D('t1','Tapas','Croquetas caseras de jamón','Homemade ham croquettes','Seis unidades, bechamel de leche fresca','Six pieces, creamy fresh-milk béchamel',7.5,2.3,['Gluten','Lácteos','Huevo'],['compartir','top'],'balls',{aceite:.03}),
+   D('t1','Tapas','Croquetas caseras de jamón','Homemade ham croquettes','Seis unidades, bechamel de leche fresca','Six pieces, creamy fresh-milk béchamel',7.5,2.3,['Gluten','Lácteos','Huevo'],['compartir','top','carne','cerdo'],'balls',{aceite:.03}),
    D('t2','Tapas','Patatas bravas','Patatas bravas','Salsa brava de la casa y alioli','Spicy house sauce and garlic aioli',6,1.5,['Huevo'],['veg','compartir','picante'],'cubes',{aceite:.06}),
    D('t3','Tapas','Pulpo a la gallega','Galician-style octopus','Sobre cachelos, pimentón de la Vera y aceite','On boiled potatoes with smoked paprika and olive oil',14.5,5.1,['Moluscos'],['compartir','top','pescado'],'octo',{pulpo:.18}),
    D('t4','Tapas','Tortilla de patata','Spanish omelette','Jugosa, con cebolla, recién hecha','Juicy, with onion, freshly made',6.5,1.6,['Huevo'],['veg','compartir'],'tortilla',{aceite:.05}),
    D('t5','Tapas','Tartar de salmón','Salmon tartare','Con aguacate, sésamo y lima','With avocado, sesame and lime',14.9,4.8,['Pescado','Sésamo','Soja'],['pescado','ligero'],'tartar',{salmon:.13}),
-   D('t6','Tapas','Jamón ibérico de cebo','Iberian ham','Cortado a cuchillo, con picos','Hand-carved, with breadsticks',16,6.4,['Gluten'],['compartir','carne'],'ham'),
+   D('t6','Tapas','Jamón ibérico de cebo','Iberian ham','Cortado a cuchillo, con picos','Hand-carved, with breadsticks',16,6.4,['Gluten'],['compartir','carne','cerdo'],'ham'),
+   D('t7','Tapas','Pimientos de Padrón','Padrón peppers','Fritos en aceite de oliva, con sal en escamas (unos pican y otros no)','Fried in olive oil with flaky salt (some are hot, some aren’t)',5.5,1.1,[],['veg','compartir','picante'],'padron',{aceite:.04}),
    D('r1','Raciones','Calamares a la andaluza','Fried squid rings','Con alioli y limón','With aioli and lemon',12.5,3.6,['Gluten','Moluscos','Huevo'],['compartir','pescado'],'rings',{aceite:.08}),
    D('r2','Raciones','Salmón a la plancha','Grilled salmon','Con verduras de temporada','With seasonal vegetables',16.9,5.9,['Pescado'],['pescado','ligero'],'fillet',{salmon:.2}),
-   D('r3','Raciones','Secreto ibérico','«Secreto» Iberian pork','Con patatas a lo pobre','With sautéed potatoes and peppers',16.9,5.4,[],['carne','top'],'steak'),
+   D('r3','Raciones','Secreto ibérico','«Secreto» Iberian pork','Con patatas a lo pobre','With sautéed potatoes and peppers',16.9,5.4,[],['carne','top','cerdo'],'steak'),
    D('r4','Raciones','Ensalada murciana','Murcian salad','Tomate, atún, huevo duro, cebolla y olivas','Tomato, tuna, boiled egg, onion and olives',8.5,2.4,['Pescado','Huevo'],['tipico','ligero'],'salad'),
    D('r5','Raciones','Poke de salmón','Salmon poke','Arroz, edamame, mango y salsa de soja','Rice, edamame, mango and soy sauce',12.8,4.1,['Pescado','Soja','Sésamo'],['pescado','ligero'],'bowl',{salmon:.11}),
-   D('r6','Raciones','Michirones','Michirones bean stew','Habas secas guisadas con chorizo y laurel','Dried broad beans stewed with chorizo and bay leaf',7.9,2.1,[],['tipico','carne'],'stew'),
+   D('r6','Raciones','Michirones','Michirones bean stew','Habas secas guisadas con chorizo y laurel','Dried broad beans stewed with chorizo and bay leaf',7.9,2.1,[],['tipico','carne','cerdo'],'stew'),
    D('b1','Bebidas','Caña','Draught beer','Cerveza de barril bien fría','Ice-cold draught beer',2.5,.7,['Gluten'],['bebida'],'beer'),
    D('b2','Bebidas','Copa de tinto D.O. Jumilla','Glass of Jumilla red wine','Monastrell joven de la zona','Young local Monastrell',3.5,1,['Sulfitos'],['bebida','tipico'],'wine'),
    D('b3','Bebidas','Agua mineral','Mineral water','Botella de 50 cl','50 cl bottle',2,.4,[],['bebida'],'water'),
@@ -552,16 +576,17 @@ const TYPES={
    D('p2','Postres','Paparajotes','Paparajotes','Hoja de limonero rebozada con azúcar y canela (la hoja no se come)','Battered lemon leaf with sugar and cinnamon (you don\'t eat the leaf)',5.5,1.2,['Gluten','Huevo','Lácteos'],['dulce','tipico'],'leaf')]},
  pizza:{label:'Pizzería',name:'Pizzería Da Marco',cats:{Tapas:['Entrantes','Starters'],Raciones:['Pizzas y pasta','Pizza & pasta'],Bebidas:['Bebidas','Drinks'],Postres:['Postres','Desserts']},
   rec:{star:'r3',drink:'b2',pair:'r3',dessert:'p1'},plan:{r2:'t2',r3:'p1'},push:'r4',
+  md:{n:['Menú pizza','Pizza meal'],p:15.9,inc:['Entrante, pizza o pasta y bebida','Starter, pizza or pasta and a drink'],c:[[['Entrante','Starter'],['t2','t3']],[['Pizza o pasta','Pizza or pasta'],['r1','r2','r3','r4']],[['Bebida','Drink'],['b1','b2','b3']]]},
   sup:[{g:'mozza',n:'Mozzarella fior di latte',u:'kg',pc:.17,pv:'Lácteos del Valle',f:9.8},{g:'harina',n:'Harina de trigo tipo 00',u:'kg',pc:.15,pv:'Harinas del Sur',f:.9}],
   menu:[
    D('t1','Tapas','Burrata con tomates','Burrata with tomatoes','Tomate de temporada, albahaca y aceite','Seasonal tomatoes, basil and olive oil',9.5,3.1,['Lácteos'],['compartir','veg','top'],'burrata'),
    D('t2','Tapas','Pan de ajo con mozzarella','Garlic bread with mozzarella','Recién horneado en el horno de leña','Freshly baked in the wood oven',5.5,1.3,['Gluten','Lácteos'],['compartir','veg'],'pizza4',{mozza:.06,harina:.1}),
-   D('t3','Tapas','Ensalada César','Caesar salad','Pollo, parmesano, picatostes y salsa César','Chicken, parmesan, croutons and Caesar dressing',8.9,2.6,['Gluten','Lácteos','Huevo','Pescado'],['ligero'],'greens'),
+   D('t3','Tapas','Ensalada César','Caesar salad','Pollo, parmesano, picatostes y salsa César','Chicken, parmesan, croutons and Caesar dressing',8.9,2.6,['Gluten','Lácteos','Huevo','Pescado'],['ligero','carne'],'greens'),
    D('t4','Tapas','Alitas de pollo','Chicken wings','Al horno, con salsa barbacoa','Oven-baked, with BBQ sauce',7.5,2.2,[],['compartir','carne','picante'],'wings'),
    D('r1','Raciones','Pizza margarita','Margherita pizza','Tomate, mozzarella fior di latte y albahaca','Tomato, fior di latte mozzarella and basil',9.5,2.4,['Gluten','Lácteos'],['veg','top'],'pizza',{mozza:.12,harina:.25}),
    D('r2','Raciones','Pizza cuatro quesos','Four-cheese pizza','Mozzarella, gorgonzola, parmesano y cabra','Mozzarella, gorgonzola, parmesan and goat cheese',11.9,3.3,['Gluten','Lácteos'],['veg'],'pizza4',{mozza:.1,harina:.25}),
-   D('r3','Raciones','Pizza diavola','Diavola pizza','Salami picante, tomate y mozzarella','Spicy salami, tomato and mozzarella',12.5,3.4,['Gluten','Lácteos'],['carne','picante','top'],'pizzad',{mozza:.12,harina:.25}),
-   D('r4','Raciones','Espaguetis carbonara','Spaghetti carbonara','Yema, guanciale y pecorino, como en Roma','Egg yolk, guanciale and pecorino, Roman style',11.5,2.9,['Gluten','Lácteos','Huevo'],['carne'],'pasta'),
+   D('r3','Raciones','Pizza diavola','Diavola pizza','Salami picante, tomate y mozzarella','Spicy salami, tomato and mozzarella',12.5,3.4,['Gluten','Lácteos'],['carne','picante','top','cerdo'],'pizzad',{mozza:.12,harina:.25}),
+   D('r4','Raciones','Espaguetis carbonara','Spaghetti carbonara','Yema, guanciale y pecorino, como en Roma','Egg yolk, guanciale and pecorino, Roman style',11.5,2.9,['Gluten','Lácteos','Huevo'],['carne','cerdo'],'pasta'),
    D('b1','Bebidas','Cerveza','Beer','Caña de barril','Draught beer',2.8,.8,['Gluten'],['bebida'],'beer'),
    D('b2','Bebidas','Copa de vino tinto','Glass of red wine','Chianti joven','Young Chianti',3.8,1.1,['Sulfitos'],['bebida'],'wine'),
    D('b3','Bebidas','Agua mineral','Mineral water','Botella de 50 cl','50 cl bottle',2,.4,[],['bebida'],'water'),
@@ -569,6 +594,7 @@ const TYPES={
    D('p2','Postres','Helado artesano','Artisan gelato','Pistacho o chocolate','Pistachio or chocolate',4.5,1.1,['Lácteos','Frutos secos'],['dulce'],'icecream')]},
  burger:{label:'Hamburguesería',name:'Smash Burger Lorca',cats:{Tapas:['Para picar','Starters'],Raciones:['Hamburguesas','Burgers'],Bebidas:['Bebidas','Drinks'],Postres:['Postres','Desserts']},
   rec:{star:'r3',drink:'b1',pair:'r1',dessert:'p1'},plan:{r2:'t1',r3:'p1'},push:'r4',
+  md:{n:['Menú hamburguesa','Burger meal'],p:14.9,inc:['Hamburguesa, acompañamiento y bebida','Burger, side and drink'],c:[[['Hamburguesa','Burger'],['r1','r2','r4']],[['Para acompañar','Side'],['t1','t4']],[['Bebida','Drink'],['b1','b3']]]},
   sup:[{g:'vacuno',n:'Carne de vacuno picada',u:'kg',pc:.16,pv:'Cárnicas del Campo',f:9.5},{g:'aceite',n:'Aceite de girasol',u:'l',pc:.2,pv:'Distribuciones Oliva Sur',f:2.1}],
   menu:[
    D('t1','Tapas','Patatas fritas caseras','Homemade fries','Cortadas a mano, con salsa de la casa','Hand-cut, with house sauce',4.5,1,[],['veg','compartir','top'],'fries',{aceite:.05}),
@@ -577,7 +603,7 @@ const TYPES={
    D('t4','Tapas','Aros de cebolla','Onion rings','Rebozados y crujientes','Battered and crispy',5.5,1.2,['Gluten','Huevo'],['veg','compartir'],'rings',{aceite:.04}),
    D('r1','Raciones','Hamburguesa clásica','Classic burger','Ternera, cheddar, lechuga, tomate y pepinillo','Beef, cheddar, lettuce, tomato and pickles',11.5,3.3,['Gluten','Lácteos','Sésamo'],['carne','top'],'burger',{vacuno:.18}),
    D('r2','Raciones','Hamburguesa de pollo crujiente','Crispy chicken burger','Pollo rebozado, mayonesa de lima y lechuga','Crispy chicken, lime mayo and lettuce',10.9,2.9,['Gluten','Huevo','Sésamo'],['carne'],'burgerc'),
-   D('r3','Raciones','Doble con bacon','Double bacon burger','Doble de ternera, bacon y cheddar fundido','Double beef, bacon and melted cheddar',13.9,4.2,['Gluten','Lácteos','Sésamo'],['carne','top'],'burger2',{vacuno:.3}),
+   D('r3','Raciones','Doble con bacon','Double bacon burger','Doble de ternera, bacon y cheddar fundido','Double beef, bacon and melted cheddar',13.9,4.2,['Gluten','Lácteos','Sésamo'],['carne','top','cerdo'],'burger2',{vacuno:.3}),
    D('r4','Raciones','Hamburguesa vegetal','Veggie burger','Garbanzos, remolacha y aguacate','Chickpeas, beetroot and avocado',11.9,3,['Gluten','Soja','Sésamo'],['veg','ligero'],'burgerv'),
    D('b1','Bebidas','Cerveza','Beer','Caña de barril bien fría','Ice-cold draught beer',2.8,.8,['Gluten'],['bebida'],'beer'),
    D('b2','Bebidas','Batido de chocolate','Chocolate milkshake','Con nata montada','With whipped cream',4.5,1.2,['Lácteos'],['bebida','dulce'],'shake'),
@@ -586,15 +612,16 @@ const TYPES={
    D('p2','Postres','Tarta de queso con galleta','Biscuit cheesecake','Base de galleta caramelizada','Caramelised biscuit base',5.9,1.7,['Gluten','Lácteos','Huevo'],['dulce'],'cake')]},
  cafe:{label:'Cafetería',name:'Café La Plaza',cats:{Tapas:['Desayunos','Breakfast'],Raciones:['Para comer','Lunch'],Bebidas:['Cafés y bebidas','Coffee & drinks'],Postres:['Dulces','Sweets']},
   rec:{star:'t2',drink:'b2',pair:'t1',dessert:'p1'},plan:{r2:'t3',r3:'p1'},push:'r3',
+  md:{n:['Desayuno completo','Full breakfast'],p:5.5,inc:['Tostada, café y zumo natural','Toast, coffee and fresh orange juice'],c:[[['Tostada','Toast'],['t1','t4','t2']],[['Café','Coffee'],['b1']],[['Zumo','Juice'],['b2']]]},
   sup:[{g:'cafe',n:'Café en grano',u:'kg',pc:.22,pv:'Tostadero Levante',f:18},{g:'aceite',n:'Aceite de oliva virgen extra',u:'l',pc:.188,pv:'Aceites La Sierra',f:6.4}],
   menu:[
    D('t1','Tapas','Tostada con tomate y aceite','Toast with tomato and olive oil','Pan de pueblo y tomate rallado','Country bread with grated tomato',2.8,.6,['Gluten'],['veg','top'],'toast',{aceite:.015}),
    D('t2','Tapas','Tostada de aguacate','Avocado toast','Con huevo poché y semillas','With poached egg and seeds',5.5,1.6,['Gluten','Huevo','Sésamo'],['veg','ligero'],'avotoast'),
    D('t3','Tapas','Croissant a la plancha','Grilled croissant','Con mantequilla y mermelada','With butter and jam',2.5,.6,['Gluten','Lácteos','Huevo'],['dulce'],'croissant'),
-   D('t4','Tapas','Tostada de jamón','Ham toast','Jamón serrano, tomate y aceite','Serrano ham, tomato and olive oil',4.2,1.3,['Gluten'],['carne'],'hamtoast',{aceite:.01}),
+   D('t4','Tapas','Tostada de jamón','Ham toast','Jamón serrano, tomate y aceite','Serrano ham, tomato and olive oil',4.2,1.3,['Gluten'],['carne','cerdo'],'hamtoast',{aceite:.01}),
    D('r1','Raciones','Bocadillo de tortilla','Spanish omelette sandwich','Tortilla de patata en pan crujiente','Spanish omelette in crusty bread',5.5,1.4,['Gluten','Huevo'],['veg'],'bocata'),
-   D('r2','Raciones','Sándwich mixto','Ham and cheese toastie','Jamón york y queso fundido','Ham and melted cheese',4.5,1.1,['Gluten','Lácteos'],['carne','top'],'sandwich'),
-   D('r3','Raciones','Bowl de yogur y fruta','Yogurt and fruit bowl','Granola casera, fruta de temporada y miel','Homemade granola, seasonal fruit and honey',5.9,1.7,['Lácteos','Frutos secos'],['veg','ligero','top'],'yogurt'),
+   D('r2','Raciones','Sándwich mixto','Ham and cheese toastie','Jamón york y queso fundido','Ham and melted cheese',4.5,1.1,['Gluten','Lácteos'],['carne','top','cerdo'],'sandwich'),
+   D('r3','Raciones','Bowl de yogur y fruta','Yogurt and fruit bowl','Granola casera, fruta de temporada y miel','Homemade granola, seasonal fruit and honey',5.9,1.7,['Lácteos','Frutos secos'],['veg','ligero','top','miel'],'yogurt'),
    D('r4','Raciones','Ensalada de la casa','House salad','Lechuga, tomate, atún, huevo y maíz','Lettuce, tomato, tuna, egg and sweetcorn',7.5,2,['Huevo','Pescado'],['ligero'],'salad'),
    D('b1','Bebidas','Café con leche','White coffee','Café de especialidad','Specialty coffee',1.8,.35,['Lácteos'],['bebida','top'],'coffee',{cafe:.009}),
    D('b2','Bebidas','Zumo de naranja natural','Fresh orange juice','Recién exprimido','Freshly squeezed',3.2,.9,[],['bebida'],'juice'),
@@ -648,13 +675,14 @@ const TX={
  mgr:['El encargado viene a saludarte','The manager is coming to say hello'],w_way:['El camarero va de camino','The waiter is on the way'],bill_soon:['Te traen la cuenta enseguida','Your bill is on its way'],
  called:['Avisado. Alguien del equipo viene a tu mesa','Done. Someone from the team is coming to your table'],wel:['¡Bienvenido! Que lo disfrutes','Welcome! Enjoy'],wel2:['¡Bienvenido de nuevo!','Welcome back!'],
  saved:['Guardado en tu móvil','Saved to your phone'],saved_wa:['Guardado · te lo recordamos por WhatsApp','Saved · we’ll remind you on WhatsApp'],prices:['Precios de la carta actualizados','Menu prices updated'],
- replied:['El asistente te ha respondido','The assistant has replied'],part_ok:['Parte pagada · quedan {0}','Share paid · {0} left'],alg_ok:['Cocina sabrá que no puedes tomar: {0}','The kitchen will know you can’t have: {0}'],
+ replied:['El asistente te ha respondido','The assistant has replied'],part_ok:['Parte pagada · quedan {0}','Share paid · {0} left'],alg_ok:['Pedido enviado. Cocina lo verá: {0}','Order sent. The kitchen will see: {0}'],diet_l:['¿Sigues alguna dieta?','Following a diet?'],
+ md_add:['Añadir menú · {0}','Add set menu · {0}'],md_in:['En tu pedido: {0}','In your order: {0}'],md_ok:['Menú añadido al pedido','Set menu added to your order'],md_none:['Hoy no queda nada en esta parte.','Nothing left in this course today.'],md_open:['Ver el menú y elegir','Open the menu and choose'],md_tag:['menú','set menu'],
  up_ok:['Añadido. ¡Buena elección!','Added. Good choice!'],dessert_sent:['Postre pedido: sale enseguida','Dessert ordered: coming right up'],
  nav:[['Carta','Pedido','Asistente','Llamar','Cuenta'],['Menu','Order','Assistant','Call','Bill']],
  rtags:[['Riquísimo','Rápido','Buen trato','Volveré'],['Delicious','Quick','Friendly staff','Will come back']],
  calls:[[['camarero','Llamar al camarero','Viene a tu mesa'],['cuenta','Traer la cuenta a la mesa','Si prefieres pagar con el camarero'],['pan','Pan, cubiertos o servilletas',''],['alergia','Consultar una alergia','Te atiende alguien del equipo']],
         [['camarero','Call the waiter','They’ll come to your table'],['cuenta','Bring the bill to the table','If you prefer to pay the waiter'],['pan','Bread, cutlery or napkins',''],['alergia','Ask about an allergy','Someone from the team will help you']]],
- chips:[['¿Qué me recomiendas?','Algo para compartir entre dos','Soy celíaco','Opciones vegetarianas','¿Qué bebida me recomiendas?'],['What do you recommend?','Something to share for two','I’m coeliac','Vegetarian options','What drink do you recommend?']]
+ chips:[['¿Qué me recomiendas?','¿Hay menú del día?','Soy celíaco','No como carne ni pescado','¿Qué bebida me recomiendas?'],['What do you recommend?','Is there a set menu?','I’m coeliac','I don’t eat meat or fish','What drink do you recommend?']]
 };
 let S;
 const EN=()=>S&&S.lang==='en';
@@ -716,6 +744,15 @@ const slab=(c)=>`<rect x="12" y="37" width="40" height="7" rx="3.5" fill="${c}"/
 const tst=top=>PL+'<path d="M16 22c0-6 5-8 9-6 2-3 12-3 14 0 4-2 9 0 9 6v22H16z" fill="#c98a43"/><path d="M19 25c0-4 3-5 6-4 2-2 10-2 12 0 3-1 7 0 7 4v17H19z" fill="#f0cf8c"/>'+top;
 const glass=(fill,top='')=>'<ellipse cx="32" cy="58" rx="12" ry="3" fill="#000" opacity=".12"/><path d="M21 14h22l-2 42H23z" fill="'+fill+'" stroke="#d9dee3"/>'+top;
 Object.assign(ART,{
+ salmorejo:()=>BW+E(32,29,21,6,'#e2602f')+'<path d="M16 30c6 3 26 3 32 0" stroke="#f6c94a" stroke-width="1.4" fill="none" opacity=".8"/>'+[[24,28,'#fff4cc'],[36,27,'#fff4cc'],[30,31,'#f2c64c']].map(([x,y,c])=>C(x,y,2.6,c)).join('')+[[28,26,-20],[40,30,15],[20,30,30]].map(([x,y,a])=>`<rect x="${x-3}" y="${y-1.2}" width="6" height="2.4" rx="1.2" fill="#b93a4f" transform="rotate(${a} ${x} ${y})"/>`).join(''),
+ gambas:()=>SH+C(32,34,24,'#9c4f28')+C(32,34,20.5,'#d58a3c')+[[24,32,0],[38,30,40],[30,41,-30],[41,40,80]].map(([x,y,a])=>`<path d="M${x-6} ${y}c0-6 9-7 11-1" stroke="#f0784f" stroke-width="5" stroke-linecap="round" fill="none" transform="rotate(${a} ${x} ${y})"/>`).join('')+[[28,27],[36,37],[22,38]].map(([x,y])=>C(x,y,1.8,'#fff6e0')).join('')+'<path d="M40 25l5-3" stroke="#d6261c" stroke-width="2.4" stroke-linecap="round"/>',
+ verduras:()=>PL+[[22,28,'#5d9c3a'],[34,26,'#6b3c7a'],[28,38,'#d8402c'],[40,37,'#e8b13a']].map(([x,y,c])=>`<rect x="${x-9}" y="${y-3.5}" width="18" height="7" rx="3.5" fill="${c}" transform="rotate(-25 ${x} ${y})"/>`).join('')+'<path d="M18 33l20-10M24 43l20-10" stroke="#3a2a1a" stroke-width="1" opacity=".35"/>'+E(45,45,6,3.5,'#c8552b'),
+ arroz:()=>SH+'<rect x="2" y="31" width="9" height="4" rx="2" fill="#2e2e2e"/><rect x="53" y="31" width="9" height="4" rx="2" fill="#2e2e2e"/>'+C(32,34,24,'#2e2e2e')+C(32,34,21,'#e9b544')+[[24,30,'#4f8f34',20],[38,28,'#4f8f34',-30],[30,40,'#4f8f34',60],[42,38,'#d8402c',10],[22,40,'#d8402c',-40],[34,32,'#d8402c',70]].map(([x,y,c,a])=>`<rect x="${x-5}" y="${y-1.5}" width="10" height="3" rx="1.5" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')+[[29,26],[40,33],[26,35],[35,43]].map(([x,y])=>E(x,y,3,2.2,'#a9b85e')).join(''),
+ cordero:()=>PL+'<path d="M17 38c0-9 8-14 17-13 8 1 13 6 12 12-1 7-9 10-17 9-7-1-12-3-12-8z" fill="#8a4a24"/><path d="M20 37c1-6 7-9 13-9" stroke="#b46a36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M45 33l7-5" stroke="#f3ead8" stroke-width="4" stroke-linecap="round"/>'+C(53,27,2.6,'#f3ead8')+[[22,46],[30,48],[40,46]].map(([x,y])=>E(x,y,4,2.6,'#e8c25a')).join('')+'<path d="M36 22l3-3M38 24l4-1" stroke="#4f8f34" stroke-width="1.6" stroke-linecap="round"/>',
+ flan:()=>PL+'<path d="M21 40l4-14h14l4 14z" fill="#f2c55a"/><path d="M25 26h14l1 3H24z" fill="#9c4a1a"/><path d="M19 41c4 3 22 3 26 0" stroke="#b5641f" stroke-width="3" fill="none"/>'+C(42,24,3,'#fffaf0'),
+ fruta:()=>PL+'<path d="M16 38a10 10 0 0 1 20 0z" fill="#f59a1d"/><path d="M18 38a8 8 0 0 1 16 0z" fill="#fbbd5a"/>'+[0,1,2,3].map(i=>`<path d="M26 38l${-6+i*4} -7" stroke="#f59a1d" stroke-width=".8"/>`).join('')+'<path d="M33 42c4-10 15-10 17 0z" fill="#9fd36b"/><path d="M35 42c3-7 11-7 13 0z" fill="#f3b07a"/>',
+ padron:()=>PL+[[22,30,-30],[34,26,10],[42,35,40],[26,40,-10],[36,42,20]].map(([x,y,a])=>`<path d="M${x-8} ${y}c3-6 13-6 16 0-3 4-13 4-16 0z" fill="#4f9a2f" transform="rotate(${a} ${x} ${y})"/><path d="M${x+7} ${y}l3-2" stroke="#7a5a2a" stroke-width="1.6" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`).join('')+[[28,33],[39,30],[32,38]].map(([x,y])=>C(x,y,1,'#fff')).join(''),
+ menu:()=>PL+C(32,33,15,'#fff','stroke="#e7ded4"')+'<path d="M15 20v26M12 20v8a3 3 0 0 0 6 0v-8" stroke="#8a8399" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M50 20c-4 2-4 12 0 14v12" stroke="#8a8399" stroke-width="2" fill="none" stroke-linecap="round"/>'+C(32,33,7,'#f2c64c'),
  pizza:()=>pz([[24,28],[38,26],[31,38],[22,40],[42,38]].map(([x,y])=>E(x,y,4.5,3.5,'#fff3d6')).join('')+E(29,26,3,1.4,'#3f8f2e',30)+E(39,35,3,1.4,'#3f8f2e',-20)+E(25,36,3,1.4,'#3f8f2e',10)),
  pizza4:()=>pz([[24,27,'#fff3d6'],[37,26,'#f2d36b'],[31,37,'#fff3d6'],[22,39,'#e8e2c9'],[42,38,'#f2d36b'],[33,30,'#cfd6e6']].map(([x,y,c])=>E(x,y,4.5,3.5,c)).join('')),
  pizzad:()=>pz([[24,28],[38,27],[31,38],[42,38],[23,39]].map(([x,y])=>E(x,y,4,3,'#fff3d6')).join('')+[[29,25],[40,31],[25,34],[34,43],[35,32]].map(([x,y])=>C(x,y,3.4,'#9c2a2a')+C(x-1,y-1,.7,'#e8b2a6')).join('')),
@@ -750,12 +787,13 @@ Object.assign(ART,{
 function fresh(biz){const now=Date.now();return{
  biz:biz||{name:TY.name,type:TYPE},lang:'es',
  pr:Object.fromEntries(MENU.map(d=>[d.id,d.p])),ck:Object.fromEntries(MENU.map(d=>[d.id,d.k])),old:{},av:Object.fromEntries(MENU.map(d=>[d.id,true])),
- ing:Object.fromEntries(SUP.map(x=>[x.g,x.f])),cart:{},note:'',alg:[],
+ ing:Object.fromEntries(SUP.map(x=>[x.g,x.f])),cart:{},note:'',alg:[],diet:[],
+ md:TY.md?{on:true,p:TY.md.p,o:TY.md.c.map(c=>c[1].slice())}:null,mdPick:[],mdSeq:0,
  orders:[{id:'o1',m:3,ch:'Comandero',it:[['r4',1,M.r4.p,'servido'],['r1',2,M.r1.p,'cola'],['p1',2,M.p1.p,'cola'],['b1',3,M.b1.p,'servido']],t:now-14*60000,st:'prep',al:[]},
   {id:'o2',m:5,ch:'Carta QR',it:[['t4',1,M.t4.p,'cola'],['r3',1,M.r3.p,'cola'],['b2',2,M.b2.p,'listo']],t:now-2*60000,st:'nuevo',al:['Gluten']}],
  alerts:[{id:'a2',m:5,k:'bebidas',ref:'o2',ix:[2],x:'2× '+M.b2.n,t:now-2*60000},{id:'a1',m:6,k:'cuenta',t:now-3*60000}],base:{1:'libre',2:'comiendo',4:'libre',6:'comiendo',8:'comiendo'},
  scr:'carta',cat:'Tapas',sheet:null,tip:0,paid:null,rv:{s:0,tg:[],sent:false},pts:120,split:null,payAmt:0,up:{drink:false,dessert:false,show:null},
- kpi:{v:1284.5,n:37,r:4.7,rn:212,soc:386,up:23,upv:96.5},sup:null,supI:0,hist:[],chat:[],typing:false,
+ kpi:{v:1284.5,n:37,r:4.7,rn:212,soc:386,up:23,upv:96.5,md:18},sup:null,supI:0,hist:[],chat:[],typing:false,
  view:'cliente',bd:{cliente:0,cocina:0,sala:0,gestion:0},seq:10,tour:-1,
  cli:{v:1,first:null,saved:false,wa:true},plan:{...TY.plan,saludo:true,wa:true},funnel:{v1:214,v2:71,v3:39,fijo:31},marks:{2:2,8:4},
  rec:{...TY.rec,push:'',never:'',tone:'tu',up:true}}}
@@ -769,7 +807,7 @@ const cartT=()=>Object.entries(S.cart).reduce((a,[id,q])=>a+q*S.pr[id],0);
 const gift=v=>v===2?S.plan.r2:v===3?S.plan.r3:null;
 const stage=()=>S.cli.v>1?Math.min(S.cli.v,4):(S.cli.first?1:0);
 const getsCard=()=>S.cli.v<3&&!(S.cli.v===1&&S.cli.first===false);
-function bill(){const agg={};mine().forEach(o=>o.it.forEach(([id,q,p])=>{agg[id]=agg[id]||{q:0,t:0,p};agg[id].q+=q;agg[id].t+=q*p}));
+function bill(){const agg={};mine().forEach(o=>o.it.forEach(([id,q,p,,mk])=>{if(mk)return;agg[id]=agg[id]||{q:0,t:0,p};agg[id].q+=q;agg[id].t+=q*p}));
  const sub=r2(Object.values(agg).reduce((a,b)=>a+b.t,0)),g=gift(S.cli.v),disc=g&&agg[g]?r2(agg[g].p):0,tip=r2((sub-disc)*S.tip/100),tot=r2(sub-disc+tip);
  return{agg,sub,g,disc,tip,tot,pts:Math.floor(tot)*(S.cli.v>=4?2:1)}}
 /* lo que paga cada línea al dividir «cada uno lo suyo» (con su parte de propina y el regalo descontado) */
@@ -779,21 +817,54 @@ const paidSoFar=()=>S.split?S.split.paid:0;
 /* ---------- móvil del cliente ---------- */
 const badge=id=>id===S.rec.push?`<i class="bdg hot">${t('push_b')}</i>`:id===S.rec.star?`<i class="bdg">${t('star_b')}</i>`:'';
 const algHit=id=>M[id].al.filter(a=>S.alg.includes(a));
+/* Dietas (sin carne, sin cerdo, sin pescado, vegetariano, vegano), además de las alergias.
+   Lo que dice el cliente vale para todo: carta, asistente, sugerencias, menú y ticket de cocina. */
+const isMeat=d=>d.tg.includes('carne'),isPork=d=>d.tg.includes('cerdo'),isFish=d=>d.al.includes('Pescado'),isShell=d=>d.al.some(a=>a==='Moluscos'||a==='Crustáceos');
+const isVegan=d=>!isMeat(d)&&!isFish(d)&&!isShell(d)&&!d.al.includes('Lácteos')&&!d.al.includes('Huevo')&&!d.tg.includes('miel');
+const DIETS={carne:{f:isMeat,w:['carne','meat']},cerdo:{f:isPork,w:['cerdo','pork']},pescado:{f:isFish,w:['pescado','fish']},marisco:{f:isShell,w:['marisco','shellfish']},vegano:{f:d=>!isVegan(d),w:['ingredientes de origen animal','animal products']}};
+function dHit(d,dt){const o=dt.filter(k=>DIETS[k].f(d)),rm=k=>{const i=o.indexOf(k);if(i>=0)o.splice(i,1)};if(o.includes('carne'))rm('cerdo');if(o.length>1)rm('vegano');return o}
+const dietHit=id=>dHit(M[id],S.diet);
+const warnL=id=>algHit(id).map(a=>an(a).toLowerCase()).concat(dietHit(id).map(k=>DIETS[k].w[EN()?1:0]));
+const unfit=id=>algHit(id).length>0||dietHit(id).length>0;
+/* lo que ha dicho el cliente, en palabras (en cocina, siempre en español) */
+function cLab(en,al,dt){const L=[],W=(es,e)=>en?e:es,sea=al.includes('Moluscos')&&al.includes('Crustáceos');
+ al.filter(x=>!(sea&&(x==='Moluscos'||x==='Crustáceos'))).forEach(x=>L.push(W('sin '+x.toLowerCase(),'no '+ALG_EN[x].toLowerCase())));
+ if(sea)L.push(W('sin marisco','no shellfish'));
+ if(dt.includes('vegano'))L.push(W('vegano','vegan'));
+ else if(dt.includes('carne')&&dt.includes('pescado'))L.push(W('vegetariano (sin carne ni pescado)','vegetarian (no meat or fish)'));
+ else{if(dt.includes('carne'))L.push(W('sin carne','no meat'));if(dt.includes('pescado'))L.push(W('sin pescado','no fish'));if(dt.includes('marisco')&&!sea)L.push(W('sin marisco','no shellfish'))}
+ if(dt.includes('cerdo')&&!dt.includes('carne')&&!dt.includes('vegano'))L.push(W('sin cerdo','no pork'));
+ return L}
+const DCH=[['veg',['Vegetariano','Vegetarian']],['vegano',['Vegano','Vegan']],['carne',['Sin carne','No meat']],['cerdo',['Sin cerdo','No pork']]];
+const dOn=k=>k==='veg'?['carne','pescado','marisco'].every(x=>S.diet.includes(x)):S.diet.includes(k);
+/* Menú del día (o el menú de cada tipo de local): el cliente elige cada plato y la cuenta lo cobra a precio de menú */
+const mdOn=()=>!!(TY.md&&S.md&&S.md.on);
+const mdName=()=>TY.md.n[EN()?1:0];
+const joinO=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(EN()?' or ':' o ')+a[a.length-1];
+const mdOpts=ci=>S.md.o[ci].filter(id=>M[id]&&S.av[id]);
+function mdSel(ci){const op=mdOpts(ci);let v=S.mdPick[ci];if(!op.includes(v))v=S.mdPick[ci]=op.find(id=>!unfit(id))||op[0]||null;return v}
+const mdPool=ci=>MENU.filter(d=>TY.md.c[ci][1].some(x=>M[x]&&M[x].c===d.c));
+function mdKey(pk){const f=Object.keys(S.cart).find(id=>M[id]&&M[id].md&&M[id].pk.join()===pk.join()&&S.pr[id]===S.md.p);if(f)return f;
+ const ds=pk.map(c=>M[c]),key='md'+(++S.mdSeq);
+ M[key]={id:key,c:'Menu',md:true,pk:pk.slice(),ps:TY.md.c.map(c=>c[2]||null),n:TY.md.n[0],ne:TY.md.n[1],d:ds.map(d=>d.n).join(', '),de:ds.map(d=>d.ne).join(', '),p:S.md.p,k:r2(ds.reduce((a,d)=>a+S.ck[d.id],0)),al:[...new Set(ds.flatMap(d=>d.al))],tg:[...new Set(ds.flatMap(d=>d.tg))],a:'menu'};
+ S.pr[key]=S.md.p;S.ck[key]=M[key].k;S.av[key]=true;return key}
+function mdView(){const md=TY.md,c=md.c.map((x,ci)=>({l:x[0][EN()?1:0],op:mdOpts(ci),sel:mdSel(ci)})),ok=c.every(x=>x.sel),inC=Object.entries(S.cart).filter(([id])=>M[id]&&M[id].md).reduce((a,[,q])=>a+q,0);
+ return `<div class="mdc"><div class="mdh"><div><h4>${mdName()}</h4><p>${md.inc[EN()?1:0]}</p></div><b>${eur(S.md.p)}</b></div>${c.map((x,ci)=>`<p class="nl">${x.l}</p>${x.op.length?`<div class="mdo">${x.op.map(id=>{const w=warnL(id);return `<button class="mdi${x.sel===id?' on':''}${w.length?' bad':''}" data-act="mdpick" data-v="${ci}:${id}" aria-pressed="${x.sel===id}"><span class="art sm t-${M[id].c}">${art(M[id].a)}</span><span class="mdt">${dn(id)}${w.length?`<small class="alw">${t('has_al',w.join(', '))}</small>`:`<small>${M[id].al.length?M[id].al.map(an).join(' · '):t('no_al')}</small>`}</span></button>`}).join('')}</div>`:`<p class="mut">${t('md_none')}</p>`}`).join('')}<button class="cta" data-act="mdadd" ${ok&&!S.paid?'':'disabled'}>${t('md_add',eur(S.md.p))}</button>${inC?`<p class="fine">${t('md_in',inC)}</p>`:''}</div>`}
 const V={
- carta(){const cats=CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-act="cat" data-v="${c}">${catL(c)}</button>`).join('');
-  const list=MENU.filter(d=>d.c===S.cat&&S.av[d.id]).map(d=>{const q=S.cart[d.id]||0,o=S.old[d.id],hit=algHit(d.id);
-   return `<article class="dish"><div class="art t-${d.c}">${art(d.a)}</div><div class="di">${badge(d.id)}<h4>${dn(d.id)}</h4><p>${dd(d.id)}</p><p class="al">${d.al.length?d.al.map(an).join(' · '):t('no_al')}</p>${hit.length?`<p class="alw">${t('has_al',hit.map(an).join(', ').toLowerCase())}</p>`:''}<div class="pr"><b class="${o?'chg':''}">${eur(S.pr[d.id])}</b>${o?`<s>${eur(o)}</s>`:''}${q?stp(d.id,q):`<button class="add" data-act="add" data-id="${d.id}" aria-label="+ ${dn(d.id)}">+</button>`}</div></div></article>`}).join('')||`<p class="mut" style="padding:8px 4px">${t('empty_cat')}</p>`;
-  const n=cartN();return `${banner()}<div class="cats">${cats}</div>${upDrink()}<p class="phn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${t('photos')}</p><div class="list">${list}</div>${n?`<button class="cbar" data-act="scr" data-v="pedido"><span>${t('see_order')} · ${n}</span><span>${eur(cartT())}</span></button>`:''}`},
+ carta(){if(S.cat==='Menu'&&!mdOn())S.cat='Tapas';const cats=(mdOn()?`<button class="chip mdch ${S.cat==='Menu'?'on':''}" data-act="cat" data-v="Menu">${mdName()}</button>`:'')+CATS.map(c=>`<button class="chip ${c===S.cat?'on':''}" data-act="cat" data-v="${c}">${catL(c)}</button>`).join('');
+  const list=MENU.filter(d=>d.c===S.cat&&S.av[d.id]).map(d=>{const q=S.cart[d.id]||0,o=S.old[d.id],hit=warnL(d.id);
+   return `<article class="dish"><div class="art t-${d.c}">${art(d.a)}</div><div class="di">${badge(d.id)}<h4>${dn(d.id)}</h4><p>${dd(d.id)}</p><p class="al">${d.al.length?d.al.map(an).join(' · '):t('no_al')}</p>${hit.length?`<p class="alw">${t('has_al',hit.join(', '))}</p>`:''}<div class="pr"><b class="${o?'chg':''}">${eur(S.pr[d.id])}</b>${o?`<s>${eur(o)}</s>`:''}${q?stp(d.id,q):`<button class="add" data-act="add" data-id="${d.id}" aria-label="+ ${dn(d.id)}">+</button>`}</div></div></article>`}).join('')||`<p class="mut" style="padding:8px 4px">${t('empty_cat')}</p>`;
+  const n=cartN();return `${banner()}<div class="cats">${cats}</div>${upDrink()}<p class="phn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${t('photos')}</p>${S.cat==='Menu'?mdView():`<div class="list">${list}</div>`}${n?`<button class="cbar" data-act="scr" data-v="pedido"><span>${t('see_order')} · ${n}</span><span>${eur(cartT())}</span></button>`:''}`},
  pedido(){const lines=Object.entries(S.cart);let h=`<div class="sec"><h3 class="st">${t('your_order')}</h3><p class="mut">${t('order_sub')}</p>`;
-  if(lines.length){h+=lines.map(([id,q])=>`<div class="line"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${dn(id)}<small>${eur(S.pr[id])}${algHit(id).length?' · <em class="alw">'+t('has_al',algHit(id).map(an).join(', ').toLowerCase())+'</em>':''}</small></span>${stp(id,q)}</div>`).join('')
-   +`<p class="nl">${t('alg_l')}</p><div class="algs">${ALG.slice(0,8).map(a=>`<button class="chip ${S.alg.includes(a)?'on':''}" data-act="alg" data-v="${a}">${an(a)}</button>`).join('')}</div><p class="fine" style="text-align:left">${t('alg_h')}</p>`
+  if(lines.length){h+=lines.map(([id,q])=>{const w=warnL(id);return `<div class="line"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${dn(id)}<small>${eur(S.pr[id])}${M[id].md?' · '+esc(M[id].pk.map(c=>lc(dn(c))).join(', ')):''}${w.length?' · <em class="alw">'+t('has_al',w.join(', '))+'</em>':''}</small></span>${stp(id,q)}</div>`}).join('')
+   +`<p class="nl">${t('alg_l')}</p><div class="algs">${ALG.slice(0,8).map(a=>`<button class="chip ${S.alg.includes(a)?'on':''}" data-act="alg" data-v="${a}">${an(a)}</button>`).join('')}</div><p class="nl">${t('diet_l')}</p><div class="algs">${DCH.map(([k,l])=>`<button class="chip ${dOn(k)?'on':''}" data-act="diet" data-v="${k}" aria-pressed="${dOn(k)}">${l[EN()?1:0]}</button>`).join('')}</div><p class="fine" style="text-align:left">${t('alg_h')}</p>`
    +`<label class="nl" for="note">${t('note_l')}</label><input class="fld" id="note" value="${esc(S.note)}" placeholder="${t('note_ph')}" autocomplete="off"><button class="cta" data-act="send">${t('send',eur(cartT()))}</button>`}
   else if(!mine().length)h+=`<p class="mut">${t('nothing')}</p><button class="cta" data-act="scr" data-v="carta">${t('see_menu')}</button>`;
   else if(!S.paid)h+=`<button class="cta" data-act="scr" data-v="carta" style="margin-top:0">${t('more')}</button>`;
   else h+=`<p class="mut">${t('paid_note')}</p>`;
-  h+=mine().slice().reverse().map(o=>`<div class="trk"><header><b>${t('order_n',o.id.toUpperCase())}</b><small>${agoL(o.t)} · ${t('served_of',o.it.filter(x=>x[3]==='servido').length,o.it.length)}</small></header><ul class="its">${o.it.map(([id,q,,x])=>`<li><span>${q}× ${dn(id)}</span><em class="p-${x}">${x==='servido'?t('st_s'):x==='listo'?t('st_w'):o.st==='nuevo'?t('st_r'):t('st_k')}</em></li>`).join('')}</ul></div>`).join('');
+  h+=mine().slice().reverse().map(o=>{const rl=o.it.filter(x=>!M[x[0]].md);return `<div class="trk"><header><b>${t('order_n',o.id.toUpperCase())}</b><small>${agoL(o.t)} · ${t('served_of',rl.filter(x=>x[3]==='servido').length,rl.length)}</small></header><ul class="its">${rl.map(([id,q,,x,mk])=>`<li><span>${q}× ${dn(id)}${mk?` <small class="mdtg">· ${t('md_tag')}</small>`:''}</span><em class="p-${x}">${x==='servido'?t('st_s'):x==='listo'?t('st_w'):o.st==='nuevo'?t('st_r'):t('st_k')}</em></li>`).join('')}</ul></div>`}).join('');
   return h+'</div>'},
- asis(){let h='<div class="chat">'+S.chat.map(m=>{const ids=(m.ids||[]).filter(id=>M[id]&&S.av[id]);return `<div class="msg ${m.r}"><p>${esc(m.x)}</p>${ids.length?`<div class="sug">${ids.map(id=>`<div class="sg"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${dn(id)}<b>${eur(S.pr[id])}</b></span><button class="add" data-act="add" data-id="${id}" aria-label="+ ${dn(id)}">+</button></div>`).join('')}</div>`:''}</div>`}).join('');
+ asis(){let h='<div class="chat">'+S.chat.map(m=>{const ids=(m.ids||[]).filter(id=>M[id]&&S.av[id]);return `<div class="msg ${m.r}"><p>${esc(m.x)}</p>${ids.length?`<div class="sug">${ids.map(id=>`<div class="sg"><div class="art sm t-${M[id].c}">${art(M[id].a)}</div><span>${dn(id)}<b>${eur(S.pr[id])}</b></span><button class="add" data-act="add" data-id="${id}" aria-label="+ ${dn(id)}">+</button></div>`).join('')}</div>`:''}${m.go&&mdOn()?`<button class="chip on mdgo" data-act="gomenu">${t('md_open')}</button>`:''}</div>`}).join('');
   if(S.typing)h+='<div class="msg a"><p class="dots"><i></i><i></i><i></i></p></div>';
   h+='</div>';if(S.chat.length<=1&&!S.typing)h+='<div class="chips">'+tv('chips').map(c=>`<button class="chip" data-act="chip" data-v="${esc(c)}">${esc(c)}</button>`).join('')+'</div>';return h},
  cuenta(){if(S.paid){const p=S.paid;return `<div class="done"><div class="okc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>${p.tot>0?`<h3>${t('paid_t')}</h3><p>${t('with_m',eur(p.tot),p.met)}${p.n?' · '+t('split_by',p.n):''}</p><div class="club"><b>${t('pts_p',p.pts)}</b><span>${t('pts_h',S.pts,club())}</span></div>`:`<h3>${t('closed')}</h3><p>${t('house_t')}</p>`}${afterPay()}</div>`}
@@ -817,15 +888,15 @@ const V={
   return `<div class="sec" style="text-align:center"><h3 class="st">${t('rv_t')}</h3><p class="mut">${t('rv_p')}</p><div class="stars">${[1,2,3,4,5].map(n=>`<button class="star ${n<=r.s?'on':''}" data-act="star" data-v="${n}" aria-label="${t('stars',n)}">${STAR}</button>`).join('')}</div><div class="rtags">${tv('rtags').map((x,i)=>`<button class="chip ${r.tg.includes(i)?'on':''}" data-act="rtag" data-v="${i}">${x}</button>`).join('')}</div><button class="cta" data-act="review" ${r.s?'':'disabled'}>${t('publish')}</button></div>`}
 };
 /* Sugerencias para vender más, sin molestar: una vez la bebida y una vez el postre */
-function upDrink(){const r=S.rec,d=r.drink;if(!r.up||S.up.show!=='drink'||!S.av[d]||S.paid)return '';const pair=S.up.main||r.pair;
+function upDrink(){const r=S.rec,d=r.drink;if(!r.up||S.up.show!=='drink'||!S.av[d]||S.paid||unfit(d))return '';const pair=S.up.main||r.pair;
  return `<div class="ups"><div class="art sm t-Bebidas">${art(M[d].a)}</div><p>${t(U()?'up_ds':'up_d',lc(dn(d)),lc(dn(pair)))}</p><div class="upa"><button class="chip on" data-act="upyes" data-v="${d}">${t('add_x',eur(S.pr[d]))}</button><button class="chip" data-act="upno">${t('no_th')}</button></div></div>`}
-function upDessert(){const r=S.rec,d=r.dessert;if(!r.up||S.up.dessert||S.paid||(S.split&&S.split.paid)||!S.av[d]||mine().some(o=>o.it.some(x=>M[x[0]].c==='Postres')))return '';
+function upDessert(){const r=S.rec,d=[r.dessert].concat(MENU.filter(x=>x.c==='Postres').map(x=>x.id)).find(id=>S.av[id]&&!unfit(id)&&id!==r.never);if(!r.up||!d||S.up.dessert||S.paid||(S.split&&S.split.paid)||mine().some(o=>o.it.some(x=>M[x[0]].c==='Postres')))return '';
  return `<div class="ups"><div class="art sm t-Postres">${art(M[d].a)}</div><p><b>${t('up_p')}</b></p><div class="upa"><button class="chip on" data-act="updes" data-v="${d}">${t('up_po',dn(d),eur(S.pr[d]))}</button><button class="chip" data-act="upno2">${t('no_th')}</button></div></div>`}
 function banner(){const c=S.cli,g=gift(c.v);
  if(S.paid)return `<div class="vb"><i class="nap n${stage()||4}"></i><span>${t('b_paid')}</span></div>`;
  if(c.v===1&&c.first===null)return `<div class="vb vq"><span><b>${t('b_first',sh())}</b></span><div class="vba"><button class="chip" data-act="first" data-v="1">${t('yes_first')}</button><button class="chip" data-act="first" data-v="0">${t('been')}</button></div></div>`;
  if(c.v===1&&c.first)return `<div class="vb"><i class="nap n1"></i><span>${t('b_welcome')}</span></div>`;
- if(g){const has=S.cart[g]||mine().some(o=>o.it.some(x=>x[0]===g));return `<div class="vb"><i class="nap n${c.v}"></i><span>${t('b_again',ord(c.v),dn(g))}${S.av[g]?'':t('sold')}.</span>${S.av[g]&&!has?`<button class="chip on" data-act="gift">${t('ask_gift')}</button>`:''}</div>`}
+ if(g){const has=S.cart[g]||mine().some(o=>o.it.some(x=>x[0]===g&&!x[4]));return `<div class="vb"><i class="nap n${c.v}"></i><span>${t('b_again',ord(c.v),dn(g))}${S.av[g]?'':t('sold')}.</span>${S.av[g]&&!has?`<button class="chip on" data-act="gift">${t('ask_gift')}</button>`:''}</div>`}
  if(c.v>=4)return `<div class="vb"><i class="nap n4"></i><span>${t('b_reg',sh())}</span></div>`;
  return ''}
 const stp=(id,q)=>`<div class="stp"><button data-act="dec" data-id="${id}" aria-label="−">−</button><span>${q}</span><button data-act="add" data-id="${id}" aria-label="+">+</button></div>`;
@@ -864,14 +935,14 @@ const linesL=(o,ix)=>ix.map(i=>o.it[i][1]+'× '+dn(o.it[i][0])).join(', ');
 const done=o=>o.it.every(x=>x[3]==='servido');
 function kitchen(){const act=S.orders.filter(o=>!done(o)&&o.it.some(x=>!isBar(x[0])&&x[3]!=='servido')).sort((a,b)=>a.t-b.t);
  $('#kc').textContent=act.length?act.length+(act.length>1?' mesas en marcha':' mesa en marcha'):'Sin pedidos';
- $('#kds').innerHTML=act.map(o=>{const kit=o.it.filter(x=>!isBar(x[0])),cola=kit.filter(x=>x[3]==='cola').length,sv=o.it.filter(x=>x[3]==='servido').length,al=o.al||[];
+ $('#kds').innerHTML=act.map(o=>{const rl=o.it.filter(x=>!M[x[0]].md),kit=rl.filter(x=>!isBar(x[0])),cola=kit.filter(x=>x[3]==='cola').length,sv=rl.filter(x=>x[3]==='servido').length,al=o.al||[],dt=o.dt||[];
   const st=o.st==='nuevo'?'nuevo':cola?'prep':'listo',late=Date.now()-o.t>12*60000&&cola,lbl={nuevo:'Nuevo',prep:'En marcha',listo:'Todo hecho'}[st];
-  const g=PASES.map(([c,l])=>{const ix=o.it.map((x,i)=>i).filter(i=>M[o.it[i][0]].c===c);if(!ix.length)return '';const bar=c==='Bebidas',pend=ix.filter(i=>o.it[i][3]==='cola').length;
-   return `<div class="pg"><p class="pgh"><span>${l}</span>${!bar&&pend>1?`<button class="lk" data-act="kpase" data-id="${o.id}" data-v="${c}">Pase listo</button>`:''}</p><ul>${ix.map(i=>{const[id,q,,x]=o.it[i],hit=M[id].al.filter(a=>al.includes(a));
+  const g=PASES.map(([c,l])=>{const ix=o.it.map((x,i)=>i).filter(i=>(o.it[i][5]||M[o.it[i][0]].c)===c);if(!ix.length)return '';const bar=c==='Bebidas',pend=ix.filter(i=>o.it[i][3]==='cola').length;
+   return `<div class="pg"><p class="pgh"><span>${l}</span>${!bar&&pend>1?`<button class="lk" data-act="kpase" data-id="${o.id}" data-v="${c}">Pase listo</button>`:''}</p><ul>${ix.map(i=>{const[id,q,,x,mk]=o.it[i],hit=M[id].al.filter(a=>al.includes(a)).map(a=>a.toLowerCase()).concat(dHit(M[id],dt).map(k=>DIETS[k].w[0]));
     const r=bar?`<i>${x==='servido'?'Servido':'Pendiente'}</i>`:x==='cola'?`<button class="lk" data-act="kit" data-id="${o.id}" data-v="${i}" aria-label="${M[id].n} listo">Listo</button>`:x==='listo'?'<i class="ok">Para servir</i>':'<i>Servido</i>';
-    return `<li class="it-${x}"><span><b>${q}×</b> ${M[id].n}${o.m===7&&gift(S.cli.v)===id?' <em>· regalo de su '+S.cli.v+'ª visita</em>':''}${hit.length?` <em class="kal">· lleva ${hit.join(', ').toLowerCase()}</em>`:''}</span>${r}</li>`}).join('')}</ul></div>`}).join('');
+    return `<li class="it-${x}"><span><b>${q}×</b> ${M[id].n}${o.m===7&&!mk&&gift(S.cli.v)===id?' <em>· regalo de su '+S.cli.v+'ª visita</em>':''}${mk?' <em class="kmd">· menú</em>':''}${hit.length?` <em class="kal">· lleva ${hit.join(', ')}</em>`:''}</span>${r}</li>`}).join('')}</ul></div>`}).join('');
   const b=st==='nuevo'?`<button class="btn sm" data-act="kst" data-id="${o.id}">Empezar</button>`:st==='listo'?'<p class="wt">Todo hecho · lo está sirviendo sala</p>':'';
-  return `<article class="tk s-${st}${o.fresh?' new':''}${late?' late':''}"><header><b>Mesa ${o.m}</b><span>${ago(o.t)}</span></header>${al.length?`<p class="kalg">Alergia: ${al.join(', ')}</p>`:''}<p class="ch">${o.ch}${o.lang==='en'?' · cliente en inglés':''} · ${lbl} · ${sv} de ${o.it.length} servidos</p>${g}${o.nt?`<p class="nt">Nota: ${esc(o.nt)}</p>`:''}${b}</article>`}).join('')||'<p class="empty">Cocina al día. Los pedidos de la carta QR aparecen aquí al momento.</p>'}
+  return `<article class="tk s-${st}${o.fresh?' new':''}${late?' late':''}"><header><b>Mesa ${o.m}</b><span>${ago(o.t)}</span></header>${al.length?`<p class="kalg">Alergia: ${al.join(', ')}</p>`:''}${dt.length?`<p class="kalg kdt">Dieta: ${cLab(false,[],dt).join(', ')}</p>`:''}<p class="ch">${o.ch}${o.lang==='en'?' · cliente en inglés':''} · ${lbl} · ${sv} de ${rl.length} servidos</p>${g}${o.nt?`<p class="nt">Nota: ${esc(o.nt)}</p>`:''}${b}</article>`}).join('')||'<p class="empty">Cocina al día. Los pedidos de la carta QR aparecen aquí al momento.</p>'}
 const AK={camarero:['Llama al camarero','var(--rd)'],cuenta:['Pide la cuenta','var(--rd)'],pan:['Pide pan, cubiertos o servilletas','var(--am)'],alergia:['Quiere consultar una alergia','var(--rd)'],listo:['Listo para servir','var(--ok)'],bebidas:['Bebidas para servir','#39D8F0'],pagado:['Ha pagado desde el móvil','var(--br)'],primera:['Primera visita: que pase el encargado a saludar','#E5484D'],vuelve:['Vuelve: que pase el encargado','#F5A524']};
 const TS={libre:['Libre','#4A4275'],carta:['Viendo la carta','var(--bl)'],pidiendo:['Pidiendo','var(--br)'],cocina:['En cocina','var(--am)'],servir:['Para servir','var(--ok)'],comiendo:['Comiendo','#6b7286'],llama:['Llama','var(--rd)'],cuenta:['Pide la cuenta','var(--rd)'],pagada:['Pagada','var(--ok)']};
 function tstat(m){const al=S.alerts.filter(a=>a.m===m&&!['pagado','listo','bebidas','primera','vuelve'].includes(a.k)),os=S.orders.filter(o=>o.m===m),its=os.flatMap(o=>o.it);
@@ -885,9 +956,9 @@ const opt=(list,sel,none)=>(none?`<option value=""${sel?'':' selected'}>${none}<
 function admin(){const k=S.kpi;
  $('#kpis').innerHTML=`<div class="kp"><small>Ventas de hoy</small><b>${eur(k.v)}</b><span>${k.n} mesas cobradas</span></div><div class="kp"><small>Ticket medio</small><b>${eur(k.v/k.n)}</b><span>por mesa</span></div><div class="kp"><small>Valoración en Google</small><b>${k.r.toFixed(1).replace('.',',')} de 5</b><span>${k.rn} reseñas</span></div><div class="kp"><small>Club de clientes</small><b>${k.soc} socios</b><span>suman puntos al pagar</span></div>`;
  /* resumen que le llegaría al dueño por WhatsApp al cerrar */
- const cnt={};S.orders.forEach(o=>o.it.forEach(([id,q])=>{if(!isBar(id))cnt[id]=(cnt[id]||0)+q}));const topId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||S.rec.star;
+ const cnt={};S.orders.forEach(o=>o.it.forEach(([id,q])=>{if(!isBar(id)&&!M[id].md)cnt[id]=(cnt[id]||0)+q}));const topId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||S.rec.star;
  const off=MENU.filter(d=>!S.av[d.id]).map(d=>lc(d.n)),h0=S.hist[0];
- $('#sumw').innerHTML=`<div class="wab day"><small>Te llega cada noche al cerrar, por WhatsApp (ejemplo)</small><p>Resumen de hoy en ${nm()}: ${eur(k.v)} en ${k.n} mesas, ticket medio de ${eur(k.v/k.n)}. Lo más pedido: ${esc(lc(M[topId].n))}. Google: ${k.r.toFixed(1).replace('.',',')} de 5 con ${k.rn} reseñas. El asistente vendió ${eur(k.upv)} extra con sus sugerencias.${h0?` Ojo: el precio de «${esc(lc(h0.n))}» ha subido un ${pct(h0.to/h0.f-1)}${h0.ok?' y ya has ajustado los precios':''}.`:''}${off.length?` Agotado hoy: ${esc(off.join(', '))}.`:''}</p></div>`;
+ $('#sumw').innerHTML=`<div class="wab day"><small>Te llega cada noche al cerrar, por WhatsApp (ejemplo)</small><p>Resumen de hoy en ${nm()}: ${eur(k.v)} en ${k.n} mesas, ticket medio de ${eur(k.v/k.n)}. Lo más pedido: ${esc(lc(M[topId].n))}. Google: ${k.r.toFixed(1).replace('.',',')} de 5 con ${k.rn} reseñas. El asistente vendió ${eur(k.upv)} extra con sus sugerencias.${mdOn()?` Menús vendidos: ${k.md}.`:''}${h0?` Ojo: el precio de «${esc(lc(h0.n))}» ha subido un ${pct(h0.to/h0.f-1)}${h0.ok?' y ya has ajustado los precios':''}.`:''}${off.length?` Agotado hoy: ${esc(off.join(', '))}.`:''}</p></div>`;
  let h='';const s=S.sup;
  if(s){const avg=f=>s.rows.reduce((a,r)=>a+r[f],0)/s.rows.length;
   h=`<div class="sup${s.ok?' ok':''}" id="supc"><p class="sl">${s.ok?'Precios actualizados':'Tu proveedor ha subido un precio'}</p><h3>${s.n}</h3><p class="sp">${eur(s.f)} → ${eur(s.to)}/${s.u} <b>+${pct(s.to/s.f-1)}</b></p><p class="sv">${s.pv} · factura de hoy (ejemplo)</p>
@@ -911,6 +982,11 @@ function admin(){const k=S.kpi;
  <label><span>Cómo habla</span><select id="rec-tone"><option value="tu"${R.tone==='tu'?' selected':''}>Cercano, de tú</option><option value="usted"${R.tone==='usted'?' selected':''}>Formal, de usted</option></select></label>
  <div class="avr"><span>Sugerir la bebida y el postre en el móvil</span><button class="sw${R.up?' on':''}" role="switch" aria-checked="${R.up}" aria-label="Sugerencias" data-act="rsw"><i></i></button></div></div>
  <p class="upk">Sugerencias aceptadas hoy: <b>${k.up}</b> · <b>+${eur(k.upv)}</b> en ventas extra (datos de ejemplo)</p></div>`;
+ const md=TY.md,mw=$('#mdw');if(mw)mw.innerHTML=md?`<div class="plan" id="mdc"><h3>${md.n[0]}</h3><p class="pp">Lo cambias cada día y el cliente lo pide desde el móvil: cocina recibe cada plato en su pase y la cuenta lo cobra a precio de menú.</p>
+ <div class="pcfg"><div class="avr"><span>Ofrecer el menú hoy</span><button class="sw${S.md.on?' on':''}" role="switch" aria-checked="${S.md.on}" aria-label="Ofrecer el menú hoy" data-act="mdsw"><i></i></button></div>
+ <label><span>Precio del menú (€)</span><input class="num" type="number" id="md-p" min="3" max="99" step="0.5" value="${S.md.p}" inputmode="decimal"></label>
+ ${md.c.map((c,ci)=>`<div class="mdg"><span>${c[0][0]}</span><div class="algs">${mdPool(ci).map(d=>{const on=S.md.o[ci].includes(d.id);return `<button class="chip${on?' on':''}" data-act="mdopt" data-v="${ci}:${d.id}" aria-pressed="${on}">${d.n}</button>`}).join('')}</div></div>`).join('')}</div>
+ <p class="upk">Menús vendidos hoy: <b>${k.md}</b> (datos de ejemplo)</p></div>`:'';
  $('#avl').innerHTML=CATS.map(c=>`<div><h4>${TY.cats[c][0]}</h4>${MENU.filter(d=>d.c===c).map(d=>`<div class="avr${S.av[d.id]?'':' off'}"><span>${d.n}</span><b class="pz${S.old[d.id]?' chg':''}">${eur(S.pr[d.id])}</b><button class="sw${S.av[d.id]?' on':''}" role="switch" aria-checked="${S.av[d.id]}" aria-label="${d.n} disponible" data-act="av" data-id="${d.id}"><i></i></button></div>`).join('')}</div>`).join('')}
 function tabs(){document.querySelectorAll('.tab').forEach(b=>{const v=b.dataset.v,n=S.bd[v]||0,i=b.querySelector('i');b.classList.toggle('on',S.view===v);i.textContent=n;i.hidden=!n})}
 function all(){phone();kitchen();sala();admin();tabs();tourUI()}
@@ -919,28 +995,29 @@ function bump(p){const el=$('#p-'+p);if(getComputedStyle(el).display==='none'){S
 
 /* ---------- acciones ---------- */
 function addAlert(m,k,ref,x,ix){S.alerts.unshift({id:'a'+(++S.seq),m,k,ref,x,ix,t:Date.now()});bump('sala')}
-function mkOrder(m,ch,entries,nt,al,lang){const o={id:'p'+(++S.seq),m,ch,it:entries.map(([id,q])=>[id,q,S.pr[id],isBar(id)?'listo':'cola']),t:Date.now(),st:'nuevo',nt:nt||'',al:al||[],lang:lang||'es',fresh:true};S.orders.push(o);
+function mkOrder(m,ch,entries,nt,al,lang,dt){const it=[];entries.forEach(([id,q])=>{if(M[id].md){it.push([id,q,S.pr[id],'servido']);M[id].pk.forEach((c,ci)=>{const l=[c,q,0,isBar(c)?'listo':'cola',id];if(M[id].ps[ci])l.push(M[id].ps[ci]);it.push(l)})}else it.push([id,q,S.pr[id],isBar(id)?'listo':'cola'])});
+ const o={id:'p'+(++S.seq),m,ch,it,t:Date.now(),st:'nuevo',nt:nt||'',al:al||[],dt:dt||[],lang:lang||'es',fresh:true};S.orders.push(o);
  const bar=o.it.map((x,i)=>i).filter(i=>isBar(o.it[i][0]));if(bar.length)addAlert(m,'bebidas',o.id,lines(o,bar),bar);
  if(o.it.some(x=>x[3]==='cola'))bump('cocina');setTimeout(()=>{o.fresh=false;kitchen()},3500);return o}
 function markReady(o,ix){ix=ix.filter(i=>o.it[i]&&o.it[i][3]==='cola');if(!ix.length)return;ix.forEach(i=>{o.it[i][3]='listo'});o.st='prep';
  addAlert(o.m,'listo',o.id,lines(o,ix),ix);if(o.m===7)ptoast(t('k_out',linesL(o,ix)));toast('Mesa '+o.m+' · listo para servir: '+lines(o,ix));all()}
-const pase=(o,c)=>o.it.map((x,i)=>i).filter(i=>M[o.it[i][0]].c===c&&o.it[i][3]==='cola');
+const pase=(o,c)=>o.it.map((x,i)=>i).filter(i=>(o.it[i][5]||M[o.it[i][0]].c)===c&&o.it[i][3]==='cola');
 function sendOrder(){const it=Object.entries(S.cart).filter(([id])=>S.av[id]);if(!it.length){ptoast(t('need'));return}
  if(S.paid){ptoast(t('blocked'));return}
- mkOrder(7,'Carta QR',it,S.note.trim(),S.alg.slice(),S.lang);S.cart={};S.note='';S.up.show=null;all();ptoast(S.alg.length?t('alg_ok',S.alg.map(an).join(', ').toLowerCase()):t('sent'));toast('Nuevo pedido · Mesa 7 por carta QR'+(S.alg.length?' · alergia: '+S.alg.join(', '):''))}
-function finishPay(met){const b=bill();if(S.cli.v>=3)S.cli.saved=true;S.paid={tot:b.tot,pts:b.pts,met,n:S.split&&S.split.mode==='eq'&&S.split.paid?S.split.n:0};S.pts+=b.pts;S.kpi.v=r2(S.kpi.v+b.tot);S.kpi.n++;S.sheet=null;S.scr='cuenta';S.split=null;addAlert(7,'pagado',null,eur(b.tot)+' con '+met);toast('Mesa 7 ha pagado '+eur(b.tot)+' desde el móvil');all()}
+ mkOrder(7,'Carta QR',it,S.note.trim(),S.alg.slice(),S.lang,S.diet.slice());S.cart={};S.note='';S.up.show=null;all();const cl=cLab(EN(),S.alg,S.diet),ck=cLab(false,S.alg,S.diet);ptoast(cl.length?t('alg_ok',cl.join(', ')):t('sent'));toast('Nuevo pedido · Mesa 7 por carta QR'+(ck.length?' · '+ck.join(', '):''))}
+function finishPay(met){const b=bill();if(S.cli.v>=3)S.cli.saved=true;S.paid={tot:b.tot,pts:b.pts,met,n:S.split&&S.split.mode==='eq'&&S.split.paid?S.split.n:0};S.pts+=b.pts;S.kpi.v=r2(S.kpi.v+b.tot);S.kpi.n++;S.kpi.md+=mine().reduce((a,o)=>a+o.it.filter(x=>M[x[0]].md).reduce((n,x)=>n+x[1],0),0);S.sheet=null;S.scr='cuenta';S.split=null;addAlert(7,'pagado',null,eur(b.tot)+' con '+met);toast('Mesa 7 ha pagado '+eur(b.tot)+' desde el móvil');all()}
 /* pago de una parte (cuenta dividida): cuando no queda nada, se cierra la cuenta */
 function payPart(met){const b=bill(),sp=S.split,amt=S.payAmt;if(!sp){finishPay(met);return}
  sp.paid=r2(sp.paid+amt);if(sp.mode==='items'){sp.paidIds=sp.paidIds.concat(sp.sel);sp.sel=[]}
  if(b.tot-sp.paid<=.009){finishPay(met);return}
  S.sheet=null;phone();ptoast(t('part_ok',eur(r2(b.tot-sp.paid))));toast('Mesa 7 · ha pagado su parte: '+eur(amt))}
-function newVisit(kind){const back=kind==='vuelve'&&S.cli.saved;S.cart={};S.note='';S.orders=S.orders.filter(o=>o.m!==7);S.alerts=S.alerts.filter(a=>a.m!==7);S.paid=null;S.rv={s:0,tg:[],sent:false};S.tip=0;S.old={};S.sheet=null;S.cat='Tapas';S.split=null;S.alg=[];S.up={drink:false,dessert:false,show:null};
+function newVisit(kind){const back=kind==='vuelve'&&S.cli.saved;S.cart={};S.note='';S.orders=S.orders.filter(o=>o.m!==7);S.alerts=S.alerts.filter(a=>a.m!==7);S.paid=null;S.rv={s:0,tg:[],sent:false};S.tip=0;S.old={};S.sheet=null;S.cat='Tapas';S.split=null;S.alg=[];S.diet=[];S.mdPick=[];S.up={drink:false,dessert:false,show:null};
  if(back){const c=S.cli,v=c.v+1,g=gift(v),f=S.funnel;S.cli={v,first:false,saved:v>=3,wa:c.wa};if(v===2)f.v2++;else if(v===3)f.v3++;else if(v===4)f.fijo++;
   addAlert(7,'vuelve',null,v>=4?'Cliente fijo: trátalo como de casa':v+'ª visita · trae su vale: '+M[g].n);toast('Mesa 7 · '+(v>=4?'vuelve un cliente fijo':'vuelve en su '+v+'ª visita'))}
  else{S.cli={v:1,first:null,saved:false,wa:true};S.lang='es'}
  S.chat=greet();S.scr='qr';all();setTimeout(()=>{if(S.scr==='qr'){S.scr='carta';phone()}},1600)}
 function setFirst(yes){S.cli.first=yes;if(yes){S.funnel.v1++;if(S.plan.saludo){addAlert(7,'primera');toast('Mesa 7 · primera visita')}}all();ptoast(yes?t('wel'):t('wel2'))}
-function setAv(id,on){S.av[id]=on;if(!on)delete S.cart[id];all();toast(on?M[id].n+' vuelve a la carta':M[id].n+' agotado: ya no aparece en la carta')}
+function setAv(id,on){S.av[id]=on;if(!on){delete S.cart[id];Object.keys(S.cart).forEach(k=>{if(M[k]&&M[k].md&&M[k].pk.includes(id))delete S.cart[k]})}all();toast(on?M[id].n+' vuelve a la carta':M[id].n+' agotado: ya no aparece en la carta')}
 function trigger(g){const e=g?SUP.find(x=>x.g===g):SUP[S.supI++%SUP.length],f=S.ing[e.g],to=Math.round(f*(1+e.pc)*20)/20,dl=to-f;
  const rows=MENU.filter(d=>d.u&&d.u[e.g]).map(d=>{const k=S.ck[d.id],nk=k+d.u[e.g]*dl,p=S.pr[d.id],np=r2(Math.max(p+.1,Math.ceil(p*nk/k*10-1e-9)/10));return{id:d.id,p,np,nk,m0:1-k/p,m1:1-nk/p}});
  S.sup={g:e.g,n:e.n,u:e.u,pv:e.pv,f,to,rows,ok:false};bump('gestion');toast('Aviso: '+e.n+' sube un '+pct(to/f-1));admin()}
@@ -953,59 +1030,113 @@ function fake(){const busy=new Set(S.orders.filter(o=>!done(o)).map(o=>o.m)),fre
 function setBiz(name,type){name=String(name||'').replace(/\s+/g,' ').trim().slice(0,32);useType(type);tok++;S=fresh({name:name||TY.name,type:TYPE});S.chat=greet();setView('cliente');all();toast('Demo montada para '+S.biz.name+' ('+TY.label.toLowerCase()+')')}
 
 /* ---------- asistente: respuestas preparadas a partir de la carta y de lo que decide el dueño ---------- */
-function local(q){const qq=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),has=(...w)=>w.some(x=>qq.includes(x));
- const R=S.rec,bad=id=>id===R.never||M[id].al.some(a=>S.alg.includes(a));
- const av=MENU.filter(d=>S.av[d.id]&&!bad(d.id)),food=av.filter(d=>d.c!=='Bebidas'),drinks=av.filter(d=>d.c==='Bebidas');
+function local(q){const qq=q.toLowerCase().replace(/[’`´]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,''),has=(...w)=>w.some(x=>qq.includes(x));
+ const R=S.rec,L=(es,ud,en)=>EN()?en:(U()?ud:es),fm=d=>`${dn(d.id)} (${eur(S.pr[d.id])})`;
+ /* 1. Lo que la mesa no puede o no quiere comer: alergias (S.alg) y dietas (S.diet). Se guarda y vale para todo lo que venga después. */
+ const qn=qq.replace(/n't/g,'nt').replace(/'/g,'');
+ const NEG='(?:no|ni|sin|nada de|without|not|dont|doesnt|never|nunca)\\s+(?:(?:como|come|comemos|comen|tomo|toma|tomamos|toman|puedo|puede|podemos|pueden|quiero|quiere|queremos|comer|tomar|probar|eat|eats|have|any|lleve|lleven|que|con|with|nada|de)\\s+){0,3}';
+ const FOODS='carnes?|meat|pescados?|fish|cerdo|pork|marisco|seafood';
+ const neg=w=>new RegExp('(^|[^a-z])'+NEG+'(?:'+w+')').test(qn)||new RegExp('(^|[^a-z])'+NEG+'(?:'+FOODS+')\\s+(?:or|nor|ni|o|and|y)\\s+(?:'+w+')').test(qn);
+ const ALW=/alerg|intoler|allerg/.test(qq);
+ if(has('olvida','borra','quita','forget','clear')&&has('alerg','dieta','restric','todo','lo que te','allerg','diet','everything')||/no (tengo|tenemos) (ninguna )?(alergia|intolerancia)|no allerg|sin alergias/.test(qq)){
+  S.alg=[];S.diet=[];return{x:L('Hecho: ya no tengo en cuenta ninguna alergia ni dieta. ¿Te recomiendo algo?','Hecho: ya no tengo en cuenta ninguna alergia ni dieta. ¿Le recomiendo algo?','Done: I’m no longer taking any allergy or diet into account. Shall I recommend something?'),ids:[]}}
+ const dt=[];
+ if(/vegan/.test(qq))dt.push('vegano');
+ else{
+  if(/vegetarian|veggie/.test(qq))dt.push('carne','pescado','marisco');
+  if(/pescetarian|pescatarian|no meat|meat-free|meat free/.test(qq)||neg('carnes?|meat'))dt.push('carne');
+  if(!ALW&&neg('pescados?|fish'))dt.push('pescado');
+ }
+ if(/halal|musulman|muslim/.test(qq)||neg('cerdo|pork'))dt.push('cerdo');
+ if(dt.includes('carne')&&dt.includes('pescado'))dt.push('marisco');
+ const AW={gluten:['Gluten'],celia:['Gluten'],coeliac:['Gluten'],celiac:['Gluten'],trigo:['Gluten'],wheat:['Gluten'],lactos:['Lácteos'],leche:['Lácteos'],lacteo:['Lácteos'],dairy:['Lácteos'],milk:['Lácteos'],huevo:['Huevo'],egg:['Huevo'],pescado:['Pescado'],fish:['Pescado'],marisco:['Moluscos','Crustáceos'],shellfish:['Moluscos','Crustáceos'],seafood:['Moluscos','Crustáceos'],molusc:['Moluscos'],pulpo:['Moluscos'],calamar:['Moluscos'],mejillon:['Moluscos'],almeja:['Moluscos'],crustace:['Crustáceos'],gamba:['Crustáceos'],langostino:['Crustáceos'],prawn:['Crustáceos'],shrimp:['Crustáceos'],'frutos secos':['Frutos secos'],'frutos de cascara':['Frutos secos'],nuez:['Frutos secos'],nueces:['Frutos secos'],almendra:['Frutos secos'],avellana:['Frutos secos'],pistacho:['Frutos secos'],cacahuete:['Frutos secos'],nuts:['Frutos secos'],peanut:['Frutos secos'],sesamo:['Sésamo'],sesame:['Sésamo'],soja:['Soja'],soya:['Soja'],sulfit:['Sulfitos'],sulphite:['Sulfitos'],sulfite:['Sulfitos'],mostaza:['Mostaza'],mustard:['Mostaza'],apio:['Apio'],celery:['Apio']};
+ const CEL=['celia','coeliac','celiac'];
+ let found=[];Object.keys(AW).forEach(k=>{if(!new RegExp('(^|[^a-z])'+k).test(qq))return;if(ALW||CEL.includes(k)||neg(k)||new RegExp(k+'[a-z]*[- ]?free').test(qq))found.push(...AW[k])});
+ if(!ALW&&dt.includes('pescado'))found=found.filter(x=>x!=='Pescado');
+ found=[...new Set(found)];
+ const nwA=found.filter(x=>!S.alg.includes(x)),nwD=[...new Set(dt)].filter(x=>!S.diet.includes(x)),nw=nwA.length+nwD.length>0;
+ nwA.forEach(x=>S.alg.push(x));nwD.forEach(x=>S.diet.push(x));
+ /* 2. Con eso, lo que se le puede recomendar */
+ const bad=id=>id===R.never||unfit(id);
+ const av=MENU.filter(d=>S.av[d.id]&&!bad(d.id)),food=av.filter(d=>d.c!=='Bebidas'),drinks=av.filter(d=>d.c==='Bebidas'),dish=food.filter(d=>d.c!=='Postres');
+ const main=dish.length?dish:food;
  const top=arr=>arr.slice().sort((x,y)=>(y.id===R.push)-(x.id===R.push)||(y.id===R.star)-(x.id===R.star)||y.tg.includes('top')-x.tg.includes('top'));
- const L=(es,ud,en)=>EN()?en:(U()?ud:es);
- const fm=d=>`${dn(d.id)} (${eur(S.pr[d.id])})`;
- const out=(intro,ds,end='')=>ds.length?{x:`${intro} ${joinL(ds.slice(0,3).map(fm))}.${end?' '+end:''}`,ids:ds.slice(0,3).map(d=>d.id)}:{x:L('Ahora mismo no tengo nada en carta que encaje con eso, pero el camarero te puede proponer alguna alternativa.','Ahora mismo no tengo nada en carta que encaje con eso, pero el camarero le puede proponer alguna alternativa.','I don’t have anything on the menu that fits right now, but the waiter can suggest an alternative.'),ids:[]};
- const AW={gluten:'Gluten',celia:'Gluten',coeliac:'Gluten',celiac:'Gluten',lactos:'Lácteos',leche:'Lácteos',lacteo:'Lácteos',dairy:'Lácteos',milk:'Lácteos',lactose:'Lácteos',huevo:'Huevo',egg:'Huevo',pescado:'Pescado',fish:'Pescado',marisco:'Moluscos',molusc:'Moluscos',shellfish:'Moluscos','frutos secos':'Frutos secos',nuez:'Frutos secos',nueces:'Frutos secos',almendra:'Frutos secos',cacahuete:'Frutos secos',nuts:'Frutos secos',peanut:'Frutos secos',sesamo:'Sésamo',sesame:'Sésamo',soja:'Soja',soya:'Soja',sulfit:'Sulfitos',sulphite:'Sulfitos'};
- const found=[...new Set(Object.keys(AW).filter(x=>new RegExp('(^|[^a-z])'+x).test(qq)).map(x=>AW[x]))];
- if(found.length&&has('alerg','intoler','celia','coeliac','celiac','sin ','no puedo','no tomo','no como','allerg','free','can\'t','cannot','can’t','no ')){
-  found.forEach(a=>{if(!S.alg.includes(a))S.alg.push(a)});
-  const ok=top(food.filter(d=>!d.al.some(a=>S.alg.includes(a)))),al=found.map(an).join(', ').toLowerCase();
-  return out(L(`Apuntado: sin ${al}. Te recomiendo`,`Apuntado: sin ${al}. Le recomiendo`,`Noted: no ${al}. I’d recommend`),ok,L('Te aviso en los platos que lo llevan y cocina lo verá en tu pedido. Si es una alergia seria, díselo también al camarero.','Le aviso en los platos que lo llevan y cocina lo verá en su pedido. Si es una alergia seria, dígaselo también al camarero.','I’ll flag the dishes that contain it and the kitchen will see it on your order. If it’s a serious allergy, please tell your waiter too.'))}
+ const none=L('Ahora mismo no tengo nada en carta que encaje con eso, pero el camarero te puede proponer alguna alternativa.','Ahora mismo no tengo nada en carta que encaje con eso, pero el camarero le puede proponer alguna alternativa.','I don’t have anything on the menu that fits right now, but the waiter can suggest an alternative.');
+ const out=(intro,ds,end='')=>ds.length?{x:`${intro} ${joinL(ds.slice(0,3).map(fm))}.${end?' '+end:''}`,ids:ds.slice(0,3).map(d=>d.id)}:{x:none,ids:[]};
+ const lab=()=>joinL(cLab(EN(),S.alg,S.diet));
+ const grp=/(^|[^a-z])(somos|uno|una|otro|otra|unos|mesa|ninos|we are|one of us|one is|my (son|daughter|wife|husband|partner|friend)|mi (hijo|hija|pareja|mujer|marido|madre|padre|amig[oa]))([^a-z]|$)/.test(qq);
+ /* 3. Pregunta por un plato concreto: qué lleva, si le va… */
+ const nz=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const STOP=['casera','caseras','casero','caseros','plancha','fresco','fresca','glass','homemade','house','temporada','seasonal','bebida','drink','botella','bottle'];
+ const dq=MENU.map(d=>{const w=[...new Set((nz(d.n)+' '+nz(d.ne)).split(/[^a-z]+/).filter(x=>x.length>=5&&!STOP.includes(x)))];return[d,w.filter(x=>qq.includes(x)).length]}).filter(x=>x[1]).sort((x,y)=>y[1]-x[1])[0];
+ const INFO=has('lleva','ingredient','que es','que son','que tiene','contiene','alergeno','como es','como son','es picante','apto','apta','puedo tomar','puedo comer','podemos tomar','can i','what is','whats in',"what's in",'contain','made of','is it','are they','tiene gluten','tienen gluten')||/(^|[^a-z])(pican?|spicy)([^a-z]|$)/.test(qq);
+ if(dq&&(INFO||nw)){const d=dq[0],w=warnL(d.id),off=!S.av[d.id];
+  let x=`${fm(d)}: ${dd(d.id)}. `+(d.al.length?L('Alérgenos: ','Alérgenos: ','Allergens: ')+d.al.map(an).join(', ').toLowerCase()+'.':L('No lleva ninguno de los alérgenos principales.','No lleva ninguno de los alérgenos principales.','It has none of the main allergens.'));
+  if(off)x+=L(' Hoy se ha acabado, lo siento.',' Hoy se ha acabado, lo siento.',' It’s sold out today, sorry.');
+  else if(w.length)x+=L(` Ojo: lleva ${w.join(', ')}, así que no te lo recomiendo.`,` Ojo: lleva ${w.join(', ')}, así que no se lo recomiendo.`,` Careful: it contains ${w.join(', ')}, so I wouldn’t recommend it for you.`);
+  else if(S.alg.length||S.diet.length)x+=L(' Te va bien con lo que me has dicho.',' Le va bien con lo que me ha dicho.',' It’s fine with what you told me.');
+  if(/(^|[^a-z])(pican?|spicy)([^a-z]|$)/.test(qq))x+=d.tg.includes('picante')?L(' Tiene un toque picante.',' Tiene un toque picante.',' It has a spicy kick.'):L(' No pica.',' No pica.',' It isn’t spicy.');
+  if(nw)x=L(`Apuntado: ${lab()}. `,`Apuntado: ${lab()}. `,`Noted: ${lab()}. `)+x;
+  return{x,ids:!off&&!w.length?[d.id]:[]}}
+ const pre=!nw?'':grp?L(`Apuntado para la mesa: ${lab()}. `,`Apuntado para la mesa: ${lab()}. `,`Noted for the table: ${lab()}. `):L(`Apuntado: ${lab()}. `,`Apuntado: ${lab()}. `,`Noted: ${lab()}. `);
+ if(!nw&&((qq.length<25&&has('hola','buenas','buenos dias','hello','hey'))||/^hi\b/.test(qq)))return{x:L('¡Hola! ¿Te apetece algo para compartir, algo ligero o prefieres que te diga lo que más se pide?','Buenas. ¿Le apetece algo para compartir, algo ligero o prefiere que le diga lo que más se pide?','Hi! Would you like something to share, something light, or shall I tell you what’s most popular?'),ids:[]};
+ /* 4. Lo que pregunta (menú, postre, bebida…), ya con sus alergias y dietas */
+ const topic=()=>{
+  const mq=has('menu del dia','menu de hoy','set menu','menu of the day','meal deal','combo','desayuno completo','full breakfast')||(!EN()&&/(^|[^a-z])menu([^a-z]|$)/.test(qq));
+  if(mq&&TY.md&&!mdOn())return out(L('Hoy no hay menú, pero de la carta te recomiendo','Hoy no hay menú, pero de la carta le recomiendo','There’s no set menu today, but from the menu I’d recommend'),top(main));
+  if(mq&&mdOn()){const md=TY.md,lim=S.alg.length||S.diet.length;
+   const lst=md.c.map((c,ci)=>{const ok=mdOpts(ci).filter(id=>!unfit(id)).map(id=>lc(dn(id))),l=c[0][EN()?1:0];return `${ci?lc(l):l}: ${ok.length?joinO(ok):L('hoy no hay nada que te vaya','hoy no hay nada que le vaya','nothing that suits you today')}`}).join('; ');
+   return{x:L(`El ${lc(mdName())} cuesta ${eur(S.md.p)} (${lc(md.inc[0])}). ${lst}.${lim?' Solo te digo lo que te va.':''} ¿Te lo abro para elegir?`,`El ${lc(mdName())} cuesta ${eur(S.md.p)} (${lc(md.inc[0])}). ${lst}.${lim?' Solo le digo lo que le va.':''} ¿Se lo abro para elegir?`,`The ${lc(mdName())} is ${eur(S.md.p)} (${lc(md.inc[1])}). ${lst}.${lim?' I’m only listing what suits you.':''} Shall I open it so you can choose?`),ids:[],go:'menu'}}
+  if(has('postre','dulce','dessert','sweet')){const pp=av.filter(d=>d.c==='Postres'),tp=pp.filter(d=>d.tg.includes('tipico'));
+   if(tp.length&&has('tipic','tierra','de aqui','local','typical'))return{x:L(`El postre típico de aquí: ${fm(tp[0])}. ${dd(tp[0].id)}.`,`El postre típico de aquí: ${fm(tp[0])}. ${dd(tp[0].id)}.`,`Our local dessert: ${fm(tp[0])}. ${dd(tp[0].id)}.`),ids:[tp[0].id]};
+   return out(L('De postre, la casa recomienda','De postre, la casa le recomienda','For dessert, we recommend'),pp.slice().sort((x,y)=>(y.id===R.dessert)-(x.id===R.dessert)))}
+  if(has('vino','tinto','wine','beber','bebida','drink','cerveza','beer','refresco','zumo','cafe','coffee','juice')){
+   const isW=has('vino','tinto','wine'),wine=drinks.find(d=>d.a==='wine'),hd=S.av[R.drink]&&!bad(R.drink)?M[R.drink]:drinks[0];
+   if(isW&&!wine)return hd?{x:L('Hoy no tenemos vino, lo siento. ¿Te apetece','Hoy no tenemos vino, lo siento. ¿Le apetece','We don’t have wine today, sorry. How about')+' '+fm(hd)+'?',ids:[hd.id]}:out('',[]);
+   const d=isW?wine:hd;if(!d)return out('',[]);const pair=M[R.pair],pok=S.av[pair.id]&&!bad(pair.id)&&pair.id!==d.id;
+   return{x:L(`Te recomiendo ${fm(d)}.`,`Le recomiendo ${fm(d)}.`,`I’d recommend ${fm(d)}.`)+(pok?L(` Va muy bien con ${lc(dn(pair.id))}.`,` Va muy bien con ${lc(dn(pair.id))}.`,` It goes really well with ${lc(dn(pair.id))}.`):''),ids:[d.id].concat(pok?[pair.id]:[])}}
+  if(has('tipic','tierra','de aqui','regional','local','typical'))return out(L('Lo más de aquí:','Lo más de aquí:','Our local specialities:'),av.filter(d=>d.tg.includes('tipico')));
+  if(has('compart','picar','entre dos','grupo','amigos','share','sharing'))return out(L('Para compartir, triunfan','Para compartir, triunfan','For sharing, people love'),top(food.filter(d=>d.tg.includes('compartir'))),L('Con tres platos, dos personas vais bien servidas.','Con tres platos, dos personas van bien servidas.','Three dishes are plenty for two.'));
+  const sea=main.filter(d=>d.tg.includes('pescado')||isFish(d)||isShell(d)),meat=main.filter(d=>d.tg.includes('carne'));
+  if(!nw&&has('carne','meat')&&has('pescado','fish')){const m=top(meat)[0],f=top(sea)[0];if(m&&f)return{x:L(`De carne te recomiendo ${fm(m)} y, si prefieres pescado, ${fm(f)}.`,`De carne le recomiendo ${fm(m)} y, si prefiere pescado, ${fm(f)}.`,`For meat I’d go for ${fm(m)}, and if you prefer fish, ${fm(f)}.`),ids:[m.id,f.id]}}
+  if(!nw&&has('pescado','marisco','salmon','del mar','fish','seafood'))return out(L('Si te apetece algo del mar:','Si le apetece algo del mar:','If you fancy something from the sea:'),top(sea));
+  if(!nw&&has('carne','meat'))return out(L('De carne te recomiendo','De carne le recomiendo','For meat lovers:'),top(meat));
+  if(has('barato','economic','precio','presupuesto','cheap','budget'))return out(L('Lo más económico y rico:','Lo más económico y rico:','Great value:'),main.slice().sort((x,y)=>S.pr[x.id]-S.pr[y.id]));
+  if(has('ligero','sano','light','healthy'))return out(L('Si buscas algo ligero:','Si busca algo ligero:','If you want something light:'),top(main.filter(d=>d.tg.includes('ligero'))));
+  if(has('picante','spicy'))return out(L('Con un toque picante:','Con un toque picante:','With a spicy kick:'),main.filter(d=>d.tg.includes('picante')));
+  return null};
+ const T=topic();if(T)return pre?{...T,x:pre+T.x}:T;
+ /* 5. Acaba de decir una alergia o una dieta y nada más: lo apunta y recomienda solo lo que vale para todos */
+ if(nw){const ok=top(main),hasA=S.alg.length>0;
+  const intro=grp?L(`Apuntado para la mesa: ${lab()}. Para que valga para todos, os recomiendo`,`Apuntado para la mesa: ${lab()}. Para que valga para todos, les recomiendo`,`Noted for the table: ${lab()}. So it works for everyone, I’d recommend`):L(`Apuntado: ${lab()}. Te recomiendo`,`Apuntado: ${lab()}. Le recomiendo`,`Noted: ${lab()}. I’d recommend`);
+  const end=(grp?L('Os aviso en la carta de los platos que no os van y cocina lo verá en el pedido.','Les aviso en la carta de los platos que no les van y cocina lo verá en el pedido.','I’ll flag the dishes that don’t suit you and the kitchen will see it on your order.'):L('Te aviso en la carta de los platos que no te van y cocina lo verá en tu pedido.','Le aviso en la carta de los platos que no le van y cocina lo verá en su pedido.','I’ll flag the dishes that don’t suit you and the kitchen will see it on your order.'))+(!hasA?'':grp?L(' Si es una alergia seria, decídselo también al camarero.',' Si es una alergia seria, díganselo también al camarero.',' If it’s a serious allergy, please tell your waiter too.'):L(' Si es una alergia seria, díselo también al camarero.',' Si es una alergia seria, dígaselo también al camarero.',' If it’s a serious allergy, please tell your waiter too.'));
+  if(!ok.length)return{x:pre+none,ids:[]};
+  return out(intro,ok,end)}
  if(has('alerg','intoler','allerg'))return{x:L('Dime a qué eres alérgico y te digo qué platos puedes tomar. En la carta cada plato lleva sus alérgenos indicados.','Dígame a qué es alérgico y le digo qué platos puede tomar. En la carta cada plato lleva sus alérgenos indicados.','Tell me what you’re allergic to and I’ll tell you which dishes you can have. Every dish on the menu shows its allergens.'),ids:[]};
- if((qq.length<25&&has('hola','buenas','buenos dias','hello','hey'))||/^hi\b/.test(qq))return{x:L('¡Hola! ¿Te apetece algo para compartir, algo ligero o prefieres que te diga lo que más se pide?','Buenas. ¿Le apetece algo para compartir, algo ligero o prefiere que le diga lo que más se pide?','Hi! Would you like something to share, something light, or shall I tell you what’s most popular?'),ids:[]};
- if(has('vegetar','vegan','sin carne','verdura','veggie','meat-free','meat free'))return out(L('Para ti van perfectos','Para usted van perfectos','These are perfect for you:'),top(food.filter(d=>d.tg.includes('veg'))),has('vegan')?L('Si eres vegano, pregúntame por los ingredientes de cada plato.','Si es vegano, pregúnteme por los ingredientes de cada plato.','If you’re vegan, ask me about the ingredients of each dish.'):'');
- if(has('postre','dulce','dessert','sweet')){const pp=av.filter(d=>d.c==='Postres'),tp=pp.filter(d=>d.tg.includes('tipico'));
-  if(tp.length&&has('tipic','tierra','de aqui','local','typical'))return{x:L(`El postre típico de aquí: ${fm(tp[0])}. ${dd(tp[0].id)}.`,`El postre típico de aquí: ${fm(tp[0])}. ${dd(tp[0].id)}.`,`Our local dessert: ${fm(tp[0])}. ${dd(tp[0].id)}.`),ids:[tp[0].id]};
-  return out(L('De postre, la casa recomienda','De postre, la casa le recomienda','For dessert, we recommend'),pp.slice().sort((x,y)=>(y.id===R.dessert)-(x.id===R.dessert)))}
- if(has('vino','tinto','wine','beber','bebida','drink','cerveza','beer','refresco','zumo','cafe','coffee','juice')){
-  const isW=has('vino','tinto','wine'),wine=drinks.find(d=>d.a==='wine'),hd=S.av[R.drink]&&!bad(R.drink)?M[R.drink]:drinks[0];
-  if(isW&&!wine)return hd?{x:L('Hoy no tenemos vino, lo siento. ¿Te apetece','Hoy no tenemos vino, lo siento. ¿Le apetece','We don’t have wine today, sorry. How about')+' '+fm(hd)+'?',ids:[hd.id]}:out('',[]);
-  const d=isW?wine:hd;if(!d)return out('',[]);const pair=M[R.pair],pok=S.av[pair.id]&&!bad(pair.id)&&pair.id!==d.id;
-  return{x:L(`Te recomiendo ${fm(d)}.`,`Le recomiendo ${fm(d)}.`,`I’d recommend ${fm(d)}.`)+(pok?L(` Va muy bien con ${lc(dn(pair.id))}.`,` Va muy bien con ${lc(dn(pair.id))}.`,` It goes really well with ${lc(dn(pair.id))}.`):''),ids:[d.id].concat(pok?[pair.id]:[])}}
- if(has('tipic','tierra','de aqui','regional','local','typical'))return out(L('Lo más de aquí:','Lo más de aquí:','Our local specialities:'),av.filter(d=>d.tg.includes('tipico')));
- if(has('compart','picar','entre dos','grupo','amigos','share','sharing'))return out(L('Para compartir, triunfan','Para compartir, triunfan','For sharing, people love'),top(food.filter(d=>d.tg.includes('compartir'))),L('Con tres platos, dos personas vais bien servidas.','Con tres platos, dos personas van bien servidas.','Three dishes are plenty for two.'));
- if(has('pescado','marisco','salmon','del mar','fish','seafood'))return out(L('Si te apetece algo del mar:','Si le apetece algo del mar:','If you fancy something from the sea:'),top(food.filter(d=>d.tg.includes('pescado'))));
- if(has('carne','meat'))return out(L('De carne te recomiendo','De carne le recomiendo','For meat lovers:'),top(food.filter(d=>d.tg.includes('carne'))));
- if(has('barato','economic','precio','presupuesto','cheap','budget'))return out(L('Lo más económico y rico:','Lo más económico y rico:','Great value:'),food.slice().sort((x,y)=>S.pr[x.id]-S.pr[y.id]));
- if(has('ligero','sano','dieta','light','healthy'))return out(L('Si buscas algo ligero:','Si busca algo ligero:','If you want something light:'),top(food.filter(d=>d.tg.includes('ligero'))));
- if(has('picante','spicy'))return out(L('Con un toque picante:','Con un toque picante:','With a spicy kick:'),food.filter(d=>d.tg.includes('picante')));
- /* por defecto: lo que el dueño quiere sacar hoy, su plato estrella y lo más pedido */
+ /* por defecto: lo que el dueño quiere sacar hoy, su plato estrella y lo más pedido (siempre que le vaya) */
  const p=R.push&&S.av[R.push]&&!bad(R.push)?M[R.push]:null,st=S.av[R.star]&&!bad(R.star)?M[R.star]:null;
- const ids=[p,st,...top(food.filter(d=>d.tg.includes('top')&&d!==p&&d!==st))].filter((d,i,a)=>d&&a.indexOf(d)===i).slice(0,3);
+ const ids=[p,st,...top(main.filter(d=>d.tg.includes('top')&&d!==p&&d!==st))].filter((d,i,a)=>d&&a.indexOf(d)===i).slice(0,3);
  if(p&&st&&p!==st)return{x:L(`Hoy te recomendamos especialmente ${fm(p)}. Y nuestro plato estrella es ${fm(st)}. ¿Te añado alguno al pedido?`,`Hoy le recomendamos especialmente ${fm(p)}. Y nuestro plato estrella es ${fm(st)}. ¿Le añado alguno a su pedido?`,`Today we especially recommend ${fm(p)}. And our house favourite is ${fm(st)}. Shall I add one to your order?`),ids:ids.map(d=>d.id)};
  if(p){const more=ids.filter(d=>d!==p).slice(0,2);return{x:L(`Hoy te recomendamos especialmente ${fm(p)}.`,`Hoy le recomendamos especialmente ${fm(p)}.`,`Today we especially recommend ${fm(p)}.`)+(more.length?L(` También gustan mucho ${joinL(more.map(fm))}.`,` También gustan mucho ${joinL(more.map(fm))}.`,` People also love ${joinL(more.map(fm))}.`):'')+L(' ¿Te añado alguno al pedido?',' ¿Le añado alguno a su pedido?',' Shall I add one to your order?'),ids:ids.map(d=>d.id)}}
- return out(L('Lo que más se pide en la casa:','Lo que más se pide en la casa:','Our most popular dishes:'),ids.length?ids:top(food),L('¿Te añado alguno al pedido?','¿Le añado alguno a su pedido?','Shall I add one to your order?'))}
+ return out(L('Lo que más se pide en la casa:','Lo que más se pide en la casa:','Our most popular dishes:'),ids.length?ids:top(main),L('¿Te añado alguno al pedido?','¿Le añado alguno a su pedido?','Shall I add one to your order?'))}
 // En la web no hay IA en el servidor: el asistente contesta con respuestas preparadas
 // a partir de la carta y de lo que decide el dueño (como la fase 1 de la portada).
 async function ask(q){q=(q||'').trim();if(!q||S.typing)return;S.chat.push({r:'u',x:q});S.typing=true;phone();
- await wait(850);const r=local(q);S.chat.push({r:'a',x:r.x,ids:r.ids});S.typing=false;all();if(S.scr!=='asis')ptoast(t('replied'))}
+ await wait(850);const r=local(q);S.chat.push({r:'a',x:r.x,ids:r.ids,go:r.go});S.typing=false;all();if(S.scr!=='asis')ptoast(t('replied'))}
 
 /* ---------- demo guiada ---------- */
 let tok=0;const later=(f,ms)=>{const k=tok;setTimeout(()=>{if(k===tok)f()},ms)};
+const tourCart=()=>{const f=MENU.filter(d=>S.av[d.id]&&!unfit(d.id)),c={};f.filter(d=>d.c==='Tapas').slice(0,2).concat(f.filter(d=>d.c==='Raciones').slice(0,1)).forEach(d=>{c[d.id]=1});const dr=f.find(d=>d.c==='Bebidas');if(dr)c[dr.id]=2;return Object.keys(c).length>1?c:{t1:1,t3:1,r3:1,p1:1,b1:2}};
 const ensureOrder=()=>{if(!mine().length){S.cart={t1:1,t3:1,r3:1,p1:1,b1:2};sendOrder()}return mine()[mine().length-1]};
 const payNow=()=>{if(!S.paid){ensureOrder();S.split=null;finishPay('Apple Pay')}};
 const STEPS=[
  {h:'Un QR en cada mesa, nada que descargar',p:'El cliente escanea el QR de su mesa con la cámara del móvil y la carta se abre en el navegador. No instala ninguna app ni se registra, y no espera a que le traigan la carta.',v:'cliente',run(){newVisit('nuevo')}},
  {h:'¿Primera vez? Todo el equipo lo sabe',p:'El cliente toca «Sí, primera vez» y su mesa queda marcada con la servilleta roja digital. La sala lo ve y el encargado recibe el aviso para pasar a saludar, sin que el cliente note nada.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';if(S.cli.v!==1||S.cli.first!==null)S.cli={v:1,first:null,saved:false,wa:true};later(()=>{setFirst(true);later(()=>setView('sala'),1200)},1000)}},
  {h:'Carta con fotos, precios y alérgenos',p:'Cada plato con su foto, su precio al día y sus alérgenos. Aquí son dibujos de ejemplo: en tu carta irán fotos reales de tus platos. El plato estrella y la recomendación del día salen destacados. Se pide con un toque, sin papel ni comandas a mano.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';S.lang='es'}},
+ {h:'El menú del día, desde el móvil',p:'El cliente elige cada plato del menú (primero, segundo, postre y bebida) y lo pide con un toque. Cocina recibe cada plato en su pase, la cuenta lo cobra a precio de menú y tú lo cambias cada día desde Gestión.',v:'cliente',run(){S.scr='carta';S.lang='es';S.cat=mdOn()?'Menu':'Tapas';later(()=>{const c=$('#mdc');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},400)}},
  {h:'La carta, en el idioma del cliente',p:'Un toque en «EN» y la carta, el asistente y la cuenta pasan a inglés. El cliente pide en inglés y a cocina el pedido le llega en español.',v:'cliente',run(){S.scr='carta';S.cat='Tapas';S.lang='es';later(()=>{S.lang='en';S.chat=greet();phone()},900)}},
- {h:'El asistente recomienda y apunta alergias',p:'Resuelve dudas y sugiere platos de la carta. Si el cliente dice que es celíaco, lo apunta: le avisa en los platos que llevan gluten y cocina lo verá en su pedido.',v:'cliente',run(){S.lang='es';S.chat=greet();S.scr='asis';later(()=>ask(TX.chips[0][2]),500)}},
- {h:'El pedido va directo a cocina',p:'Sin pasar por la libreta del camarero. Cocina lo ve al instante, con las notas del cliente y, en rojo, su alergia y los platos que la llevan.',v:'cliente',run(){S.lang='es';S.cart={t1:1,t3:1,r3:1,p1:1,b1:2};S.note='El segundo, al punto';S.scr='pedido';later(()=>{sendOrder();later(()=>setView('cocina'),900)},1200)}},
+ {h:'El asistente recomienda, con alergias y dietas',p:'Resuelve dudas y sugiere platos de la carta. Si en la mesa hay un celíaco y alguien que no come carne, lo apunta y solo recomienda lo que vale para los dos. Avisa en la carta de los platos que no les van y cocina lo ve en el pedido.',v:'cliente',run(){S.lang='es';S.alg=[];S.diet=[];S.chat=greet();S.scr='asis';later(()=>ask('Somos dos: uno es celíaco y el otro no come carne'),500)}},
+ {h:'El pedido va directo a cocina',p:'Sin pasar por la libreta del camarero. Cocina lo ve al instante, con las notas del cliente y, en rojo, las alergias y la dieta de la mesa.',v:'cliente',run(){S.lang='es';S.cart=tourCart();S.note='Los entrantes, todos a la vez';S.scr='pedido';later(()=>{sendOrder();later(()=>setView('cocina'),900)},1200)}},
  {h:'Cocina marca cada plato cuando sale',p:'No hace falta acabar toda la mesa: cocina marca un plato o un pase entero (entrantes, principales o postres) y el camarero recibe el aviso de lo que tiene que llevar. Las bebidas van directas a sala. El cliente ve en su móvil qué le falta.',v:'cocina',run(){const o=ensureOrder();o.st='prep';later(()=>{markReady(o,pase(o,'Tapas'));later(()=>setView('sala'),1000)},1200)}},
  {h:'Llamar al camarero con un toque',p:'Camarero, la cuenta, pan o una consulta de alergia: el aviso llega a la sala al momento, sin levantar la mano.',v:'cliente',run(){S.scr='carta';S.sheet='call';later(()=>{S.sheet=null;addAlert(7,'camarero');all();ptoast(t('called'));later(()=>setView('sala'),900)},1500)}},
  {h:'Paga desde el móvil, o dividid la cuenta',p:'Ve su cuenta al momento, deja propina si quiere y paga con tarjeta, Apple Pay, Google Pay o Bizum. También podéis dividirla a partes iguales o pagar cada uno lo suyo. Cada euro suma puntos en el club.',v:'cliente',run(){ensureOrder();S.orders.forEach(o=>{if(o.m===7)o.it.forEach(x=>{x[3]='servido'})});S.alerts=S.alerts.filter(a=>a.m!==7);S.paid=null;S.tip=5;S.split={mode:'eq',n:3,paid:0,sel:[],paidIds:[]};S.scr='cuenta'}},
@@ -1015,7 +1146,7 @@ const STEPS=[
  {h:'Si el proveedor sube un precio, te avisa',p:'Detecta los platos afectados y propone precios que mantienen tu margen. Pulsa «Aplicar precios nuevos»: se actualiza en la carta QR, el comandero, la caja y para llevar.',v:'gestion',run(){if(S.paid)newVisit('vuelve');S.scr='carta';S.cat='Tapas';trigger(SUP[0].g);later(()=>{const c=$('#supc');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},300)}},
  {h:'¿Se acaba un plato? Desaparece de todo',p:'Un interruptor y deja de mostrarse en la carta, el comandero y el asistente. Nadie pide lo que ya no queda.',v:'cliente',run(){if(S.paid)newVisit('vuelve');if(S.sup&&!S.sup.ok)apply();S.scr='carta';S.cat='Postres';later(()=>setAv('p2',false),1400)}},
  {h:'Tú decides qué recomienda el asistente',p:'Eliges el plato estrella, la bebida de la casa y con qué va, el postre que ofrece, lo que quieres sacar hoy, lo que no debe recomendar nunca y si habla de tú o de usted. Lo sigue al momento.',v:'gestion',run(){S.rec.push=TY.push;S.lang='es';S.chat=greet();S.scr='asis';later(()=>{ask(TX.chips[0][0]);const c=$('#recc');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})},600)}},
- {h:'Todo el restaurante, conectado y con IA',p:'Carta, asistente, cocina, sala, pago y gestión trabajando juntos. Escribe arriba el nombre de tu local y elige el tipo para verlo con una carta como la tuya, o escríbenos y te contamos cómo quedaría.',v:'cliente',run(){S.scr='carta';S.cat='Raciones'}}
+ {h:'Todo el restaurante, conectado y con IA',p:'Carta, asistente, cocina, sala, pago y gestión trabajando juntos. Escribe arriba el nombre de tu local y elige el tipo (restaurante, bar de tapas, pizzería, hamburguesería o cafetería) para verlo con una carta como la tuya, o escríbenos y te contamos cómo quedaría.',v:'cliente',run(){S.scr='carta';S.cat='Raciones'}}
 ];
 function go(i){tok++;if(i<0||i>=STEPS.length){S.tour=-1;all();return}S.tour=i;S.sheet=null;const st=STEPS[i];setView(st.v);st.run();all();scrollTo({top:0,behavior:'smooth'})}
 function tourUI(){const el=$('#tour');if(S.tour<0){el.hidden=true;document.body.classList.remove('touring');return}const i=S.tour,st=STEPS[i],last=i===STEPS.length-1;
@@ -1026,7 +1157,7 @@ function tourUI(){const el=$('#tour');if(S.tour<0){el.hidden=true;document.body.
 const H={
  cat:(id,v)=>{S.cat=v;phone()},
  add:id=>{if(!S.av[id])return;if(S.paid){ptoast(t('blocked'));return}S.cart[id]=(S.cart[id]||0)+1;
-  if(S.rec.up&&!S.up.drink&&M[id].c==='Raciones'&&!Object.keys(S.cart).some(x=>isBar(x))&&!mine().some(o=>o.it.some(x=>isBar(x[0])))){S.up.show='drink';S.up.main=id}
+  if(S.rec.up&&!S.up.drink&&M[id].c==='Raciones'&&!Object.keys(S.cart).some(x=>isBar(x)||M[x].md)&&!mine().some(o=>o.it.some(x=>isBar(x[0])))){S.up.show='drink';S.up.main=id}
   phone();sala();if(S.scr==='asis')ptoast(t('added',dn(id)))},
  dec:id=>{if(S.cart[id]>1)S.cart[id]--;else delete S.cart[id];phone();sala()},
  scr:(id,v)=>{S.scr=v;S.sheet=null;phone()},
@@ -1050,9 +1181,15 @@ const H={
  save:()=>{S.cli.saved=true;phone();ptoast(S.cli.wa?t('saved_wa'):t('saved'))},
  lang:()=>{S.lang=EN()?'es':'en';if(S.chat.length<=1)S.chat=greet();phone()},
  alg:(id,v)=>{S.alg=S.alg.includes(v)?S.alg.filter(x=>x!==v):S.alg.concat(v);phone()},
+ diet:(id,v)=>{const d=S.diet,set=(k,on)=>{const i=d.indexOf(k);if(on&&i<0)d.push(k);if(!on&&i>=0)d.splice(i,1)};if(v==='veg'){const on=!dOn('veg');['carne','pescado','marisco'].forEach(k=>set(k,on))}else set(v,!d.includes(v));phone()},
+ mdpick:(id,v)=>{const[ci,d]=v.split(':');S.mdPick[+ci]=d;phone()},
+ mdadd:()=>{if(S.paid){ptoast(t('blocked'));return}if(!mdOn())return;const pk=TY.md.c.map((c,ci)=>mdSel(ci));if(pk.some(x=>!x))return;const k=mdKey(pk);S.cart[k]=(S.cart[k]||0)+1;phone();sala();ptoast(t('md_ok'))},
+ gomenu:()=>{if(!mdOn())return;S.scr='carta';S.cat='Menu';S.sheet=null;phone()},
+ mdsw:()=>{S.md.on=!S.md.on;if(!S.md.on&&S.cat==='Menu')S.cat='Tapas';all()},
+ mdopt:(id,v)=>{const[ci,d]=v.split(':'),o=S.md.o[+ci],i=o.indexOf(d);if(i>=0){if(o.length<2){toast('El menú necesita al menos un plato en cada parte');return}o.splice(i,1)}else o.push(d);all()},
  upyes:(id,v)=>{if(S.paid||!S.av[v])return;S.cart[v]=(S.cart[v]||0)+1;S.up.drink=true;S.up.show=null;S.kpi.up++;S.kpi.upv=r2(S.kpi.upv+S.pr[v]);all();ptoast(t('up_ok'))},
  upno:()=>{S.up.drink=true;S.up.show=null;phone()},
- updes:(id,v)=>{if(S.paid||!S.av[v])return;mkOrder(7,'Carta QR',[[v,1]],'',S.alg.slice(),S.lang);S.up.dessert=true;S.kpi.up++;S.kpi.upv=r2(S.kpi.upv+S.pr[v]);all();ptoast(t('dessert_sent'));toast('Mesa 7 · pide postre desde la sugerencia: '+M[v].n)},
+ updes:(id,v)=>{if(S.paid||!S.av[v])return;mkOrder(7,'Carta QR',[[v,1]],'',S.alg.slice(),S.lang,S.diet.slice());S.up.dessert=true;S.kpi.up++;S.kpi.upv=r2(S.kpi.upv+S.pr[v]);all();ptoast(t('dessert_sent'));toast('Mesa 7 · pide postre desde la sugerencia: '+M[v].n)},
  upno2:()=>{S.up.dessert=true;phone()},
  psw:(id,v)=>{S.plan[v]=!S.plan[v];admin()},
  rsw:()=>{S.rec.up=!S.rec.up;all()},
@@ -1080,6 +1217,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='askf'){e.preventDefault
  if(e.target.id==='bizf'){e.preventDefault();setBiz($('#bn').value,$('#bt').value);if(innerWidth<780)$('#p-cliente').scrollIntoView({behavior:'smooth'})}});
 document.addEventListener('input',e=>{if(e.target.id==='note')S.note=e.target.value});
 document.addEventListener('change',e=>{const x=e.target;if(x.id==='r2'||x.id==='r3'){S.plan[x.id]=x.value;all()}if(x.id==='wa')S.cli.wa=x.checked;
+ if(x.id==='md-p'){const v=parseFloat(String(x.value).replace(',','.'));if(v>=3&&v<=99)S.md.p=r2(v);setTimeout(all)}
  if(x.id&&x.id.startsWith('rec-')){const k=x.id.slice(4);S.rec[k]=x.value;if(k==='tone'&&S.chat.length<=1)S.chat=greet();all()}});
 document.addEventListener('keydown',e=>{if(S.tour<0||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(S.tour+1);if(e.key==='ArrowLeft'&&S.tour>0)go(S.tour-1);if(e.key==='Escape')go(-1)});
 const tick=setInterval(()=>{kitchen();sala();const c=$('#clk');if(c){const d=new Date();c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}},15000);
@@ -1092,6 +1230,49 @@ addEventListener('hashchange',solo);solo();
 S=fresh();S.chat=greet();document.body.dataset.view='cliente';$('#qri').innerHTML=QRSVG;all();
 }
 
+</script>
+<style id="menu-dia">
+/* Menú del día, dietas y Restaurante (28-12-2026) */
+.cats .chip{flex:none}
+.chip.mdch{border-color:var(--r);color:var(--r)}
+.chip.mdch.on{background:var(--r);border-color:var(--r);color:#fff}
+.mdc{background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 0 var(--rl)}
+.mdh{display:flex;align-items:flex-start;gap:10px}
+.mdh div{flex:1}
+.mdh h4{font:600 17px/1.25 Onest,sans-serif;margin:0;letter-spacing:0}
+.mdh p{margin:2px 0 0;font-size:13px;color:var(--rm)}
+.mdh b{font-size:18px;white-space:nowrap;color:var(--r)}
+.mdo{display:grid;gap:6px}
+.mdi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rl);border-radius:12px;padding:6px;color:var(--rk);font:inherit;min-height:44px;cursor:pointer}
+.mdi .art{display:block}
+.mdi .mdt{flex:1;font-weight:600;font-size:14px;line-height:1.25}
+.mdi .mdt small{display:block;font-weight:400;font-size:13px;color:var(--rm)}
+.mdi .mdt small.alw{color:#C53A1F;font-weight:600}
+.mdi.on{border-color:var(--r);background:#fff4f0;box-shadow:inset 0 0 0 1px var(--r)}
+.mdgo{display:block;margin-top:8px}
+.mdtg{color:var(--rm);font-weight:400}
+.t-Menu{background:#ece6ff}
+.kdt{background:#8a4b0f}
+.tk li em.kmd{color:#a99bff;font-weight:600}
+.mdg{grid-column:1/-1}
+.mdg>span{display:block;font-size:13px;color:var(--mu);margin-bottom:6px}
+.mdg .chip{background:var(--pn);color:var(--ink);border-color:var(--ln);min-height:36px}
+.mdg .chip.on{background:var(--vio2);border-color:var(--vio2);color:#fff}
+.pcfg input.num{width:100%;font:inherit;font-size:16px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 10px}
+:root[data-theme=light] .tk li em.kmd{color:#5a16e8}
+:root[data-theme=light] .sw.on{background:var(--ok)}
+.sd-flotantes{transition:opacity .2s}
+html.sd-tapa .sd-flotantes{opacity:0;visibility:hidden}
+</style>
+<script>
+// En el móvil, los botones flotantes (WhatsApp y «Pregúntale a Scila») se apartan mientras taparían el móvil del cliente
+(()=>{const h=document.documentElement;let raf=0;
+const choca=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+const mira=()=>{raf=0;const f=document.querySelector('.sd-flotantes'),p=document.querySelector('#phone');if(!f||!p)return;const pr=p.getBoundingClientRect();
+ h.classList.toggle('sd-tapa',pr.width>0&&pr.height>0&&choca(f.getBoundingClientRect(),pr))};
+const pide=()=>{if(!raf)raf=requestAnimationFrame(mira)};
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);addEventListener('click',()=>setTimeout(pide,50));
+setTimeout(pide,600);setTimeout(pide,1500)})();
 </script>
 <style id="tema-claro">
 /* Modo claro (el de la web): mismos componentes con los colores claros.
