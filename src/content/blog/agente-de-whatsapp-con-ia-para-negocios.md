@@ -39,7 +39,7 @@ Donde más se nota es en los negocios que trabajan con citas o reservas y que re
 
 - **Peluquerías, centros de estética y clínicas**, que se pasan el día dando y moviendo citas.
 - **Restaurantes**, con las reservas y las mismas preguntas de siempre: si hay mesa, si hay menú del día, si tienen opción sin gluten. Puedes ver cómo encaja con el resto del local en nuestra [demo para restaurantes](/ia-para-restaurantes).
-- **Talleres**, con el «¿está ya mi coche?» y las citas para la revisión.
+- **Talleres**, con el «¿está ya mi coche?» y las citas para la revisión. Lo contamos en [IA para concesionarios y talleres](/ia-para-concesionarios).
 - **Comercios y servicios a domicilio**, que reciben presupuestos y encargos por WhatsApp a cualquier hora.
 
 ## Qué necesitas para tenerlo

@@ -8,13 +8,16 @@ import { PROVEEDOR_SCHEMA, URL_SITIO, enlaceWhatsApp, faqSchema, metadatosDePagi
 
 // Falta el permiso de Huertas Motor para nombrarlos: no se nombra a ningún
 // concesionario. El ejemplo es inventado y va marcado.
+// SEO (29-12-2026): Google la enseña para «ia para concesionarios» en el
+// puesto 21; el titular, «Qué hace la IA» y las preguntas usan también
+// «talleres» («ia para talleres mecánicos» está en el mapa de palabras).
 
 const RUTA = "/ia-para-concesionarios";
 
 export const metadata: Metadata = metadatosDePagina({
-  titulo: "IA para concesionarios: leads, citas y taller",
+  titulo: "IA para concesionarios y talleres: leads y citas",
   descripcion:
-    "Un agente de IA que contesta por WhatsApp y teléfono, agenda pruebas y citas de taller y le pasa el cliente a tu comercial. Lorca, Murcia y toda España.",
+    "IA para concesionarios y talleres: un agente que contesta por WhatsApp y teléfono, agenda pruebas y citas de taller y avisa a tu comercial. Toda España.",
   ruta: RUTA,
   imagen: "/og/ia-para-concesionarios.jpg",
 });
@@ -41,7 +44,16 @@ const PASOS = [
   { titulo: "Acompañamos", texto: "Revisamos las primeras semanas con vuestro equipo. Cada conversación queda guardada con su resumen." },
 ];
 
+const USOS = [
+  { titulo: "Ventas", texto: "Contesta a quien pregunta por un coche, recoge qué busca y agenda la prueba." },
+  { titulo: "Taller", texto: "Da citas de revisión, contesta si el coche está listo y prepara presupuestos para revisar." },
+  { titulo: "Posventa", texto: "Recordatorios de revisión e ITV a quien ha dado permiso, y petición de reseña después de la entrega." },
+  { titulo: "Dirección", texto: "Un resumen de cada día: cuántos contactos, cuántas citas y qué se quedó pendiente." },
+];
+
 const FAQ = [
+  { p: "¿Qué hace la IA en un concesionario?", r: "Atiende por WhatsApp y por teléfono a quien pregunta por un coche o por el taller, recoge lo que tu equipo necesita saber y deja hecha la prueba o la cita. Cuando llega el momento de tasar, negociar o firmar, le pasa el cliente a una persona." },
+  { p: "¿Sirve para un taller mecánico sin concesionario?", r: "Sí. En un taller hace lo mismo que en el taller de un concesionario: da citas, contesta si el coche está listo, prepara el borrador del presupuesto y manda los recordatorios de revisión e ITV a quien haya dado permiso." },
   { p: "¿Sirve para un concesionario oficial y para una compraventa de segunda mano?", r: "Sí. Cambia de dónde sale la información de los coches disponibles y a quién avisa el agente, pero el funcionamiento es el mismo." },
   { p: "¿Qué pasa si el cliente quiere hablar con una persona?", r: "El agente le pasa la conversación a tu equipo en ese momento, o deja un aviso con el resumen si nadie puede atender." },
   { p: "¿Trabajáis fuera de Lorca?", r: "Sí. Vamos en persona a concesionarios de Lorca y de la Región de Murcia, y trabajamos en remoto con toda España." },
@@ -70,8 +82,8 @@ export default function Concesionarios() {
     <>
       <JsonLd datos={SCHEMA} />
       <CabeceraPagina
-        rotulo="Concesionarios y talleres"
-        titulo="Respuesta al momento, y la venta para tu comercial."
+        rotulo="Concesionarios, compraventas y talleres"
+        titulo="IA para concesionarios y talleres, que contesta al momento."
         entrada="Son las diez de la noche y alguien pregunta por WhatsApp por el SUV gris del anuncio. A la mañana siguiente tu comercial está en una prueba y el teléfono del taller suena con el jefe de taller debajo de un coche. Un agente de IA contesta en esos momentos, apunta qué busca cada cliente y deja la cita hecha."
         acciones={
           <>
@@ -115,6 +127,25 @@ export default function Concesionarios() {
         }
       />
 
+      <Seccion id="que-hace" tono="gris">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <h2 className="h2">¿Qué hace la IA en un concesionario?</h2>
+            <p className="entrada mt-5">
+              Atiende por WhatsApp y por teléfono a quien pregunta por un coche o por el taller, recoge lo que tu equipo necesita saber y deja hecha la prueba o la cita. La venta, la tasación y la firma siguen siendo de tu gente.
+            </p>
+          </div>
+          <ul className="grid gap-x-10 border-t border-line sm:grid-cols-2">
+            {USOS.map((u) => (
+              <li key={u.titulo} className="border-b border-line py-5">
+                <p className="font-semibold">{u.titulo}</p>
+                <p className="mt-1 text-muted">{u.texto}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Seccion>
+
       <Seccion id="ventas">
         <Encabezado titulo="En ventas." entrada="Es un agente que atiende por WhatsApp y por teléfono a quien pregunta por un coche, recoge lo que tu equipo necesita saber y le pasa el cliente a una persona cuando llega el momento de negociar." />
         <Rejilla elementos={VENTAS} columnas={4} />
@@ -133,6 +164,13 @@ export default function Concesionarios() {
               ))}
             </ul>
             <div className="mt-8 rounded-2xl border border-line bg-raised p-6">
+              <p className="font-semibold">¿Tienes un taller mecánico sin concesionario?</p>
+              <p className="mt-2 text-muted">
+                Todo lo de esta lista sirve igual para un taller independiente. Y si quieres ver dónde gana y dónde pierde dinero un taller, abre el{" "}
+                <a href="/analista-de-negocio/demo?negocio=taller" className="enlace">analista de negocio con un taller de ejemplo</a>.
+              </p>
+            </div>
+            <div className="mt-5 rounded-2xl border border-line bg-raised p-6">
               <p className="font-semibold">Lo que sigue haciendo tu equipo</p>
               <p className="mt-2 text-muted">
                 La tasación del usado, la negociación y la firma son de tu gente. El agente prepara la conversación y se aparta en cuanto el cliente pide hablar con una persona.
