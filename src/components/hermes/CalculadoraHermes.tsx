@@ -44,7 +44,7 @@ export function CalculadoraHermes() {
           <span>6.000</span>
         </div>
         <p className="mt-6 text-sm text-muted">
-          Precios sin IVA. Lo de Meta es aproximado: las primeras 1.000 respuestas del mes son gratis y después, 0,0166 € cada una. No incluye recordatorios (0,0166 € cada uno, gratis si el cliente te escribió en las últimas 24 horas), peticiones de reseña (entre 0,0166 y 0,0585 €) ni promociones (0,0585 € por persona).
+          Precios sin IVA. Lo de Meta es aproximado: las primeras 1.000 respuestas del mes son gratis y después, 0,0166 € cada una. No incluye recordatorios (0,0166 € cada uno), peticiones de reseña (entre 0,0166 y 0,0585 €) ni promociones (0,0585 € por persona).
         </p>
       </div>
       <ul className="grid gap-3" aria-live="polite">

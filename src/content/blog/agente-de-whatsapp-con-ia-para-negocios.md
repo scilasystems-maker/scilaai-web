@@ -52,7 +52,7 @@ Además, hace falta contarle al agente cómo trabajas: servicios, precios, horar
 
 ## Cuánto cuesta
 
-Depende de cuántos mensajes recibas y de lo que quieras que haga. Como referencia, [Hermes](/agente-whatsapp-ia), el agente de WhatsApp que montamos en Scila AI, empieza en **{{PRECIO_HERMES_GO}} € al mes** con citas y recordatorios incluidos, sin permanencia. Los mensajes de WhatsApp los cobra Meta aparte, directamente a tu tarjeta; en la página de Hermes tienes una calculadora para ver el total según los mensajes que te llegan.
+Depende de cuántos mensajes recibas y de lo que quieras que haga. Como referencia, [Hermes](/agente-whatsapp-ia), el agente de WhatsApp que montamos en Scila AI, empieza en **{{PRECIO_HERMES_GO}} € al mes** con citas y recordatorios incluidos, sin permanencia. Los mensajes de WhatsApp los cobra Meta aparte, directamente a tu tarjeta; en la página de Hermes tienes una calculadora para ver el total según los mensajes que te llegan, y en [cuánto cuesta un chatbot de WhatsApp con IA](/blog/cuanto-cuesta-un-chatbot-de-whatsapp) lo desglosamos con ejemplos.
 
 Puedes probarlo **{{DIAS_PRUEBA_HERMES}} días gratis** con tu propio número, si ya usas WhatsApp Business.
 

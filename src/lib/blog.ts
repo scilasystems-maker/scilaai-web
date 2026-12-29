@@ -5,7 +5,7 @@ import { z } from "zod";
 import { HERMES_TARIFAS, PLANES_HERMES } from "@/content/hermes";
 import { PLANES_SEO } from "@/content/seo";
 import { EMPRESA } from "@/lib/empresa";
-import { entero } from "@/lib/formato";
+import { decimal, entero, numero } from "@/lib/formato";
 import type { FichaArticulo } from "@/components/blog/ListaArticulos";
 import { ILUSTRACIONES } from "@/components/blog/Ilustraciones";
 
@@ -104,6 +104,23 @@ const DATOS: Record<string, string> = {
   PRECIO_HERMES_MAX: entero(plan(PLANES_HERMES, "max").precioMes),
   DIAS_PRUEBA_HERMES: entero(HERMES_TARIFAS.diasPrueba),
   PUESTA_EN_MARCHA_HERMES: entero(HERMES_TARIFAS.puestaEnMarcha),
+  MENSAJES_HERMES_GO: entero(plan(PLANES_HERMES, "go").mensajes),
+  MENSAJES_HERMES_PRO: entero(plan(PLANES_HERMES, "pro").mensajes),
+  MENSAJES_HERMES_MAX: entero(plan(PLANES_HERMES, "max").mensajes),
+  CONVERSACIONES_HERMES_GO: plan(PLANES_HERMES, "go").conversaciones,
+  CONVERSACIONES_HERMES_PRO: plan(PLANES_HERMES, "pro").conversaciones,
+  CONVERSACIONES_HERMES_MAX: plan(PLANES_HERMES, "max").conversaciones,
+  CENTIMOS_MENSAJE_EXTRA_HERMES: entero(HERMES_TARIFAS.mensajeExtra * 100),
+  INSTAGRAM_HERMES: entero(HERMES_TARIFAS.instagramMes),
+  LINEA_NUEVA_HERMES: entero(HERMES_TARIFAS.lineaNueva),
+  META_RESPUESTAS_GRATIS: entero(HERMES_TARIFAS.metaGratis),
+  META_PRECIO_RESPUESTA: numero(HERMES_TARIFAS.metaPorRespuesta),
+  META_PRECIO_PROMOCION: numero(HERMES_TARIFAS.metaPromocion),
+  // Cuentas de los ejemplos de «cuánto cuesta», hechas con las tarifas de arriba
+  EJ_META_150_RECORDATORIOS: decimal(150 * HERMES_TARIFAS.metaPorRespuesta),
+  EJ_META_600_RECORDATORIOS: decimal(600 * HERMES_TARIFAS.metaPorRespuesta),
+  EJ_META_500_RESPUESTAS: decimal(500 * HERMES_TARIFAS.metaPorRespuesta),
+  EJ_META_500_PROMOCIONES: decimal(500 * HERMES_TARIFAS.metaPromocion),
   PRECIO_SEO_ESSENTIAL: entero(plan(PLANES_SEO, "essential").precio),
   PRECIO_SEO_LOCAL: entero(plan(PLANES_SEO, "local").precio),
   PRECIO_SEO_BUSINESS: entero(plan(PLANES_SEO, "business").precio),

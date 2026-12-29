@@ -372,11 +372,91 @@ function Chatbot({ c }: { c: Paleta }) {
   );
 }
 
+// Lo que cuesta un agente de WhatsApp: los mensajes del móvil van a parar a
+// una factura con dos líneas (la cuota del agente y lo que cobra Meta) y unas
+// monedas al lado
+const ICONO_EURO = (
+  <>
+    <path d="M17.5 6.6a6.6 6.6 0 1 0 0 10.8" />
+    <path d="M5 10.4h8.5M5 13.6h8.5" />
+  </>
+);
+const ICONO_BOCADILLO = <path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5H10l-4 3v-3H5a1.5 1.5 0 0 1-1.5-1.5V8A1.5 1.5 0 0 1 5 6.5z" />;
+
+function Precio({ c }: { c: Paleta }) {
+  const filas = [
+    { y: 150, icono: ICONO_AGENDA, barra: 110, importe: 58 },
+    { y: 212, icono: ICONO_BOCADILLO, barra: 84, importe: 40 },
+  ];
+  return (
+    <>
+      <rect width="800" height="420" fill={c.fondo} />
+      <circle cx="610" cy="380" r="230" fill={c.panel} opacity="0.45" />
+
+      {/* El móvil con la conversación */}
+      <rect x="92" y="46" width="196" height="336" rx="30" fill={WA.marco} />
+      <rect x="104" y="58" width="172" height="312" rx="22" fill={WA.pantalla} />
+      <rect x="104" y="58" width="172" height="44" rx="22" fill={WA.barra} />
+      <rect x="104" y="80" width="172" height="22" fill={WA.barra} />
+      <circle cx="128" cy="80" r="11" fill={NOCHE.violeta} />
+      <rect x="146" y="74" width="70" height="6" rx="3" fill={WA.texto} opacity="0.9" />
+      <rect x="146" y="85" width="44" height="5" rx="2.5" fill={WA.gris} />
+      <rect x="116" y="118" width="112" height="34" rx="10" fill={WA.entrante} />
+      <rect x="126" y="129" width="84" height="5" rx="2.5" fill={WA.texto} opacity="0.85" />
+      <rect x="126" y="139" width="56" height="5" rx="2.5" fill={WA.texto} opacity="0.85" />
+      <rect x="150" y="162" width="114" height="34" rx="10" fill={WA.saliente} />
+      <rect x="160" y="173" width="88" height="5" rx="2.5" fill={WA.texto} opacity="0.9" />
+      <rect x="160" y="183" width="60" height="5" rx="2.5" fill={WA.texto} opacity="0.9" />
+      <rect x="116" y="206" width="94" height="26" rx="10" fill={WA.entrante} />
+      <rect x="126" y="216" width="66" height="5" rx="2.5" fill={WA.texto} opacity="0.85" />
+      <rect x="150" y="242" width="114" height="44" rx="10" fill={WA.saliente} />
+      <rect x="160" y="253" width="90" height="5" rx="2.5" fill={WA.texto} opacity="0.9" />
+      <rect x="160" y="263" width="72" height="5" rx="2.5" fill={WA.texto} opacity="0.9" />
+      <rect x="160" y="273" width="44" height="5" rx="2.5" fill={WA.texto} opacity="0.9" />
+      <rect x="116" y="296" width="76" height="26" rx="10" fill={WA.entrante} />
+      <rect x="126" y="306" width="50" height="5" rx="2.5" fill={WA.texto} opacity="0.85" />
+      <rect x="114" y="338" width="152" height="22" rx="11" fill={WA.barra} />
+
+      {/* De los mensajes a la factura */}
+      <path d="M304 214C336 214 352 196 378 196" fill="none" stroke={c.marca} strokeWidth="3" strokeLinecap="round" strokeDasharray="2 9" />
+      <path d="M372 188l10 8-10 8" fill="none" stroke={c.marca} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* La factura: cuota del agente, Meta y total */}
+      <rect x="398" y="72" width="270" height="292" rx="20" fill={c.panel} stroke={c.linea} strokeWidth="2" />
+      <rect x="398" y="72" width="270" height="52" rx="20" fill={c.marca} />
+      <rect x="398" y="104" width="270" height="20" fill={c.marca} />
+      <rect x="420" y="92" width="96" height="8" rx="4" fill="#FFFFFF" opacity="0.92" />
+      <rect x="590" y="92" width="56" height="8" rx="4" fill="#FFFFFF" opacity="0.6" />
+      {filas.map((f) => (
+        <g key={f.y}>
+          <rect x="420" y={f.y} width="40" height="40" rx="11" fill={c.marcaSuave} />
+          <Trazo x={428} y={f.y + 8} escala={1} color={c.marca} grosor={1.9}>{f.icono}</Trazo>
+          <rect x="474" y={f.y + 9} width={f.barra} height="8" rx="4" fill={c.tinta} opacity="0.85" />
+          <rect x="474" y={f.y + 24} width={f.barra - 34} height="6" rx="3" fill={c.suave} opacity="0.7" />
+          <rect x={646 - f.importe} y={f.y + 12} width={f.importe} height="14" rx="7" fill={c.marcaSuave} />
+        </g>
+      ))}
+      <path d="M420 280H646" stroke={c.linea} strokeWidth="2" strokeDasharray="6 6" />
+      <rect x="420" y="302" width="84" height="12" rx="6" fill={c.tinta} />
+      <rect x="566" y="298" width="80" height="22" rx="11" fill={c.ok} />
+      <rect x="580" y="306" width="52" height="6" rx="3" fill="#FFFFFF" opacity="0.92" />
+
+      {/* Monedas */}
+      <ellipse cx="718" cy="344" rx="40" ry="12" fill={c.marca} opacity="0.35" />
+      <ellipse cx="718" cy="330" rx="40" ry="12" fill={c.marca} opacity="0.6" />
+      <circle cx="718" cy="286" r="36" fill={c.marca} />
+      <circle cx="718" cy="286" r="27" fill="none" stroke="#FFFFFF" strokeWidth="2" opacity="0.35" />
+      <Trazo x={700} y={268} escala={1.5} color="#FFFFFF" grosor={2.2}>{ICONO_EURO}</Trazo>
+    </>
+  );
+}
+
 const DIBUJOS = {
   whatsapp: Whatsapp,
   llamadas: Llamadas,
   mapa: Mapa,
   chatbot: Chatbot,
+  precio: Precio,
 } as const;
 
 export type IdIlustracion = keyof typeof DIBUJOS;

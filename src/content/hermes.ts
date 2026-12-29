@@ -72,7 +72,8 @@ export const PLANES_HERMES: PlanHermes[] = [
 export const HERMES_TARIFAS = {
   mensajeExtra: 0.05, // € por mensaje por encima del plan
   metaGratis: 1000, // respuestas al mes que Meta no cobra
-  metaPorRespuesta: 0.0166, // € por respuesta a partir de las 1.000
+  metaPorRespuesta: 0.0166, // € por respuesta a partir de las 1.000 (y por recordatorio): tarifa de Meta en España
+  metaPromocion: 0.0585, // € por promoción (mensaje de marketing de Meta en España)
   puestaEnMarcha: 149, // € si la montamos nosotros (gratis si la configura el negocio)
   diasPrueba: 15,
   instagramMes: 25,
@@ -234,7 +235,7 @@ export const FAQ_HERMES = [
   },
   {
     p: "¿Qué tengo que pagar a WhatsApp (Meta)?",
-    r: "Meta cobra sus mensajes aparte, directamente a tu tarjeta. Las primeras 1.000 respuestas del mes son gratis; a partir de ahí, 0,0166 € cada una. Los recordatorios cuestan 0,0166 € cada uno (gratis si el cliente te ha escrito en las últimas 24 horas), las peticiones de reseña entre 0,0166 € y 0,0585 € y las promociones 0,0585 € por persona. Por ejemplo, una peluquería con 150 citas al mes y un recordatorio por cita paga unos 2,50 € a Meta.",
+    r: "Meta cobra sus mensajes aparte, directamente a tu tarjeta. Las primeras 1.000 respuestas del mes son gratis; a partir de ahí, 0,0166 € cada una. Los recordatorios cuestan 0,0166 € cada uno, las peticiones de reseña entre 0,0166 € y 0,0585 € y las promociones 0,0585 € por persona. Por ejemplo, una peluquería con 150 citas al mes y un recordatorio por cita paga unos 2,50 € a Meta.",
   },
   {
     p: "¿Contesta también en Instagram?",
