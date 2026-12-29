@@ -68,6 +68,6 @@ Un agente de IA tiene sentido cuando:
 
 ## Cómo lo hacemos en Scila AI
 
-Hacemos agentes de IA para negocios: [Hermes](/agente-whatsapp-ia) contesta WhatsApp, el [agente de llamadas](/agente-de-llamadas) coge el teléfono, y los [agentes a medida](/optimizacion-de-procesos-con-ia) se encargan de presupuestos, facturas, albaranes y otras tareas que se repiten.
+Hacemos agentes de IA para negocios: [Hermes, el agente de WhatsApp con IA](/agente-whatsapp-ia), contesta tus mensajes, el [agente de llamadas](/agente-de-llamadas) coge el teléfono, y los [agentes a medida](/optimizacion-de-procesos-con-ia) se encargan de presupuestos, facturas, albaranes y otras tareas que se repiten.
 
 Si quieres ver la diferencia en vivo, escribe a nuestro WhatsApp, el {{TELEFONO}}, como lo haría uno de tus clientes. Te contestará Hermes.

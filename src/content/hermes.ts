@@ -226,6 +226,18 @@ export const FAQ_HERMES = [
     r: "Sí: 15 días gratis con tu propio número, si ya usas WhatsApp Business (se conecta el mismo día). Al acabar, eliges plan o lo desconectamos y borramos tus datos.",
   },
   {
+    p: "¿Qué diferencia hay entre un chatbot de WhatsApp y Hermes?",
+    r: "Un chatbot de los de siempre funciona con un menú de botones y solo contesta lo que alguien dejó escrito. Hermes es un agente con IA: entiende lo que el cliente escribe con sus palabras, también los audios, da y cambia citas en tu agenda y te pasa lo que no sabe con un resumen.",
+  },
+  {
+    p: "¿Hermes sustituye a la persona que lleva el WhatsApp?",
+    r: "No. Contesta lo que se repite, como precios, horarios y citas, y te pasa lo que necesita una persona: una queja, algo que no sabe o un cliente que quiere negociar. Desde tu panel ves todas las conversaciones y puedes entrar en cualquiera cuando quieras.",
+  },
+  {
+    p: "¿Para qué empresas sirve un agente de WhatsApp con IA?",
+    r: "Sobre todo para las que reciben muchas preguntas repetidas o trabajan con citas, reservas o encargos: peluquerías, clínicas, restaurantes, talleres, tiendas o empresas de servicios. Si lo tuyo es otra cosa, escríbenos y te decimos si te encaja.",
+  },
+  {
     p: "¿Qué cuenta como un mensaje?",
     r: "Cada mensaje de tu cliente que contesta Hermes; un audio es un mensaje. No cuentan los que contestas tú, los recordatorios, las peticiones de reseña ni las promociones.",
   },

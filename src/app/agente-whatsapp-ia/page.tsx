@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MovilChat } from "@/components/escenas/Escenas";
 import { CalculadoraHermes } from "@/components/hermes/CalculadoraHermes";
 import { PlanesHermes } from "@/components/hermes/PlanesHermes";
@@ -20,8 +21,8 @@ import { PROVEEDOR_SCHEMA, URL_SITIO, enlaceWhatsApp, faqSchema, metadatosDePagi
 const RUTA = "/agente-whatsapp-ia";
 
 export const metadata: Metadata = metadatosDePagina({
-  titulo: "Hermes: agente de WhatsApp con IA para negocios",
-  descripcion: `Hermes contesta tu WhatsApp a cualquier hora con tu mismo número, lleva tu agenda y te ayuda a vender. Desde ${Math.min(...PLANES_HERMES.map((p) => p.precioMes))} € al mes, sin permanencia y 15 días gratis.`,
+  titulo: "Agente de WhatsApp con IA para empresas: Hermes",
+  descripcion: `Hermes, agente de WhatsApp con IA: contesta a tus clientes a cualquier hora con tu número de WhatsApp Business y da citas. Desde ${Math.min(...PLANES_HERMES.map((p) => p.precioMes))} €/mes, 15 días gratis.`,
   ruta: RUTA,
   imagen: "/og/agente-whatsapp-ia.jpg",
 });
@@ -33,6 +34,7 @@ const SCHEMA = {
       "@type": "Service",
       "@id": `${URL_SITIO}${RUTA}#hermes`,
       name: "Hermes, agente de WhatsApp con IA",
+      alternateName: ["Chatbot de WhatsApp con IA para empresas", "Agente de WhatsApp Business con IA"],
       serviceType: "Agente de WhatsApp con inteligencia artificial para negocios",
       description:
         "Hermes contesta el WhatsApp de un negocio a cualquier hora con su mismo número, entiende audios, da, cambia y anula citas con recordatorio y ayuda a vender.",
@@ -53,14 +55,74 @@ const SCHEMA = {
   ],
 };
 
+const COMPARA = [
+  {
+    titulo: "Chatbot de botones",
+    icono: "menu",
+    bien: false,
+    puntos: [
+      "El cliente elige en un menú: «pulsa 1 para pedir cita»",
+      "Si escribe a su manera o manda un audio, se pierde",
+      "Solo contesta lo que alguien dejó escrito",
+    ],
+  },
+  {
+    titulo: "Agente con IA, como Hermes",
+    icono: "check-circulo",
+    bien: true,
+    puntos: [
+      "El cliente escribe como siempre, también con audios",
+      "Mira tu agenda, da la cita y se la recuerda",
+      "Te pasa lo que no sabe, con un resumen",
+    ],
+  },
+];
+
+const NEGOCIOS: { titulo: string; texto: string; icono: string; href?: string; enlace?: string }[] = [
+  {
+    titulo: "Peluquerías y estética",
+    texto: "Da citas a cualquier hora, las recuerda y, si alguien cancela, ofrece el hueco a tu lista de espera.",
+    icono: "agenda",
+  },
+  {
+    titulo: "Clínicas, dentistas y fisios",
+    texto: "Contesta dudas de horarios y servicios, da la cita y pide que el paciente confirme dos horas antes.",
+    icono: "corazon",
+  },
+  {
+    titulo: "Restaurantes y bares",
+    texto: "Toma reservas y contesta si hay mesa, el horario o la carta sin que tengas que soltar la bandeja.",
+    icono: "plato",
+    href: "/ia-para-restaurantes",
+    enlace: "IA para restaurantes",
+  },
+  {
+    titulo: "Talleres y concesionarios",
+    texto: "Da cita de taller y contesta al que pregunta por un coche a las once de la noche.",
+    icono: "coche",
+    href: "/ia-para-concesionarios",
+    enlace: "IA para concesionarios y talleres",
+  },
+  {
+    titulo: "Tiendas y comercios",
+    texto: "Contesta precios y horarios, apunta encargos para recoger y avisa a tus clientes de las promociones.",
+    icono: "estrella",
+  },
+  {
+    titulo: "Reformas y servicios",
+    texto: "Sigue los presupuestos que no han contestado y vuelve a escribir a quien hace tiempo que no te llama.",
+    icono: "documento",
+  },
+];
+
 export default function Hermes() {
   return (
     <>
       <JsonLd datos={SCHEMA} />
       <CabeceraPagina
-        rotulo="Hermes · agente de WhatsApp con IA"
-        titulo="Tu WhatsApp, contestado a cualquier hora. Con tu mismo número."
-        entrada="Tus clientes escriben cuando pueden: a las once de la noche, en domingo, con un audio de un minuto. Hermes les contesta al momento con tu información, les da cita en tu agenda y te deja a ti solo lo que necesita una persona."
+        rotulo="Hermes · chatbot de WhatsApp con IA"
+        titulo="Agente de WhatsApp con IA que contesta a tus clientes a cualquier hora."
+        entrada="Tus clientes escriben cuando pueden: a las once de la noche, en domingo, con un audio de un minuto. Hermes les contesta al momento con tu información, les da cita en tu agenda y te deja a ti solo lo que necesita una persona. Con tu mismo número de WhatsApp Business."
         acciones={
           <>
             <a href={enlaceWhatsApp("Hola, Hermes")} target="_blank" rel="noopener" className="boton boton-principal">
@@ -101,12 +163,67 @@ export default function Hermes() {
         </div>
       </div>
 
+      <Seccion id="que-es" tono="gris">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
+          <div>
+            <h2 className="h2">¿Qué es un agente de WhatsApp con IA?</h2>
+            <p className="entrada mt-5">
+              Es un programa que contesta el WhatsApp de tu negocio por ti. No va con un menú de botones: entiende lo que escribe cada cliente con sus palabras, también los audios, y hace tareas, como dar una cita o cambiarla. Lo que no sabe, o lo que tienes que decidir tú, te lo pasa con un resumen.
+            </p>
+            <p className="mt-5 text-muted">
+              Por eso no es el chatbot de toda la vida: lo contamos con ejemplos en{" "}
+              <Link href="/blog/agente-de-ia-o-chatbot-diferencias" className="enlace">agente de IA o chatbot</Link>. Se conecta a tu WhatsApp Business a través de Meta, que cobra sus mensajes aparte; lo explicamos con números en{" "}
+              <Link href="/blog/cuanto-cuesta-un-chatbot-de-whatsapp" className="enlace">cuánto cuesta un chatbot de WhatsApp</Link>.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {COMPARA.map((c) => (
+              <div key={c.titulo} className="rounded-2xl border border-line bg-raised p-6">
+                <p className="flex items-center gap-2 font-semibold">
+                  <Icono nombre={c.icono} className={`h-5 w-5 ${c.bien ? "text-ok" : "text-muted"}`} />
+                  {c.titulo}
+                </p>
+                <ul className="mt-4 grid gap-3 text-muted">
+                  {c.puntos.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Seccion>
+
       <Seccion id="que-hace">
         <Encabezado
           titulo="Qué hace Hermes por tu negocio."
           entrada="Lo preparamos con tu información: tus servicios, tus precios, tus horarios y tu forma de hablar. Hermes contesta con eso y con nada más."
         />
         <Rejilla elementos={FUNCIONES_HERMES.map((f) => ({ titulo: f.titulo, texto: f.texto, icono: f.icono, nota: f.planes }))} />
+
+        <div id="negocios" className="mt-24 scroll-mt-28 border-t border-line pt-16">
+          <Encabezado
+            titulo="En qué empresas encaja."
+            entrada="Sobre todo en las que reciben muchas preguntas repetidas o trabajan con citas, reservas o encargos. Algunos ejemplos de lo que haría Hermes:"
+          />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {NEGOCIOS.map((n) => (
+              <li key={n.titulo} className="flex flex-col rounded-2xl border border-line bg-raised p-6">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:text-brand-strong">
+                  <Icono nombre={n.icono} />
+                </span>
+                <h3 className="text-[1.15rem] font-semibold leading-snug">{n.titulo}</h3>
+                <p className="mt-2 text-muted">{n.texto}</p>
+                {n.href && (
+                  <Link href={n.href} className="enlace mt-4 inline-flex min-h-11 items-center gap-1.5 self-start font-medium">
+                    {n.enlace}
+                    <Icono nombre="flecha" className="h-4 w-4" />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Seccion>
 
       <Seccion id="numero" tono="gris">
