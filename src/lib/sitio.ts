@@ -29,6 +29,7 @@ export const REDES_SOCIALES = [
   { nombre: "Instagram", url: "https://www.instagram.com/scilaai/" },
   { nombre: "Facebook", url: "https://www.facebook.com/scilaai" },
   { nombre: "YouTube", url: "https://www.youtube.com/@ScilaAI" },
+  { nombre: "LinkedIn", url: "https://www.linkedin.com/in/scila-ai-56a18b3bb/" },
 ];
 
 // Metadatos completos de una página. Open Graph y Twitter no se heredan a
