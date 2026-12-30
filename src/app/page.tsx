@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HojaAgente, LlamadaConFicha, MovilChat } from "@/components/escenas/Escenas";
 import { ScilaIntelligence } from "@/components/inicio/ScilaIntelligence";
+import { PlacaPorque } from "@/components/inicio/PlacaPorque";
 import { UnaNoche } from "@/components/noche/UnaNoche";
 import { BotonPreguntar } from "@/components/secciones/BotonPreguntar";
 import { BandaFinal, Encabezado, JsonLd, Pasos, Preguntas, Seccion } from "@/components/secciones/Bloques";
@@ -371,6 +372,82 @@ export default function Inicio() {
         <Pasos pasos={METODO} />
       </Seccion>
 
+      {/* Nuestro porqué (30-12-2026): «Lo real no se copia», la placa n.º 1 (dibujada con código) y el servicio
+          «¿Por qué tú?». Sin precio publicado, sin clientes ni ejemplos, sin prometer ventas, y sin decir cuándo
+          se entrega la placa ni si va incluida con otros servicios (está sin decidir). */}
+      <Seccion id="nuestro-porque" tono="noche" className="relative overflow-hidden">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <div>
+            <p className="mb-4 text-[0.9375rem] font-semibold text-[#b9a6ff]">Nuestro porqué</p>
+            <h2 className="h2">Lo real no se copia.</h2>
+            <p className="entrada mt-5 text-night-muted">
+              Lo más valioso de un negocio es lo que tiene de real: quién lo lleva, cómo trabaja y por qué vuelven sus clientes. Eso no lo copia la competencia. Ni una IA.
+            </p>
+            <p className="mt-4 text-night-muted">
+              Buscamos el porqué de cada negocio, lo resumimos en una frase y lo grabamos en una placa numerada para su local. La misma frase va en su web, su WhatsApp y sus redes.
+            </p>
+            <p className="mt-8 border-l-2 border-[#8f73ff] pl-5 text-[1.35rem] font-semibold leading-snug [font-stretch:90%] sm:text-[1.6rem]">
+              Trabajamos con todos.
+              <br />
+              No repetimos ningún porqué.
+            </p>
+          </div>
+          <figure>
+            <PlacaPorque />
+            <figcaption className="mt-6 text-center text-sm text-night-muted">La placa n.º 1 es la nuestra.</figcaption>
+          </figure>
+        </div>
+
+        {/* El servicio */}
+        <div className="mt-16 rounded-[1.5rem] border border-night-line bg-night-2 p-6 sm:p-8 lg:mt-20 lg:p-10">
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr_1.1fr] lg:gap-12">
+            <div>
+              <p className="text-sm font-semibold text-[#b9a6ff]">El servicio</p>
+              <h3 className="mt-2 text-[2rem] font-semibold leading-tight [font-stretch:88%] sm:text-[2.4rem]">¿Por qué tú?</h3>
+              <p className="mt-3 text-night-muted">Para negocios que trabajan bien, pero que desde fuera parecen iguales que su competencia.</p>
+              <a
+                href={enlaceWhatsApp("Hola, me interesa el servicio ¿Por qué tú? Mi negocio es: ")}
+                target="_blank"
+                rel="noopener"
+                className="boton boton-principal mt-7"
+              >
+                <Icono nombre="whatsapp" />
+                Cuéntanos tu negocio
+              </a>
+            </div>
+            <div>
+              <h4 className="text-[0.95rem] font-semibold">Cómo lo hacemos</h4>
+              <ul className="mt-4 grid gap-3 text-night-muted">
+                {["Una hora contigo.", "Leemos tus reseñas públicas.", "Te comparamos con hasta cinco competidores."].map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <Icono nombre="check" className="mt-0.5 h-5 w-5 shrink-0 text-[#b9a6ff]" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-[0.95rem] font-semibold">Qué te llevas</h4>
+              <ul className="mt-4 grid gap-3 text-night-muted">
+                {[
+                  "Tu porqué en una frase y tu placa.",
+                  "Las pruebas reales que lo demuestran.",
+                  "Una garantía o un detalle propio.",
+                  "Tu concepto de marca, con 3 imágenes orientativas hechas con IA.",
+                  "Los textos para tu web, tu WhatsApp, tus redes y tu mostrador.",
+                ].map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <Icono nombre="check" className="mt-0.5 h-5 w-5 shrink-0 text-[#b9a6ff]" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-night-muted">No incluye logo, fotos, web ni redes.</p>
+            </div>
+          </div>
+        </div>
+      </Seccion>
+
       {/* Más servicios */}
       <Seccion id="servicios">
         <Encabezado titulo="Más servicios." entrada="Además de los agentes: que te encuentren en Google y en redes, una web que se recuerda y tu propia app." />
@@ -393,35 +470,6 @@ export default function Inicio() {
           ))}
         </div>
         <p className="ejemplo mt-4">Ilustraciones de ejemplo<span className="sm:hidden"> · Desliza para ver los cuatro</span></p>
-        {/* ¿Por qué tú? (30-12-2026): servicio nuevo de diferenciación de marca. Franja sin página propia ni precio
-            hasta tener el primer caso real terminado y autorizado por el cliente. No poner ejemplos ni testimonios. */}
-        <div className="mt-8 flex flex-col gap-6 rounded-[1.25rem] border border-dashed border-line bg-surface p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-          <div className="max-w-3xl">
-            <p className="flex items-center gap-2.5">
-              <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-ink dark:text-brand-strong">Nuevo</span>
-              <span className="text-sm font-semibold text-brand-ink dark:text-brand-strong">¿Por qué tú?</span>
-            </p>
-            <h3 className="mt-3 text-[1.45rem] font-semibold leading-tight [font-stretch:90%] sm:text-[1.75rem]">Que tu marca deje de parecerse a las demás.</h3>
-            <p className="mt-1.5 text-muted">Si tus clientes no saben por qué elegirte, eligen al más barato.</p>
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Las tres preguntas">
-              {["¿Qué haces?", "¿Por qué lo haces?", "¿Para qué lo haces?"].map((q) => (
-                <li key={q} className="rounded-full border border-line bg-raised px-3 py-1 text-sm font-medium">{q}</li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[0.95rem] text-muted">
-              Respondemos contigo estas tres preguntas, miramos qué promete tu competencia y encontramos lo que solo tienes tú. Lo convertimos en la diferencia de tu marca: una frase, sus pruebas y los textos listos para tu web, tu WhatsApp y tus redes. Sin inventar nada.
-            </p>
-          </div>
-          <a
-            href={enlaceWhatsApp("Hola, me interesa el servicio ¿Por qué tú? para diferenciar mi marca. Mi negocio es: ")}
-            target="_blank"
-            rel="noopener"
-            className="boton boton-principal shrink-0 self-start lg:self-auto"
-          >
-            <Icono nombre="whatsapp" />
-            Cuéntanos tu negocio
-          </a>
-        </div>
       </Seccion>
 
       {/* Límites */}

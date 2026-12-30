@@ -37,9 +37,9 @@ const TEMAS: Tema[] = [
       `Llevamos tus redes de principio a fin y tú solo apruebas el calendario. Cinco planes al mes, sin IVA: ${lista(PLANES_REDES)}. Tienen permanencia de 3 meses. Detalles en [redes sociales](/gestion-de-redes-sociales).`,
   },
   {
-    claves: /\b(por que tu|diferenciar|diferenciacion|diferenciarme|branding|propuesta de valor|marca premium)\b/,
+    claves: /\b(por que tu|diferenciar|diferenciacion|diferenciarme|branding|propuesta de valor|marca premium|placa|lo real no se copia)\b/,
     respuesta: () =>
-      "Con «¿Por qué tú?» te ayudamos a que tu marca deje de parecerse a las demás: respondemos contigo qué haces, por qué y para qué, miramos a tu competencia y te damos tu porqué en una frase, con sus pruebas y los textos listos. Cuéntanos tu negocio por WhatsApp y te contamos cómo sería en tu caso.",
+      "Nuestro porqué es «Lo real no se copia»: buscamos el porqué de tu negocio, lo resumimos en una frase y lo grabamos en una placa numerada para tu local, y esa frase va también en tu web, tu WhatsApp y tus redes. Con «¿Por qué tú?» lo hacemos contigo: una hora juntos, leemos tus reseñas y te comparamos con hasta cinco competidores. Cuéntanos tu negocio por WhatsApp y te contamos cómo sería en tu caso.",
   },
   {
     claves: /\b(app|apps|aplicacion|aplicaciones|app store|google play|play store)\b/,

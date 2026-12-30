@@ -1586,3 +1586,44 @@ html.cabecera-noche .cabecera .logo-marca {
     transform: none;
   }
 }
+
+/* ── Placa n.º 1 «Lo real no se copia» (src/components/inicio/PlacaPorque.tsx) ──
+   Se inclina un poco con el ratón (--rx, --ry) y un brillo cruza el metal al
+   aparecer. Con «reducir movimiento», quieta y sin brillo. */
+.placa-porque {
+  perspective: 1100px;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.placa-porque-cuerpo {
+  border-radius: 3.75% / 5.45%;
+  box-shadow:
+    0 34px 70px -28px rgb(0 0 0 / 0.75),
+    0 14px 28px -14px rgb(0 0 0 / 0.55);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  will-change: transform;
+}
+.placa-porque-luz {
+  transform: skewX(-18deg);
+}
+.placa-porque[data-brillo] .placa-porque-luz {
+  animation: placa-luz 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes placa-luz {
+  from {
+    transform: skewX(-18deg) translateX(0);
+  }
+  to {
+    transform: skewX(-18deg) translateX(1150px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .placa-porque-cuerpo {
+    transform: none;
+    transition: none;
+  }
+  .placa-porque-luz {
+    display: none;
+  }
+}
