@@ -28,6 +28,7 @@ export const FICHA_GOOGLE = "https://www.google.com/maps?cid=1037134736692819548
 export const REDES_SOCIALES = [
   { nombre: "Instagram", url: "https://www.instagram.com/scilaai/" },
   { nombre: "Facebook", url: "https://www.facebook.com/scilaai" },
+  { nombre: "TikTok", url: "https://www.tiktok.com/@scilaai" },
   { nombre: "YouTube", url: "https://www.youtube.com/@ScilaAI" },
   { nombre: "LinkedIn", url: "https://www.linkedin.com/in/scila-ai-56a18b3bb/" },
 ];
