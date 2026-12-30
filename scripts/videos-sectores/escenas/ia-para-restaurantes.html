@@ -1,0 +1,71 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.dish{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 1px 0 #e7e4f3}
+.dimg{width:62px;height:62px;border-radius:14px;flex:none}
+.dn{font-size:19px;font-weight:650;line-height:1.2}
+.dp{font-size:17px;color:#5b5775}
+.add{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:600;flex:none}
+.pedir{margin-top:auto;height:58px;border-radius:999px;background:#5a16e8;color:#fff;font-weight:650;font-size:21px;display:flex;align-items:center;justify-content:center}
+.alg{margin-top:22px;background:#fde8e6;color:#b42318;font-weight:700;font-size:26px;border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.sec{margin-top:26px;font-size:19px;color:#7a7596;font-weight:600}
+.it2{display:flex;align-items:center;margin-top:10px;font-size:30px;font-weight:650;padding:14px 18px;border-radius:16px;background:#f6f5fb}
+.st{margin-left:auto;font-size:19px;font-weight:650;border-radius:999px;padding:8px 16px}
+.sala{margin-top:26px;font-size:19px;color:#7a7596}
+</style></head><body>
+<div id="bg"></div><canvas id="stars" width="1600" height="1000"></canvas>
+<div class="phone"><div class="screen">
+  <div class="ph-top"><div class="av" style="background:linear-gradient(140deg,#d97a2b,#a5481b)">TC</div><div><p class="ph-n">Taberna El Candil</p><p class="ph-s">Mesa 7 · carta</p></div></div>
+  <div class="chat">
+    <div class="b it" id="m1">¿Tienes alguna alergia?</div>
+    <div class="b me" id="m2">Soy celíaco</div>
+    <div class="b it" id="m3"><span id="m3t"></span></div>
+    <div class="dish" id="d1"><div class="dimg" style="background:radial-gradient(circle at 35% 40%,#7cc26a,#2f7a35)"></div><div><p class="dn">Pimientos de Padrón</p><p class="dp">5,50 €</p></div><span class="add" id="ad1">+</span></div>
+    <div class="dish" id="d2"><div class="dimg" style="background:radial-gradient(circle at 40% 40%,#c9764a,#6b2f1c)"></div><div><p class="dn">Secreto ibérico</p><p class="dp">16,90 €</p></div><span class="add" id="ad2">+</span></div>
+    <div class="pedir" id="ped">Pedir · 22,40 €</div>
+  </div>
+</div></div>
+<div class="card">
+  <p class="c-co">Cocina · Taberna El Candil</p>
+  <p class="c-t">Mesa 7</p>
+  <div class="pill" id="pill" style="background:#f1eefb;color:#5b5775">Esperando pedido</div>
+  <div class="alg" id="alg"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="#b42318" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="#b42318" stroke-width="2.4" stroke-linecap="round"/></svg>Alergia: gluten</div>
+  <p class="sec" id="s1">Entrantes</p>
+  <div class="it2" id="i1">1× Pimientos de Padrón<span class="st" id="st1"></span></div>
+  <p class="sec" id="s2">Principales</p>
+  <div class="it2" id="i2">1× Secreto ibérico<span class="st" id="st2"></span></div>
+  <div id="esp" style="position:absolute;left:48px;right:48px;top:200px;bottom:48px;border:2px dashed #e1ddef;border-radius:20px;display:grid;place-items:center;text-align:center;color:#9a95b5;font-size:24px;font-weight:550;line-height:1.4">Aquí llegan los pedidos<br>de cada mesa</div>
+  <p class="sala" id="sala">El cliente ve en su móvil cómo va cada plato.</p>
+</div>
+<div class="chip" id="chipA"><span class="dot"></span>Llega a cocina al momento</div>
+<div class="chip ok" id="chipB"><span class="dot"></span>Plato a plato, sin papeles</div>
+<div class="tap" id="tap"></div>
+<p class="ej">Ejemplo con datos inventados</p>
+<script src="base.js"></script>
+<script>
+const M3="Las croquetas llevan gluten. Te van genial los pimientos de Padrón y el secreto ibérico.";
+function stx(el,state){if(state===0){el.textContent='';el.style.background='none'}else if(state===1){el.textContent='En marcha';el.style.background='#fff4dc';el.style.color='#8a5a00'}else{el.textContent='Listo ✓';el.style.background='#d7f3e6';el.style.color='#0b5c41'}}
+window.render=function(t){
+  const out=OUT(t);
+  show($('m1'),eo(seg(t,.3,.6))*out);show($('m2'),eo(seg(t,.9,1.2))*out);
+  show($('m3'),eo(seg(t,1.4,1.7))*out);type($('m3t'),M3,seg(t,1.5,2.6));
+  show($('d1'),eo(seg(t,2.6,2.9))*out);show($('d2'),eo(seg(t,2.75,3.05))*out);show($('ped'),eo(seg(t,3.0,3.3))*out,10);
+  // toques: añadir, añadir, pedir
+  [[3.4,'ad1'],[3.8,'ad2']].forEach(([a,id])=>{const on=t>=a;const e=$(id);e.style.background=on?'#5a16e8':'#efeafe';e.style.color=on?'#fff':'#5a16e8';e.textContent=on?'✓':'+'});
+  const taps=[[3.35,[510,576]],[3.75,[510,676]],[4.2,[360,844]]];
+  let tp=null;taps.forEach(([a,xy])=>{if(t>=a&&t<a+.35)tp=[a,xy]});
+  const tap=$('tap');if(tp){const p=seg(t,tp[0],tp[0]+.35);tap.style.left=(tp[1][0]-28)+'px';tap.style.top=(tp[1][1]-28)+'px';tap.style.opacity=(1-p)*out;tap.style.transform=`scale(${.6+p*.8})`}else tap.style.opacity=0;
+  if(t>=4.25&&out>0){$('ped').textContent='Enviado a cocina ✓';$('ped').style.background='#0b7a55'}else{$('ped').textContent='Pedir · 22,40 €';$('ped').style.background='#5a16e8'}
+  // cocina
+  const pedido=t>=4.35;const pill=$('pill');
+  pill.textContent=pedido?'Nuevo · hace 1 min':'Esperando pedido';pill.style.background=pedido?'#efeafe':'#f1eefb';pill.style.color=pedido?'#4510c4':'#5b5775';pill.style.opacity=seg(t,0,.3)*out;
+  $('esp').style.opacity=seg(t,0,.3)*(1-seg(t,4.3,4.5))*out;
+  pop($('alg'),seg(t,4.4,4.75),out);
+  show($('s1'),eo(seg(t,4.6,4.9))*out,10);show($('i1'),eo(seg(t,4.7,5.0))*out,14);
+  show($('s2'),eo(seg(t,4.9,5.2))*out,10);show($('i2'),eo(seg(t,5.0,5.3))*out,14);
+  stx($('st1'),t<5.3?0:t<6.2?1:2);stx($('st2'),t<5.6?0:t<7.1?1:2);
+  show($('sala'),eo(seg(t,7.3,7.7))*out,10);
+  const ca=$('chipA');ca.style.left='452px';ca.style.top='34px';const fa=seg(t,4.3,4.7)*(1-seg(t,6.6,7.0));ca.style.opacity=fa*out;ca.style.transform=`scale(${.85+.15*back(seg(t,4.3,4.7))})`;
+  const cb=$('chipB');cb.style.left='1120px';cb.style.top='862px';pop(cb,seg(t,7.4,7.8),out);
+};
+render(0);
+</script></body></html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IS;src:url(../../../src/app/fuentes/instrument-sans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1000px;overflow:hidden;background:#0c0a24;font-family:IS,sans-serif;color:#17142e}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 620px at 64% 46%,rgba(124,77,255,.42),transparent 70%),radial-gradient(700px 500px at 18% 70%,rgba(90,22,232,.30),transparent 70%),linear-gradient(160deg,#120f33,#0c0a24 60%)}
+#stars{position:absolute;inset:0}
+.phone{position:absolute;left:140px;top:120px;width:440px;height:790px;border-radius:62px;background:#1c1a33;padding:13px;box-shadow:0 50px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.screen{width:100%;height:100%;border-radius:50px;background:#f3f1fb;overflow:hidden;position:relative}
+.ph-top{height:118px;background:#fff;border-bottom:1px solid #e7e4f3;display:flex;align-items:flex-end;padding:0 26px 18px;gap:14px}
+.av{width:54px;height:54px;border-radius:50%;background:linear-gradient(140deg,#7c4dff,#5a16e8);color:#fff;font-weight:700;font-size:21px;display:grid;place-items:center}
+.ph-n{font-weight:650;font-size:22px;line-height:1.15}
+.ph-s{font-size:17px;color:#0b7a55}
+.chat{position:absolute;left:0;right:0;top:118px;bottom:0;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+.b{max-width:86%;border-radius:22px;padding:14px 16px;font-size:19.5px;line-height:1.38}
+.me{align-self:flex-end;background:#e3dcff;border-bottom-right-radius:8px}
+.it{align-self:flex-start;background:#fff;border-bottom-left-radius:8px;box-shadow:0 1px 0 #e7e4f3}
+.aud{display:flex;align-items:center;gap:12px}
+.play{width:42px;height:42px;border-radius:50%;background:#5a16e8;display:grid;place-items:center;flex:none}
+.wave{display:flex;align-items:center;gap:3px;height:40px}
+.wave i{display:block;width:5px;border-radius:3px;background:#b9a9f5}
+.dur{font-size:16px;color:#5b5775;margin-left:4px}
+.tr{margin-top:10px;font-size:18.5px;color:#2b2747}
+.tr b{font-weight:650}
+.foto{display:flex;align-items:center;gap:12px;font-size:17px;color:#5b5775}
+.thumb{width:120px;height:76px;border-radius:12px;background:linear-gradient(135deg,#3b3a52,#1f1e33);position:relative;overflow:hidden}
+.thumb:after{content:"";position:absolute;left:16px;right:16px;top:20px;height:30px;border-radius:5px;background:#c9c6d8;opacity:.85}
+.sys{align-self:center;background:#d7f3e6;color:#0b5c41;font-size:17px;font-weight:600;border-radius:999px;padding:8px 16px}
+.card{position:absolute;left:680px;top:110px;width:800px;height:800px;border-radius:30px;background:#fff;box-shadow:0 60px 110px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);padding:42px 48px}
+.c-co{font-size:20px;color:#5b5775;font-weight:550}
+.c-t{font-size:44px;font-weight:700;letter-spacing:-.5px;font-stretch:88%;margin-top:2px}
+.pill{position:absolute;right:48px;top:46px;font-size:18px;font-weight:650;border-radius:999px;padding:8px 16px}
+.row{position:relative;margin-top:26px;padding-left:44px;min-height:62px}
+.lab{font-size:18px;color:#7a7596;font-weight:550}
+.val{font-size:27px;font-weight:600;line-height:1.25;margin-top:3px;border-radius:8px;padding:2px 6px;margin-left:-6px;display:inline-block}
+.ph{height:22px;border-radius:11px;background:#efedf6;margin-top:10px}
+.chk{position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;border:2.5px solid #d9d5e8;display:grid;place-items:center}
+.chk svg{width:18px;height:18px}
+.tot{position:absolute;left:48px;right:48px;top:560px;border-top:2px solid #17142e;padding-top:18px;display:flex;justify-content:flex-end;gap:44px;align-items:flex-end}
+.tot .l{font-size:17px;color:#7a7596;font-weight:550}
+.tot .n{font-size:26px;font-weight:650}
+.tot .big{font-size:50px;font-weight:700;font-stretch:88%;letter-spacing:-.5px;line-height:1}
+.firma{position:absolute;left:48px;right:48px;top:680px;height:86px;border:2px dashed #d9d5e8;border-radius:16px}
+.firma span{position:absolute;left:18px;top:-13px;background:#fff;padding:0 8px;font-size:16px;color:#7a7596;font-weight:550}
+.firma svg{position:absolute;left:40px;top:6px;width:360px;height:76px}
+.sello{position:absolute;right:84px;top:696px;border:5px solid #0b7a55;color:#0b7a55;font-weight:800;font-size:40px;letter-spacing:3px;padding:6px 22px;border-radius:14px;font-stretch:85%}
+.chip{position:absolute;background:#17142e;color:#fff;font-weight:650;font-size:26px;border-radius:999px;padding:14px 26px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6),0 0 0 2px rgba(124,77,255,.55);display:flex;align-items:center;gap:12px;white-space:nowrap}
+.chip .dot{width:14px;height:14px;border-radius:50%;background:#8f6bff;box-shadow:0 0 14px #8f6bff}
+.ej{position:absolute;left:142px;bottom:34px;font-size:19px;color:#aaa5c9}
+#flecha{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="bg"></div><canvas id="stars" width="1600" height="1000"></canvas>
+<svg id="flecha" width="1600" height="1000"><path id="arc" d="M590 330 C 615 250, 640 160, 640 102" fill="none" stroke="#a88bff" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12"/><path id="arcH" d="M626 116 L640 100 L654 116" fill="none" stroke="#a88bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+<div class="phone"><div class="screen">
+  <div class="ph-top"><div class="av">IA</div><div><p class="ph-n">Agente de partes</p><p class="ph-s">Clima Lorca · en línea</p></div></div>
+  <div class="chat">
+    <div class="b me" id="m1">
+      <div class="aud"><div class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z" fill="#fff"/></svg></div><div class="wave" id="wave"></div><span class="dur">0:24</span></div>
+      <p class="tr" id="tr"></p>
+    </div>
+    <div class="b me" id="m2"><div class="foto"><div class="thumb"></div>placa_split.jpg</div></div>
+    <div class="b it" id="m3">Parte hecho con tu audio. ¿Firma Pilar Martínez?</div>
+    <div class="sys" id="m4">Pilar Martínez ha firmado el parte</div>
+  </div>
+</div></div>
+
+<div class="card">
+  <p class="c-co">Clima Lorca</p>
+  <p class="c-t">Parte de trabajo P-0413</p>
+  <div class="pill" id="pill"></div>
+  <div id="rows"></div>
+  <div class="tot">
+    <div><p class="l">Mano de obra</p><p class="n" id="t1">0,00 €</p></div>
+    <div><p class="l">Materiales</p><p class="n" id="t2">0,00 €</p></div>
+    <div style="text-align:right"><p class="l">Total sin IVA</p><p class="big" id="t3">0,00 €</p></div>
+  </div>
+  <div class="firma"><span>Firma del cliente</span><svg viewBox="0 0 360 76"><path id="sig" d="M10 50 C 20 8, 44 8, 40 38 C 37 62, 12 62, 18 44 C 30 18, 62 28, 64 52 C 66 66, 82 28, 94 44 C 102 56, 112 30, 126 46 C 136 58, 148 24, 162 42 C 174 56, 188 32, 202 44 C 222 60, 254 28, 300 32 C 322 34, 340 40, 352 28" fill="none" stroke="#1f1a4d" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <div class="sello" id="sello">FIRMADO</div>
+</div>
+
+<div class="chip" id="chipA"><span class="dot"></span>La IA lo pasa al parte</div>
+<div class="chip" id="chipB"><span class="dot" style="background:#4fd1a1;box-shadow:0 0 14px #4fd1a1"></span>Listo para facturar</div>
+<p class="ej">Ejemplo con datos inventados</p>
+
+<script>
+const ROWS=[
+ {l:"Cliente",v:"Gestoría Martínez y Asociados"},
+ {l:"Trabajo",v:"Mantenimiento de 3 splits y recarga de gas"},
+ {l:"Horario",v:"08:30 – 11:15 · 2 h 45 min"},
+ {l:"Materiales",v:"3 filtros de split · 0,4 kg de R32"},
+];
+const TR="Desagües limpios en los tres. Impulsión a 9 grados. La recarga, en el de la sala de reuniones, que enfriaba poco…";
+const rowsEl=document.getElementById('rows');
+const CHK='<svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ROWS.forEach((r,i)=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<div class="chk" id="k${i}">${CHK}</div><p class="lab">${r.l}</p><p class="val" id="v${i}"></p><div class="ph" id="p${i}" style="width:${[62,78,54,70][i]}%"></div>`;rowsEl.appendChild(d)});
+const wave=document.getElementById('wave');const NB=22;
+for(let i=0;i<NB;i++){const b=document.createElement('i');b.style.height=(10+Math.abs(Math.sin(i*1.7)*22+Math.sin(i*.6)*8))+'px';wave.appendChild(b)}
+// estrellas fijas
+(()=>{const c=document.getElementById('stars').getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<120;i++){c.fillStyle=`rgba(255,255,255,${.15+r()*.45})`;c.beginPath();c.arc(r()*1600,r()*1000,r()*1.6+.3,0,7);c.fill()}})();
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const sig=$('sig');const SL=sig.getTotalLength();sig.style.strokeDasharray=SL;
+function show(el,p,dy=24){el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+window.render=function(t){
+  const out=1-seg(t,8.55,9.0);           // al final se vacía para empezar otra vez
+  // móvil
+  show($('m1'),eo(seg(t,.3,.75))*out);
+  const pa=seg(t,.7,2.6);
+  [...wave.children].forEach((b,i)=>b.style.background=(i/NB<pa)?'#5a16e8':'#b9a9f5');
+  const pt=seg(t,1.3,3.0);
+  $('tr').innerHTML=pt>0?'<b>Transcripción: </b>'+TR.slice(0,Math.round(TR.length*pt)):'';
+  show($('m2'),eo(seg(t,2.6,3.0))*out);
+  show($('m3'),eo(seg(t,5.9,6.3))*out);
+  show($('m4'),eo(seg(t,7.25,7.6))*out,10);
+  // flecha y etiqueta
+  const fa=eo(seg(t,2.5,3.0))*(1-seg(t,5.6,6.0));
+  $('arc').style.opacity=fa;$('arcH').style.opacity=fa;
+  const ca=$('chipA');ca.style.left='452px';ca.style.top='34px';ca.style.opacity=fa;ca.style.transform=`scale(${.85+.15*back(seg(t,2.5,3.0))})`;
+  // filas del parte
+  ROWS.forEach((r,i)=>{
+    const a=3.0+i*.62, p=seg(t,a,a+.5);
+    const v=$('v'+i), ph=$('p'+i), k=$('k'+i);
+    const n=Math.round(r.v.length*eo(p));
+    v.textContent=r.v.slice(0,n);
+    v.style.opacity=out; ph.style.display=(p>0&&out>0)?'none':'block';
+    const hl=seg(t,a,a+.2)*(1-seg(t,a+.6,a+1.4));
+    v.style.background=`rgba(124,77,255,${.22*hl})`;
+    const kp=seg(t,a+.45,a+.65)*out;
+    k.style.background=kp>0?`rgba(11,122,85,${kp})`:'transparent';
+    k.style.borderColor=kp>0?`rgba(11,122,85,${Math.max(kp,.25)})`:'#d9d5e8';
+    k.style.transform=`scale(${kp>0?.7+.3*back(seg(t,a+.45,a+.75)):1})`;
+  });
+  // importes
+  const pn=eo(seg(t,5.5,6.4));
+  $('t1').textContent=eur(104.5*pn);$('t2').textContent=eur(38.7*pn);$('t3').textContent=eur(143.2*pn);
+  const vis=seg(t,0,.3)*out;   // los importes y el estado se desvanecen al final y vuelven al empezar
+  ['t1','t2','t3','pill'].forEach(id=>$(id).style.opacity=vis);
+  // firma y sello
+  sig.style.strokeDashoffset=SL*(1-eo(seg(t,6.5,7.2)));sig.style.opacity=out;
+  const sp=seg(t,7.2,7.5);const s=$('sello');
+  s.style.opacity=(sp>0?1:0)*out;s.style.transform=`rotate(-9deg) scale(${sp>0?1.6-.6*back(sp):1.6})`;
+  // estado
+  const firmado=t>=7.3&&out>0;const pill=$('pill');
+  pill.textContent=firmado?'Firmado':'Pendiente de firma';
+  pill.style.background=firmado?'#d7f3e6':'#f1eefb';pill.style.color=firmado?'#0b5c41':'#5b5775';
+  const cb=$('chipB');cb.style.left='1176px';cb.style.top='602px';
+  const bp=seg(t,7.55,7.95);cb.style.opacity=eo(bp)*out;cb.style.transform=`translateY(${(1-eo(bp))*20}px) scale(${.9+.1*back(bp)})`;
+};
+render(0);
+</script></body></html>

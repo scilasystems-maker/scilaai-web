@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.eje{display:flex;justify-content:space-between;margin:26px 0 0 150px;font-size:16px;color:#9a95b5;font-weight:550}
+.per{display:flex;align-items:center;margin-top:16px;height:58px}
+.nom{width:150px;font-size:24px;font-weight:650}
+.pista{position:relative;flex:1;height:40px;border-radius:12px;background:#f3f2f8}
+.turno{position:absolute;top:0;bottom:0;border-radius:12px;box-shadow:inset 0 0 0 2px #dcd6f3}
+.hecho{position:absolute;top:6px;bottom:6px;left:0;border-radius:9px;background:linear-gradient(90deg,#6b3df5,#8f6bff)}
+.hora{position:absolute;top:50%;transform:translateY(-50%);font-size:16px;font-weight:700;color:#fff}
+.av2{position:absolute;left:198px;right:48px;margin-top:18px;border-radius:18px;background:#fff8ea;box-shadow:inset 0 0 0 2px #f6dfae;padding:16px 18px;display:flex;align-items:center;gap:14px;font-size:21px;font-weight:600;color:#5a3d00}
+.pre{position:absolute;left:48px;right:48px;bottom:40px;border-top:1px solid #ecebf3;padding-top:20px;display:flex;align-items:center;font-size:24px;font-weight:650}
+.pre span{margin-left:auto;font-size:20px;color:#0b5c41;background:#d7f3e6;border-radius:999px;padding:8px 16px}
+</style></head><body>
+<div id="bg"></div><canvas id="stars" width="1600" height="1000"></canvas>
+<div class="phone"><div class="screen">
+  <div class="ph-top"><div class="av">IA</div><div><p class="ph-n">Fichajes</p><p class="ph-s">Centro Lorca · en línea</p></div></div>
+  <div class="chat">
+    <div class="b me" id="m1">Entrada</div>
+    <div class="b it" id="m2">Fichada tu entrada a las 7:58 ✓<br>Hoy sales a las 15:00.</div>
+    <div class="b me" id="m3">¿Cuántos días de vacaciones me quedan?</div>
+    <div class="b it" id="m4">Te quedan 12 días este año.</div>
+  </div>
+</div></div>
+<div class="card">
+  <p class="c-co">Centro Lorca</p>
+  <p class="c-t">Jornada de hoy</p>
+  <div class="eje"><span>7:00</span><span>9:00</span><span>11:00</span><span>13:00</span><span>15:00</span></div>
+  <div id="filas"></div>
+  <div class="av2" id="aviso"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#b7791f" stroke-width="2.4"/><path d="M12 7v6M12 16.5v.5" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round"/></svg><span id="avt">Javier entraba a las 8:00 y no ha fichado</span><span class="btn pri" id="avb" style="margin-left:auto;height:42px;font-size:18px;white-space:nowrap;flex:none">Avisarle</span></div>
+  <div class="pre" id="pre">Pre-nómina de diciembre<span>Lista para tu asesoría</span></div>
+</div>
+<div class="chip" id="chipA"><span class="dot"></span>Fichan por WhatsApp</div>
+<div class="chip ok" id="chipB"><span class="dot"></span>Sin hojas ni Excel</div>
+<div class="tap" id="tap"></div>
+<p class="ej">Ejemplo con datos inventados</p>
+<script src="base.js"></script>
+<script>
+// 7:00 → 0, 15:00 → 1 (eje de 8 horas)
+const X=h=>(h-7)/8;
+const P=[{n:'Laura',ini:7+58/60,a:.9},{n:'Pedro',ini:7+55/60,a:1.1},{n:'Marta',ini:8+1/60,a:1.3},{n:'Javier',ini:8+12/60,a:6.0,tarde:1}];
+const filas=$('filas');
+P.forEach((p,i)=>{const d=document.createElement('div');d.className='per';d.innerHTML=`<span class="nom">${p.n}</span><div class="pista"><div class="turno" style="left:${X(8)*100}%;right:0"></div><div class="hecho" id="h${i}"></div><span class="hora" id="o${i}"></span></div>`;filas.appendChild(d)});
+window.render=function(t){
+  const out=OUT(t);
+  show($('m1'),eo(seg(t,.3,.6))*out);show($('m2'),eo(seg(t,.8,1.1))*out);
+  show($('m3'),eo(seg(t,2.4,2.7))*out);show($('m4'),eo(seg(t,3.1,3.4))*out);
+  const ahora=11.4; // hora que se ve en el panel
+  P.forEach((p,i)=>{
+    const h=$('h'+i),o=$('o'+i);
+    const pr=eo(seg(t,p.a,p.a+1.8));
+    const l=X(p.ini)*100,w=(X(ahora)-X(p.ini))*100*pr;
+    h.style.left=l+'%';h.style.width=w+'%';h.style.opacity=out*(t>=p.a?1:0);
+    h.style.background=p.tarde?'linear-gradient(90deg,#f0a020,#ffc15c)':'linear-gradient(90deg,#6b3df5,#8f6bff)';
+    const hh=Math.floor(p.ini),mm=Math.round((p.ini-hh)*60);
+    o.textContent=(t>=p.a+.3)?`${hh}:${String(mm).padStart(2,'0')}`:(p.tarde&&t>3.6?'Sin fichar':'');
+    o.style.left=`calc(${l}% + 12px)`;o.style.color=(t>=p.a+.3)?'#fff':'#b7791f';o.style.opacity=out;
+  });
+  const av=$('aviso');av.style.top='552px';show(av,eo(seg(t,3.7,4.1))*out,14);
+  av.style.background=t>=5.1?'#effaf5':'#fff8ea';av.style.boxShadow=t>=5.1?'inset 0 0 0 2px #bfe9d6':'inset 0 0 0 2px #f6dfae';av.style.color=t>=5.1?'#0b5c41':'#5a3d00';
+  const avisado=t>=5.1;$('avb').textContent=avisado?'Avisado ✓':'Avisarle';$('avb').style.background=avisado?'#0b7a55':'#5a16e8';
+  $('avt').textContent=avisado?'Javier: aviso enviado por WhatsApp':'Javier entraba a las 8:00 y no ha fichado';
+  const tap=$('tap');if(t>=4.8&&t<5.15){const p=seg(t,4.8,5.15);tap.style.left=(1360-28)+'px';tap.style.top=(699-28)+'px';tap.style.opacity=(1-p)*out;tap.style.transform=`scale(${.6+p*.8})`}else tap.style.opacity=0;
+  pop($('pre'),seg(t,7.0,7.4),out);
+  const ca=$('chipA');ca.style.left='452px';ca.style.top='34px';const fa=seg(t,.9,1.3)*(1-seg(t,3.4,3.8));ca.style.opacity=fa*out;ca.style.transform=`scale(${.85+.15*back(seg(t,.9,1.3))})`;
+  const cb=$('chipB');cb.style.left='1200px';cb.style.top='862px';pop(cb,seg(t,7.6,8.0),out);
+};
+render(0);
+</script></body></html>

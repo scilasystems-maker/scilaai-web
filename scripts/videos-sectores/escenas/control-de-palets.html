@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.foto2{width:100%;height:150px;border-radius:14px;background:linear-gradient(160deg,#f4efe2,#ddd3bd);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #d6ccb4}
+.foto2 i{position:absolute;left:18px;right:18px;height:8px;border-radius:4px;background:#b9ad92}
+.foto2 b{position:absolute;right:16px;bottom:14px;font-size:15px;color:#7b6e52;font-weight:700}
+.fn{font-size:16px;color:#5b5775;margin-top:8px}
+.big{font-size:96px;font-weight:700;letter-spacing:-2px;font-stretch:86%;line-height:1}
+.bar{height:18px;border-radius:9px;background:#efedf6;overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#6b3df5,#8f6bff)}
+.lim{display:flex;justify-content:space-between;font-size:19px;color:#7a7596;margin-top:8px;font-weight:550}
+.box{margin-top:30px;border-radius:20px;background:#fff7f6;box-shadow:inset 0 0 0 2px #f6d3cf;padding:20px 22px}
+.bh{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:650}
+.tag{margin-left:auto;font-size:16px;font-weight:700;color:#b42318;background:#fde8e6;border-radius:999px;padding:6px 12px}
+.acc{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:21px;font-weight:550;color:#2b2747}
+.acc .chk{position:static;width:28px;height:28px;flex:none}
+</style></head><body>
+<div id="bg"></div><canvas id="stars" width="1600" height="1000"></canvas>
+<div class="phone"><div class="screen">
+  <div class="ph-top"><div class="av">IA</div><div><p class="ph-n">Agente de palés</p><p class="ph-s">Ruta de Miguel · en línea</p></div></div>
+  <div class="chat">
+    <div class="b me" id="m1"><div class="foto2"><i style="top:22px;width:55%"></i><i style="top:44px"></i><i style="top:62px;width:70%"></i><i style="top:80px"></i><b>FIRMADO</b></div><p class="fn">albaran_1452.jpg</p></div>
+    <div class="b me" id="m2">Dejo 12 y recojo 8. Uno viene roto.</div>
+    <div class="b it" id="m3"><span id="m3t"></span></div>
+    <div class="b me" id="m4">Sí</div>
+    <div class="b it" id="m5">Apuntado ✓</div>
+  </div>
+</div></div>
+<div class="card">
+  <p class="c-co">Saldo de palés</p>
+  <p class="c-t">Transportes Ruta Sur</p>
+  <p class="k" style="margin-top:26px">Palés que te debe</p>
+  <p class="big" id="sal">126</p>
+  <div class="bar"><i id="barra"></i></div>
+  <div class="lim"><span id="pct">84 % de su límite</span><span>Límite pactado: 150</span></div>
+  <div class="box" id="box">
+    <div class="bh">Logística Faro Azul<span class="tag">Pasado de su límite</span></div>
+    <p style="font-size:19px;color:#7a7596;margin-top:4px">120 palés · más de 30 días fuera</p>
+    <div class="acc" id="r1"><span class="chk" id="k1">${CHK}</span>Le he escrito por WhatsApp</div>
+    <div class="acc" id="r2"><span class="chk" id="k2"></span>Si no contesta, le llamo mañana</div>
+    <div class="acc" id="r3"><span class="chk" id="k3"></span>Cargo preparado: espera tu «Sí»</div>
+  </div>
+</div>
+<div class="chip" id="chipA"><span class="dot"></span>La IA lee el albarán</div>
+<div class="chip ok" id="chipB"><span class="dot"></span>Reclama por ti</div>
+<p class="ej">Ejemplo con datos inventados</p>
+<script src="base.js"></script>
+<script>
+['k1','k2','k3'].forEach(id=>$(id).innerHTML=CHK);
+const M3="Apunto: 12 entregados, 8 recogidos y 1 roto. ¿Correcto?";
+window.render=function(t){
+  const out=OUT(t);
+  show($('m1'),eo(seg(t,.3,.7))*out);show($('m2'),eo(seg(t,1.0,1.3))*out);
+  show($('m3'),eo(seg(t,1.7,2.0))*out);type($('m3t'),M3,seg(t,1.8,2.7));
+  show($('m4'),eo(seg(t,2.9,3.2))*out);show($('m5'),eo(seg(t,3.3,3.6))*out);
+  const s=126+4*eo(seg(t,3.6,4.4));$('sal').textContent=Math.round(s);$('sal').style.opacity=seg(t,0,.3)*out;
+  const pc=s/150;$('barra').style.width=(pc*100)+'%';$('pct').textContent=Math.round(pc*100)+' % de su límite';
+  show($('box'),eo(seg(t,4.8,5.2))*out,16);
+  [['r1','k1',5.6],['r2','k2',6.3],['r3','k3',7.0]].forEach(([r,k,a])=>{show($(r),eo(seg(t,a,a+.3))*out,10);check($(k),seg(t,a+.2,a+.45),out)});
+  $('k3').style.background=t>=7.2&&out>0?`rgba(240,160,32,${out})`:$('k3').style.background;$('k3').style.borderColor=t>=7.2?'#f0a020':$('k3').style.borderColor;
+  const ca=$('chipA');ca.style.left='452px';ca.style.top='34px';const fa=seg(t,1.8,2.2)*(1-seg(t,4.6,5.0));ca.style.opacity=fa*out;ca.style.transform=`scale(${.85+.15*back(seg(t,1.8,2.2))})`;
+  const cb=$('chipB');cb.style.left='1230px';cb.style.top='862px';pop(cb,seg(t,7.5,7.9),out);
+};
+render(0);
+</script></body></html>

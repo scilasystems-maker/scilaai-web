@@ -8,6 +8,7 @@ import { BotonPreguntar } from "@/components/secciones/BotonPreguntar";
 import { BandaFinal, Encabezado, JsonLd, Pasos, Preguntas, Seccion } from "@/components/secciones/Bloques";
 import { Icono } from "@/components/ui/Icono";
 import { Carrusel3D } from "@/components/ui/Carrusel3D";
+import { VideoTarjeta } from "@/components/ui/VideoTarjeta";
 import { Pestanas } from "@/components/ui/Pestanas";
 import { HERMES_TARIFAS, PLANES_HERMES } from "@/content/hermes";
 import { EMPRESA } from "@/lib/empresa";
@@ -88,7 +89,6 @@ const SECTORES = [
     titulo: "Un edificio de agentes, una planta por tarea",
     texto: "Recepción, citas, presupuestos, cobros… Cada planta es un agente trabajando y lo delicado te espera para que des el OK desde el móvil.",
     puntos: ["Añade los departamentos que necesites", "Tú apruebas los borradores", "Con tu nombre y tu sector"],
-    captura: "/capturas/edificio-de-agentes.webp",
     href: "/edificio-de-agentes",
     cta: "Entrar en el edificio",
   },
@@ -98,7 +98,6 @@ const SECTORES = [
     titulo: "Dónde ganas y dónde pierdes, cada mes",
     texto: "Mandas tus facturas y tus ventas por WhatsApp y el agente te dice qué te deja dinero, por dónde se escapa y qué tres cosas haría. Vale para cualquier empresa.",
     puntos: ["Avisos cuando algo no puede esperar", "Informe del mes en una página", "Pruébalo con tus cifras"],
-    captura: "/capturas/analista-de-negocio.webp",
     href: "/analista-de-negocio",
     cta: "Abrir el analista",
   },
@@ -108,7 +107,6 @@ const SECTORES = [
     titulo: "Carta QR, cocina y sala conectadas",
     texto: "El cliente pide desde su móvil sin descargar nada, cocina recibe cada plato por pases y tú ves el día entero. Y el agente de WhatsApp lleva las reservas.",
     puntos: ["Reservas y grupos por WhatsApp", "Pedidos plato a plato a cocina", "Aviso cuando un proveedor sube un precio"],
-    captura: "/capturas/ia-para-restaurantes.webp",
     href: "/ia-para-restaurantes",
     cta: "Abrir la demo del restaurante",
   },
@@ -118,7 +116,6 @@ const SECTORES = [
     titulo: "Tres propuestas con plano, 3D y presupuesto",
     texto: "Metéis las medidas y el agente diseña tres cocinas con vuestro catálogo y vuestras tarifas. El cliente la ve en 360° desde el móvil y firma la señal.",
     puntos: ["Plano acotado en PDF y DXF", "Imágenes con luz real y vista 360°", "Presupuesto línea a línea"],
-    captura: "/capturas/cocinas.webp",
     href: "/cocinas",
     cta: "Abrir Scila Cocinas",
   },
@@ -128,7 +125,6 @@ const SECTORES = [
     titulo: "Fichajes, cuadrantes y pre-nómina",
     texto: "La IA revisa los fichajes, monta los turnos con tus reglas y deja la pre-nómina lista para tu asesoría. Tu equipo ficha por WhatsApp o en una tablet.",
     puntos: ["Avisos de la IA con un clic", "Cuadrantes con su coste", "Solicitudes y ausencias por WhatsApp"],
-    captura: "/capturas/fichaje-y-nominas.webp",
     href: "/fichaje-y-nominas",
     cta: "Abrir la demo de fichajes",
   },
@@ -138,7 +134,6 @@ const SECTORES = [
     titulo: "Cada palé que sale, controlado hasta que vuelve",
     texto: "El camionero manda la foto del albarán por WhatsApp y la IA la lee. El saldo de palés de cada cliente se actualiza solo, y el agente reclama a quien acumula.",
     puntos: ["Albaranes leídos por WhatsApp", "Saldo y límite de cada cliente", "Reclama, llama y prepara el cargo"],
-    captura: "/capturas/control-de-palets.webp",
     href: "/control-de-palets",
     cta: "Abrir la demo de palés",
   },
@@ -148,7 +143,6 @@ const SECTORES = [
     titulo: "El técnico manda un audio y el parte se hace solo",
     texto: "Tus técnicos cuentan por WhatsApp lo que han hecho y la IA rellena el parte con horas y material. El cliente lo firma en el móvil y la oficina lo recibe listo para facturar.",
     puntos: ["Audios, fotos y mensajes, sin apps", "Firma del cliente y parte en PDF", "Resumen diario para el jefe"],
-    captura: "/capturas/partes-de-trabajo.webp",
     href: "/partes-de-trabajo",
     cta: "Abrir la demo de partes",
   },
@@ -333,13 +327,15 @@ export default function Inicio() {
         <Carrusel3D
           etiqueta="Sectores"
           className="mt-10"
+          intervalo={9000} /* lo que dura cada vídeo: así se ve entero antes de pasar al siguiente */
           items={SECTORES.map((s) => ({
             id: s.id,
             etiqueta: s.etiqueta,
             href: s.href,
             cara: (
               <figure className="carrusel-foto">
-                <Image src={s.captura} alt={`Captura de ejemplo: ${s.titulo.toLowerCase()}`} width={840} height={525} draggable={false} />
+                {/* Vídeo de 9 s en bucle hecho a partir de la demo (public/videos/sectores/<demo>.mp4 y su imagen fija .webp) */}
+                <VideoTarjeta src={`/videos/sectores${s.href}.mp4`} poster={`/videos/sectores${s.href}.webp`} titulo={s.titulo} />
                 <figcaption>{s.etiqueta}</figcaption>
               </figure>
             ),
@@ -357,7 +353,7 @@ export default function Inicio() {
                   </ul>
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <Link href={s.href} className="boton boton-principal">{s.cta}</Link>
-                    <span className="ejemplo">Capturas con datos de ejemplo</span>
+                    <span className="ejemplo">Vídeos con datos de ejemplo</span>
                   </div>
                 </div>
               </div>

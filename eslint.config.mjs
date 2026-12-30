@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Demos y webs de ejemplo: HTML independiente ya compilado en public/
     "public/**",
+    // Escenas de los vídeos del carrusel (páginas sueltas que se graban, no se publican)
+    "scripts/videos-sectores/**",
   ]),
 ]);
 

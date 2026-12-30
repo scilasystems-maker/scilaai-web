@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.file{display:flex;align-items:center;gap:12px;font-size:18px;color:#2b2747}
+.ext{width:52px;height:60px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.big{font-size:84px;font-weight:700;letter-spacing:-1.5px;font-stretch:86%;line-height:1;margin-top:6px}
+.neg{display:inline-block;margin-top:12px;font-size:18px;font-weight:650;color:#b42318;background:#fde8e6;border-radius:8px;padding:4px 10px}
+.fug{margin-top:26px;border-top:1px solid #ecebf3;padding-top:22px}
+.fug .n{font-size:40px;font-weight:700;color:#c0362c;font-stretch:88%}
+.al{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:23px;font-weight:600}
+.al i{width:14px;height:14px;border-radius:50%;flex:none}
+.al .r{margin-left:auto;font-size:21px;font-weight:650;color:#5b5775}
+.rec{position:absolute;left:48px;bottom:42px;font-size:24px;font-weight:650;color:#0b5c41;background:#d7f3e6;border-radius:999px;padding:12px 22px}
+</style></head><body>
+<div id="bg"></div><canvas id="stars" width="1600" height="1000"></canvas>
+<div class="phone"><div class="screen">
+  <div class="ph-top"><div class="av">IA</div><div><p class="ph-n">Analista de negocio</p><p class="ph-s">Restaurante Ejemplo · en línea</p></div></div>
+  <div class="chat">
+    <div class="b me" id="m1"><div class="file"><span class="ext" style="background:#d6453d">PDF</span>facturas_noviembre.pdf</div></div>
+    <div class="b me" id="m2"><div class="file"><span class="ext" style="background:#1f8a55">XLS</span>ventas_noviembre.xlsx</div></div>
+    <div class="b it" id="m3">Hecho. Te dejo el informe de noviembre.</div>
+    <div class="b it" id="m4">Lo más urgente: hay carne que se compra y no se cobra. ¿Te lo enseño?</div>
+  </div>
+</div></div>
+<div class="card">
+  <p class="c-co">Restaurante Ejemplo</p>
+  <p class="c-t">Informe de noviembre</p>
+  <div style="display:flex;gap:30px;margin-top:26px">
+    <div style="flex:1"><p class="k">Has ganado este mes</p><p class="big" id="gan">0 €</p><span class="neg" id="neg">−650 € frente a octubre</span></div>
+    <svg width="330" height="190" viewBox="0 0 330 190" style="margin-top:4px"><line x1="0" y1="170" x2="330" y2="170" stroke="#ecebf3" stroke-width="2"/><path id="lin" d="M6 40 C 26 150, 46 160, 70 120 S 110 96, 140 92 S 190 80, 214 74 S 244 40, 262 60 S 300 96, 324 88" fill="none" stroke="#6b3df5" stroke-width="5" stroke-linecap="round"/><circle id="pt" cx="324" cy="88" r="8" fill="#6b3df5"/></svg>
+  </div>
+  <div class="fug" id="fug"><p class="k">Se te escapan</p><p class="n" id="fn">1.328 € al mes</p>
+    <div class="al" id="a1"><i style="background:#d6453d"></i>Carne que se compra y no se cobra<span class="r" style="color:#c0362c">740 €</span></div>
+    <div class="al" id="a2"><i style="background:#f0a020"></i>Subida de un proveedor<span class="r">5 nov</span></div>
+    <div class="al" id="a3"><i style="background:#f0a020"></i>Posible factura duplicada<span class="r">12 nov</span></div>
+  </div>
+  <div class="rec" id="rec">Puedes recuperar 992 € al mes</div>
+</div>
+<div class="chip" id="chipA"><span class="dot"></span>Lee tus facturas y tus ventas</div>
+<div class="chip ok" id="chipB"><span class="dot"></span>Informe del mes en una página</div>
+<p class="ej">Ejemplo con datos inventados</p>
+<script src="base.js"></script>
+<script>
+const lin=$('lin');const LL=lin.getTotalLength();lin.style.strokeDasharray=LL;
+window.render=function(t){
+  const out=OUT(t);
+  show($('m1'),eo(seg(t,.3,.7))*out);show($('m2'),eo(seg(t,.8,1.2))*out);
+  show($('m3'),eo(seg(t,1.9,2.3))*out);show($('m4'),eo(seg(t,6.9,7.3))*out);
+  const g=eo(seg(t,2.2,3.3));$('gan').textContent=ent(4300*g)+' €';
+  const vis=seg(t,0,.3)*out;$('gan').style.opacity=vis;
+  pop($('neg'),seg(t,3.2,3.5),out);
+  lin.style.strokeDashoffset=LL*(1-eo(seg(t,2.4,3.9)));lin.style.opacity=out;
+  $('pt').style.opacity=seg(t,3.8,4.0)*out;
+  show($('fug'),eo(seg(t,4.0,4.4))*out,16);
+  $('fn').textContent=ent(1328*eo(seg(t,4.1,4.9)))+' € al mes';
+  ['a1','a2','a3'].forEach((id,i)=>show($(id),eo(seg(t,4.8+i*.5,5.2+i*.5))*out,14));
+  pop($('rec'),seg(t,6.3,6.7),out);
+  const ca=$('chipA');ca.style.left='452px';ca.style.top='34px';const fa=seg(t,1.0,1.4)*(1-seg(t,4.6,5.0));ca.style.opacity=fa*out;ca.style.transform=`scale(${.85+.15*back(seg(t,1.0,1.4))})`;
+  const cb=$('chipB');cb.style.left='1110px';cb.style.top='862px';pop(cb,seg(t,7.5,7.9),out);
+};
+render(0);
+</script></body></html>

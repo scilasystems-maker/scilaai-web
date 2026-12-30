@@ -1,0 +1,77 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.thumbs{display:flex;gap:8px;margin-top:10px}
+.th{flex:1;height:86px;border-radius:12px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.th b{position:absolute;left:8px;bottom:6px;font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.tabs{display:flex;gap:10px;margin-top:22px}
+.tab{height:46px;padding:0 20px;border-radius:999px;font-weight:650;font-size:19px;display:flex;align-items:center;box-shadow:inset 0 0 0 2px #e1ddef;color:#5b5775}
+.cols{display:flex;gap:34px;margin-top:22px}
+.plan{width:360px;height:360px;border-radius:18px;background:#f7f6fb;position:relative}
+.pres{flex:1}
+.ln{display:flex;justify-content:space-between;font-size:22px;font-weight:600;padding:12px 0;border-bottom:1px solid #ecebf3}
+.ln span:last-child{color:#2b2747}
+.tot2{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
+.tot2 b{font-size:54px;font-weight:700;letter-spacing:-1px;font-stretch:86%}
+</style></head><body>
+<div id="bg"></div><canvas id="stars" width="1600" height="1000"></canvas>
+<div class="phone"><div class="screen">
+  <div class="ph-top"><div class="av" style="background:linear-gradient(140deg,#b98a5a,#7a5532)">CA</div><div><p class="ph-n">Cocinas Almendro</p><p class="ph-s">en línea</p></div></div>
+  <div class="chat">
+    <div class="b it" id="m0">Marta, estamos diseñando tu cocina con tus medidas.</div>
+    <div class="b it" id="m1">Aquí tienes tus tres propuestas:
+      <div class="thumbs"><div class="th" style="background:linear-gradient(160deg,#f3eee6,#cdb89a)"><b>A</b></div><div class="th" style="background:linear-gradient(160deg,#e9eef0,#8aa0ad)"><b>B</b></div><div class="th" style="background:linear-gradient(160deg,#2f2b3a,#6a5f7c)"><b>C</b></div></div></div>
+    <div class="b me" id="m2">Me quedo con la B</div>
+    <div class="b it" id="m3">¡Genial! Te mando el presupuesto para firmar.</div>
+    <div class="sys" id="m4">Marta ha firmado y pagado la señal</div>
+  </div>
+</div></div>
+<div class="card">
+  <p class="c-co">Scila Cocinas · Cocinas Almendro</p>
+  <p class="c-t">Cocina de Marta</p>
+  <div class="tabs"><span class="tab" id="tA">Propuesta A</span><span class="tab" id="tB">Propuesta B</span><span class="tab" id="tC">Propuesta C</span></div>
+  <div class="cols">
+    <div class="plan"><svg width="360" height="360" viewBox="0 0 360 360">
+      <path id="enc" d="M60 70 H300 M60 70 V290" fill="none" stroke="#5a16e8" stroke-width="44" stroke-linecap="square" opacity=".16"/>
+      <path id="mur" d="M38 300 V48 H322" fill="none" stroke="#17142e" stroke-width="6" stroke-linecap="square"/>
+      <g id="eq" fill="none" stroke="#5a16e8" stroke-width="3">
+        <rect x="200" y="54" width="62" height="32" rx="6"/><circle cx="218" cy="70" r="7"/><circle cx="244" cy="70" r="7"/>
+        <rect x="44" y="150" width="32" height="58" rx="8"/><circle cx="60" cy="179" r="9"/>
+        <rect x="44" y="236" width="32" height="52" rx="4"/>
+      </g>
+      <g id="cot" font-family="IS" font-size="17" font-weight="650" fill="#5b5775">
+        <path d="M60 22 H300 M60 16 V28 M300 16 V28" stroke="#9a95b5" stroke-width="2"/><text x="180" y="16" text-anchor="middle">3,20 m</text>
+        <path d="M344 70 V290 M338 70 H350 M338 290 H350" stroke="#9a95b5" stroke-width="2"/><text x="330" y="186" text-anchor="end">2,40 m</text>
+      </g>
+    </svg></div>
+    <div class="pres" id="pres">
+      <p class="k">Presupuesto</p>
+      <div class="ln" id="l1"><span>Muebles y frentes</span><span>4.980 €</span></div>
+      <div class="ln" id="l2"><span>Encimera</span><span>1.150 €</span></div>
+      <div class="ln" id="l3"><span>Electrodomésticos</span><span>2.640 €</span></div>
+      <div class="ln" id="l4"><span>Montaje</span><span>690 €</span></div>
+      <div class="tot2" id="tt"><span class="k">Total</span><b id="tot">0 €</b></div>
+    </div>
+  </div>
+</div>
+<div class="chip" id="chipA"><span class="dot"></span>Plano, 3D y presupuesto</div>
+<div class="chip ok" id="chipB"><span class="dot"></span>Firma y señal desde el móvil</div>
+<p class="ej">Ejemplo con datos inventados</p>
+<script src="base.js"></script>
+<script>
+const mur=$('mur');const ML=mur.getTotalLength();mur.style.strokeDasharray=ML;
+const enc=$('enc');const EL=enc.getTotalLength();enc.style.strokeDasharray=EL;
+window.render=function(t){
+  const out=OUT(t);
+  show($('m0'),eo(seg(t,.4,.8))*out);show($('m1'),eo(seg(t,4.4,4.8))*out);show($('m2'),eo(seg(t,5.6,5.9))*out);show($('m3'),eo(seg(t,6.2,6.5))*out);show($('m4'),eo(seg(t,7.4,7.7))*out,10);
+  ['tA','tB','tC'].forEach((id,i)=>{const e=$(id);show(e,eo(seg(t,.4+i*.2,.7+i*.2))*out,10);const sel=(i===1&&t>=5.8)||(t<5.8&&i===Math.min(2,Math.floor(seg(t,2.6,4.3)*3)));e.style.background=sel?'#5a16e8':'transparent';e.style.color=sel?'#fff':'#5b5775';e.style.boxShadow=sel?'none':'inset 0 0 0 2px #e1ddef'});
+  mur.style.strokeDashoffset=ML*(1-eo(seg(t,.6,1.6)));mur.style.opacity=out;
+  enc.style.strokeDashoffset=EL*(1-eo(seg(t,1.3,2.2)));enc.style.opacity=.16*out;
+  $('eq').style.opacity=seg(t,2.1,2.5)*out;$('cot').style.opacity=seg(t,2.4,2.8)*out;
+  show($('pres'),eo(seg(t,2.6,3.0))*out,12);
+  ['l1','l2','l3','l4'].forEach((id,i)=>show($(id),eo(seg(t,2.9+i*.3,3.2+i*.3))*out,10));
+  show($('tt'),eo(seg(t,4.1,4.4))*out,10);$('tot').textContent=ent(9460*eo(seg(t,4.1,4.9)))+' €';
+  const ca=$('chipA');ca.style.left='452px';ca.style.top='34px';const fa=seg(t,1.0,1.4)*(1-seg(t,4.4,4.8));ca.style.opacity=fa*out;ca.style.transform=`scale(${.85+.15*back(seg(t,1.0,1.4))})`;
+  const cb=$('chipB');cb.style.left='1080px';cb.style.top='862px';pop(cb,seg(t,7.6,8.0),out);
+};
+render(0);
+</script></body></html>
