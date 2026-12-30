@@ -37,6 +37,11 @@ const TEMAS: Tema[] = [
       `Llevamos tus redes de principio a fin y tú solo apruebas el calendario. Cinco planes al mes, sin IVA: ${lista(PLANES_REDES)}. Tienen permanencia de 3 meses. Detalles en [redes sociales](/gestion-de-redes-sociales).`,
   },
   {
+    claves: /\b(por que tu|diferenciar|diferenciacion|diferenciarme|branding|propuesta de valor|marca premium)\b/,
+    respuesta: () =>
+      "Con «¿Por qué tú?» te ayudamos a que tu marca deje de parecerse a las demás: respondemos contigo qué haces, por qué y para qué, miramos a tu competencia y te damos tu porqué en una frase, con sus pruebas y los textos listos. Cuéntanos tu negocio por WhatsApp y te contamos cómo sería en tu caso.",
+  },
+  {
     claves: /\b(app|apps|aplicacion|aplicaciones|app store|google play|play store)\b/,
     respuesta: () =>
       "Hacemos apps para el móvil (App Store y Google Play), apps web que se instalan sin pasar por la tienda y programas a medida para tu empresa, con IA dentro si te sirve. Cada app se presupuesta: mira ejemplos para tocar en [desarrollo de apps](/desarrollo-de-apps).",

@@ -397,6 +397,35 @@ export default function Inicio() {
           ))}
         </div>
         <p className="ejemplo mt-4">Ilustraciones de ejemplo<span className="sm:hidden"> · Desliza para ver los cuatro</span></p>
+        {/* ¿Por qué tú? (30-12-2026): servicio nuevo de diferenciación de marca. Franja sin página propia ni precio
+            hasta tener el primer caso real terminado y autorizado por el cliente. No poner ejemplos ni testimonios. */}
+        <div className="mt-8 flex flex-col gap-6 rounded-[1.25rem] border border-dashed border-line bg-surface p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div className="max-w-3xl">
+            <p className="flex items-center gap-2.5">
+              <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-ink dark:text-brand-strong">Nuevo</span>
+              <span className="text-sm font-semibold text-brand-ink dark:text-brand-strong">¿Por qué tú?</span>
+            </p>
+            <h3 className="mt-3 text-[1.45rem] font-semibold leading-tight [font-stretch:90%] sm:text-[1.75rem]">Que tu marca deje de parecerse a las demás.</h3>
+            <p className="mt-1.5 text-muted">Si tus clientes no saben por qué elegirte, eligen al más barato.</p>
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Las tres preguntas">
+              {["¿Qué haces?", "¿Por qué lo haces?", "¿Para qué lo haces?"].map((q) => (
+                <li key={q} className="rounded-full border border-line bg-raised px-3 py-1 text-sm font-medium">{q}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[0.95rem] text-muted">
+              Respondemos contigo estas tres preguntas, miramos qué promete tu competencia y encontramos lo que solo tienes tú. Lo convertimos en la diferencia de tu marca: una frase, sus pruebas y los textos listos para tu web, tu WhatsApp y tus redes. Sin inventar nada.
+            </p>
+          </div>
+          <a
+            href={enlaceWhatsApp("Hola, me interesa el servicio ¿Por qué tú? para diferenciar mi marca. Mi negocio es: ")}
+            target="_blank"
+            rel="noopener"
+            className="boton boton-principal shrink-0 self-start lg:self-auto"
+          >
+            <Icono nombre="whatsapp" />
+            Cuéntanos tu negocio
+          </a>
+        </div>
       </Seccion>
 
       {/* Límites */}

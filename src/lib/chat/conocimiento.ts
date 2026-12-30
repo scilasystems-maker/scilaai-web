@@ -55,6 +55,9 @@ Permanencia de 3 meses. Pack Presencia Local (redes Local + SEO Local): ${eur(PA
 PÁGINAS WEB 3D (página /paginas-web-3d)
 Webs a medida con 3D y movimiento, adaptadas al móvil y conectadas a WhatsApp. Sin precio publicado: cada web se presupuesta. Lista en una semana como máximo desde que tenemos textos, fotos y logo. Cuota mensual con alojamiento, dominio y SEO básico (la cifra va en el presupuesto).
 
+¿POR QUÉ TÚ? (servicio nuevo de diferenciación de marca; sin página propia, en la portada, «Más servicios»)
+Para negocios locales que trabajan bien pero desde fuera parecen iguales que su competencia. Con el dueño se responden tres preguntas (¿qué haces?, ¿por qué lo haces?, ¿para qué lo haces?), se mira qué promete la competencia y se elige una sola idea que el negocio pueda cumplir. Se entrega: su porqué en una frase, tres pruebas reales, una garantía o un detalle propio, el concepto de marca con 3 imágenes orientativas hechas con IA, los textos para web, WhatsApp, redes y mostrador, y la lista de lo que debe cambiar para cumplirlo. No incluye logo, fotos, web ni redes. No promete más ventas ni inventa méritos, datos ni reseñas. Sin precio publicado: no des cifras, se habla por WhatsApp. Todavía no hay casos terminados: no inventes ejemplos.
+
 DESARROLLO DE APPS (página /desarrollo-de-apps)
 Apps para el móvil (App Store y Google Play), apps web instalables (se abren con un enlace o un QR y se instalan sin tienda), programas a medida para el día a día de la empresa y apps con inteligencia artificial dentro. Sin precio publicado: cada app se presupuesta, y el plazo va en el presupuesto. Las demos de la web son apps hechas por Scila AI (negocios inventados).
 

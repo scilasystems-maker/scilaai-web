@@ -42,6 +42,7 @@ Los QR y enlaces antiguos a `/<demo>#ancla` (por ejemplo `/ia-para-restaurantes#
 ## Dónde está cada cosa
 
 - **Contenido y precios: `src/content/`** (`hermes.ts`, `seo.ts`, `redes.ts`, `webs3d.ts`, `apps.ts`, `demos.ts`, `navegacion.ts`). Un precio se cambia **en un solo sitio** y lo ven las páginas, la portada, los datos estructurados y el chat.
+- **«¿Por qué tú?»** (servicio de diferenciación de marca, 30-12-2026): una franja debajo de las tarjetas de «Más servicios» en la portada (`src/app/page.tsx`), con botón a WhatsApp. Sin página propia ni precio publicado hasta tener el primer caso real terminado y autorizado por el cliente; sin ejemplos ni testimonios. El chat lo conoce (`conocimiento.ts` y `local.ts`).
 - Datos de la empresa: `src/lib/empresa.ts`. Dirección, títulos, WhatsApp y metadatos: `src/lib/sitio.ts`.
 - Piezas comunes: `src/components/secciones/Bloques.tsx` (Seccion, Encabezado, CabeceraPagina, Pasos, Rejilla, Preguntas, BandaFinal, JsonLd), `src/components/planes/` (selector de plan, explorador, tabla comparativa, calculadoras, glosario en ventanita), `src/components/escenas/` (móvil de WhatsApp, llamada con ficha, hoja).
 - Cabecera y pie: `src/components/layout/`. El menú y el pie salen de `src/content/navegacion.ts`.
