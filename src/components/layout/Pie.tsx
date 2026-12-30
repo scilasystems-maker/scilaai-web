@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { DerrumbePie } from "@/components/layout/DerrumbePie";
 import { Icono } from "@/components/ui/Icono";
 import { Letras } from "@/components/ui/Letras";
@@ -9,17 +8,17 @@ import { EMPRESA } from "@/lib/empresa";
 import { ENLACE_CORREO, ENLACE_TELEFONO, FICHA_GOOGLE, REDES_SOCIALES, enlaceWhatsApp } from "@/lib/sitio";
 
 // Pie de toda la web. Todo lo que se ve va partido en letras (<Letras>) o marcado como
-// pieza (.l) para el efecto de derrumbe al llegar abajo (DerrumbePie.tsx). Cada columna
-// es un grupo (.grupo-d) que cae cuando se ve; --gi es su turno en el ordenador.
-const grupo = (n: number) => ({ "--gi": n }) as CSSProperties;
+// pieza (.l) para el efecto de derrumbe (DerrumbePie.tsx): mientras bajas está todo
+// tirado en el suelo y, al verse, cada pieza vuelve a su sitio. Cada columna es un
+// bloque (.grupo-d).
 
 export function Pie() {
   const anio = new Date().getFullYear();
   return (
     <footer className="pie-derrumbe border-t border-line bg-surface">
       <DerrumbePie />
-      <div className="contenedor grid gap-12 py-16 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
-        <div className="grupo-d max-w-xs" style={grupo(0)}>
+      <div className="pie-rejilla contenedor grid gap-12 py-16 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
+        <div className="grupo-d max-w-xs">
           <Link href="/" className="inline-flex items-center gap-2 rounded-lg" aria-label="Scila AI, ir al inicio">
             <span className="l inline-flex">
               <MarcaLogo />
@@ -83,7 +82,7 @@ export function Pie() {
         </div>
 
         {MENU.map((g, n) => (
-          <nav key={g.titulo} aria-label={g.titulo} className="grupo-d" style={grupo(n + 1)}>
+          <nav key={g.titulo} aria-label={g.titulo} className="grupo-d">
             <h2 className="text-sm font-semibold">
               <Letras>{g.titulo}</Letras>
             </h2>
@@ -99,7 +98,7 @@ export function Pie() {
           </nav>
         ))}
 
-        <nav aria-label="Scila AI" className="grupo-d" style={grupo(MENU.length + 1)}>
+        <nav aria-label="Scila AI" className="grupo-d">
           <h2 className="text-sm font-semibold">
             <Letras>Scila AI</Letras>
           </h2>
@@ -137,7 +136,7 @@ export function Pie() {
 
       {/* Franja legal: los botones flotantes suben al llegar aquí para no taparla (Flotantes.tsx) */}
       <div id="pie-legal" className="border-t border-line">
-        <div className="grupo-d contenedor flex flex-col gap-3 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between" style={grupo(2)}>
+        <div className="grupo-d contenedor flex flex-col gap-3 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             <Letras>{`© ${anio} ${EMPRESA.titular} · NIF ${EMPRESA.nif}`}</Letras>
           </p>
