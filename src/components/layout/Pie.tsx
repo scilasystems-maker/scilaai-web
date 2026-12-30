@@ -81,7 +81,7 @@ export function Pie() {
           </ul>
         </div>
 
-        {MENU.map((g, n) => (
+        {MENU.map((g) => (
           <nav key={g.titulo} aria-label={g.titulo} className="grupo-d">
             <h2 className="text-sm font-semibold">
               <Letras>{g.titulo}</Letras>

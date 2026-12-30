@@ -1505,24 +1505,84 @@ html.cabecera-noche .cabecera .logo-marca {
 }
 
 /* ── Pie: «derrumbe» (src/components/layout/DerrumbePie.tsx) ──────────────────
-   Mientras bajas, cada pieza del pie (letras, logo, iconos y botones de redes) está
-   tirada en el suelo, girada (--dx, --dy y --r, calculadas en DerrumbePie.tsx). Al
-   verse, cada una vuelve a su sitio con un pequeño rebote, en su turno (--dl). Las
-   letras van en inline-block solo mientras tanto; al acabar vuelven a ser texto normal.
-   Sin JavaScript o con «reducir movimiento», no hay nada de esto. */
+   Como un edificio: el pie está bien, tiembla, se derrumba (cada pieza cae al suelo
+   girando y rebota), los escombros se quedan quietos un momento y se recompone. La
+   posición de cada pieza en el suelo (--dx, --dy, --r, --rebote) y sus tiempos (--dd,
+   --dc, --dl) los pone DerrumbePie.tsx. Las letras van en inline-block solo mientras
+   dura (data-activo); al acabar vuelven a ser texto normal. Sin JavaScript o con
+   «reducir movimiento», no hay nada de esto. */
 .pie-derrumbe {
   overflow-x: clip;
 }
 .pie-derrumbe .palabra {
   white-space: nowrap;
 }
-.pie-derrumbe[data-derrumbe] .grupo-d:not([data-fin]) .letras .l {
+.pie-derrumbe .grupo-d[data-activo] .letras .l,
+.pie-derrumbe .grupo-d[data-fase="tiembla"] .letras .l {
   display: inline-block;
 }
-.pie-derrumbe[data-derrumbe="listo"] .grupo-d:not([data-fin]) .l {
-  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0deg));
+.pie-derrumbe .grupo-d[data-fase="tiembla"] .l {
+  animation: pie-temblor 0.42s linear both;
 }
-.pie-derrumbe[data-derrumbe="listo"] .grupo-d[data-cae]:not([data-fin]) .l {
-  transform: none;
-  transition: transform 0.95s cubic-bezier(0.34, 1.28, 0.5, 1) var(--dl, 0ms);
+.pie-derrumbe .grupo-d[data-fase="cae"] .l {
+  animation: pie-caida var(--dc, 0.7s) var(--dd, 0ms) both;
+}
+.pie-derrumbe .grupo-d[data-fase="sube"] .l {
+  animation: pie-recompone 0.95s var(--dl, 0ms) both;
+}
+@keyframes pie-temblor {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translate(-1.5px, 0.5px) rotate(-1.2deg);
+  }
+  30% {
+    transform: translate(1.5px, -0.5px) rotate(1deg);
+  }
+  45% {
+    transform: translate(-1px, 0.8px) rotate(-0.8deg);
+  }
+  60% {
+    transform: translate(1.2px, 0) rotate(1.2deg);
+  }
+  75% {
+    transform: translate(-0.8px, -0.4px) rotate(-0.6deg);
+  }
+  90% {
+    transform: translate(0.6px, 0.6px) rotate(0.4deg);
+  }
+}
+/* Cae cada vez más rápido, rebota un poco al llegar y se queda en el suelo */
+@keyframes pie-caida {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  78% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  89% {
+    transform: translate(var(--dx), calc(var(--dy) - var(--rebote))) rotate(calc(var(--r) * 1.05));
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  }
+}
+/* Del suelo a su sitio, con un pequeño rebote al llegar */
+@keyframes pie-recompone {
+  0% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  82% {
+    transform: translateY(-0.12em) rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
 }
