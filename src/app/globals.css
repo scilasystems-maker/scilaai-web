@@ -1503,3 +1503,95 @@ html.cabecera-noche .cabecera .logo-marca {
     display: none;
   }
 }
+
+/* ── Pie: «derrumbe» (src/components/layout/DerrumbePie.tsx) ──────────────────
+   Al llegar abajo, cada trozo del pie (letras, logo, iconos y botones de redes) cae
+   desde arriba dando tumbos y rebota hasta quedar en su sitio. Cada columna
+   (.grupo-d) cae cuando se ve; en el ordenador, una detrás de otra (--gi). Las letras
+   van en inline-block solo mientras caen; al acabar vuelven a ser texto normal.
+   Sin JavaScript o con «reducir movimiento», no hay nada de esto. */
+.pie-derrumbe .palabra {
+  white-space: nowrap;
+}
+.pie-derrumbe .grupo-d {
+  --g: var(--gi, 0);
+}
+@media (max-width: 1023px) {
+  .pie-derrumbe .grupo-d {
+    --g: 0;
+  }
+}
+.pie-derrumbe[data-derrumbe="listo"] .grupo-d:not([data-fin]) .letras .l {
+  display: inline-block;
+}
+.pie-derrumbe[data-derrumbe="listo"] .grupo-d:not([data-cae]):not([data-fin]) .l {
+  opacity: 0;
+}
+.pie-derrumbe .grupo-d[data-cae]:not([data-fin]) .l {
+  animation: derrumbe 0.95s both;
+  animation-delay: calc(var(--g) * 85ms + var(--i, 0) * 55ms + var(--p) * 16ms + var(--j) * 28ms);
+}
+/* Cada trozo cae desde una altura y con un giro distintos (sin azar: siempre igual) */
+.pie-derrumbe .l {
+  --p: 0;
+  --j: 0;
+  --r: -24deg;
+  --y: -90px;
+}
+.pie-derrumbe .l:nth-child(3n + 1) { --r: 38deg; --y: -140px; }
+.pie-derrumbe .l:nth-child(3n + 2) { --r: -52deg; --y: -70px; }
+.pie-derrumbe .l:nth-child(4n) { --r: 14deg; --j: 5; }
+.pie-derrumbe .l:nth-child(5n + 3) { --y: -175px; --j: 3; }
+.pie-derrumbe .l:nth-child(7n + 2) { --r: 66deg; --j: 2; }
+.pie-derrumbe .palabra .l:nth-child(2) { --p: 1; }
+.pie-derrumbe .palabra .l:nth-child(3) { --p: 2; }
+.pie-derrumbe .palabra .l:nth-child(4) { --p: 3; }
+.pie-derrumbe .palabra .l:nth-child(5) { --p: 4; }
+.pie-derrumbe .palabra .l:nth-child(6) { --p: 5; }
+.pie-derrumbe .palabra .l:nth-child(7) { --p: 6; }
+.pie-derrumbe .palabra .l:nth-child(8) { --p: 7; }
+.pie-derrumbe .palabra .l:nth-child(9) { --p: 8; }
+.pie-derrumbe .palabra .l:nth-child(10) { --p: 9; }
+.pie-derrumbe .palabra .l:nth-child(11) { --p: 10; }
+.pie-derrumbe .palabra .l:nth-child(12) { --p: 11; }
+.pie-derrumbe li:nth-child(1) { --i: 1; }
+.pie-derrumbe li:nth-child(2) { --i: 2; }
+.pie-derrumbe li:nth-child(3) { --i: 3; }
+.pie-derrumbe li:nth-child(4) { --i: 4; }
+.pie-derrumbe li:nth-child(5) { --i: 5; }
+.pie-derrumbe li:nth-child(6) { --i: 6; }
+.pie-derrumbe li:nth-child(7) { --i: 7; }
+.pie-derrumbe li:nth-child(8) { --i: 8; }
+.pie-derrumbe li:nth-child(9) { --i: 9; }
+.pie-derrumbe li:nth-child(10) { --i: 10; }
+.pie-derrumbe .redes li:nth-child(1) { --i: 5; }
+.pie-derrumbe .redes li:nth-child(2) { --i: 6; }
+.pie-derrumbe .redes li:nth-child(3) { --i: 7; }
+@keyframes derrumbe {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--y)) rotate(var(--r));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55);
+  }
+  10% {
+    opacity: 1;
+  }
+  58% {
+    transform: translateY(0) rotate(calc(var(--r) * 0.22));
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  74% {
+    transform: translateY(-0.3em) rotate(calc(var(--r) * -0.08));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  88% {
+    transform: translateY(0) rotate(0deg);
+  }
+  94% {
+    transform: translateY(-0.05em);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

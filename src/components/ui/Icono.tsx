@@ -180,6 +180,13 @@ const TRAZOS: Record<string, React.ReactNode> = {
       <circle cx="17" cy="7" r="0.6" />
     </>
   ),
+  facebook: <path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21" />,
+  youtube: (
+    <>
+      <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+      <path d="M10.2 9.3v5.4l4.6-2.7z" />
+    </>
+  ),
   mapa: (
     <>
       <path d="M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z" />

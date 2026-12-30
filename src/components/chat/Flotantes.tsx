@@ -43,6 +43,53 @@ export function Flotantes() {
   const lista = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLTextAreaElement>(null);
   const corte = useRef<AbortController | null>(null);
+  const pila = useRef<HTMLDivElement>(null);
+  const abiertoRef = useRef(false);
+  const recolocar = useRef<() => void>(() => {});
+
+  // Al llegar a la franja legal del pie (#pie-legal), los botones suben lo que haga falta
+  // para no taparla (antes «Pregúntale a Scila» tapaba «Privacy (English)»). Solo se
+  // escucha el scroll mientras esa franja se ve.
+  useEffect(() => {
+    abiertoRef.current = abierto;
+    recolocar.current(); // con el chat abierto no suben (taparían el panel)
+  }, [abierto]);
+  useEffect(() => {
+    const legal = document.getElementById("pie-legal");
+    const el = pila.current;
+    if (!legal || !el) return;
+    let escuchando = false;
+    let marco = 0;
+    const colocar = () => {
+      marco = 0;
+      const solape = abiertoRef.current ? 0 : Math.max(0, window.innerHeight - legal.getBoundingClientRect().top);
+      el.style.transform = solape ? `translateY(${-Math.round(solape)}px)` : "";
+    };
+    const alMover = () => {
+      if (!marco) marco = requestAnimationFrame(colocar);
+    };
+    recolocar.current = colocar;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !escuchando) {
+        escuchando = true;
+        window.addEventListener("scroll", alMover, { passive: true });
+        window.addEventListener("resize", alMover);
+      } else if (!e.isIntersecting && escuchando) {
+        escuchando = false;
+        window.removeEventListener("scroll", alMover);
+        window.removeEventListener("resize", alMover);
+      }
+      colocar();
+    });
+    io.observe(legal);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", alMover);
+      window.removeEventListener("resize", alMover);
+      if (marco) cancelAnimationFrame(marco);
+      recolocar.current = () => {};
+    };
+  }, []);
   const titulo = useId();
 
   const enviar = useCallback(
@@ -236,7 +283,7 @@ export function Flotantes() {
         </section>
       )}
 
-      <div className={`fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 ${abierto ? "max-sm:hidden" : ""}`}>
+      <div ref={pila} className={`fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 ${abierto ? "max-sm:hidden" : ""}`}>
         {!abierto && (
           <a
             href={enlaceWhatsApp()}
