@@ -151,7 +151,7 @@ export function PlacaPorque() {
             </linearGradient>
             <linearGradient id="placa-luz" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.75" />
+              <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.95" />
               <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
             </linearGradient>
             <clipPath id="placa-forma">

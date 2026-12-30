@@ -1608,7 +1608,7 @@ html.cabecera-noche .cabecera .logo-marca {
   transform: skewX(-18deg);
 }
 .placa-porque[data-brillo] .placa-porque-luz {
-  animation: placa-luz 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: placa-luz 2.2s cubic-bezier(0.45, 0.05, 0.35, 1) 0.2s both;
 }
 @keyframes placa-luz {
   from {
