@@ -156,12 +156,12 @@ export const DEMOS: Demo[] = [
         { fila: "Quién reclama", valores: ["Una persona, a mano", "Una persona, con los listados que saca el programa", "El asistente automático, por WhatsApp o por teléfono, después del «Sí» de gerencia"] },
         { fila: "Saldo por cliente al día", valores: ["Si alguien lo actualiza", "Si los movimientos se meten a tiempo", "Se actualiza con cada albarán confirmado"] },
         { fila: "Pruebas de los rotos", valores: ["Fotos sueltas en algún móvil, si las hay", "Depende del programa", "La foto queda en la ficha del cliente, junto a su albarán"] },
-        { fila: "Coste de implantación", valores: ["Ninguno: ya lo tienes", "El del módulo y su puesta en marcha, si tu programa lo tiene", "Desde [PRECIO IMPLANTACIÓN] €"] },
-        { fila: "Tiempo hasta que funciona", valores: ["Ya funciona", "Depende del proveedor del programa", "[PLAZO DE PUESTA EN MARCHA: CONFIRMAR]"] },
+        { fila: "Coste de implantación", valores: ["Ninguno: ya lo tienes", "El del módulo y su puesta en marcha, si tu programa lo tiene", "A tu medida, según lo que necesite tu empresa"] },
+        { fila: "Tiempo hasta que funciona", valores: ["Ya funciona", "Depende del proveedor del programa", "Depende de lo que necesites: lo vemos contigo antes de empezar"] },
       ],
     },
-    // Las cifras las pone Juanfra: los marcadores se quedan tal cual hasta entonces
-    precio: "Implantación desde [PRECIO IMPLANTACIÓN] € y cuota desde [PRECIO MENSUAL] €/mes, sin IVA [y sin permanencia: CONFIRMAR].",
+    // Precio a medida (30-12-2026): sin cifras publicadas hasta que Juanfra las decida
+    precio: "A la medida de tu empresa: el precio depende de lo que necesites. Cuéntanos cómo trabajáis y te preparamos una propuesta, sin compromiso.",
   },
   {
     slug: "partes-de-trabajo",
@@ -198,7 +198,7 @@ export const DEMOS: Demo[] = [
         { fila: "Firma del cliente", valores: ["En el papel", "Sí, en el móvil del técnico", "Sí, desde un enlace en el móvil del cliente, con copia por email"] },
         { fila: "Sin cobertura", valores: ["Sí: es papel", "Sí: muchas guardan el parte y lo envían después", "Sí: WhatsApp guarda el mensaje y lo envía al recuperar la señal; el parte se crea entonces"] },
         { fila: "Conexión con la facturación", valores: ["Alguien pasa los datos a mano", "Con su propio programa o con integraciones, según la app", "Excel o CSV, o lo conectamos con tu programa: no cambias de programa"] },
-        { fila: "Tiempo de implantación", valores: ["Ninguno: ya lo usas", "Dar de alta a cada técnico, instalar la app y enseñarle a usarla", "[PLAZO DE IMPLANTACIÓN: CONFIRMAR]. Los técnicos no tienen que aprender nada nuevo"] },
+        { fila: "Tiempo de implantación", valores: ["Ninguno: ya lo usas", "Dar de alta a cada técnico, instalar la app y enseñarle a usarla", "Depende de lo que necesites, y los técnicos no tienen que aprender nada nuevo"] },
       ],
     },
     preguntas: [
@@ -210,8 +210,8 @@ export const DEMOS: Demo[] = [
       // La rellena Juanfra: el marcador se queda tal cual hasta entonces
       { p: "¿Dónde se guardan los datos?", r: "[RESPUESTA REAL: dónde se alojan, si es en la UE, cumplimiento RGPD]" },
     ],
-    // Las cifras las pone Juanfra: los marcadores se quedan tal cual hasta entonces
-    precio: "Implantación desde [PRECIO IMPLANTACIÓN] € y cuota desde [PRECIO MENSUAL] €/mes [por empresa / por técnico: CONFIRMAR], sin IVA [y sin permanencia: CONFIRMAR].",
+    // Precio a medida (30-12-2026): sin cifras publicadas hasta que Juanfra las decida
+    precio: "A la medida de tu empresa: el precio depende de lo que necesites. Cuéntanos cómo trabajáis y te preparamos una propuesta, sin compromiso.",
   },
   {
     slug: "analista-de-negocio",
