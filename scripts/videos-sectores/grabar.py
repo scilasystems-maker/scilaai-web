@@ -30,6 +30,9 @@ FOTO_FIJA = 8.3  # instante de la imagen fija (antes de que la escena se vacíe)
 AQUI = Path(__file__).resolve().parent
 ESCENAS = AQUI / "escenas"
 SALIDA = AQUI.parent.parent / "public" / "videos" / "sectores"
+# El edificio es 3D y la cámara se mueve un poco: cambia todo en cada imagen y
+# pesa más; con algo más de compresión queda parecido a los otros.
+CRF = {"edificio-de-agentes": 28}
 TODAS = [
     "edificio-de-agentes",
     "analista-de-negocio",
@@ -65,7 +68,7 @@ def grabar(navegador, nombre: str) -> None:
             [
                 "ffmpeg", "-y", "-loglevel", "error",
                 "-framerate", str(FPS), "-i", str(trabajo / "f%04d.jpg"),
-                "-c:v", "libx264", "-crf", "24", "-preset", "veryfast",
+                "-c:v", "libx264", "-crf", str(CRF.get(nombre, 24)), "-preset", "veryfast",
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an",
                 str(temporal),
             ],
@@ -88,7 +91,8 @@ def main() -> None:
     with sync_playwright() as p:
         navegador = p.chromium.launch(
             executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"),
-            args=["--allow-file-access-from-files"],
+            # WebGL sin tarjeta gráfica (la escena del edificio usa three.js)
+            args=["--allow-file-access-from-files", "--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
         )
         for nombre in nombres:
             grabar(navegador, nombre)

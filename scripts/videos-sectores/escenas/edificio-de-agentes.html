@@ -1,18 +1,24 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
 <style>
-.edif{margin-top:22px;border-radius:22px;background:#f4f2fb;padding:14px;box-shadow:inset 0 0 0 2px #e6e2f4}
-.pl{display:flex;align-items:center;gap:16px;height:96px;border-radius:16px;background:#fff;margin-top:10px;padding:0 18px;box-shadow:0 1px 0 #e7e4f3;position:relative;overflow:hidden}
-.pl:first-child{margin-top:0}
-.ven{display:grid;grid-template-columns:repeat(3,14px);gap:5px;flex:none}
-.ven i{width:14px;height:20px;border-radius:3px;background:#e7e3f6}
-.pn{width:200px;font-size:23px;font-weight:700}
-.ps{font-size:21px;font-weight:550;color:#5b5775;flex:1;white-space:nowrap;overflow:hidden}
-.est{font-size:17px;font-weight:700;border-radius:999px;padding:7px 14px;white-space:nowrap}
-.ok2{background:#d7f3e6;color:#0b5c41}.wt{background:#fff0d6;color:#8a5a00}.on{background:#efeafe;color:#4510c4}
+/* El edificio: three.js (la misma versión que la demo) sobre el fondo de noche */
+#ciudad{position:absolute;inset:0}
+#edificio{position:absolute;left:600px;top:0;width:1000px;height:1000px}
+.lab3{position:absolute;background:#17142e;color:#fff;font-weight:700;font-size:15px;letter-spacing:2.2px;text-transform:uppercase;border-radius:7px;padding:6px 11px;white-space:nowrap;box-shadow:0 0 0 1.5px rgba(143,107,255,.7);transform:translate(0,-50%)}
+.lab3.tu{background:#2c2a4a}
+.bub{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;border-radius:14px;padding:8px 13px;font-size:18px;font-weight:650;white-space:nowrap;box-shadow:0 10px 26px -10px rgba(0,0,0,.6);transform-origin:0 50%}
+.bub:after{content:"";position:absolute;left:-6px;top:50%;margin-top:-7px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.bub .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px;color:#fff}
+.bub.tr .ic{background:#5a16e8}.bub.ok .ic{background:#0b7a55}.bub.wt{background:#fff3dc}.bub.wt .ic{background:#f09a12}
+.dots{display:inline-flex;gap:3px}.dots i{width:5px;height:5px;border-radius:50%;background:#fff;display:block}
+.cartel{position:absolute;background:#17142e;color:#fff;font-weight:800;font-size:30px;letter-spacing:5px;padding:10px 24px;border-radius:10px;box-shadow:0 0 0 3px #8f6bff,0 0 34px rgba(143,107,255,.7);white-space:nowrap;transform:translate(-50%,-50%);font-stretch:90%}
+.sobre{position:absolute;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);transform:translate(-50%,-50%)}
 .acts{display:flex;gap:8px;margin-top:12px}
 .acts .btn{height:42px;padding:0 14px;font-size:17px;white-space:nowrap}
 </style></head><body>
 <div id="bg"></div><canvas id="stars" width="1600" height="1000"></canvas>
+<canvas id="ciudad" width="1600" height="1000"></canvas>
+<canvas id="edificio" width="1000" height="1000"></canvas>
+<div id="capa"></div>
 <div class="phone"><div class="screen">
   <div class="ph-top"><div class="av" style="background:linear-gradient(140deg,#2c2a4a,#17142e)">TR</div><div><p class="ph-n">Talleres Ruiz</p><p class="ph-s">Tu edificio · avisos</p></div></div>
   <div class="chat">
@@ -22,47 +28,161 @@
     <div class="b it" id="m3">Enviado a Juan ✓</div>
   </div>
 </div></div>
-<div class="card">
-  <p class="c-co">Talleres Ruiz</p>
-  <p class="c-t">Tu edificio de agentes</p>
-  <div class="edif" id="edif"></div>
-</div>
+<div class="sobre" id="sobre"></div>
 <div class="chip" id="chipA"><span class="dot"></span>Cada planta, un agente</div>
 <div class="chip ok" id="chipB"><span class="dot"></span>Tú solo das el OK</div>
 <div class="tap" id="tap"></div>
 <p class="ej">Ejemplo con datos inventados</p>
+<script src="../../../public/edificio-de-agentes/three.min.js"></script>
 <script src="base.js"></script>
 <script>
+// ── Datos de la escena (de abajo arriba) ────────────────────────────────
 const PL=[
- {n:'Dirección · tú',s:['Lo delicado te espera aquí'],a:.4},
- {n:'Recepción',s:['Contestando a Ana por WhatsApp','Ana atendida'],a:.8,b:2.2},
- {n:'Citas',s:['Buscando hueco para Luis','Cita: jueves a las 10:00'],a:1.2,b:2.8},
- {n:'Presupuestos',s:['Preparando el de Juan','Espera tu OK','Enviado a Juan'],a:1.6,b:3.3,c:5.3},
- {n:'Cobros',s:['Revisando facturas','Recordatorio enviado'],a:2.0,b:3.8},
+ {n:'Cobros',     s:['Revisando facturas','Recordatorio enviado'],a:1.8,b:3.8,prop:'caja'},
+ {n:'Presupuestos',s:['Preparando presupuesto','Espera tu OK','Enviado a Juan'],a:1.4,b:3.3,c:5.3,prop:'papeles'},
+ {n:'Citas',      s:['Buscando hueco','Cita: jueves 10:00'],a:1.0,b:2.8,prop:'calendario'},
+ {n:'Recepción',  s:['Contestando a Ana','Ana atendida'],a:0.6,b:2.2,prop:'mostrador'},
+ {n:'Dirección · tú',s:[],a:0.3,prop:'planta',tu:true},
 ];
-const ed=$('edif');
-PL.forEach((p,i)=>{const d=document.createElement('div');d.className='pl';d.id='pl'+i;d.innerHTML=`<span class="ven">${'<i></i>'.repeat(6)}</span><span class="pn">${p.n}</span><span class="ps" id="ps${i}"></span><span class="est" id="es${i}"></span>`;ed.appendChild(d)});
+const W=8.4, D=4.6, H=2.25, N=PL.length;
+const CX=600, CW=1000; // posición y tamaño del lienzo del edificio en la página
+
+// ── Ciudad de fondo (dibujada una vez, siempre igual) ─────────────────
+(()=>{const c=$('ciudad').getContext('2d');let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=c.createLinearGradient(0,560,0,1000);g.addColorStop(0,'rgba(36,30,86,.0)');g.addColorStop(1,'rgba(36,30,86,.55)');
+ let x=600;while(x<1600){const w=70+r()*90,h=180+r()*300,y=1000-h;c.fillStyle=`rgba(${30+r()*12},${26+r()*10},${70+r()*20},.92)`;c.fillRect(x,y,w,h);
+  for(let wy=y+16;wy<990;wy+=26)for(let wx=x+10;wx<x+w-14;wx+=20){if(r()<.28){c.fillStyle=`rgba(255,${200+r()*40},${130+r()*60},${.25+r()*.4})`;c.fillRect(wx,wy,9,13)}}
+  x+=w+6+r()*18}
+ c.fillStyle=g;c.fillRect(600,560,1000,440)})();
+
+// ── three.js ────────────────────────────────────────────────────────────
+const ren=new THREE.WebGLRenderer({canvas:$('edificio'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+ren.setPixelRatio(1);ren.setSize(CW,1000,false);ren.outputEncoding=THREE.sRGBEncoding;
+const esc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,CW/1000,.1,200);
+const C=c=>new THREE.Color(c);
+const L=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:C(c)},o||{}));
+function bx(w,h,d,m,x,y,z,p){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);(p||esc).add(o);return o}
+function cy(rt,rb,h,m,x,y,z,p){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),m);o.position.set(x,y,z);(p||esc).add(o);return o}
+function sp(r,m,x,y,z,p){const o=new THREE.Mesh(new THREE.SphereGeometry(r,22,16),m);o.position.set(x,y,z);(p||esc).add(o);return o}
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+
+esc.add(new THREE.HemisphereLight(0xcfc6ff,0x231d55,.62));
+const sol=new THREE.DirectionalLight(0xffffff,.42);sol.position.set(6,10,14);esc.add(sol);
+
+const mSuelo=L('#e2c597'), mPared=L('#ece8f8'), mLosa=L('#d9d4ec'), mMesa=L('#f6f4fb'), mPata=L('#4a4670');
+const mAgente=L('#6d3cf5'), mCabeza=L('#8f6bff'), mVisor=L('#1b1840'), mPant=new THREE.MeshBasicMaterial({color:C('#9fd8ff')});
+const mBorde=new THREE.MeshBasicMaterial({color:C('#9b7bff')});
+// Fachada lateral con ventanas encendidas
+const tFach=tex(256,512,(c,w,h)=>{c.fillStyle='#3a3470';c.fillRect(0,0,w,h);let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let y=14;y<h-10;y+=34)for(let x=18;x<w-30;x+=46){c.fillStyle=r()<.55?`rgba(255,${214+r()*30},${150+r()*50},.9)`:'#28234f';c.fillRect(x,y,28,20)}});
+const mFach=new THREE.MeshLambertMaterial({map:tFach});
+
+const plantas=[];
+for(let i=0;i<N;i++){
+  const y=i*H, g=new THREE.Group();g.position.y=y;esc.add(g);
+  bx(W+.3,.26,D+.3,mLosa,0,0,0,g);                        // losa
+  bx(W-.1,.04,D-.1,mSuelo,0,.15,0,g);                      // suelo de madera
+  bx(W+.3,.05,.06,mBorde,0,.1,D/2+.16,g);                  // borde morado de la planta
+  bx(W,H,.2,mPared,0,H/2,-D/2+.1,g);                       // pared del fondo
+  bx(.2,H,D,mPared,-W/2+.1,H/2,0,g);                       // pared izquierda
+  const fd=bx(.26,H,D+.3,[mFach,mPared,mPared,mPared,mPared,mPared],W/2+.02,H/2,0,g); // pared derecha (fuera con ventanas)
+  const luz=new THREE.PointLight(0xfff0d8,.85,7.5,1.6);luz.position.set(-.2,H-.35,.4);g.add(luz);
+  const p=PL[i];
+  // mesa y pantalla
+  bx(1.5,.08,.9,mMesa,-.45,.82,-.9,g);
+  [[-1.12,-.5],[.22,-.5],[-1.12,-1.3],[.22,-1.3]].forEach(([x,z])=>bx(.06,.78,.06,mPata,x,.42,z,g));
+  bx(.08,.5,.8,mPata,.02,1.16,-.9,g);bx(.03,.42,.7,mPant,-.03,1.16,-.9,g);
+  // agente (o tú, en Dirección)
+  const ag=new THREE.Group();ag.position.set(-1.55,0,-.9);g.add(ag);
+  cy(.36,.36,.42,mPata,0,.42,0,ag);                         // silla
+  const cuerpo=cy(.27,.33,.62,p.tu?L('#2c2a4a'):mAgente,0,.95,0,ag);
+  const cab=sp(.26,p.tu?L('#f0c9a8'):mCabeza,0,1.52,0,ag);
+  if(p.tu){sp(.27,L('#2b2236'),-.03,1.6,0,ag).scale.set(1,.62,1)}  // pelo
+  else{const v=bx(.08,.12,.32,mVisor,.22,1.55,0,ag)}           // visor del agente
+  // objeto de cada planta
+  if(p.prop==='mostrador'){bx(1.2,.95,.5,L('#c9bff2'),-3.2,.6,.7,g);bx(1.3,.06,.6,mMesa,-3.2,1.1,.7,g)}
+  if(p.prop==='calendario'){const t=tex(256,200,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#8f6bff';c.fillRect(0,0,w,44);c.fillStyle='#d9d4ec';for(let r=0;r<4;r++)for(let k=0;k<6;k++)c.fillRect(14+k*40,58+r*35,30,24);c.fillStyle='#f09a12';c.fillRect(134,93,30,24)});
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.17),new THREE.MeshBasicMaterial({map:t}));m.position.set(-3.05,1.2,-D/2+.22);g.add(m)}
+  if(p.prop==='papeles'){for(let k=0;k<4;k++)bx(.42,.02,.56,mMesa,-.85+k*.04,.88+k*.025,-.75,g).rotation.y=k*.12;
+    const t=tex(256,180,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#17142e';c.fillRect(16,16,120,16);c.fillStyle='#d9d4ec';for(let r=0;r<5;r++)c.fillRect(16,48+r*22,w-32-(r%2)*50,10);c.fillStyle='#5a16e8';c.fillRect(w-96,h-34,80,18)});
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(1.3,.91),new THREE.MeshBasicMaterial({map:t}));m.position.set(-3.1,.95,-D/2+.22);g.add(m)}
+  if(p.prop==='caja'){bx(.9,1,.8,L('#3d3966'),-3.35,.68,-1.2,g);cy(.12,.12,.08,L('#c9b26a'),-3.35,.75,-.76,g).rotation.x=Math.PI/2;
+    [[-2.9,0],[-2.75,.25],[-2.6,.05]].forEach(([x,z])=>cy(.16,.16,.08,L('#e5c35a'),x,.22,z+.6,g))}
+  if(p.prop==='planta'){cy(.28,.22,.5,L('#e9e5f7'),-3.45,.42,-1.4,g);sp(.5,L('#3fae73'),-3.45,1.05,-1.4,g);sp(.36,L('#55c486'),-3.25,1.4,-1.3,g);
+    bx(1.1,.6,.12,L('#8a6a4a'),-2.7,1.5,-D/2+.24,g)}
+  plantas.push({g,ag,cab,cuerpo,luz,y});
+}
+// azotea y cartel
+bx(W+.3,.3,D+.3,mLosa,0,N*H,0);bx(W+.3,.05,.06,mBorde,0,N*H+.1,D/2+.16);
+bx(.1,.9,.1,mPata,-2.2,N*H+.6,-.5);bx(.1,.9,.1,mPata,2.2,N*H+.6,-.5);
+// suelo
+const tSuelo=tex(256,256,(c,w,h)=>{const g=c.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(60,50,130,.9)');g.addColorStop(1,'rgba(60,50,130,0)');c.fillStyle=g;c.fillRect(0,0,w,h)});
+const suelo=new THREE.Mesh(new THREE.PlaneGeometry(26,18),new THREE.MeshBasicMaterial({map:tSuelo,transparent:true,depthWrite:false}));suelo.rotation.x=-Math.PI/2;suelo.position.y=-.14;esc.add(suelo);
+
+// ── Capa de textos (etiquetas, globos y cartel), colocada sobre el 3D ───
+const capa=$('capa');
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html||'';capa.appendChild(d);return d}
+const cartel=el('cartel','TALLERES RUIZ');
+const labs=PL.map(p=>el('lab3'+(p.tu?' tu':''),p.n));
+const bubs=PL.map(()=>el('bub'));
+const v=new THREE.Vector3();
+function aPx(x,y,z){v.set(x,y,z).project(cam);return [CX+(v.x+1)/2*CW,(1-v.y)/2*1000]}
+const DOTS='<span class="dots"><i></i><i></i><i></i></span>';
+const OKI='✓';
+
 window.render=function(t){
   const out=OUT(t);
+  // cámara: va y vuelve un poco (al segundo 9 está igual que al 0)
+  const a=Math.sin(2*Math.PI*t/9);
+  cam.position.set(7.4+1.4*a,8.4+.25*Math.cos(2*Math.PI*t/9),29.5);cam.lookAt(.6,6.15,0);cam.updateMatrixWorld();
   PL.forEach((p,i)=>{
-    const el=$('pl'+i);show(el,eo(seg(t,p.a,p.a+.35))*out,12);
+    const P=plantas[i];
     let st=0;if(p.b&&t>=p.b)st=1;if(p.c&&t>=p.c)st=2;
-    const ps=$('ps'+i),es=$('es'+i);
-    ps.textContent=p.s[Math.min(st,p.s.length-1)];
-    if(i===0){es.textContent='Tú';es.className='est on'}
-    else if(i===3&&st===1){es.textContent='¿OK?';es.className='est wt'}
-    else if(st>=1){es.textContent='Hecho ✓';es.className='est ok2'}
-    else{es.textContent='Trabajando…';es.className='est on'}
-    // ventanas encendidas
-    [...el.querySelectorAll('.ven i')].forEach((w,j)=>{const on=(j+Math.floor(t*3+i))%3===0&&st<1&&t>p.a;w.style.background=on?'#b8a5ff':(st>=1&&!(i===3&&st===1))?'#bfe9d6':(i===3&&st===1)?'#ffd98a':'#e7e3f6'});
-    el.style.boxShadow=(i===3&&st===1)?'0 0 0 3px #ffb547, 0 10px 30px -12px rgba(240,160,32,.6)':'0 1px 0 #e7e4f3';
+    const espera=(i===1&&st===1);
+    const trabajando=!p.tu&&t>=p.a&&st===0;
+    // el agente se mueve un poco mientras trabaja (bucles enteros en 9 s)
+    const bob=trabajando?Math.sin(2*Math.PI*t*2+i)*.04:0;
+    P.cab.position.y=1.52+bob;P.ag.rotation.y=trabajando?Math.sin(2*Math.PI*t+i)*.12:0;
+    P.luz.color.set(espera?0xffc46b:0xfff0d8);P.luz.intensity=espera?1.15+.25*Math.sin(2*Math.PI*t*2):.85;
+    // etiqueta a la izquierda de cada planta
+    const [lx,ly]=aPx(-W/2+.35,P.y+H-.38,D/2+.15);labs[i].style.left=lx+'px';labs[i].style.top=ly+'px';
+    // globo sobre la cabeza del agente
+    const b=bubs[i];
+    if(p.tu){b.style.opacity=0;return}
+    const [bx2,by2]=aPx(.45,P.y+1.45,-.9);b.style.left=(bx2+8)+'px';b.style.top=(by2-22)+'px';
+    let cls='bub tr',html=`<span class="ic">${DOTS}</span>${p.s[0]}`;
+    if(espera){cls='bub wt';html=`<span class="ic">?</span>${p.s[1]}`}
+    else if(st>=1){cls='bub ok';html=`<span class="ic">${OKI}</span>${p.s[Math.min(st,p.s.length-1)]}`}
+    if(b.className!==cls)b.className=cls;if(b._h!==html){b.innerHTML=html;b._h=html}
+    if(trabajando)[...b.querySelectorAll('.dots i')].forEach((d,k)=>d.style.opacity=.35+.65*Math.max(0,Math.sin(2*Math.PI*(t*2)-k*.9)));
+    const pa=seg(t,p.a,p.a+.35);
+    // cuando cambia de estado, un pequeño salto
+    const lc=[p.b,p.c].filter(c=>c&&t>=c).pop();
+    const salto=lc&&t<lc+.35?back(seg(t,lc,lc+.35)):1;
+    b.style.opacity=eo(pa)*out;b.style.transform=`translateY(${(1-eo(pa))*10}px) scale(${(.85+.15*back(pa))*(.92+.08*salto)})`;
   });
+  const [cx,cy2]=aPx(0,N*H+1.2,-.5);cartel.style.left=cx+'px';cartel.style.top=cy2+'px';
+  ren.render(esc,cam);
+
+  // teléfono
   show($('m1'),eo(seg(t,3.5,3.9))*out);
   const aprob=t>=4.9;$('ok').textContent=aprob?'Aprobado ✓':'Aprobar';$('ok').style.background=aprob?'#0b7a55':'#5a16e8';
   show($('m2'),eo(seg(t,5.0,5.3))*out);show($('m3'),eo(seg(t,5.6,5.9))*out);
   const tap=$('tap');if(t>=4.6&&t<4.95){const p=seg(t,4.6,4.95);tap.style.left=(236-28)+'px';tap.style.top=(400-28)+'px';tap.style.opacity=(1-p)*out;tap.style.transform=`scale(${.6+p*.8})`}else tap.style.opacity=0;
-  const ca=$('chipA');ca.style.left='452px';ca.style.top='34px';const fa=seg(t,.9,1.3)*(1-seg(t,3.2,3.6));ca.style.opacity=fa*out;ca.style.transform=`scale(${.85+.15*back(seg(t,.9,1.3))})`;
-  const cb=$('chipB');cb.style.left='1200px';cb.style.top='862px';pop(cb,seg(t,6.4,6.8),out);
+
+  // el aviso viaja de la planta de Presupuestos al móvil, y el OK vuelve
+  const so=$('sobre');const [px,py]=aPx(.45,plantas[1].y+1.45,-.9);const fx=px+120,fy=py, mx=520,my=300;
+  let q=-1,ida=true;if(t>=3.3&&t<3.62){q=eo(seg(t,3.3,3.62))}else if(t>=4.95&&t<5.3){q=eo(seg(t,4.95,5.3));ida=false}
+  if(q>=0){const s=ida?q:1-q;const x0=fx,y0=fy,x1=mx,y1=my;const kx=(x0+x1)/2,ky=Math.min(y0,y1)-160;
+    const X=(1-s)*(1-s)*x0+2*(1-s)*s*kx+s*s*x1, Y=(1-s)*(1-s)*y0+2*(1-s)*s*ky+s*s*y1;
+    so.style.left=X+'px';so.style.top=Y+'px';so.style.opacity=Math.min(1,Math.sin(Math.PI*q)*2.2)*out;
+    so.style.background=ida?'#f09a12':'#0b7a55';
+    so.innerHTML=ida?'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>':'<svg width="26" height="26" viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }else so.style.opacity=0;
+
+  const ca=$('chipA');ca.style.left='184px';ca.style.top='780px';pop(ca,seg(t,.9,1.3)*(1-seg(t,3.2,3.6)),out);
+  const cb=$('chipB');cb.style.left='184px';cb.style.top='780px';pop(cb,seg(t,6.4,6.8),out);
 };
 render(0);
 </script></body></html>
