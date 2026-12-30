@@ -1,6 +1,6 @@
 """Graba los vídeos del carrusel «Hecho para tu sector» de la portada.
 
-Cada escena es una página HTML de 1600×1000 con una función render(t) que
+Cada escena es una página HTML de 1600×1000 (el vídeo final sale a 1280×800) con una función render(t) que
 dibuja el instante t (en segundos). Este script la recorre a 30 imágenes por
 segundo durante 9 s, la convierte en MP4 con ffmpeg y guarda la imagen fija
 (el final de la escena) en WebP. Todo va a public/videos/sectores/.
@@ -26,6 +26,7 @@ from playwright.sync_api import sync_playwright
 FPS = 30
 DURACION = 9.0  # igual que intervalo={9000} del carrusel en src/app/page.tsx
 FOTO_FIJA = 8.3  # instante de la imagen fija (antes de que la escena se vacíe)
+ANCHO = 1280  # ancho final del vídeo y de la imagen fija (se dibuja a 1600 y se reduce)
 
 AQUI = Path(__file__).resolve().parent
 ESCENAS = AQUI / "escenas"
@@ -68,6 +69,8 @@ def grabar(navegador, nombre: str) -> None:
             [
                 "ffmpeg", "-y", "-loglevel", "error",
                 "-framerate", str(FPS), "-i", str(trabajo / "f%04d.jpg"),
+                # en la web se ven a 620 px como mucho: 1280 sigue nítido en pantallas retina
+                "-vf", f"scale={ANCHO}:-2:flags=lanczos",
                 "-c:v", "libx264", "-crf", str(CRF.get(nombre, 24)), "-preset", "veryfast",
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an",
                 str(temporal),
@@ -75,9 +78,9 @@ def grabar(navegador, nombre: str) -> None:
             check=True,
         )
         shutil.move(str(temporal), SALIDA / f"{nombre}.mp4")
-        Image.open(trabajo / "fija.png").convert("RGB").save(
-            SALIDA / f"{nombre}.webp", "WEBP", quality=82
-        )
+        fija = Image.open(trabajo / "fija.png").convert("RGB")
+        fija = fija.resize((ANCHO, ANCHO * fija.height // fija.width), Image.LANCZOS)
+        fija.save(SALIDA / f"{nombre}.webp", "WEBP", quality=80)
         print("ok", nombre)
     finally:
         shutil.rmtree(trabajo, ignore_errors=True)
