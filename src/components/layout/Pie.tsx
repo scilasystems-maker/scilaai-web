@@ -24,7 +24,7 @@ export function Pie() {
               <MarcaLogo />
             </span>
             <span className="whitespace-nowrap text-[1.35rem] font-semibold tracking-[-0.02em] [font-stretch:86%]">
-              <Letras soloVisual>Scila AI</Letras>
+              <Letras>Scila AI</Letras>
             </span>
           </Link>
           <p className="mt-4 text-muted">

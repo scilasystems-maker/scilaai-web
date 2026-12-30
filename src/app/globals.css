@@ -1522,13 +1522,13 @@ html.cabecera-noche .cabecera .logo-marca {
   display: inline-block;
 }
 .pie-derrumbe .grupo-d[data-fase="tiembla"] .l {
-  animation: pie-temblor 0.42s linear both;
+  animation: pie-temblor 0.25s linear both;
 }
 .pie-derrumbe .grupo-d[data-fase="cae"] .l {
   animation: pie-caida var(--dc, 0.7s) var(--dd, 0ms) both;
 }
 .pie-derrumbe .grupo-d[data-fase="sube"] .l {
-  animation: pie-recompone 0.95s var(--dl, 0ms) both;
+  animation: pie-recompone 0.65s var(--dl, 0ms) both;
 }
 @keyframes pie-temblor {
   0%,

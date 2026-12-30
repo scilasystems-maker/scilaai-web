@@ -10,14 +10,15 @@ import { useEffect } from "react";
 //   4. Los escombros se quedan quietos en el suelo un momento.
 //   5. Se recompone: cada pieza vuelve a su sitio, primero las de abajo.
 // El «suelo» es el final de las columnas en el ordenador y el final de cada bloque en el
-// móvil; la franja legal tiene el suyo. Empieza cuando ese suelo se ve. Una vez por visita.
+// móvil; la franja legal tiene el suyo. Empieza cuando ese suelo se ve. Una vez por visita
+// y unos 2,5 segundos en total, para no hacer esperar a quien busca un enlace del pie.
 // Sin JavaScript o con «reducir movimiento», el pie se queda quieto.
 // Aquí se mide dónde cae cada pieza (variables --dx, --dy, --r, --rebote y los tiempos
 // --dd, --dc y --dl); los movimientos van en «derrumbe» de globals.css.
-const DE_PIE_MS = 450; // se ve normal antes de temblar
-const TEMBLOR_MS = 420;
-const ESCOMBROS_MS = 900; // quieto en el suelo antes de recomponerse
-const SUBIDA_MS = 950; // lo que tarda cada pieza en volver a su sitio
+const DE_PIE_MS = 250; // se ve normal antes de temblar
+const TEMBLOR_MS = 250;
+const ESCOMBROS_MS = 350; // quieto en el suelo antes de recomponerse
+const SUBIDA_MS = 650; // lo que tarda cada pieza en volver a su sitio
 
 // Azar fijo: cada pieza cae siempre igual
 const azar = (n: number) => {
@@ -50,9 +51,9 @@ export function DerrumbePie() {
         const n = semilla + i;
         const dy = Math.max(0, dys[i]);
         const h = dy / maxDy; // 0 abajo, 1 arriba
-        const dd = Math.round(h * 180 + azar(n * 2.3) * 220); // lo de abajo cede antes
-        const dc = Math.round(450 + Math.sqrt(dy / 400) * 420); // más alto, más tarda en caer
-        const dl = Math.round(h * 650 + azar(n * 5.3) * 320); // y vuelve más tarde
+        const dd = Math.round(h * 100 + azar(n * 2.3) * 120); // lo de abajo cede antes
+        const dc = Math.round(340 + Math.sqrt(dy / 400) * 280); // más alto, más tarda en caer
+        const dl = Math.round(h * 300 + azar(n * 5.3) * 120); // y vuelve más tarde
         caida = Math.max(caida, dd + dc);
         subida = Math.max(subida, dl + SUBIDA_MS);
         p.style.setProperty("--dx", `${((azar(n * 3.1) - 0.5) * 90).toFixed(1)}px`);
